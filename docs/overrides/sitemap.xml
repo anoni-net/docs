@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for file in pages -%}
-    {% if not file.page.is_link and (file.page.abs_url or file.page.canonical_url) %}
+    {#- 離線備援頁（not_stored.html）自己送 noindex，列進 sitemap 會跟它的 noindex 互相矛盾，
+        Search Console 也會一直回報「遭到 noindex 標記排除」，所以略過 -#}
+    {% if not file.page.is_link and (file.page.abs_url or file.page.canonical_url)
+          and not (file.page.meta and file.page.meta.template == 'not_stored.html') %}
     <url>
          <loc>{% if file.page.canonical_url %}{{ file.page.canonical_url|e }}{% else %}{{ file.page.abs_url|e }}{% endif %}</loc>
          {%- if file.page.meta and file.page.meta.git_revision_date_localized_raw_iso_date %}
