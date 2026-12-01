@@ -30,7 +30,10 @@
   <meta property="twitter:image" content="https://assets.anoni.net/games/tor-network.png" />
   <!-- 結構化資料。與 OG 同樣寫死，理由相同：這頁不經 mkdocs 模板，抓取的爬蟲不執行 JS。
        isBasedOn 逐筆列出所有外部資料，讓來源與授權在畫面之外也能被機器讀到，
-       內容要與畫面下方的來源聲明和根目錄 NOTICE 保持一致。 -->
+       內容要與畫面下方的來源聲明和根目錄 NOTICE 保持一致。
+       外部資料標成 CreativeWork，只有本專案自建、可以下載的資料標成 Dataset。
+       Google 把頁面上每個 Dataset 都當成這頁發布的資料集，要求要有 description，
+       外部資料標成 Dataset 會被 Search Console 列為缺少欄位的錯誤。 -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,119 +65,119 @@
         ],
         "isBasedOn": [
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "Onionoo 中繼資料",
             "url": "https://metrics.torproject.org/onionoo.html",
             "license": "https://creativecommons.org/publicdomain/zero/1.0/",
             "creator": { "@type": "Organization", "name": "The Tor Project" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "Tor Metrics 使用者與橋接估計",
             "url": "https://metrics.torproject.org/",
             "license": "https://creativecommons.org/publicdomain/zero/1.0/",
             "creator": { "@type": "Organization", "name": "The Tor Project" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "OONI tor 測試觀測",
             "url": "https://ooni.org/",
             "license": "https://github.com/ooni/license/blob/master/data/LICENSE.md",
             "creator": { "@type": "Organization", "name": "Open Observatory of Network Interference" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "Access Now #KeepItOn STOP 斷網事件",
             "url": "https://www.accessnow.org/keepiton-data-dashboard/",
             "license": "https://creativecommons.org/licenses/by/4.0/",
             "creator": { "@type": "Organization", "name": "Access Now" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "OpenStreetMap 海底電纜路徑",
             "url": "https://www.openstreetmap.org/copyright",
             "license": "https://opendatacommons.org/licenses/odbl/",
             "creator": { "@type": "Organization", "name": "OpenStreetMap contributors" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "OpenStreetMap 變電所與電廠位置、345kV 輸電線幾何",
             "url": "https://www.openstreetmap.org/copyright",
             "license": "https://opendatacommons.org/licenses/odbl/",
             "creator": { "@type": "Organization", "name": "OpenStreetMap contributors" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "OpenStreetMap Nominatim 地理編碼（再生能源場址座標）",
             "url": "https://www.openstreetmap.org/copyright",
             "license": "https://opendatacommons.org/licenses/odbl/",
             "creator": { "@type": "Organization", "name": "OpenStreetMap contributors" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "Natural Earth 國界、海岸線與海底等深線",
             "url": "https://www.naturalearthdata.com/",
             "license": "https://www.naturalearthdata.com/about/terms-of-use/",
             "creator": { "@type": "Organization", "name": "Natural Earth" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "World Bank Individuals using the Internet",
             "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
             "license": "https://creativecommons.org/licenses/by/4.0/",
             "creator": { "@type": "Organization", "name": "World Bank" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "國家數位近用調查",
             "url": "https://moda.gov.tw/digital-affairs/digital-service/operations/208",
             "license": "https://data.gov.tw/license",
             "creator": { "@type": "Organization", "name": "數位發展部" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "台灣電力公司再生能源各場址資料",
             "url": "https://data.gov.tw/dataset/17141",
             "license": "https://data.gov.tw/license",
             "creator": { "@type": "Organization", "name": "台灣電力股份有限公司" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "台灣電力公司各縣市住宅、服務業及機關用電統計資料",
             "url": "https://data.gov.tw/dataset/29935",
             "license": "https://data.gov.tw/license",
             "creator": { "@type": "Organization", "name": "台灣電力股份有限公司" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "台灣電力公司本年度每日尖峰備轉容量率",
             "url": "https://data.gov.tw/dataset/25850",
             "license": "https://data.gov.tw/license",
             "creator": { "@type": "Organization", "name": "台灣電力股份有限公司" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "台灣電力公司各機組發電量即時資訊（含外購電力）",
             "url": "https://data.gov.tw/dataset/8931",
             "license": "https://data.gov.tw/license",
             "creator": { "@type": "Organization", "name": "台灣電力股份有限公司" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "台灣電力公司二次變電所主變壓器裝置容量及負載",
             "url": "https://data.gov.tw/dataset/16960",
             "license": "https://data.gov.tw/license",
             "creator": { "@type": "Organization", "name": "台灣電力股份有限公司" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "鄉鎮市區界線（TWD97 經緯度）",
             "url": "https://data.gov.tw/dataset/7441",
             "license": "https://data.gov.tw/license",
             "creator": { "@type": "Organization", "name": "內政部國土測繪中心" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "直轄市、縣市界線（TWD97 經緯度）",
             "url": "https://data.gov.tw/dataset/7442",
             "license": "https://data.gov.tw/license",
