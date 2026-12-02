@@ -21,11 +21,20 @@ digest:
 
 三种都在 Tor Browser 的连接设置里，不必另外安装。网桥地址可以从 [bridges.torproject.org](https://bridges.torproject.org/){target="_blank"} 或 Moat 自动获取。
 
+## lyrebird 0.10.1
+
+> 2026-12-01 · [ChangeLog](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird/-/blob/main/ChangeLog){target="_blank"}
+
+- ChangeLog 只写了一句，依赖包的更新带有安全修补。比对两版的依赖清单，内置的 Snowflake 库升到 2.15.4，标为安全更新的是 pion/dtls，从 3.1.5 升到 3.1.13。DTLS 是运行在 UDP 上的 TLS 加密，Snowflake 客户端通过 WebRTC 连到志愿者代理时就用它加密。上游没有说明 pion/dtls 这些安全问题对 Snowflake 客户端的实际影响，也没有提到已被实际利用。
+- pion/dtls 在 10 月 16 日公开六则安全公告，3.1.13 涵盖其中四则。Critical 的那一则是握手（建立加密连接时双方交换证书与密钥的步骤）的签名算法没有跟证书的密钥类型核对，能拦截握手的攻击者不需要私钥就能冒充连接的对方（CVE-2026-135388），公告写明在 WebRTC 里比对证书指纹也无法防范。另外三则让攻击者在握手阶段耗尽 CPU 或内存（CVE-2026-135391、CVE-2026-135392、CVE-2026-135393）。
+- 剩下两则是绕过客户端验证的问题（CVE-2026-135389 为 Critical、CVE-2026-135390 为 High），修补版本是 pion/dtls 3.1.14，lyrebird 0.10.1 还没有涵盖。Snowflake 的设计本来就不信任中间的志愿者代理，WebRTC 里传的是已经用 Tor 加密过的流量。
+- 截至 12 月 2 日，Tor Browser 还没有带进这一版，11 月 24 日的稳定版 16.0.3 内置的仍是 lyrebird 0.10.0，用的是 pion/dtls 3.1.5。Snowflake 本身的开发分支截至同一天也还是 3.1.5，自行架设 Snowflake 代理的人目前没有新版可以升级。
+
 ## Snowflake 2.15.4
 
 > 2026-11-18 · [ChangeLog](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/-/blob/main/ChangeLog){target="_blank"}
 
-- 两项修正都在服务器端，也就是 Snowflake 流量最后抵达的网桥。用 Tor Browser 内置 Snowflake 的人不需要做任何事，截至 11 月 21 日 Tor Browser 也还没有带进这一版。上游没有提到已被实际利用。
+- 两项修正都在服务器端，也就是 Snowflake 流量最后抵达的网桥。用 Tor Browser 内置 Snowflake 的人不需要做任何事。Tor Browser 16.0.3 内置的 Snowflake 仍是 2.15.3，12 月 1 日的 lyrebird 0.10.1 才换上这一版。上游没有提到已被实际利用。
 - 第一项修复一个可以从远程让网桥异常终止的错误，起因是客户端编号（ClientID）映射表淘汰旧项目时的处理（issue 40556）。第二项给 smux（在一条连接里多路传送多个流的库）的流创建数量加上限制（issue 40552）。网桥由 Tor Project 运营，ChangeLog 没有写明服务器端何时换上新版。
 - ChangeLog 另外写明依赖包的更新包含安全修补。比对两版之间的提交，标为安全更新的有四个，压缩库 brotli（1.2.7）与 klauspost/compress（1.20.2），以及 Go 的 golang.org/x/text 与 golang.org/x/crypto（0.59.0）。
 
@@ -35,7 +44,7 @@ digest:
 
 - ChangeLog 只列了两项，一是内置的 Snowflake 库从 2.14.1 一次升到 2.15.3，另一项只修测试程序。Go 的版本要求也从 1.26.0 提高到 1.26.10。Snowflake 2.15.x 修复的安全问题都在 Broker 与代理端，lyrebird 用的是客户端。这一版没有安全问题，也就没有利用与否的问题。
 - 客户端这一侧实际带进来的是 2.15.0 的两项，一是 NAT 配对改成 open、moderate、strict 三类，客户端也支持新的分法（issue 40077），port-restricted NAT 后面的客户端比较不会配到实际上连不通的代理（细节见下面的 Snowflake 2.15.0、2.15.1）。另一项是客户端与代理改回 SDP munging（直接改写 WebRTC 连接参数）的做法（issue 40561），ChangeLog 没有说明原因。
-- 截至 11 月 11 日，Tor Browser 还没有带这一版。10 月 29 日的稳定版 16.0 与 11 月 10 日的 16.0.1 内置的是 lyrebird 0.9.0。
+- Tor Browser 从 11 月 10 日的稳定版 16.0.1 起内置这一版，10 月 29 日的 16.0 还是 0.9.0。16.0.1 的公告与变更清单都没有列出这项升级，内置的版本是从 tor-browser-build 的构建配置（tor-browser-build#41911）与 Linux 版实际的可执行文件确认的。本则原本写成 16.0.1 内置 0.9.0，12 月 2 日更正。
 
 ## Snowflake 2.15.3
 

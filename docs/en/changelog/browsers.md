@@ -33,11 +33,20 @@ Chrome ships a minor version with security fixes nearly every week. Major versio
 
 Both browsers download updates in the background, but an update only takes effect after the browser restarts. Anyone who keeps their browser open for days may have the new version downloaded while still running the old one. In Chrome, type `chrome://settings/help` into the address bar to see the version; in Firefox, open "Help" in the menu and choose "About Firefox".
 
+## Chrome December 2026
+
+> 2026-12-01 · [Chrome Releases](https://chromereleases.googleblog.com/2026/12/){target="_blank"}
+
+- <span class="urg-tag urg-tag--soon">Soon</span>158.0.8127.107/.108 on 1 December (158.0.8127.107 on Linux) fixed 229 security issues: 21 Critical, 182 High, 21 Medium and 5 Low. Google does not flag any of them as actively exploited, and the phrase "in the wild" does not appear in the announcement. This release is now the latest stable. Update and restart your browser.
+- 14 of the 21 Critical issues are use-after-free bugs (memory used again after being released). By component, ANGLE (the component that translates a web page's graphics calls for each platform's graphics interface) accounts for 5, including two buffer overflows and an out-of-bounds write, and the rest of the Critical issues are spread across the Skia graphics library, SVG, Layout, fonts, IndexedDB, Canvas and passkeys (Web Authentication, CVE-2026-141857), among other components.
+- Among the High ones, V8 (Chrome's JavaScript engine) has 28, Skia 15, ANGLE 8 and Dawn (Chrome's WebGPU implementation) 6.
+- Extended Stable (Windows and Mac only) moved to 156.0.8078.129 the same day, fixing 151, 15 of them Critical and 126 High. The Android release 158.0.8127.107 shipped the same day, and its announcement states it carries the same security fixes as desktop. Chromium-based browsers such as Edge and Brave need their own updates, and Vanadium, the Chromium-based browser built into GrapheneOS, also moved to 158.0.8127.107.0 on 1 December.
+
 ## Chrome November 2026
 
 > 2026-11-23 · [Chrome Releases](https://chromereleases.googleblog.com/2026/11/){target="_blank"}
 
-- <span class="urg-tag urg-tag--now">Now</span>157.0.8103.50/.51 on 9 November (157.0.8103.50 on Linux) fixed 9 security issues, and one of them, CVE-2026-125350, is being exploited. Google's announcement states that it is aware an exploit exists in the wild, and rates the flaw High. The later 157.0.8103.78 and 158 on 17 November both include this fix, and 158.0.8127.88 from 23 November is now the latest. Update and restart your browser.
+- <span class="urg-tag urg-tag--now">Now</span>157.0.8103.50/.51 on 9 November (157.0.8103.50 on Linux) fixed 9 security issues, and one of them, CVE-2026-125350, is being exploited. Google's announcement states that it is aware an exploit exists in the wild, and rates the flaw High. The later 157.0.8103.78, 158 on 17 November and 158.0.8127.88 on 23 November all include this fix; for the latest release, see the December entry above.
 - CVE-2026-125350 is a use-after-free (memory used again after being released) in the XML handling component. It was reported on 6 November and fixed three days later. CISA added it to its Known Exploited Vulnerabilities catalogue (KEV) on 10 November.
 - The other 6 High issues in the same release are one each in WebGL, FileSystem, Compositing, GPU, V8 and XML, plus 2 Medium in GPU.
 - Extended Stable (Windows and Mac only) moved to 156.0.8078.96 the same day, and its fix list also includes CVE-2026-125350. The Android release 157.0.8103.50 shipped the same day, and its announcement states it carries the same security fixes as desktop. Chromium-based browsers such as Edge and Brave need their own updates; Tor Browser is built on Firefox and is not affected by this flaw.
@@ -55,7 +64,8 @@ Both browsers download updates in the background, but an update only takes effec
 
 > 2026-11-24 · [Mozilla security advisories](https://www.mozilla.org/security/advisories/){target="_blank"}
 
-- <span class="urg-tag urg-tag--soon">Soon</span>Firefox 161 on 24 November fixed 110 issues, 59 High, 30 Moderate and 21 Low, with none Critical. Mozilla does not flag any item as actively exploited, and the phrase "in the wild" does not appear in the advisory. 161 is now the latest.
+- <span class="urg-tag urg-tag--soon">Soon</span>Firefox 161 on 24 November fixed 110 issues, 59 High, 30 Moderate and 21 Low, with none Critical. Mozilla does not flag any item as actively exploited, and the phrase "in the wild" does not appear in the advisory. The latest is now 161.0.1 from 2 December (no security advisory).
+- 161.0.1 fixes bugs such as updates that need an administrator password possibly failing on macOS and WebGL not working on older Macs. One of its fixes concerns a security setting: when a site sent the `upgrade-insecure-requests` directive in a separate Content Security Policy (CSP, the rules a site gives the browser about which resources may load and which requests should be upgraded to HTTPS), insecure requests were not upgraded to HTTPS.
 - 20 of the 161 items are titled as sandbox escapes, 13 High, 4 Moderate and 3 Low. Among the High items there are also 5 privilege escalations (CVE-2026-135500, CVE-2026-135504, CVE-2026-135505, CVE-2026-135531, CVE-2026-135546). Across all 59 High items, the components with the most are DOM core (5) and HTTP networking (4). Three items affect Android only: a spoofing issue in Downloads (CVE-2026-135561, Moderate) and two in WebExtensions (Low).
 - ESR 153.8 and 115.46 shipped the same day, fixing 85 and 44 respectively; ESR 140 again has no matching release this round. Tor Browser 16.0.3 moved to a 153.8.0esr base the same day (see the [Tor changelog](./tor.md)).
 - Firefox 160 on 10 November fixed 99 issues, 57 High, 24 Moderate and 18 Low, with none Critical. Mozilla does not flag any item as actively exploited, and the phrase "in the wild" does not appear in the advisory. 160.0.1 followed on 17 November. On 24 November Mozilla downgraded one item (a use-after-free in WebRender, CVE-2026-124906) from High to Moderate, so the revised split is 56 High and 25 Moderate, and the 10 November ESR 153.7 advisory was revised the same way.

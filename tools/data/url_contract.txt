@@ -894,6 +894,7 @@
 	#WebTunnel-006
 	#WebTunnel-007
 	#lyrebird-0100
+	#lyrebird-0101
 	#lyrebird-081
 	#lyrebird-090
 	#三種傳輸適合什麼情況
@@ -909,12 +910,14 @@
 	#Arti-260
 	#Arti-270
 	#Arti-280
+	#Arti-290
 	#Arti-更新日誌
 	#c-tor-移植到-Rust-的進度
 	#中繼端做到哪裡
 /changelog/browsers/
 	#Chrome-2026-年-10-月
 	#Chrome-2026-年-11-月
+	#Chrome-2026-年-12-月
 	#Chrome-2026-年-7-月
 	#Chrome-2026-年-8-月
 	#Chrome-2026-年-9-月
@@ -1929,6 +1932,7 @@
 	#WebTunnel-007
 	#Which-transport-suits-which-situation
 	#lyrebird-0100
+	#lyrebird-0101
 	#lyrebird-081
 	#lyrebird-090
 /en/changelog/arti/
@@ -1941,12 +1945,14 @@
 	#Arti-260
 	#Arti-270
 	#Arti-280
+	#Arti-290
 	#Arti-Changelog
 	#How-far-the-relay-side-has-got
 	#c-tor-to-Rust-porting-progress
 /en/changelog/browsers/
 	#Browser-Security-Updates
 	#Chrome-August-2026
+	#Chrome-December-2026
 	#Chrome-July-2026
 	#Chrome-November-2026
 	#Chrome-October-2026
@@ -6079,6 +6085,7 @@
 	#WebTunnel-006
 	#WebTunnel-007
 	#lyrebird-0100
+	#lyrebird-0101
 	#lyrebird-081
 	#lyrebird-090
 	#三种传输适合什么情况
@@ -6093,12 +6100,14 @@
 	#Arti-260
 	#Arti-270
 	#Arti-280
+	#Arti-290
 	#Arti-更新日志
 	#c-tor-移植到-Rust-的进度
 	#中继端做到哪里
 /zh-cn/changelog/browsers/
 	#Chrome-2026-年-10-月
 	#Chrome-2026-年-11-月
+	#Chrome-2026-年-12-月
 	#Chrome-2026-年-7-月
 	#Chrome-2026-年-8-月
 	#Chrome-2026-年-9-月

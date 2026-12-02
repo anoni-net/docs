@@ -33,11 +33,20 @@ Chrome 每周都有带安全修补的小版本，大版本原本约四周一版�
 
 两个浏览器都会在后台下载更新，但要重新启动浏览器才会生效。长时间不关浏览器的人，可能早就下载了新版却一直在运行旧版。Chrome 在地址栏输入 `chrome://settings/help` 可以查看版本，Firefox 在菜单的「帮助」里点「关于 Firefox」。
 
+## Chrome 2026 年 12 月
+
+> 2026-12-01 · [Chrome Releases](https://chromereleases.googleblog.com/2026/12/){target="_blank"}
+
+- <span class="urg-tag urg-tag--soon">尽快</span>12 月 1 日的 158.0.8127.107/.108（Linux 是 158.0.8127.107）修复了 229 个安全问题，Critical 21 个、High 182 个、Medium 21 个、Low 5 个。Google 没有标注其中任何一项已被实际利用，公告里也没有 in the wild 的字样。目前最新的稳定版就是这一版，请更新后重新启动浏览器。
+- 21 个 Critical 有 14 个是 use-after-free（程序把内存释放之后又继续使用）。按组件来看，ANGLE（Chrome 把网页的图形指令转给各平台绘图接口的组件）占了 5 个，包括两个缓冲区溢出与一个越界写入，其余的 Critical 分散在图形库 Skia、SVG、Layout、字体、IndexedDB、Canvas 与 passkey（Web Authentication，CVE-2026-141857）等组件。
+- High 里 V8（Chrome 的 JavaScript 引擎）有 28 个、Skia 有 15 个、ANGLE 有 8 个、Dawn（Chrome 的 WebGPU 实现）有 6 个。
+- 扩展稳定版（Extended Stable，只有 Windows 与 Mac）同日更新到 156.0.8078.129，修复了 151 个，Critical 15 个、High 126 个。Android 版同日发布 158.0.8127.107，公告写明修补内容跟桌面版相同。Edge、Brave 这类基于 Chromium 的浏览器要等各自的更新，GrapheneOS 内置的 Chromium 浏览器 Vanadium 也在 12 月 1 日更新到 158.0.8127.107.0。
+
 ## Chrome 2026 年 11 月
 
 > 2026-11-23 · [Chrome Releases](https://chromereleases.googleblog.com/2026/11/){target="_blank"}
 
-- <span class="urg-tag urg-tag--now">立刻</span>11 月 9 日的 157.0.8103.50/.51（Linux 是 157.0.8103.50）修复了 9 个安全问题，其中 CVE-2026-125350 已被利用。Google 在公告里写明知道这个漏洞的利用程序在外流传（exists in the wild），严重程度评为 High。之后的 157.0.8103.78 与 11 月 17 日的 158 都涵盖这一项，目前最新的是 11 月 23 日的 158.0.8127.88，请更新后重新启动浏览器。
+- <span class="urg-tag urg-tag--now">立刻</span>11 月 9 日的 157.0.8103.50/.51（Linux 是 157.0.8103.50）修复了 9 个安全问题，其中 CVE-2026-125350 已被利用。Google 在公告里写明知道这个漏洞的利用程序在外流传（exists in the wild），严重程度评为 High。之后的 157.0.8103.78、11 月 17 日的 158 与 11 月 23 日的 158.0.8127.88 都涵盖这一项，目前最新的版本见上面 12 月那一则。
 - CVE-2026-125350 是 XML 处理组件的 use-after-free（程序把内存还回去之后又拿来用），11 月 6 日报告，三天后修复。CISA 在 11 月 10 日把它收进已知遭利用漏洞目录（KEV）。
 - 同一版其余 6 个 High 分布在 WebGL、FileSystem、Compositing、GPU、V8 与 XML 各一个，另有 2 个 Medium 在 GPU。
 - 扩展稳定版（Extended Stable，只有 Windows 与 Mac）同日更新到 156.0.8078.96，修补清单里也有 CVE-2026-125350。Android 版同日发布 157.0.8103.50，公告写明修补内容跟桌面版相同。Edge、Brave 这类基于 Chromium 的浏览器要等各自的更新，Tor Browser 基于 Firefox，不受这一项影响。
@@ -55,7 +64,8 @@ Chrome 每周都有带安全修补的小版本，大版本原本约四周一版�
 
 > 2026-11-24 · [Mozilla 安全公告](https://www.mozilla.org/security/advisories/){target="_blank"}
 
-- <span class="urg-tag urg-tag--soon">尽快</span>11 月 24 日的 Firefox 161 修复了 110 个问题，High 59 个、Moderate 30 个、Low 21 个，没有 Critical。Mozilla 没有标注任何一项已被实际利用，公告里也没有出现 in the wild 的字样。目前最新的是 161。
+- <span class="urg-tag urg-tag--soon">尽快</span>11 月 24 日的 Firefox 161 修复了 110 个问题，High 59 个、Moderate 30 个、Low 21 个，没有 Critical。Mozilla 没有标注任何一项已被实际利用，公告里也没有出现 in the wild 的字样。目前最新的是 12 月 2 日的 161.0.1（没有安全公告）。
+- 161.0.1 修复的是 macOS 上需要管理员密码的更新可能失败、旧款 Mac 的 WebGL 无法使用这类错误。其中一项跟安全设置有关，网站在另外一份内容安全策略（CSP，网站告诉浏览器哪些资源可以加载、哪些请求要升级成 HTTPS 的规则）里要求把不安全的请求升级成 HTTPS 时，原本没有生效。
 - 161 的公告里，标题写明是沙箱逃逸的有 20 个，High 13 个、Moderate 4 个、Low 3 个。High 里另有 5 个提权（CVE-2026-135500、CVE-2026-135504、CVE-2026-135505、CVE-2026-135531、CVE-2026-135546）。59 个 High 分布最多的组件是 DOM 核心（5 个）与 HTTP 网络组件（4 个）。只影响 Android 的有 3 个，下载组件的伪冒（CVE-2026-135561，Moderate）与扩展组件的两个问题（Low）。
 - ESR 153.8 与 115.46 同日发布，分别修复了 85 个与 44 个，ESR 140 这一轮同样没有对应的版本。Tor Browser 16.0.3 在同一天改以 153.8.0esr 为基础（见 [Tor 更新日志](./tor.md)）。
 - 11 月 10 日的 Firefox 160 修复了 99 个问题，High 57 个、Moderate 24 个、Low 18 个，没有 Critical。Mozilla 没有标注任何一项已被实际利用，公告里也没有出现 in the wild 的字样。11 月 17 日另有 160.0.1。Mozilla 在 11 月 24 日把其中一项（WebRender 的 use-after-free，CVE-2026-124906）从 High 调降为 Moderate，修订后是 High 56 个、Moderate 25 个，11 月 10 日的 ESR 153.7 公告也一并修订。
