@@ -21,11 +21,20 @@ Newest at the top.
 
 All three are in Tor Browser's connection settings, with nothing extra to install. Bridge addresses come from [bridges.torproject.org](https://bridges.torproject.org/){target="_blank"} or automatically via Moat.
 
+## lyrebird 0.10.1
+
+> 2026-12-01 · [ChangeLog](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird/-/blob/main/ChangeLog){target="_blank"}
+
+- The ChangeLog has a single line: the dependency updates carry security fixes. Comparing the dependency lists of the two releases, the bundled Snowflake library moves to 2.15.4, and the one marked as a security update is pion/dtls, from 3.1.5 to 3.1.13. DTLS is TLS encryption running over UDP, and the Snowflake client uses it to encrypt its WebRTC connection to a volunteer proxy. Upstream does not explain what these pion/dtls security issues mean in practice for Snowflake clients, and does not mention active exploitation.
+- pion/dtls published six security advisories on 16 October, and 3.1.13 covers four of them. The Critical one is that the signature algorithm in the handshake (the step where the two sides exchange certificates and keys to set up an encrypted connection) was not checked against the certificate's key type, so an attacker able to intercept the handshake could impersonate the other side of the connection without its private key (CVE-2026-135388); the advisory states that comparing certificate fingerprints in WebRTC does not stop it either. The other three let an attacker exhaust CPU or memory during the handshake (CVE-2026-135391, CVE-2026-135392, CVE-2026-135393).
+- The remaining two are client authentication bypasses (CVE-2026-135389, Critical, and CVE-2026-135390, High), fixed in pion/dtls 3.1.14, which lyrebird 0.10.1 does not yet include. Snowflake is designed not to trust the volunteer proxies in the middle in the first place, and what travels over WebRTC is traffic already encrypted by Tor.
+- As of 2 December, Tor Browser has not picked up this release. Stable 16.0.3 on 24 November still bundles lyrebird 0.10.0, which uses pion/dtls 3.1.5. Snowflake's own development branch was also still on 3.1.5 as of the same day, so people running their own Snowflake proxy have no new release to upgrade to yet.
+
 ## Snowflake 2.15.4
 
 > 2026-11-18 · [ChangeLog](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/-/blob/main/ChangeLog){target="_blank"}
 
-- Both fixes are on the server side, the bridge where Snowflake traffic ends up. People using the Snowflake built into Tor Browser do not need to do anything, and as of 21 November Tor Browser has not picked up this release. Upstream does not mention active exploitation.
+- Both fixes are on the server side, the bridge where Snowflake traffic ends up. People using the Snowflake built into Tor Browser do not need to do anything. Tor Browser 16.0.3 still bundles Snowflake 2.15.3, and this release only arrives with lyrebird 0.10.1 on 1 December. Upstream does not mention active exploitation.
 - The first fix removes a way to crash the bridge remotely, caused by how old entries were evicted from the client ID (ClientID) map (issue 40556). The second bounds the creation of smux streams (smux is the library that multiplexes several streams over one connection) (issue 40552). The bridge is run by the Tor Project, and the ChangeLog does not say when the server side switched to the new release.
 - The ChangeLog also notes that the dependency updates include security fixes. Comparing the commits between the two releases, four are marked as security updates: the compression libraries brotli (1.2.7) and klauspost/compress (1.20.2), and Go's golang.org/x/text and golang.org/x/crypto (0.59.0).
 
@@ -35,7 +44,7 @@ All three are in Tor Browser's connection settings, with nothing extra to instal
 
 - The ChangeLog lists only two changes: the bundled Snowflake library jumps from 2.14.1 straight to 2.15.3, and a test fix. The required Go version also rises from 1.26.0 to 1.26.10. The security issues fixed in Snowflake 2.15.x are all in the Broker and on the proxy side, while lyrebird uses the client. This release has no security issues, so the question of exploitation does not arise.
 - What actually reaches the client side are two changes from 2.15.0. First, NAT matching moves to three categories, open, moderate and strict, and the client now supports the new split (issue 40077), so clients behind a port-restricted NAT are less likely to be paired with a proxy they cannot actually reach (details in the Snowflake 2.15.0, 2.15.1 entry below). Second, the client and proxy go back to SDP munging (rewriting WebRTC connection parameters directly) (issue 40561); the ChangeLog does not say why.
-- As of 11 November, Tor Browser has not shipped this release. Stable 16.0 on 29 October and 16.0.1 on 10 November both bundle lyrebird 0.9.0.
+- Tor Browser has bundled this release since stable 16.0.1 on 10 November; 16.0 on 29 October still had 0.9.0. Neither the 16.0.1 announcement nor its change list mentions the upgrade; the bundled version was confirmed from the tor-browser-build configuration (tor-browser-build#41911) and the actual binary in the Linux build. This entry originally said 16.0.1 bundled 0.9.0 and was corrected on 2 December.
 
 ## Snowflake 2.15.3
 

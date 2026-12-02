@@ -27,8 +27,8 @@ Arti 是 Tor Project 從 2021 年開始的計畫，把原本用 C 寫成的 Tor�
 | 流量控制與壅塞控制 | ✅ 2.6.0 起永遠啟用，`flowctl-cc` 這個開關已移除 | 2.4.0 轉 stable、2.6.0（2026-09）預設化 |
 | Counter Galois Onion 加密（CGO） | ✅ 2.6.0 起永遠啟用 | 2.6.0（2026-09） |
 | 嵌入非 Rust 語言（C FFI） | 🟡 RPC client 已有 C 友善介面，完整 FFI 規畫中 | 進行中 |
-| 中繼（relay） | 🟡 開發中，官方明說不要拿去接公開網路 | 2.0.0（2026-02）到 2.8.0 持續推進 |
-| 目錄權威（directory authority） | 🟡 開發中，文件解析、microdescriptor 與共識的計算已有雛形 | 2.0.0（2026-02）到 2.8.0 持續推進 |
+| 中繼（relay） | 🟡 開發中，官方明說不要拿去接公開網路。2.9.0 起測試網路上可以轉送流量 | 2.0.0（2026-02）到 2.9.0 持續推進 |
+| 目錄權威（directory authority） | 🟡 開發中，2.9.0 起可以從投票算出共識 | 2.0.0（2026-02）到 2.9.0 持續推進 |
 | control-port 協定相容 | ⬜ 不另實作，改以 RPC 取代 | — |
 
 圖例：✅ 已完成　🟡 開發中　⬜ 不實作
@@ -54,7 +54,21 @@ Arti 是 Tor Project 從 2021 年開始的計畫，把原本用 C 寫成的 Tor�
 
 已完成的九項集中在最底層：接受連入通道、雙向通道認證、處理與遞送 relay cell、CREATE2 與 CREATE\_FAST、EXTEND2、監聽 ORPort。也就是說電路建得起來，但一個中繼要能真的上線所需的其他東西在清單上幾乎都還是待辦，包含金鑰產生與輪替、發布 router descriptor、頻寬上限。2.8.0 在清單上勾掉的只有出口支援的兩項，基本的 DNS 支援與處理 RESOLVE 請求。
 
-2.8.0 的清單開頭仍留著「2026 年 8 月 11 日之後團隊還沒回頭勾選」的註記，實際上已經勾了上面兩項。清單也還沒跟上 CHANGELOG，2.8.0 的 CHANGELOG 已經列出中繼 DNS 快取、發布 router descriptor 與全域頻寬限速的實作，清單上對應的項目仍是待辦，所以實際進度比表上更前面。要追精確狀態得看 [issue tracker](https://gitlab.torproject.org/tpo/core/arti/-/issues/){target="_blank"}。
+2.8.0 的清單開頭仍留著「2026 年 8 月 11 日之後團隊還沒回頭勾選」的註記，實際上已經勾了上面兩項。清單也還沒跟上 CHANGELOG，2.8.0 的 CHANGELOG 已經列出中繼 DNS 快取、發布 router descriptor 與全域頻寬限速的實作，清單上對應的項目仍是待辦，所以實際進度比表上更前面。2.9.0 沒有更新這份清單，CHANGELOG 又多了出口流量、目錄鏡像與共識計算的實作。要追精確狀態得看 [issue tracker](https://gitlab.torproject.org/tpo/core/arti/-/issues/){target="_blank"}。
+
+## Arti 2.9.0
+
+> 2026-12-01 · [上游公告](https://blog.torproject.org/arti_2_9_0_released/){target="_blank"} · [CHANGELOG](https://gitlab.torproject.org/tpo/core/arti/-/blob/main/CHANGELOG.md){target="_blank"}
+
+- 修了三個安全問題，公告寫的是一個中等嚴重度、兩個低嚴重度。上游建議 `arti` 與 `arti-client` 的使用者儘快升級，沒有提到已被實際利用。
+- 中等的那一項（TROVE-2026-078，TROVE 是 Tor Project 自己的安全問題編號）在橢圓曲線運算套件 `curve25519-dalek`。TROVE 清單寫明只有用非預設的 CPU 目標選項編譯（例如啟用 AVX512）時，curve25519 的運算才會出錯。問題從 2.8.0 開始，這一版升級相依套件修掉（RUSTSEC-2026-0620，RUSTSEC 是 Rust 套件的安全通報編號）。
+- 低嚴重度的一項是 Windows 上的程序強化（hardening，防止其他程式附加偵錯、讀取 Arti 記憶體的保護）一直沒有生效，問題從 1.0.0 就存在，這一版升級 `secmem-proc` 修掉（TROVE-2026-077）。另一項（TROVE-2026-073）是目錄管理元件處理共識文件（consensus，列出整個 Tor 網路有哪些中繼的文件）的有效時間時，可能 panic（程式直接中止）。TROVE 清單上 073 仍是保留狀態，細節還沒公開。
+- 內建的目錄權威清單移除 bastet，CHANGELOG 寫的原因是可能遭到入侵，改由新的 sekhmet 遞補。maatuska 的位址與備援目錄清單也一併更新。c-tor 在 11 月 13 日的 0.4.9.17 已經移除 bastet（見 [tor daemon 更新日誌](./tor-daemon.md)）。截至 12 月 2 日，加上 sekhmet 的修改還在 c-tor 的開發分支，沒有隨正式版發布。
+- 中繼端進展：開始處理 BEGIN cell（用戶端要求出口開啟連線的訊息）、遞送出口流量與資料串流，CHANGELOG 寫明測試網路上已經可以轉送流量。中繼會發布設定的頻寬權重、公布在線時間，也有了作為目錄鏡像的初步後端。測試用的選項在主網路上一律禁止，目前也不會向主網路的目錄權威發布 router descriptor。
+- 目錄權威端進展：可以從一組投票（各目錄權威對網路上有哪些中繼、各帶什麼旗標各自提出的清單）算出共識，包括 microdescriptor 摘要、版本、位址與能力欄位，以及共享隨機值。頻寬權重的計算有初步支援，也能替投票或共識產生簽章。
+- onion 服務的修正：重放紀錄過期就刪除，避免占用過多記憶體。另修一個工作量證明（proof-of-work，onion 服務被大量連線時要求用戶端先解題的防護）排隊的小錯誤，低工作量的請求可能被工作量更低的請求排擠。
+- 其他變更：RPC 新增查詢 IP 地理位置的方法，下載目錄文件的逾時拉長，避免連線太早被切斷。`arti-client` 不再支援讀取舊式的中繼家族清單，目錄權威已經不再產生這種清單。`tor-cell` 的 Begin API 有變動，透過 `TorClient` 自行實作 onion 服務的開發者要跟著調整。
+- `README_relay.md` 這一版沒有更新，上面「中繼端做到哪裡」的表格維持 2.8.0 那份。
 
 ## Arti 2.8.0
 
