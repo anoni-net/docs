@@ -40,7 +40,7 @@ Chrome 每周都有带安全修补的小版本，大版本原本约四周一版�
 - <span class="urg-tag urg-tag--soon">尽快</span>12 月 1 日的 158.0.8127.107/.108（Linux 是 158.0.8127.107）修复了 229 个安全问题，Critical 21 个、High 182 个、Medium 21 个、Low 5 个。Google 没有标注其中任何一项已被实际利用，公告里也没有 in the wild 的字样。目前最新的稳定版就是这一版，请更新后重新启动浏览器。
 - 21 个 Critical 有 14 个是 use-after-free（程序把内存释放之后又继续使用）。按组件来看，ANGLE（Chrome 把网页的图形指令转给各平台绘图接口的组件）占了 5 个，包括两个缓冲区溢出与一个越界写入，其余的 Critical 分散在图形库 Skia、SVG、Layout、字体、IndexedDB、Canvas 与 passkey（Web Authentication，CVE-2026-141857）等组件。
 - High 里 V8（Chrome 的 JavaScript 引擎）有 28 个、Skia 有 15 个、ANGLE 有 8 个、Dawn（Chrome 的 WebGPU 实现）有 6 个。
-- 扩展稳定版（Extended Stable，只有 Windows 与 Mac）同日更新到 156.0.8078.129，修复了 151 个，Critical 15 个、High 126 个。Android 版同日发布 158.0.8127.107，公告写明修补内容跟桌面版相同。Edge、Brave 这类基于 Chromium 的浏览器要等各自的更新，GrapheneOS 内置的 Chromium 浏览器 Vanadium 截至 12 月 2 日还停在 158.0.8127.92.0。
+- 扩展稳定版（Extended Stable，只有 Windows 与 Mac）同日更新到 156.0.8078.129，修复了 151 个，Critical 15 个、High 126 个。Android 版同日发布 158.0.8127.107，公告写明修补内容跟桌面版相同。Edge、Brave 这类基于 Chromium 的浏览器要等各自的更新，GrapheneOS 内置的 Chromium 浏览器 Vanadium 也在 12 月 1 日更新到 158.0.8127.107.0。
 
 ## Chrome 2026 年 11 月
 

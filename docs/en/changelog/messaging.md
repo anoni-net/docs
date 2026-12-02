@@ -22,7 +22,7 @@ The two apps publish differently. WhatsApp's are issued by Meta as CVEs and coll
 
 Releases without a security advisory are not listed, so "Routine" never appears here. "Now" requires evidence, the same basis as the iOS and Windows pages.
 
-## July to November 2026 { #July-to-September-2026 }
+## July to December 2026 { #July-to-September-2026 }
 
 After May, WhatsApp did not publish again until three CVEs on 20 November, covered in the entry below. As of 2 December WhatsApp has disclosed no further CVEs, Signal has published no new security advisory, and CISA's KEV catalogue has added no entries for either app. Signal shipped 41 stable releases across its three platforms from July to September, 20 more from 1 October to 10 November (6 for Android, 8 for iOS and 6 for desktop), and another 5 from 11 to 21 November (1 for Android, 2 for iOS and 2 for desktop). From 22 November to 2 December there was only 1, for Android. None of the release notes for any of these mention a security fix.
 

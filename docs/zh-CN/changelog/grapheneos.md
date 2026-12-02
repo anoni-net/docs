@@ -25,7 +25,7 @@ GrapheneOS 走自动更新，设备在后台就会装好，一般用户不需要
 - 同一版移除 SystemUI 用不到的网络权限，避开上游一个通过通知提示音网址绕过网络权限的问题。NFC 自动关闭改写后重新加入，计时到了就关闭，使用中暂停计时。Android 安装包的限制条件 API 改成空壳，GrapheneOS 写明它可能无限期推迟 app 更新，已知使用这个 API 的只有第三方 app 商店 Accrescent。
 - 内核跟上 GKI LTS 的最新修订，6.18 到 6.18.65、6.1 到 6.1.193。Pixel 的驱动修掉一批越界访问与 use-after-free，范围包括电池驱动的充电表、Synaptics 触摸屏、Mali GPU 的用量统计与第 10 代 Pixel 的 USB 主控制器，多数由 MTE 检测到。
 - Pixel 6 与 6 Pro 开机时会显示 11 月 18 日那版预告的停止支持通知，内容是旧机型延伸支持（legacy extended support）之下固件与多数驱动已经不再更新，通知可以关闭。11 月 30 日那版改写措辞，避免被误解成 GrapheneOS 不再更新。
-- Vanadium 先后升到 158.0.8127.42.0 与 158.0.8127.92.0，Chrome 12 月 1 日的 158.0.8127.107 还没有带进（见[浏览器安全更新](./browsers.md)）。
+- 系统发布说明列出 Vanadium 先后升到 158.0.8127.42.0 与 158.0.8127.92.0。Vanadium 也通过 GrapheneOS 的 app 商店单独更新，12 月 1 日已经跟上 Chrome 同日的 158.0.8127.107（见[浏览器安全更新](./browsers.md)）。
 - `2026112701`、`2026113001` 两个 security preview 版（提前应用 Google 排定之后才公告的修补）的范围仍是 2026 年 12 月到 2027 年 5 月，额外修好的 CVE 清单有 142 个（14 个 Critical、128 个 High）。
 - 11 月 18 日的 `2026111800` 带上完整的 2026-11-05 Pixel 安全补丁级别，Pixel 更新公告的 166 个 Pixel 专属修补从这一版起涵盖（见 [Android 安全补丁级别](./android.md)）。固件、驱动与硬件抽象层一起换到 Android 17 QPR2，第 10 代 Pixel 的内核也改从 QPR2 的 6.12 移植到 6.18。
 - Pixel 6 与 Pixel 6 Pro 从这个月起不再收到 Google 的更新，GrapheneOS 把它们转为旧机型延伸支持（legacy extended support）。固件与驱动停止更新，这两款的补丁级别冻结在 2026-11-01。Pixel 6a 与第 7 代 Pixel 仍有官方支持，共用的部分还能跟着更新，但 GrapheneOS 写明重要的修补已经开始漏掉，建议停止使用 Pixel 6 与 6 Pro，之后的版本会在系统里加上警告。它也写明改用其他不会告知这件事的系统，情况只会更糟。
