@@ -46,6 +46,12 @@ That route adds a step. On your own machine, use [File hash comparison](hash.md)
 
 This catches copy errors, and it also catches a stick whose contents were swapped somewhere along the way. Twenty people take turns with the same stick and you will not see what happens in between. Computing a hash requires no installation, [File hash comparison](hash.md) opens in a venue with no connectivity, and it handles files of several gigabytes.
 
+## Practising with files before sharing them
+
+If the workshop also covers preparing files before sharing them, Gears, the community's file workbench, has a [practice page](https://anoni.net/gears/en/practice/){target="_blank"} that chains a few tools into three exercises: removing a photo's location, blacking out names and phone numbers on a screenshot, and encrypting a photo for the person next to you. Each exercise lists the steps and the buttons to press, so you can lead the room through it and participants can redo it on their own afterwards.
+
+The first two exercises need no model download and work offline once Gears has been opened. Ask participants to photograph the table in front of them and screenshot the About page in their phone's settings rather than pick old photos from their gallery, since people nearby and the projector may see their screens. Anyone without a phone, or who would rather not use their own device, can switch to an example file for each exercise, and the page has a printable checklist for ticking off finished exercises on paper (see the [tools overview](index.md#Gears) for how Gears differs from this section).
+
 ## The same path applies well beyond workshops
 
 Any setting where things go to the people in front of you works the same way:
