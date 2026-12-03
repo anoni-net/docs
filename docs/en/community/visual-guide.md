@@ -379,6 +379,30 @@ Do not wrap a diagram in an `<a>` for click-to-zoom. An SVG is already legible i
 
 If a diagram also has to work as a social card, in print, or in an external deck, where re-editing does not matter, export a plain SVG or PNG additionally. **That export does not go into the repository.** Keep it locally or in the community asset library.
 
+## :material-format-list-checks: Settings overview
+
+When a guide describes settings nobody can screenshot, for example in apps that need a registered phone number or a logged-in account, `.setting-panel` turns the settings already in the text into a list. Each row holds the setting name, the menu path, and a state. Each language uses its own interface names, and the colours follow the site's light and dark themes.
+
+- Only include settings the text already describes and sources. The overview adds no new facts
+- Write every state as text, in one of two styles: `--rec` for the value the page recommends ("Recommended: on"), `--default` for a default or a situational choice ("Default: Nobody", "Optional")
+- Do not copy a platform's colours, icons, or logos. If it looks like a screenshot, readers will take it for the real screen
+- The caption names the section it was compiled from, says it is not a real screen, and gives the source of the menu names and the month they were checked. Skip the overview for sections whose menu names were not checked
+- No `<a>`, `<input>`, or `role="switch"`: the overview is not interactive
+
+Write the path as plain text with ` › ` between steps, and leave a space between the three `<span>` elements in each `<li>`, so screen readers, copy and paste, and site search all get the full text:
+
+```html
+<figure class="setting-panel">
+  <div class="setting-panel__head">Recommended Signal settings</div>
+  <ul class="setting-panel__list">
+    <li><span class="setting-panel__name">Registration Lock</span> <span class="setting-panel__path">Account › Registration Lock</span> <span class="setting-panel__state setting-panel__state--rec">Recommended: on</span></li>
+  </ul>
+  <figcaption>Compiled from this section, not a real screen. Menu names follow Signal's English interface strings, checked November 2026.</figcaption>
+</figure>
+```
+
+Below 480px wide, the state moves under the path so rows with long names are not squeezed into several lines.
+
 ## :material-link-variant: Next
 
 - [Contributor handbook](./contributor-handbook.md): the overall contribution process, PR conventions, and translation workflow
