@@ -39,7 +39,20 @@ Signal 的默认已经相当安全，本页整理装好之后还值得调整的�
 
 ## 建议调整的设置
 
-以下的路径都从聊天列表左上角的个人资料图标开始，iPhone 要先点「设置」，Android 直接进入。菜单名称依 Signal 的正体中文界面，iPhone 与 Android 偶有出入。
+以下的路径都从聊天列表左上角的个人资料图标开始，iPhone 要先点「设置」，Android 直接进入。菜单名称依 Signal 的简体中文界面，iPhone 与 Android 偶有出入。
+
+<figure class="setting-panel">
+  <div class="setting-panel__head">Signal 建议调整的设置</div>
+  <ul class="setting-panel__list">
+    <li><span class="setting-panel__name">注册锁定</span> <span class="setting-panel__path">账户 › 注册锁定</span> <span class="setting-panel__state setting-panel__state--rec">建议：打开</span></li>
+    <li><span class="setting-panel__name">用户名</span> <span class="setting-panel__path">你的名字 › 用户名</span> <span class="setting-panel__state setting-panel__state--rec">建议：设置</span></li>
+    <li><span class="setting-panel__name">谁可以看到我的电话号码</span> <span class="setting-panel__path">隐私 › 手机号码</span> <span class="setting-panel__state setting-panel__state--default">默认：没有人</span></li>
+    <li><span class="setting-panel__name">谁可以通过电话号码找到我</span> <span class="setting-panel__path">隐私 › 手机号码</span> <span class="setting-panel__state setting-panel__state--default">默认：所有人</span></li>
+    <li><span class="setting-panel__name">阅后即焚</span> <span class="setting-panel__path">隐私 › 阅后即焚</span> <span class="setting-panel__state setting-panel__state--default">按需要选时间</span></li>
+    <li><span class="setting-panel__name">通知显示的内容</span> <span class="setting-panel__path">通知 › 显示</span> <span class="setting-panel__state setting-panel__state--rec">建议：只显示名称</span></li>
+  </ul>
+  <figcaption>整理自本节正文，不是实际画面。菜单名称依 Signal 的简体中文界面字符串，2026 年 11 月核对。</figcaption>
+</figure>
 
 ### 注册锁定
 
@@ -118,6 +131,18 @@ Signal 常被用在社运、互助与工会的组织工作。大型群组如果�
 - **管理员**：超过几个朋友的群组，至少指定一两位信任的管理员。点成员的名字 >「设为管理员」。管理员要审核成员、处理冲突、移除成员、回答问题，工作量不小，先跟对方谈好，也可以轮替
 - **群组规则**：点群组名称 >「添加群组描述……」，写下群组的用途、截屏与转传的规范、出问题时找哪位管理员。钉选的消息也会照自动销毁的时间消失
 - **成员标签**：请成员在这个群组设置「成员标签」，例如所属的组织或地区，名字之外多一个辨识的线索
+
+<figure class="setting-panel">
+  <div class="setting-panel__head">Signal 群组的设置</div>
+  <ul class="setting-panel__list">
+    <li><span class="setting-panel__name">群组链接</span> <span class="setting-panel__path">群组名称 › 群组链接</span> <span class="setting-panel__state setting-panel__state--default">默认：关闭</span></li>
+    <li><span class="setting-panel__name">需要管理员批准</span> <span class="setting-panel__path">群组名称 › 群组链接</span> <span class="setting-panel__state setting-panel__state--rec">建议：打开</span></li>
+    <li><span class="setting-panel__name">添加成员</span> <span class="setting-panel__path">群组名称 › 权限</span> <span class="setting-panel__state setting-panel__state--default">可设：仅限管理员</span></li>
+    <li><span class="setting-panel__name">编辑群组信息</span> <span class="setting-panel__path">群组名称 › 权限</span> <span class="setting-panel__state setting-panel__state--default">可设：仅限管理员</span></li>
+    <li><span class="setting-panel__name">阅后即焚</span> <span class="setting-panel__path">群组名称 › 阅后即焚</span> <span class="setting-panel__state setting-panel__state--rec">敏感群组：一天或一周</span></li>
+  </ul>
+  <figcaption>整理自本页群组一节的正文，不是实际画面。菜单名称依 Signal 的简体中文界面字符串，2026 年 11 月核对。</figcaption>
+</figure>
 
 待审核的加入申请在群组设置的「请求与邀请」里。Signal 不要求实名，审核新成员要自己想办法，例如直接问对方，或请已经认识他的成员确认[^ssd-groups]。
 

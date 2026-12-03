@@ -38,6 +38,20 @@ icon: material/account-eye-outline
 
 LINE 的隐私设置集中在「主页 > 设置」底下，多数要在手机上操作，电脑版与平板只有部分选项。2026 年 10 月改版后，好友分页移到「聊天」页的上方[^line-ui]。
 
+<figure class="setting-panel">
+  <div class="setting-panel__head">LINE 值得检查的隐私设置</div>
+  <ul class="setting-panel__list">
+    <li><span class="setting-panel__name">允许利用ID加入好友</span> <span class="setting-panel__path">主页 › 设置 › 个人资料</span> <span class="setting-panel__state setting-panel__state--rec">建议：关闭</span></li>
+    <li><span class="setting-panel__name">允许被加入好友</span> <span class="setting-panel__path">主页 › 设置 › 好友</span> <span class="setting-panel__state setting-panel__state--rec">建议：关闭</span></li>
+    <li><span class="setting-panel__name">自动加入好友</span> <span class="setting-panel__path">主页 › 设置 › 好友</span> <span class="setting-panel__state setting-panel__state--rec">建议：关闭</span></li>
+    <li><span class="setting-panel__name">阻挡消息</span> <span class="setting-panel__path">主页 › 设置 › 隐私设置</span> <span class="setting-panel__state setting-panel__state--rec">建议：打开</span></li>
+    <li><span class="setting-panel__name">显示我的生日</span> <span class="setting-panel__path">主页 › 设置 › 个人资料 › 生日</span> <span class="setting-panel__state setting-panel__state--default">不想公开：关闭</span></li>
+    <li><span class="setting-panel__name">密码锁定</span> <span class="setting-panel__path">主页 › 设置 › 隐私设置</span> <span class="setting-panel__state setting-panel__state--default">按需要打开</span></li>
+    <li><span class="setting-panel__name">登录中的设备</span> <span class="setting-panel__path">主页 › 设置 › 我的账号</span> <span class="setting-panel__state setting-panel__state--rec">建议：定期检查</span></li>
+  </ul>
+  <figcaption>整理自本节正文，不是实际画面。建议值以不想被陌生人找到、联系为前提，菜单名称依 LINE 支持中心（台湾），2026 年 11 月核对。</figcaption>
+</figure>
+
 ### ID 与电话号码的加好友设置
 
 - **允许利用ID加入好友**：主页 > 设置 >「个人资料」，关闭之后，包含好友在内，没有人可以用 LINE ID 搜索到你。LINE ID 设置之后就不能更改[^line-add]
@@ -79,6 +93,21 @@ LINE 社群（OpenChat）可以不公开你的 LINE 账号名称加入，每个�
 ## Facebook
 
 Facebook 的设置都从右上角的大头贴照进入「设置和隐私 > 设置」，大部分在「分享对象和能见度」底下。下面的路径依 Facebook 说明中心的电脑版说明，手机 App 的路径我们没有逐一核对。Facebook 也有「隐私设置检查」，用问答的方式一步步检查分享对象与别人如何找到你，第一次调整时可以从那里开始[^fb-checkup]。
+
+<figure class="setting-panel">
+  <div class="setting-panel__head">Facebook 值得检查的隐私设置（电脑版）</div>
+  <ul class="setting-panel__list">
+    <li><span class="setting-panel__name">谁可以查看你往后的贴文？</span> <span class="setting-panel__path">分享对象和能见度 › 贴文</span> <span class="setting-panel__state setting-panel__state--rec">建议：朋友</span></li>
+    <li><span class="setting-panel__name">限制旧贴文分享对象</span> <span class="setting-panel__path">分享对象和能见度 › 贴文</span> <span class="setting-panel__state setting-panel__state--default">按需要，无法一键复原</span></li>
+    <li><span class="setting-panel__name">拥有你电子邮件地址的用户</span> <span class="setting-panel__path">分享对象和能见度 › 其他人如何寻找和联系你</span> <span class="setting-panel__state setting-panel__state--rec">建议：没有人</span></li>
+    <li><span class="setting-panel__name">拥有你手机号码的用户</span> <span class="setting-panel__path">分享对象和能见度 › 其他人如何寻找和联系你</span> <span class="setting-panel__state setting-panel__state--rec">建议：没有人</span></li>
+    <li><span class="setting-panel__name">是否要让 Facebook 以外的搜索引擎链接你的个人资料？</span> <span class="setting-panel__path">分享对象和能见度 › 其他人如何寻找和联系你</span> <span class="setting-panel__state setting-panel__state--rec">建议：关闭</span></li>
+    <li><span class="setting-panel__name">谁可以查看你的朋友名单？</span> <span class="setting-panel__path">分享对象和能见度 › 其他人如何寻找和联系你</span> <span class="setting-panel__state setting-panel__state--default">默认：公开</span></li>
+    <li><span class="setting-panel__name">检阅其他人对你贴文添加的标签</span> <span class="setting-panel__path">分享对象和能见度 › 个人资料和标签</span> <span class="setting-panel__state setting-panel__state--rec">建议：打开</span></li>
+    <li><span class="setting-panel__name">检阅你被标注在内的贴文</span> <span class="setting-panel__path">分享对象和能见度 › 个人资料和标签</span> <span class="setting-panel__state setting-panel__state--rec">建议：打开</span></li>
+  </ul>
+  <figcaption>整理自本节正文，不是实际画面。路径从右上角的大头贴照 › 设置和隐私 › 设置开始，菜单名称依 Facebook 说明中心的电脑版说明，2026 年 11 月核对，手机 App 的路径没有逐一核对。</figcaption>
+</figure>
 
 ### 贴文的分享对象
 
@@ -133,6 +162,19 @@ Threads 也一样，我们没能取得正体中文的菜单名称，下面依官
 ## 微信
 
 微信的聊天不是端对端加密，Citizen Lab 2024 年的分析指出，微信的服务器可以解密传输中的消息[^citizenlab]。平台本身能取得哪些数据，见 [社交平台怎么收集你的数据](../basics/platform-tracking.md) 的〈境内平台另有一套〉，下面只处理同一个平台上的其他人。路径依 2026 年 8 月 17 日生效的《微信隐私保护指引》与腾讯客服的说明[^wx-privacy]。
+
+<figure class="setting-panel">
+  <div class="setting-panel__head">微信值得检查的隐私设置</div>
+  <ul class="setting-panel__list">
+    <li><span class="setting-panel__name">加我为朋友时需要验证</span> <span class="setting-panel__path">我 › 设置 › 朋友权限</span> <span class="setting-panel__state setting-panel__state--rec">建议：开启</span></li>
+    <li><span class="setting-panel__name">添加我的方式（手机号、微信号、QQ号）</span> <span class="setting-panel__path">我 › 设置 › 朋友权限</span> <span class="setting-panel__state setting-panel__state--rec">建议：关闭</span></li>
+    <li><span class="setting-panel__name">向我推荐通讯录朋友</span> <span class="setting-panel__path">我 › 设置 › 朋友权限</span> <span class="setting-panel__state setting-panel__state--rec">建议：关闭</span></li>
+    <li><span class="setting-panel__name">允许朋友查看朋友圈的范围</span> <span class="setting-panel__path">我 › 设置 › 朋友权限 › 朋友圈</span> <span class="setting-panel__state setting-panel__state--default">按需要选范围</span></li>
+    <li><span class="setting-panel__name">允许陌生人查看十条朋友圈</span> <span class="setting-panel__path">我 › 设置 › 朋友权限 › 朋友圈</span> <span class="setting-panel__state setting-panel__state--rec">建议：关闭</span></li>
+    <li><span class="setting-panel__name">加入排行榜</span> <span class="setting-panel__path">微信运动 › 隐私及提醒设置</span> <span class="setting-panel__state setting-panel__state--default">不想公开：关闭</span></li>
+  </ul>
+  <figcaption>整理自本节正文，不是实际画面。建议值以不想被陌生人找到为前提，路径依《微信隐私保护指引》与腾讯客服的说明，2026 年 11 月核对。</figcaption>
+</figure>
 
 ### 加好友的方式
 

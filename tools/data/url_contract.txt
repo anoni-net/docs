@@ -1232,6 +1232,7 @@
 	#示意圖用色
 	#社群分享卡Open-Graph
 	#純-SVG--PNG-export-的場合
+	#設定一覽
 	#貢獻技術圖示
 	#配色一致性drawio-palette-預設
 /community/zh-hant-naming/
@@ -2230,6 +2231,7 @@
 	#Publishing
 	#Rules-for-hand-written-SVG
 	#Saving-so-the-XML-is-embedded
+	#Settings-overview
 	#Size-the-canvas-for-phones
 	#Social-cards-Open-Graph
 	#The-eyebrow-is-muted-and-the-alt-is-the-only-authoritative-text
@@ -6389,6 +6391,7 @@
 	#示意图用色
 	#社群分享卡Open-Graph
 	#纯-SVG--PNG-export-的场合
+	#设置一览
 	#贡献技术图示
 	#配色一致性drawio-palette-默认
 /zh-cn/community/zh-hant-naming/

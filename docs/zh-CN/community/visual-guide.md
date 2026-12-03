@@ -379,6 +379,30 @@ alt 要把图的内容说完整，不要只写「示意图」三个字。语音�
 
 如果某张图也要做 SNS 卡片、印刷品、外部投影片用（不需要重编能力），再多 Export 一份纯 SVG 或 PNG 即可。**这份 export 不要进 repo**（避免重复），放本机或社区素材库即可。
 
+## :material-format-list-checks: 设置一览
+
+没有实际画面可拍的设置说明，例如需要手机号注册或登录账号的 App，可以用 `.setting-panel` 把正文写到的设置整理成一张清单。每一行是设置名称、菜单路径与状态，三个语言版本各自写成该语言的界面名称，深浅色跟着网站切换。
+
+- 只放正文已经写到、有出处的设置，图里不新增事实
+- 状态写成文字，分两种样式：`--rec` 是页面建议的值（「建议：打开」），`--default` 是默认值或按情况选择的项目（「默认：没有人」、「按需要打开」）
+- 不仿各平台的配色、图标与标志，看起来像截图的话，读者会以为那是实际画面
+- 图说写明整理自哪一节、不是实际画面，以及菜单名称的依据与核对月份。菜单名称没有核对过的段落不做这张图
+- 不包 `<a>`，也不用 `<input>` 或 `role="switch"`，这张图不能操作
+
+路径直接写成文字，各段用 ` › ` 分隔，`<li>` 里的三个 `<span>` 之间留一个空格，读屏软件、复制粘贴与站内搜索才拿得到完整的文字：
+
+```html
+<figure class="setting-panel">
+  <div class="setting-panel__head">Signal 建议调整的设置</div>
+  <ul class="setting-panel__list">
+    <li><span class="setting-panel__name">注册锁定</span> <span class="setting-panel__path">账户 › 注册锁定</span> <span class="setting-panel__state setting-panel__state--rec">建议：打开</span></li>
+  </ul>
+  <figcaption>整理自本节正文，不是实际画面。菜单名称依 Signal 的简体中文界面字符串，2026 年 11 月核对。</figcaption>
+</figure>
+```
+
+宽度 480 以下，状态会排到路径下方，名称长的行不会被挤成好几行。
+
 ## :material-link-variant: 接下来
 
 - [贡献者百科](contributor-handbook.md)：整体贡献流程、PR 规范、翻译流程

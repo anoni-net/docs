@@ -1280,3 +1280,86 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
   font-variant-numeric: tabular-nums;
 }
 [data-md-color-scheme="slate"] .role-tags__page { border-color: rgba(144,164,174,.45); color: #90a4ae; }
+
+/* ==========================================================================
+   .setting-panel — 设置一览（取代截图的排版示意）
+   没有实际画面可拍时，把正文写到的设置整理成一张清单：设置名称、菜单路径、
+   建议值或默认值。只放正文有出处的内容，不仿各平台的配色与标志。
+   状态一律写成文字（「建议：打开」、「默认：没有人」），颜色只是辅助。
+   用法与规则见 community/visual-guide.md 的「设置一览」。
+   ========================================================================== */
+
+.md-typeset .setting-panel {
+  max-width: 34rem;
+  margin: 1.2em 0;
+  border: 1px solid var(--brand-cyan-200);
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: left;
+}
+.md-typeset .setting-panel__head {
+  padding: 0.55em 0.9em;
+  font-weight: 700;
+  background: var(--brand-cyan-50);
+  color: var(--brand-cyan-900);
+}
+.md-typeset ul.setting-panel__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset ul.setting-panel__list > li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 0.8em;
+  align-items: center;
+  margin: 0;
+  padding: 0.6em 0.9em;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+.md-typeset ul.setting-panel__list > li:first-child { border-top: 0; }
+.md-typeset .setting-panel__name { grid-column: 1; font-weight: 600; line-height: 1.4; }
+.md-typeset .setting-panel__path {
+  grid-column: 1;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: var(--neutral-muted);
+}
+.md-typeset .setting-panel__state {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0.05rem 0.5rem;
+  border-radius: 0.5rem;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+/* 手机上名称长的行会被状态挤成三四行，480 以下把状态排到路径下方 */
+@media screen and (max-width: 30em) {
+  .md-typeset ul.setting-panel__list > li { grid-template-columns: 1fr; }
+  .md-typeset .setting-panel__state { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 0.3em; }
+}
+/* 建议值：品牌 cyan 的 soft chip（同 .sess-tag--basic）。默认值与按需要：灰色虚线 */
+.md-typeset .setting-panel__state--rec    { background: var(--brand-cyan-50); color: var(--brand-cyan-800); border-color: var(--brand-cyan-200); }
+.md-typeset .setting-panel__state--default { color: var(--neutral-muted); border: 1px dashed var(--neutral-border); }
+.md-typeset .setting-panel figcaption {
+  max-width: none;
+  margin: 0;
+  padding: 0.55em 0.9em;
+  font-size: 0.68rem;
+  font-style: normal;
+  text-align: left;
+  color: var(--neutral-muted);
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .setting-panel { border-color: rgba(0,174,255,.40); }
+[data-md-color-scheme="slate"] .md-typeset .setting-panel__head { background: rgba(0,174,255,.15); color: var(--brand-cyan-100); }
+[data-md-color-scheme="slate"] .md-typeset .setting-panel__state--rec { background: rgba(0,174,255,.15); color: var(--brand-cyan-300); border-color: rgba(0,174,255,.40); }
+/* --neutral-muted 在 slate 底只有 2.93，深色改用 #90a4ae（6.12 过 AA） */
+[data-md-color-scheme="slate"] .md-typeset .setting-panel__path,
+[data-md-color-scheme="slate"] .md-typeset .setting-panel__state--default,
+[data-md-color-scheme="slate"] .md-typeset .setting-panel figcaption { color: #90a4ae; }
+[data-md-color-scheme="slate"] .md-typeset .setting-panel__state--default { border-color: rgba(144,164,174,.45); }

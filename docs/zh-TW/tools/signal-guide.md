@@ -41,6 +41,19 @@ Signal 的預設已經相當安全，本頁整理裝好之後還值得調整的�
 
 以下的路徑都從聊天列表左上角的個人資料圖示開始，iPhone 要先點「設定」，Android 直接進入。選單名稱依 Signal 的正體中文介面，iPhone 與 Android 偶有出入。
 
+<figure class="setting-panel">
+  <div class="setting-panel__head">Signal 建議調整的設定</div>
+  <ul class="setting-panel__list">
+    <li><span class="setting-panel__name">註冊鎖</span> <span class="setting-panel__path">帳號 › 註冊鎖</span> <span class="setting-panel__state setting-panel__state--rec">建議：開啟</span></li>
+    <li><span class="setting-panel__name">使用者名稱</span> <span class="setting-panel__path">你的名字 › 使用者名稱</span> <span class="setting-panel__state setting-panel__state--rec">建議：設定</span></li>
+    <li><span class="setting-panel__name">誰可以看到我的號碼</span> <span class="setting-panel__path">隱私權 › 電話號碼</span> <span class="setting-panel__state setting-panel__state--default">預設：無人</span></li>
+    <li><span class="setting-panel__name">誰可以透過電話號碼找到我</span> <span class="setting-panel__path">隱私權 › 電話號碼</span> <span class="setting-panel__state setting-panel__state--default">預設：每個人</span></li>
+    <li><span class="setting-panel__name">自動銷毀訊息</span> <span class="setting-panel__path">隱私權 › 自動銷毀訊息</span> <span class="setting-panel__state setting-panel__state--default">依需要選時間</span></li>
+    <li><span class="setting-panel__name">通知顯示的內容</span> <span class="setting-panel__path">通知 › 顯示</span> <span class="setting-panel__state setting-panel__state--rec">建議：只顯示名字</span></li>
+  </ul>
+  <figcaption>整理自本節的內文，不是實際畫面。選單名稱依 Signal 的正體中文介面字串，2026 年 11 月核對。</figcaption>
+</figure>
+
 ### 註冊鎖
 
 開啟之後，別人沒有你的 Signal PIN 碼，就無法用你的號碼在另一支手機註冊 Signal。PIN 碼一定要記下來，換手機時忘了 PIN 碼，至少七天無法登入自己的帳號。位置在「帳號」>「註冊鎖」，還沒建立 PIN 碼的話先建立[^ssd-signal]。
@@ -118,6 +131,18 @@ Signal 常被用在社運、互助與工會的組織工作。大型群組如果�
 - **管理員**：超過幾個朋友的群組，至少指定一兩位信任的管理員。點成員的名字 >「設為管理員」。管理員要審核成員、處理衝突、移除成員、回答問題，工作量不小，先跟對方談好，也可以輪替
 - **群組規則**：點群組名稱 >「新增群組描述…」，寫下群組的用途、截圖與轉傳的規範、出問題時找哪位管理員。釘選的訊息也會照自動銷毀的時間消失
 - **成員標籤**：請成員在這個群組設定「成員標籤」，例如所屬的組織或地區，名字之外多一個辨識的線索
+
+<figure class="setting-panel">
+  <div class="setting-panel__head">Signal 群組的設定</div>
+  <ul class="setting-panel__list">
+    <li><span class="setting-panel__name">群組連結</span> <span class="setting-panel__path">群組名稱 › 群組連結</span> <span class="setting-panel__state setting-panel__state--default">預設：關閉</span></li>
+    <li><span class="setting-panel__name">需要管理員核准</span> <span class="setting-panel__path">群組名稱 › 群組連結</span> <span class="setting-panel__state setting-panel__state--rec">建議：開啟</span></li>
+    <li><span class="setting-panel__name">新增成員</span> <span class="setting-panel__path">群組名稱 › 權限</span> <span class="setting-panel__state setting-panel__state--default">可設：只有管理員</span></li>
+    <li><span class="setting-panel__name">編輯群組資訊</span> <span class="setting-panel__path">群組名稱 › 權限</span> <span class="setting-panel__state setting-panel__state--default">可設：只有管理員</span></li>
+    <li><span class="setting-panel__name">自動銷毀訊息</span> <span class="setting-panel__path">群組名稱 › 自動銷毀訊息</span> <span class="setting-panel__state setting-panel__state--rec">敏感群組：一天或一週</span></li>
+  </ul>
+  <figcaption>整理自本頁群組一節的內文，不是實際畫面。選單名稱依 Signal 的正體中文介面字串，2026 年 11 月核對。</figcaption>
+</figure>
 
 待審核的加入申請在群組設定的「要求 & 邀請」裡。Signal 不要求實名，審核新成員要自己想辦法，例如直接問對方，或請已經認識他的成員確認[^ssd-groups]。
 

@@ -37,6 +37,20 @@ icon: material/account-eye-outline
 
 LINE 的隱私設定集中在「主頁 > 設定」底下，多數要在手機上操作，電腦版與平板只有部分選項。2026 年 10 月改版後，好友分頁移到「聊天」頁的上方[^line-ui]。
 
+<figure class="setting-panel">
+  <div class="setting-panel__head">LINE 值得檢查的隱私設定</div>
+  <ul class="setting-panel__list">
+    <li><span class="setting-panel__name">允許利用ID加入好友</span> <span class="setting-panel__path">主頁 › 設定 › 個人檔案</span> <span class="setting-panel__state setting-panel__state--rec">建議：關閉</span></li>
+    <li><span class="setting-panel__name">允許被加入好友</span> <span class="setting-panel__path">主頁 › 設定 › 好友</span> <span class="setting-panel__state setting-panel__state--rec">建議：關閉</span></li>
+    <li><span class="setting-panel__name">自動加入好友</span> <span class="setting-panel__path">主頁 › 設定 › 好友</span> <span class="setting-panel__state setting-panel__state--rec">建議：關閉</span></li>
+    <li><span class="setting-panel__name">阻擋訊息</span> <span class="setting-panel__path">主頁 › 設定 › 隱私設定</span> <span class="setting-panel__state setting-panel__state--rec">建議：開啟</span></li>
+    <li><span class="setting-panel__name">顯示我的生日</span> <span class="setting-panel__path">主頁 › 設定 › 個人檔案 › 生日</span> <span class="setting-panel__state setting-panel__state--default">不想公開：關閉</span></li>
+    <li><span class="setting-panel__name">密碼鎖定</span> <span class="setting-panel__path">主頁 › 設定 › 隱私設定</span> <span class="setting-panel__state setting-panel__state--default">依需要開啟</span></li>
+    <li><span class="setting-panel__name">登入中的裝置</span> <span class="setting-panel__path">主頁 › 設定 › 我的帳號</span> <span class="setting-panel__state setting-panel__state--rec">建議：定期檢查</span></li>
+  </ul>
+  <figcaption>整理自本節的內文，不是實際畫面。建議值以不想被陌生人找到、聯絡為前提，選單名稱依 LINE 支援中心（台灣），2026 年 11 月核對。</figcaption>
+</figure>
+
 ### ID 與電話號碼的加好友設定
 
 - **允許利用ID加入好友**：主頁 > 設定 >「個人檔案」，關閉之後，包含好友在內，沒有人可以用 LINE ID 搜尋到你。LINE ID 設定之後就不能更改[^line-add]
@@ -78,6 +92,21 @@ LINE 社群（OpenChat）可以不公開你的 LINE 帳號名稱加入，每個�
 ## Facebook
 
 Facebook 的設定都從右上角的大頭貼照進入「設定和隱私 > 設定」，大部分在「分享對象和能見度」底下。下面的路徑依 Facebook 說明中心的電腦版說明，手機 App 的路徑我們沒有逐一核對。Facebook 也有「隱私設定檢查」，用問答的方式一步步檢查分享對象與別人如何找到你，第一次調整時可以從那裡開始[^fb-checkup]。
+
+<figure class="setting-panel">
+  <div class="setting-panel__head">Facebook 值得檢查的隱私設定（電腦版）</div>
+  <ul class="setting-panel__list">
+    <li><span class="setting-panel__name">誰可以查看你往後的貼文？</span> <span class="setting-panel__path">分享對象和能見度 › 貼文</span> <span class="setting-panel__state setting-panel__state--rec">建議：朋友</span></li>
+    <li><span class="setting-panel__name">限制舊貼文分享對象</span> <span class="setting-panel__path">分享對象和能見度 › 貼文</span> <span class="setting-panel__state setting-panel__state--default">依需要，無法一鍵復原</span></li>
+    <li><span class="setting-panel__name">擁有你電子郵件地址的用戶</span> <span class="setting-panel__path">分享對象和能見度 › 其他人如何尋找和聯絡你</span> <span class="setting-panel__state setting-panel__state--rec">建議：沒有人</span></li>
+    <li><span class="setting-panel__name">擁有你手機號碼的用戶</span> <span class="setting-panel__path">分享對象和能見度 › 其他人如何尋找和聯絡你</span> <span class="setting-panel__state setting-panel__state--rec">建議：沒有人</span></li>
+    <li><span class="setting-panel__name">是否要讓 Facebook 以外的搜尋引擎連結你的個人檔案？</span> <span class="setting-panel__path">分享對象和能見度 › 其他人如何尋找和聯絡你</span> <span class="setting-panel__state setting-panel__state--rec">建議：關閉</span></li>
+    <li><span class="setting-panel__name">誰可以查看你的朋友名單？</span> <span class="setting-panel__path">分享對象和能見度 › 其他人如何尋找和聯絡你</span> <span class="setting-panel__state setting-panel__state--default">預設：公開</span></li>
+    <li><span class="setting-panel__name">檢閱其他人對你貼文新增的標籤</span> <span class="setting-panel__path">分享對象和能見度 › 個人檔案和標籤</span> <span class="setting-panel__state setting-panel__state--rec">建議：開啟</span></li>
+    <li><span class="setting-panel__name">檢閱你被標註在內的貼文</span> <span class="setting-panel__path">分享對象和能見度 › 個人檔案和標籤</span> <span class="setting-panel__state setting-panel__state--rec">建議：開啟</span></li>
+  </ul>
+  <figcaption>整理自本節的內文，不是實際畫面。路徑從右上角的大頭貼照 › 設定和隱私 › 設定開始，選單名稱依 Facebook 說明中心的電腦版說明，2026 年 11 月核對，手機 App 的路徑沒有逐一核對。</figcaption>
+</figure>
 
 ### 貼文的分享對象
 
