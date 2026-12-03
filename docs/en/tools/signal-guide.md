@@ -25,6 +25,19 @@ Signal can match your contacts through private contact discovery, deleting the u
 
 Paths start from your profile picture in the chat list. On iPhone, tap Settings first[^ssd-signal].
 
+<figure class="setting-panel">
+  <div class="setting-panel__head">Recommended Signal settings</div>
+  <ul class="setting-panel__list">
+    <li><span class="setting-panel__name">Registration Lock</span> <span class="setting-panel__path">Account › Registration Lock</span> <span class="setting-panel__state setting-panel__state--rec">Recommended: on</span></li>
+    <li><span class="setting-panel__name">Username</span> <span class="setting-panel__path">Your name › Username</span> <span class="setting-panel__state setting-panel__state--rec">Recommended: set one</span></li>
+    <li><span class="setting-panel__name">Who can see my number</span> <span class="setting-panel__path">Privacy › Phone Number</span> <span class="setting-panel__state setting-panel__state--default">Default: Nobody</span></li>
+    <li><span class="setting-panel__name">Who can find me by number</span> <span class="setting-panel__path">Privacy › Phone Number</span> <span class="setting-panel__state setting-panel__state--default">Default: Everybody</span></li>
+    <li><span class="setting-panel__name">Disappearing messages</span> <span class="setting-panel__path">Privacy › Disappearing messages</span> <span class="setting-panel__state setting-panel__state--default">Optional: pick a time</span></li>
+    <li><span class="setting-panel__name">Notification content</span> <span class="setting-panel__path">Notifications › Show</span> <span class="setting-panel__state setting-panel__state--rec">Recommended: hide from lock screen</span></li>
+  </ul>
+  <figcaption>Compiled from this section, not a real screen.</figcaption>
+</figure>
+
 - **Registration Lock** (Account): stops anyone registering your number on another phone without your PIN. Forgetting the PIN can lock you out for at least seven days
 - **Username and number privacy**: tap your name for the username, which must end in at least two digits and can be changed anytime. Under Privacy > Phone Number, "Who can see my number" defaults to Nobody and "Who can find me by number" defaults to Everybody
 - **Disappearing messages** (Privacy, or per chat): messages are deleted from both devices after the chosen time, counting from when they are read. This helps if someone gets hold of a phone, but not against the other person taking screenshots. View-once photos and videos work the same way
@@ -53,6 +66,17 @@ Anything in a group can be screenshotted, and encryption does not help if a memb
 - **Set the rules early**: Set the disappearing-message timer when you create the group, a day or a week for sensitive ones. Under Permissions, Add Members, Edit Group Info, and Send Messages can each be set to Only Admins, and setting all three makes an announcement-only channel. Appoint at least two trusted admins, agree on the workload, and consider rotating. Put the group's purpose and rules, including screenshot norms, in the group description. Pinned messages disappear on the same timer, and member labels help people tell each other apart[^ssd-groups]
 - **Removing people**: Removing a member does not delete old messages from their phone, and neither does shortening the timer. Deleting your own message within 24 hours removes it for everyone. If a member is under criminal investigation or their phone has been seized, talk to a lawyer before changing group settings[^ssd-groups]
 - **Staying organized**: Mute large groups. Use folders on Android, and nicknames to keep track of who is who, keeping in mind that notes on a nickname could expose someone if your phone is seized[^ssd-groups]
+
+<figure class="setting-panel">
+  <div class="setting-panel__head">Signal group settings</div>
+  <ul class="setting-panel__list">
+    <li><span class="setting-panel__name">Require Admin Approval</span> <span class="setting-panel__path">Group link › Require Admin Approval</span> <span class="setting-panel__state setting-panel__state--rec">Higher-risk groups: on</span></li>
+    <li><span class="setting-panel__name">Add Members</span> <span class="setting-panel__path">Permissions › Add Members</span> <span class="setting-panel__state setting-panel__state--default">Can set: Only Admins</span></li>
+    <li><span class="setting-panel__name">Edit Group Info</span> <span class="setting-panel__path">Permissions › Edit Group Info</span> <span class="setting-panel__state setting-panel__state--default">Can set: Only Admins</span></li>
+    <li><span class="setting-panel__name">Send Messages</span> <span class="setting-panel__path">Permissions › Send Messages</span> <span class="setting-panel__state setting-panel__state--default">Can set: Only Admins</span></li>
+  </ul>
+  <figcaption>Compiled from the group section of this page, not a real screen.</figcaption>
+</figure>
 
 For group design in organizing work, see [activists and protest digital safety](../scenarios/activist.md).
 
