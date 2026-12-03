@@ -13,19 +13,19 @@ Arti 是 [Tor Project](../tools/what-is-tor.md) 以 Rust 開發的新一代 Tor 
 
 ## c-tor 移植到 Rust 的進度
 
-Arti 是 Tor Project 從 2021 年開始的計畫，把原本用 C 寫成的 Tor（社群慣稱 c-tor）整套以 Rust 重寫，換取更好的記憶體安全、模組化架構與可嵌入性。開發順序先把用戶端補到足以取代 c-tor，再往中繼端推進。下表依官方 [CHANGELOG](https://gitlab.torproject.org/tpo/core/arti/-/blob/main/CHANGELOG.md){target="_blank"} 與 release notes 整理，狀態以實際釋出的功能為準。
+Arti 是 Tor Project 從 2021 年開始的計畫，把原本用 C 寫成的 Tor（社群慣稱 c-tor）整套以 Rust 重寫，換取更好的記憶體安全、模組化架構與可嵌入性。開發順序先把用戶端補到足以取代 c-tor，再往中繼端推進。下表依官方 [CHANGELOG](https://gitlab.torproject.org/tpo/core/arti/-/blob/main/CHANGELOG.md){target="_blank"} 與 release notes 整理，狀態以實際釋出的功能為準，最後核對於 2026 年 12 月 3 日。
 
 | 功能領域 | 進度 | 完成 / 進行的版本 |
 |---|---|---|
 | 用戶端核心（SOCKS 代理、`arti-client` 嵌入函式庫） | ✅ 已完成，宣告 stable | 1.0.0（2022-09） |
 | DNS 代理 | ✅ 已完成 | 1.0.0（2022-09） |
 | 抗審查：橋接與 pluggable transports（obfs4、Snowflake、WebTunnel） | ✅ 已完成 | 1.1.0（2022-11） |
-| 連線 onion 服務（用戶端） | ✅ 已完成 | 1.1.6（2023-06） |
-| 架設 onion 服務（服務端，含 full vanguards、限制性探索、用戶端授權） | ✅ 已完成 | 1.2.0（2024-03）起 |
+| 連線 onion 服務（用戶端） | ✅ 已完成，1.3.0 起預設允許連線 `.onion` 網址 | 1.1.6（2023-06）完成核心、1.3.0（2024-10）預設啟用 |
+| 架設 onion 服務（服務端，含 vanguards 與限制性探索） | ✅ 已完成 | 1.2.0（2024-03）起可以架設，1.2.2 補上 vanguards，限制性探索在 1.7.0（2025-10）脫離實驗階段 |
 | RPC 控制介面（取代 c-tor 的 control port） | ✅ 已完成，轉 stable | 1.4.2（2025-03） |
-| HTTP CONNECT 代理 | ✅ 已完成，預設啟用 | 2.2.0（2026-03） |
-| 流量控制與壅塞控制 | ✅ 2.6.0 起永遠啟用，`flowctl-cc` 這個開關已移除 | 2.4.0 轉 stable、2.6.0（2026-09）預設化 |
-| Counter Galois Onion 加密（CGO） | ✅ 2.6.0 起永遠啟用 | 2.6.0（2026-09） |
+| HTTP CONNECT 代理 | ✅ 已完成，轉 stable | 2.2.0（2026-03） |
+| 流量控制與壅塞控制 | ✅ 2.6.0 起永遠啟用，`flowctl-cc` 這個開關已移除 | 2.4.0 轉 stable、2.5.0 預設啟用、2.6.0（2026-09）永遠啟用 |
+| Counter Galois Onion 加密（CGO） | ✅ 2.6.0 起永遠啟用 | 2.5.0 轉 stable、2.6.0（2026-09）永遠啟用 |
 | 嵌入非 Rust 語言（C FFI） | 🟡 RPC client 已有 C 友善介面，完整 FFI 規畫中 | 進行中 |
 | 中繼（relay） | 🟡 開發中，官方明說不要拿去接公開網路。2.9.0 起測試網路上可以轉送流量 | 2.0.0（2026-02）到 2.9.0 持續推進 |
 | 目錄權威（directory authority） | 🟡 開發中，2.9.0 起可以從投票算出共識 | 2.0.0（2026-02）到 2.9.0 持續推進 |
@@ -33,28 +33,39 @@ Arti 是 Tor Project 從 2021 年開始的計畫，把原本用 C 寫成的 Tor�
 
 圖例：✅ 已完成　🟡 開發中　⬜ 不實作
 
-用戶端這一側的能力已大致對齊 c-tor，能當 SOCKS 代理、連線與架設 onion 服務、走橋接與 pluggable transports。計畫現在的主力放在中繼端，還無法用 Arti 架設 Tor 中繼，這部分目前只能用 c-tor。c-tor 的 control port 在 Arti 改以 RPC 介面取代，設計取向不同。
+上游 README 的現況一節裡寫 Arti 已經是功能完整的 Tor 用戶端，支援所有相關的安全功能，適合一般用途。用戶端能當 SOCKS 代理、連線與架設 onion 服務、走橋接與 pluggable transports。README 也寫明目前的工作重心是中繼與目錄權威的支援。2.9.0 的中繼程式已經可以在測試網路裡轉送流量（上游用 chutney 測試，這是 Tor Project 在本機架起整個測試網路的工具），但還不會向主網路的目錄權威發布自己，要在公開 Tor 網路上架設中繼仍然只能用 c-tor。c-tor 的 control port 在 Arti 改以 RPC 介面取代，設計取向不同。
 
 ## 中繼端做到哪裡
 
-2.6.0 隨版附上一份 [`README_relay.md`](https://gitlab.torproject.org/tpo/core/arti/-/blob/main/README_relay.md){target="_blank"}，把中繼與目錄權威要做的事列成清單並標出完成狀態。這是目前最接近官方路線圖的東西，開頭第一句就是不要在公開 Tor 網路上執行 `arti-relay`。
+2.6.0 隨版附上一份 [`README_relay.md`](https://gitlab.torproject.org/tpo/core/arti/-/blob/main/README_relay.md){target="_blank"}，把中繼與目錄權威要做的事列成清單並標出完成狀態。這是目前最接近官方路線圖的東西，開頭第一句就是不要在公開 Tor 網路上執行 `arti-relay`。清單最後一次修改是 2026 年 10 月 20 日，勾掉兩項 DNS 相關的項目，隨 2.8.0 發布，2.9.0 與之後的 main 分支都沒有再動。
 
-依 2.8.0 隨版的清單，中繼端的完成度：
+依 12 月 3 日 main 分支上的清單，各區塊的完成度（只算最細的項目，不算分組標題）：
 
 | 區塊 | 已完成 | 待辦 |
 |---|---|---|
 | 基本運作（通道、電路、CREATE2、EXTEND2、ORPort） | 9 | 8 |
 | 出口支援（DNS、BEGIN、RESOLVE、timeless 旁通道防護、離開政策） | 2 | 4 |
-| 目錄快取 | 0 | 13 |
+| 目錄快取（向目錄權威取得文件、回應用戶端請求、清除過期文件） | 0 | 11 |
 | 自我檢測（ORPort 可達性、頻寬、DNS） | 0 | 3 |
 | onion 服務支援（HsDir、引介、會合） | 0 | 3 |
-| 安全功能（離線身分金鑰、記憶體與 socket 層 DoS 防禦） | 0 | 4 |
-| 效能功能（緩衝區調校、電路排程、conflux） | 0 | 5 |
-| 目錄權威 | 0 | 28 |
+| 安全功能（離線身分金鑰、Maybenot 填充、記憶體與 socket 層 DoS 防禦） | 0 | 4 |
+| 效能功能（緩衝區調校、電路排程、KIST、把運算移到工作執行緒、conflux） | 0 | 5 |
+| 目錄權威（蒐集網路資料、產生投票、產生與簽署共識、排程、整合） | 0 | 21 |
 
-已完成的九項集中在最底層：接受連入通道、雙向通道認證、處理與遞送 relay cell、CREATE2 與 CREATE\_FAST、EXTEND2、監聽 ORPort。也就是說電路建得起來，但一個中繼要能真的上線所需的其他東西在清單上幾乎都還是待辦，包含金鑰產生與輪替、發布 router descriptor、頻寬上限。2.8.0 在清單上勾掉的只有出口支援的兩項，基本的 DNS 支援與處理 RESOLVE 請求。
+已完成的九項集中在最底層：接受連入通道、雙向通道認證、處理與遞送 relay cell、CREATE2 與 CREATE\_FAST、EXTEND2、監聽 ORPort。出口支援勾掉的兩項是基本的 DNS 支援與處理 RESOLVE 請求。清單開頭仍留著「2026 年 8 月 11 日之後團隊還沒回頭勾選」的註記，實際進度比表上更前面。下表列出清單上仍是待辦、CHANGELOG 已經寫了相關實作的部分。上游多半把這些標成初步實作（initial、preliminary）或後端程式，不代表清單的項目已經完成。
 
-2.8.0 的清單開頭仍留著「2026 年 8 月 11 日之後團隊還沒回頭勾選」的註記，實際上已經勾了上面兩項。清單也還沒跟上 CHANGELOG，2.8.0 的 CHANGELOG 已經列出中繼 DNS 快取、發布 router descriptor 與全域頻寬限速的實作，清單上對應的項目仍是待辦，所以實際進度比表上更前面。2.9.0 沒有更新這份清單，CHANGELOG 又多了出口流量、目錄鏡像與共識計算的實作。要追精確狀態得看 [issue tracker](https://gitlab.torproject.org/tpo/core/arti/-/issues/){target="_blank"}。
+| 清單上的待辦 | CHANGELOG 列出的相關實作 |
+|---|---|
+| 發布 router descriptor | 2.8.0 支援編碼與發布 router descriptor，2.9.0 起暫時不會發布到主網路的目錄權威 |
+| 整體頻寬上限 | 2.8.0 實作中繼通道的全域頻寬限速 |
+| DNS 快取 | 2.8.0 替中繼的 DNS 解析器加上快取 |
+| 處理 BEGIN 請求 | 2.9.0 初步處理 BEGIN cell、遞送出口流量與資料串流 |
+| 目錄快取：向目錄權威取得文件 | 2.8.0 的 `tor-dirserver` 可以 bootstrap（初次下載建立快取）router descriptor 與 microdescriptor，2.9.0 加上作為目錄鏡像的初步後端 |
+| 目錄權威：產生與簽署共識 | 2.8.0 逐項實作共識各欄位的計算，2.9.0 可以從一組投票算出共識，也有替投票或共識產生簽章的後端程式 |
+
+目錄權威這邊另有一份 [`authority-plugin.md`](https://gitlab.torproject.org/tpo/core/arti/-/blob/main/crates/arti-dirauth/authority-plugin.md){target="_blank"}，規畫一支給 c-tor 目錄權威呼叫的外掛程式，用 Rust 計算 microdescriptor 與共識，對應清單「整合」區塊的 C Tor plugin。Arti 自己當目錄權威時不經過這支外掛。
+
+2.9.0 之後，12 月 2 日的 main 分支又合併了幾項中繼端的修改，包括處理通道層的填充協商（PADDING\_NEGOTIATE）與連入通道握手的逾時，這些還沒隨正式版發布。要追精確狀態得看 [issue tracker](https://gitlab.torproject.org/tpo/core/arti/-/issues/){target="_blank"}。
 
 ## Arti 2.9.0
 
@@ -68,7 +79,7 @@ Arti 是 Tor Project 從 2021 年開始的計畫，把原本用 C 寫成的 Tor�
 - 目錄權威端進展：可以從一組投票（各目錄權威對網路上有哪些中繼、各帶什麼旗標各自提出的清單）算出共識，包括 microdescriptor 摘要、版本、位址與能力欄位，以及共享隨機值。頻寬權重的計算有初步支援，也能替投票或共識產生簽章。
 - onion 服務的修正：重放紀錄過期就刪除，避免占用過多記憶體。另修一個工作量證明（proof-of-work，onion 服務被大量連線時要求用戶端先解題的防護）排隊的小錯誤，低工作量的請求可能被工作量更低的請求排擠。
 - 其他變更：RPC 新增查詢 IP 地理位置的方法，下載目錄文件的逾時拉長，避免連線太早被切斷。`arti-client` 不再支援讀取舊式的中繼家族清單，目錄權威已經不再產生這種清單。`tor-cell` 的 Begin API 有變動，透過 `TorClient` 自行實作 onion 服務的開發者要跟著調整。
-- `README_relay.md` 這一版沒有更新，上面「中繼端做到哪裡」的表格維持 2.8.0 那份。
+- `README_relay.md` 這一版沒有更新，清單與 CHANGELOG 的對照見上面「中繼端做到哪裡」。
 
 ## Arti 2.8.0
 
@@ -81,7 +92,7 @@ Arti 是 Tor Project 從 2021 年開始的計畫，把原本用 C 寫成的 Tor�
 - 中繼端進展：中繼 DNS 解析器有了設定選項與快取，可以設定暱稱與聯絡資訊，支援編碼與發布 router descriptor（中繼對外公布自身資訊的描述檔），中繼通道加上全域頻寬限速，`tor-dirserver` 可以 bootstrap router descriptor 與 microdescriptor。
 - 目錄權威端進展：「從投票產生共識」的計算接上頂層流程，旗標、權威區段、前言的網路參數與軟體版本、建議與必要的協定版本都已實作，頁尾有初步支援，也能計算投票延遲。
 - `arti` 的 `secmem-proc` feature 改為棄用，由 `harden` 取代。`arti-client` 移除上游已棄用的 `accel-sha1-asm` feature，備援目錄清單同步更新。
-- `README_relay.md` 這一版有更新，上面「中繼端做到哪裡」的表格已換成 2.8.0 的清單。
+- `README_relay.md` 這一版有更新。
 
 ## Arti 2.7.0
 
@@ -95,7 +106,7 @@ Arti 是 Tor Project 從 2021 年開始的計畫，把原本用 C 寫成的 Tor�
 - 中繼端進展：啟用以 `DirMgr` 為基礎的暫時目錄伺服器後端，中繼電路可以收發串流層級的 SENDME（流量控制用的確認訊息），中繼 DNS 解析器有了初步實作（目前處理 RESOLVE），另外替之後的頻寬限速加上頻寬池工具。
 - 目錄權威端進展：替「從投票產生共識」的演算法打底，目錄伺服器可以把共識寫進資料庫。
 - 用戶端這一側放寬 pathbias-lite（偵測電路異常失敗、懷疑入口守衛有問題的機制）觸發守衛限制的門檻，備援中繼清單更新到 9 月 8 日產生的版本。
-- `README_relay.md` 這一版沒有更新，上面「中繼端做到哪裡」的表格維持 8 月那份。
+- `README_relay.md` 這一版沒有更新。
 
 ## Arti 2.6.0
 
