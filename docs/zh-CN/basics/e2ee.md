@@ -34,6 +34,8 @@ App 标示「已加密」，服务商仍可能读取你的消息。加密有好�
 
 Signal 这类工具每传一条消息就换一把密钥，今天的密钥被偷，昨天的消息仍然无法解开，这项性质叫前向保密。Double Ratchet、群组加密与各种协议的比较，写在社区首页的[端对端加密的协议机制](https://anoni.net/zh-cn/articles/e2ee-protocols/){target="_blank"}。
 
+有人今天录下加密的对话，等日后有了大型量子计算机，可能反推出当时协商的密钥，这种风险称为「现在收集、未来解密」。Signal 从 2023 年起在建立对话时加入后量子算法，2025 年 10 月起对话中每次换密钥也一并受到保护。主流浏览器连到支持的网站时，HTTPS 连接也已默认采用后量子的混合密钥交换，两者都随软件更新自动完成，保持更新即可。Matrix 的加密截至 2026 年 12 月还没有后量子机制。2026 年底「AI 破解加密」的新闻，实际内容是理论上的研究，目前在用的加密没有被破解（见社区首页的[后量子密码概观](https://anoni.net/zh-cn/articles/post-quantum/#lattice-2026){target="_blank"}）。
+
 ## 加密范围外的 metadata
 
 端对端加密保护消息内容，谁在什么时间发消息给谁、多久发一次、从哪个 IP 连接，这些 metadata 仍然经过服务器。光是通联关系就能还原一个人的社交网络与作息（见 [Metadata 是什么，为什么重要](./metadata.md)）。Signal 的 Sealed Sender 隐藏单条消息的发件人，账号本身的 metadata 仍留在服务器上。LINE 的通联记录全部经过服务器。SimpleX、Session 从设计上减少服务器端取得的信息，各自的取舍见[匿名通讯工具比较](../tools/messaging-comparison.md)。
