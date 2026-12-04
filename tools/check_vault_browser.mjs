@@ -589,9 +589,9 @@ test('本機檔案加密的收件人簿：存一把備援公鑰，重新整理�
     await page.evaluate("__vl.click('#age-tool', '用這段文字')");
     await page.waitFor("!!document.querySelector('#age-tool input[name=ag-keymode][value=passkey]') && !document.querySelector('#age-tool input[name=ag-keymode][value=passkey]').disabled", 'passkey 模式可選');
     await page.evaluate("document.querySelector('#age-tool input[name=ag-keymode][value=passkey]').click(); true");
-    await page.waitFor("!!document.querySelector('#age-tool input[placeholder=\"age1…\"]')", '備援金鑰欄位出現');
+    await page.waitFor("!!document.querySelector('#age-tool input[placeholder=\"age1pq1…\"]')", '備援金鑰欄位出現');
   };
-  const field = "document.querySelector('#age-tool input[placeholder=\"age1…\"]')";
+  const field = "document.querySelector('#age-tool input[placeholder=\"age1pq1…\"]')";
   try {
     await page.goto(AGE_URL);
     await page.evaluate(HELPERS);
@@ -600,7 +600,7 @@ test('本機檔案加密的收件人簿：存一把備援公鑰，重新整理�
     assert.ok(await page.evaluate("__vl.button('#age-tool', '存進收件人簿').disabled"), '欄位還是空的，存的按鈕要是灰的');
 
     await page.evaluate("__vl.click('#age-tool', '產生備援金鑰')");
-    await page.waitFor(`${field}.value.startsWith('age1')`, '備援公鑰填進欄位');
+    await page.waitFor(`${field}.value.startsWith('age1pq1')`, '後量子備援公鑰填進欄位');
     const recipient = await page.evaluate(`${field}.value`);
     await page.waitFor("!__vl.button('#age-tool', '存進收件人簿').disabled", '有了公鑰，存的按鈕要能按');
     await page.evaluate("__vl.click('#age-tool', '存進收件人簿')");
@@ -646,7 +646,7 @@ test('公鑰模式：產生金鑰、加密給兩位收件人、重新整理後�
     await page.evaluate("__vl.click('#age-tool', '用這段文字')");
     await page.waitFor("!!document.querySelector('#age-tool .ag-name')", '檔案載入');
   };
-  const secretField = "document.querySelector('#age-tool input[placeholder=\"AGE-SECRET-KEY-1…\"]')";
+  const secretField = "document.querySelector('#age-tool input[placeholder=\"AGE-SECRET-KEY-…\"]')";
   try {
     await page.goto(AGE_URL);
     await page.evaluate(HELPERS);
@@ -655,14 +655,15 @@ test('公鑰模式：產生金鑰、加密給兩位收件人、重新整理後�
     await page.waitFor("!!__vl.button('#age-tool', '產生金鑰')", '公鑰模式畫出來');
     assert.ok(await page.evaluate("__vl.button('#age-tool', '加密並下載').disabled"), '沒有收件人時不能加密');
 
-    // 一位是頁面產生的，一位是外面來的（用頁面上的 typage 另外產一把，模擬夥伴的公鑰）
+    // 一位是頁面產生的，一位是外面來的（用頁面上的 typage 另外產一把，模擬夥伴的公鑰）。
+    // 頁面預設產生後量子金鑰，夥伴也要是後量子，混用會被擋下（#720）
     const other = await page.evaluate(`
-      import('age-encryption').then(async (age) => { const id = await age.generateIdentity(); return { identity: id, recipient: await age.identityToRecipient(id) }; })
+      import('age-encryption').then(async (age) => { const id = await age.generateHybridIdentity(); return { identity: id, recipient: await age.identityToRecipient(id) }; })
     `);
     await page.evaluate("__vl.click('#age-tool', '產生金鑰')");
     await page.waitFor("!!document.querySelector('#age-tool a[download=\"key.txt\"]')", 'key.txt 的下載連結出現');
     const keyText = await page.evaluate("fetch(document.querySelector('#age-tool a[download=\"key.txt\"]').href).then((r) => r.text())");
-    assert.match(keyText, /^# created: .+\n# public key: age1[a-z0-9]{58}\nAGE-SECRET-KEY-1[A-Z0-9]{58}\n$/, 'key.txt 的格式要跟 age-keygen 一樣');
+    assert.match(keyText, /^# created: .+\n# public key: age1pq1[a-z0-9]{1952}\nAGE-SECRET-KEY-PQ-1[A-Z0-9]{58}\n$/, 'key.txt 的格式要跟 age-keygen -pq 一樣');
     const mine = keyText.split('\n')[2];
     const minePub = keyText.split('\n')[1].replace('# public key: ', '');
     const area = await page.evaluate("document.querySelector('#age-tool .ag-recipients').value");
@@ -791,7 +792,7 @@ test('登錄另一台：A 顯示鑰匙的 QR code，B 拍照登錄後用同一�
     await page.evaluate("__vl.click('#checklist-tool', '登錄另一台裝置')");
     await page.waitFor("!!document.querySelector('#checklist-tool .cl-secret')", '鑰匙顯示出來');
     const identity = await page.evaluate("document.querySelector('#checklist-tool .cl-secret').textContent");
-    assert.match(identity, /^AGE-SECRET-KEY-1[0-9A-Z]{58}$/, '顯示的要是 age 私鑰編碼');
+    assert.match(identity, /^AGE-SECRET-KEY-PQ-1[0-9A-Z]{58}$/, '顯示的要是 age 後量子私鑰編碼');
     assert.ok(await page.evaluate("!!document.querySelector('#checklist-tool canvas.cl-qr')"), '要有 QR code');
     assert.ok(await page.evaluate("/資料金鑰本身/.test(__vl.text('#checklist-tool'))"), '要先警告');
     assert.match(await page.evaluate("document.querySelector('#checklist-tool .cl-countdown').textContent"), /還剩 (60|59|58) 秒/, '倒數要從一分鐘開始');
@@ -843,6 +844,187 @@ test('登錄另一台：A 顯示鑰匙的 QR code，B 拍照登錄後用同一�
     assert.equal(checked, 2, 'A 勾的兩項要在 B 解得出來');
     fs.rmSync(photoPath, { force: true });
     fs.rmSync(blobPath, { force: true });
+  } finally {
+    await page.close();
+  }
+});
+
+// 檔頭的段落類型。bytes 是 age 二進位檔或 armor 文字
+function stanzaTypesOf(input) {
+  let buf = Buffer.isBuffer(input) ? input : Buffer.from(input);
+  const text = buf.toString('latin1');
+  if (text.startsWith('-----BEGIN AGE')) {
+    buf = Buffer.from(text.split('\n').filter((l) => l && !l.startsWith('-----')).join(''), 'base64');
+  }
+  return buf.toString('latin1').split('\n---')[0].split('\n').filter((l) => l.startsWith('-> ')).map((l) => l.slice(3).split(' ')[0]);
+}
+
+test('後量子備援：鑰匙頁產生的備援是 age1pq1，畫面交代舊的 X25519 備援', async () => {
+  const page = await openChrome();
+  try {
+    await page.goto(PASSKEY_URL);
+    await page.evaluate(HELPERS);
+    await page.waitFor("!!__vl.button('#passkey-tool', '產生備援金鑰')", '鑰匙頁畫出來');
+    assert.ok(await page.evaluate("/X25519/.test(__vl.text('#passkey-tool')) && /1\\.3\\.0/.test(__vl.text('#passkey-tool'))"), '備援那一步要交代 X25519 與 age 版本');
+    await page.evaluate("__vl.click('#passkey-tool', '產生備援金鑰')");
+    await page.waitFor("document.querySelectorAll('#passkey-tool .pk-code').length === 2", '私鑰與公鑰顯示出來');
+    const [secret, recipient] = await page.evaluate("[...document.querySelectorAll('#passkey-tool .pk-code')].map((n) => n.textContent)");
+    assert.match(secret, /^AGE-SECRET-KEY-PQ-1[0-9A-Z]{58}$/, '備援私鑰要是後量子');
+    assert.match(recipient, /^age1pq1[0-9a-z]{1952}$/, '備援公鑰要是後量子');
+  } finally {
+    await page.close();
+  }
+});
+
+test('passkey 模式加後量子備援：檔頭是 passkey 加 mlkem768x25519，passkey 與備援私鑰都解得開', async () => {
+  const page = await openChrome();
+  const field = "document.querySelector('#age-tool input[placeholder=\"age1pq1…\"]')";
+  const pasteText = async (text) => {
+    await page.waitFor("!!document.querySelector('#age-tool textarea')", '工具畫出來');
+    await page.evaluate(`(() => { const ta = document.querySelector('#age-tool textarea'); ta.value = ${JSON.stringify(text)}; ta.dispatchEvent(new Event('input', { bubbles: true })); })(); true`);
+    await page.evaluate("__vl.click('#age-tool', '用這段文字')");
+    await page.waitFor("!!document.querySelector('#age-tool .ag-name')", '文字載入');
+  };
+  const toPasskey = async () => {
+    await page.waitFor("!!document.querySelector('#age-tool input[name=ag-keymode][value=passkey]') && !document.querySelector('#age-tool input[name=ag-keymode][value=passkey]').disabled", 'passkey 模式可選');
+    await page.evaluate("document.querySelector('#age-tool input[name=ag-keymode][value=passkey]').click(); true");
+    await page.waitFor(`!!${field}`, '備援金鑰欄位出現');
+  };
+  const setField = (value) => page.evaluate(`(() => { const f = ${field}; f.value = ${JSON.stringify(value)}; f.dispatchEvent(new Event('input', { bubbles: true })); })(); true`);
+  const weakShown = () => page.evaluate("(() => { const n = document.querySelector('#age-tool .ag-weak-backup'); return !!n && !n.hidden; })()");
+  const encrypt = async () => {
+    await page.waitFor("!__vl.button('#age-tool', '用 passkey 加密並下載').disabled", '能加密');
+    await page.evaluate("__vl.click('#age-tool', '用 passkey 加密並下載')");
+    await page.waitFor("/加密完成，檔頭確認有 passkey 與備援兩個收件人/.test(__vl.text('#age-tool'))", '加密完成且檔頭檢查通過');
+    return page.evaluate("[...document.querySelectorAll('#age-tool .ag-out')].map((o) => o.value).find((v) => v.startsWith('-----BEGIN AGE'))");
+  };
+  const decryptWith = async (armored, secret) => {
+    await page.send('Page.reload');
+    await page.waitFor("document.readyState === 'complete'", '重新整理');
+    await page.evaluate(HELPERS);
+    await pasteText(armored);
+    await page.waitFor("!!__vl.button('#age-tool', '用 passkey 解開')", '解密畫面有 passkey');
+    if (secret) {
+      const sel = "document.querySelector('#age-tool input[placeholder=\"AGE-SECRET-KEY-…\"]')";
+      await page.evaluate(`(() => { const f = ${sel}; f.value = ${JSON.stringify(secret)}; f.dispatchEvent(new Event('input', { bubbles: true })); })(); true`);
+      await page.waitFor("!__vl.button('#age-tool', '用備援私鑰解開').disabled", '貼了備援私鑰要能解');
+      await page.evaluate("__vl.click('#age-tool', '用備援私鑰解開')");
+    } else {
+      await page.evaluate("__vl.click('#age-tool', '用 passkey 解開')");
+    }
+    await page.waitFor("/解開了/.test(__vl.text('#age-tool'))", secret ? '備援私鑰解開' : 'passkey 解開');
+    return page.evaluate("document.querySelector('#age-tool .ag-out').value");
+  };
+  try {
+    // 先建一把有 PRF 的 passkey
+    await page.goto(PASSKEY_URL);
+    await page.evaluate(HELPERS);
+    await page.waitFor("!!__vl.button('#passkey-tool', '建立 passkey') && !__vl.button('#passkey-tool', '建立 passkey').disabled", '可以建立');
+    await page.evaluate("__vl.click('#passkey-tool', '建立 passkey')");
+    await page.waitFor("/建好了/.test(__vl.text('#passkey-tool'))", '建好');
+    assert.ok(await page.evaluate("/兩種用法都做得到/.test(__vl.text('#passkey-tool'))"), '虛擬驗證器要給得出 PRF');
+
+    await page.goto(AGE_URL);
+    await page.evaluate(HELPERS);
+    await pasteText('後量子備援的一段話');
+    await toPasskey();
+    await page.evaluate("__vl.click('#age-tool', '產生備援金鑰')");
+    await page.waitFor(`${field}.value.startsWith('age1pq1')`, '後量子備援公鑰填進欄位');
+    const secret = await page.evaluate("document.querySelector('#age-tool .ag-secret').textContent");
+    assert.match(secret, /^AGE-SECRET-KEY-PQ-1[0-9A-Z]{58}$/);
+    assert.equal(await weakShown(), false, '後量子備援不該出現 X25519 的提醒');
+    const armored = await encrypt();
+    assert.deepEqual(stanzaTypesOf(armored).sort(), ['age-encryption.org/fido2prf', 'mlkem768x25519'], '檔頭要是 passkey 加後量子');
+    assert.equal(await decryptWith(armored, null), '後量子備援的一段話', 'passkey 要解得開');
+    assert.equal(await decryptWith(armored, secret), '後量子備援的一段話', '後量子備援私鑰要解得開');
+
+    // 舊的 X25519 備援：照樣能加密，打字時就出現提醒，檔頭是 passkey 加 X25519
+    const legacy = await page.evaluate(`
+      import('age-encryption').then(async (age) => { const id = await age.generateX25519Identity(); return { identity: id, recipient: await age.identityToRecipient(id) }; })
+    `);
+    await page.send('Page.reload');
+    await page.waitFor("document.readyState === 'complete'", '重新整理');
+    await page.evaluate(HELPERS);
+    await pasteText('舊備援的一段話');
+    await toPasskey();
+    await setField(legacy.recipient);
+    await page.waitFor("(() => { const n = document.querySelector('#age-tool .ag-weak-backup'); return !!n && !n.hidden; })()", 'X25519 備援的提醒出現');
+    assert.ok(await page.evaluate("/保護只到 X25519/.test(document.querySelector('#age-tool .ag-weak-backup').textContent)"));
+    await page.shot('12-age-x25519-backup');
+    const armoredLegacy = await encrypt();
+    assert.deepEqual(stanzaTypesOf(armoredLegacy).sort(), ['X25519', 'age-encryption.org/fido2prf'], '舊備援的檔頭是 passkey 加 X25519');
+    assert.equal(await decryptWith(armoredLegacy, legacy.identity), '舊備援的一段話', '舊的備援私鑰要解得開');
+  } finally {
+    await page.close();
+  }
+});
+
+test('暫存區遷移：舊的 X25519 編法密文解得開，存一次換成後量子，舊備援保留，換成後量子備援後全後量子', async () => {
+  const page = await openChrome();
+  try {
+    await page.goto(VAULT_URL);
+    await page.evaluate(HELPERS);
+    await page.waitFor("!!__vl.button('#vault-lab', '建一把新的鑰匙')", '暫存區畫出來');
+    await page.evaluate("__vl.click('#vault-lab', '建一把新的鑰匙')");
+    await page.waitFor("/建好了/.test(__vl.text('#vault-lab'))", '建好');
+    // 照 2026-12 之前的做法做一份舊密文：同一組位元組的 X25519 編法加上 X25519 備援
+    const legacy = await page.evaluate(`
+      (async () => {
+        const age = await import('age-encryption');
+        const { bech32 } = await import('@scure/base');
+        const key = window.anoniVault.exportKey();
+        const oldId = bech32.encodeFromBytes('AGE-SECRET-KEY-', key).toUpperCase();
+        const backupId = await age.generateX25519Identity();
+        const backup = await age.identityToRecipient(backupId);
+        const e = new age.Encrypter();
+        e.addRecipient(await age.identityToRecipient(oldId));
+        e.addRecipient(backup);
+        const blob = await e.encrypt(new TextEncoder().encode(JSON.stringify({ v: 1, backupRecipient: backup, data: { note: '舊的內容' } })));
+        await window.anoniVault.importBlob(blob);
+        return { backupId, backup, blob: Array.from(blob) };
+      })()
+    `);
+    assert.deepEqual(stanzaTypesOf(Buffer.from(legacy.blob)), ['X25519', 'X25519']);
+
+    await page.send('Page.reload');
+    await page.waitFor("document.readyState === 'complete'", '重新整理');
+    await page.evaluate(HELPERS);
+    await page.waitFor("!!__vl.button('#vault-lab', '用 passkey 解開')", '有鎖著的暫存區');
+    await page.evaluate("__vl.click('#vault-lab', '用 passkey 解開')");
+    await page.waitFor("/解開了/.test(__vl.text('#vault-lab'))", '舊密文用 passkey 解開');
+    assert.equal(await page.evaluate('__vl.box().value'), '舊的內容');
+    assert.equal(await page.evaluate('window.anoniVault.backupRecipient()'), legacy.backup);
+    assert.ok(await page.evaluate("/保護只到 X25519/.test(__vl.text('#vault-lab')) && !!__vl.button('#vault-lab', '換成後量子備援')"), '舊的 X25519 備援要提醒並給換的按鈕');
+    await page.shot('13-vault-legacy-backup');
+
+    await page.evaluate("__vl.click('#vault-lab', '儲存')");
+    await page.waitFor("/存好了/.test(__vl.text('#vault-lab'))", '存一次');
+    const migrated = Buffer.from(await page.evaluate('window.anoniVault.exportBlob().then((b) => Array.from(b))'));
+    assert.deepEqual(stanzaTypesOf(migrated), ['mlkem768x25519', 'X25519'], '存一次之後自己那段換成後量子，舊備援保留');
+    const viaOld = await page.evaluate(`
+      import('age-encryption').then(async (age) => { const d = new age.Decrypter(); d.addIdentity(${JSON.stringify(legacy.backupId)}); return JSON.parse(new TextDecoder().decode(await d.decrypt(new Uint8Array(${JSON.stringify(Array.from(migrated))}), 'uint8array'))).data.note; })
+    `);
+    assert.equal(viaOld, '舊的內容', '舊的備援私鑰要解得開遷移後的資料');
+
+    // 重新整理再解一次，確認遷移後的密文讀得回來
+    await page.send('Page.reload');
+    await page.waitFor("document.readyState === 'complete'", '重新整理');
+    await page.evaluate(HELPERS);
+    await page.waitFor("!!__vl.button('#vault-lab', '用 passkey 解開')", '鎖著');
+    await page.evaluate("__vl.click('#vault-lab', '用 passkey 解開')");
+    await page.waitFor("/解開了/.test(__vl.text('#vault-lab'))", '遷移後解開');
+    assert.equal(await page.evaluate('__vl.box().value'), '舊的內容');
+
+    await page.evaluate("__vl.click('#vault-lab', '換成後量子備援')");
+    await page.waitFor("/換好了/.test(__vl.text('#vault-lab'))", '換成後量子備援');
+    const newSecret = await page.evaluate("document.querySelector('#vault-lab .vl-secret').textContent");
+    assert.match(newSecret, /^AGE-SECRET-KEY-PQ-1[0-9A-Z]{58}$/);
+    assert.ok(!(await page.evaluate("!!__vl.button('#vault-lab', '換成後量子備援')")), '換好之後按鈕要收起來');
+    const upgraded = Buffer.from(await page.evaluate('window.anoniVault.exportBlob().then((b) => Array.from(b))'));
+    assert.deepEqual(stanzaTypesOf(upgraded), ['mlkem768x25519', 'mlkem768x25519'], '換了備援之後整份都是後量子');
+    await page.evaluate('window.anoniVault.lock(); true');
+    const viaNew = await page.evaluate(`window.anoniVault.unlockWithBackup(${JSON.stringify(newSecret)}).then((d) => d.note)`);
+    assert.equal(viaNew, '舊的內容', '新的後量子備援私鑰要解得開');
   } finally {
     await page.close();
   }

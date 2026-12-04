@@ -17,8 +17,11 @@
  *
  * 兩種鑰匙：密語，或 passkey。passkey 模式走 typage 的 webauthn 模組（PRF 派生金鑰），
  * 共用的建立與偵測邏輯在 passkey.js（window.anoniPasskey），頁面要先載入它。passkey 模式
- * 可以另外加一把 X25519 備援收件人：passkey 丟了資料還有路。預設加著，讀者自己知道處境，
- * 取消勾選之後那個後果直接寫在畫面上。passkey 模式不做加密後解回比對，那要再按一次指紋，
+ * 可以另外加一把備援收件人：passkey 丟了資料還有路。預設加著，讀者自己知道處境，
+ * 取消勾選之後那個後果直接寫在畫面上。「產生備援金鑰」給後量子混合金鑰（age1pq1），
+ * passkey 段落是 PRF 衍生的對稱金鑰，配後量子備援整份檔案才有後量子的保護。之前產生的
+ * X25519 備援（age1）照樣收，讀者已經存起來了，但檔案金鑰也包給了 X25519，保護只到
+ * X25519，欄位底下註明並建議換一把，舊檔案仍用舊的備援私鑰解。passkey 模式不做加密後解回比對，那要再按一次指紋，
  * 改成檢查檔頭的收件人跟讀者選的一致。解密時看檔頭的段落類型
  * 決定要問密語、passkey 還是備援金鑰，用 age 命令列加密給 age1 公鑰的檔案也能用備援金鑰解。
  * 公鑰模式（#421）：收件人一行一個、允許多個，age1 與 age1pq1（後量子混合）都收，但同一份
@@ -164,12 +167,20 @@
   }
 
   // passkey 模式加密完的檔頭檢查。備援金鑰是讀者自己決定要不要加的，加了就該有 passkey
-  // 與 X25519 兩個段落，沒加就只有 passkey 那一段。跟預期不符就不給下載，讀者不會拿著
-  // 一份解不開的東西離開。
-  function passkeyHeaderOk(types, withBackup) {
+  // 一段，加上 X25519 或後量子混合一段，剛好兩段；沒加就只有 passkey 那一段。backup 是
+  // 備援段落應有的類型（backupStanzaFor 算的），給 true 表示兩種都可以。跟預期不符就不給
+  // 下載，讀者不會拿著一份解不開的東西離開。
+  function passkeyHeaderOk(types, backup) {
     if (types.indexOf(STANZA_PASSKEY) < 0) return false;
-    const backups = types.filter((type) => type === STANZA_X25519).length;
-    return withBackup ? types.length === 2 && backups === 1 : types.length === 1;
+    if (!backup) return types.length === 1;
+    if (types.length !== 2) return false;
+    const other = types.filter((type) => type !== STANZA_PASSKEY);
+    if (other.length !== 1) return false;
+    return backup === true ? other[0] === STANZA_X25519 || other[0] === STANZA_PQ : other[0] === backup;
+  }
+  // 備援公鑰加密完會留下哪種段落：age1pq1 是後量子混合，其餘（age1）是 X25519
+  function backupStanzaFor(recipient) {
+    return looksLikePqRecipient(recipient) ? STANZA_PQ : STANZA_X25519;
   }
 
   // 收件人簿從密文讀回來的清單只認格式對的 age1 公鑰，同一把只留第一筆，名字截在 40 字。
@@ -482,13 +493,14 @@
       modePassphrase: "密語",
       modePasskey: "passkey",
       passkeyUnavailable: "這個瀏覽器用不了 passkey，只能用密語。",
-      backupRecipient: "備援金鑰（公鑰，age1 開頭）",
-      backupPlaceholder: "age1…",
+      backupRecipient: "備援金鑰（公鑰，age1pq1 或 age1 開頭）",
+      backupPlaceholder: "age1pq1…",
       useBackup: "另外加一把備援金鑰",
       noBackupHint: "沒有備援金鑰，passkey 丟了、密碼管理器的帳號沒了，或換到不支援的環境，這個檔案就永遠打不開，沒有人救得回來。",
       backupHint: "這一欄是你自己的備援公鑰，要加密給別人把鑰匙切到「公鑰」。passkey 丟了只剩它能開。還沒有的話到 passkey 鑰匙頁產生，或按右邊的按鈕，私鑰只顯示一次。",
       genBackup: "產生備援金鑰",
-      backupSecretShown: "備援私鑰，只顯示這一次。存進密碼管理器，放在跟密文不同的地方。公鑰已填入上面的欄位。",
+      weakBackupHint: "填的是 X25519 備援金鑰（age1 開頭），照樣能加密，但檔案的保護只到 X25519。建議按「產生備援金鑰」換一把後量子的，舊檔案仍用舊的備援私鑰解。",
+      backupSecretShown: "備援私鑰（後量子，AGE-SECRET-KEY-PQ-1 開頭），只顯示這一次。存進密碼管理器，放在跟密文不同的地方。公鑰已填入上面的欄位。",
       encryptPasskey: "用 passkey 加密並下載",
       encryptedPasskey: "加密完成，檔頭確認有 passkey 與備援兩個收件人。passkey 模式沒有解回比對，那要再按一次指紋。",
       encryptedPasskeyOnly: "加密完成，檔頭確認只有 passkey 一個收件人。passkey 模式沒有解回比對，那要再按一次指紋。",
@@ -496,7 +508,7 @@
       decryptChoice: "這個檔案加密給 passkey 與備援金鑰。用 passkey 解，或貼備援私鑰。",
       decryptPasskeyOnly: "這個檔案只加密給 passkey，用 passkey 解。",
       decryptBackupOnly: "這個檔案加密給公鑰（age1 或 age1pq1 開頭），貼對應的私鑰解開。",
-      backupIdentity: "備援私鑰（AGE-SECRET-KEY-1 開頭）",
+      backupIdentity: "備援私鑰（AGE-SECRET-KEY-PQ-1 或 AGE-SECRET-KEY-1 開頭）",
       identityPlaceholder: "AGE-SECRET-KEY-…",
       decryptBackup: "用備援私鑰解開",
       passkeyPrompt: "等你在瀏覽器的提示裡完成",
@@ -580,7 +592,7 @@
         noRecipients: "先填至少一位收件人。",
         mixedRecipients: "後量子金鑰（age1pq1）不能跟 X25519 金鑰（age1）放在同一份檔案。混在一起的話，能破解 X25519 的人就能解開整份檔案，後量子的保護會失效。收件人改成全部後量子，或全部 X25519。",
         badKeyFile: "這個檔案裡沒有 AGE-SECRET-KEY-PQ-1 或 AGE-SECRET-KEY-1 開頭的私鑰。",
-        badRecipient: "備援金鑰的格式不對，應該是 age1 開頭的 62 個字元。",
+        badRecipient: "備援金鑰的格式不對，應該是 age1pq1 開頭的後量子公鑰（約兩千個字元），或 age1 開頭的 62 個字元。",
         badIdentity: "私鑰的格式不對，應該是 AGE-SECRET-KEY-PQ-1 開頭的 77 個字元，或 AGE-SECRET-KEY-1 開頭的 74 個字元。",
         wrongKey: "這把 passkey 或私鑰對不上檔案裡的收件人。",
         unsupportedFile: "這個檔案的收件人類型這一頁不支援，用命令列工具解。",
@@ -607,13 +619,14 @@
       modePassphrase: "密语",
       modePasskey: "passkey",
       passkeyUnavailable: "这个浏览器用不了 passkey，只能用密语。",
-      backupRecipient: "备援密钥（公钥，age1 开头）",
-      backupPlaceholder: "age1…",
+      backupRecipient: "备援密钥（公钥，age1pq1 或 age1 开头）",
+      backupPlaceholder: "age1pq1…",
       useBackup: "另外加一把备援密钥",
       noBackupHint: "没有备援密钥，passkey 丢了、密码管理器的账号没了，或换到不支持的环境，这个文件就永远打不开，没有人救得回来。",
       backupHint: "这一栏是你自己的备援公钥，要加密给别人把钥匙切到「公钥」。passkey 丢了只剩它能开。还没有的话到 passkey 钥匙页生成，或按右边的按钮，私钥只显示一次。",
       genBackup: "生成备援密钥",
-      backupSecretShown: "备援私钥，只显示这一次。存进密码管理器，放在跟密文不同的地方。公钥已填入上面的栏位。",
+      weakBackupHint: "填的是 X25519 备援密钥（age1 开头），照样能加密，但文件的保护只到 X25519。建议按「生成备援密钥」换一把后量子的，旧文件仍用旧的备援私钥解。",
+      backupSecretShown: "备援私钥（后量子，AGE-SECRET-KEY-PQ-1 开头），只显示这一次。存进密码管理器，放在跟密文不同的地方。公钥已填入上面的栏位。",
       encryptPasskey: "用 passkey 加密并下载",
       encryptedPasskey: "加密完成，文件头确认有 passkey 与备援两个收件人。passkey 模式没有解回比对，那要再按一次指纹。",
       encryptedPasskeyOnly: "加密完成，文件头确认只有 passkey 一个收件人。passkey 模式没有解回比对，那要再按一次指纹。",
@@ -621,7 +634,7 @@
       decryptChoice: "这个文件加密给 passkey 与备援密钥。用 passkey 解，或贴备援私钥。",
       decryptPasskeyOnly: "这个文件只加密给 passkey，用 passkey 解。",
       decryptBackupOnly: "这个文件加密给公钥（age1 或 age1pq1 开头），贴对应的私钥解开。",
-      backupIdentity: "备援私钥（AGE-SECRET-KEY-1 开头）",
+      backupIdentity: "备援私钥（AGE-SECRET-KEY-PQ-1 或 AGE-SECRET-KEY-1 开头）",
       identityPlaceholder: "AGE-SECRET-KEY-…",
       decryptBackup: "用备援私钥解开",
       passkeyPrompt: "等你在浏览器的提示里完成",
@@ -705,7 +718,7 @@
         noRecipients: "先填至少一位收件人。",
         mixedRecipients: "后量子密钥（age1pq1）不能跟 X25519 密钥（age1）放在同一个文件。混在一起的话，能破解 X25519 的人就能解开整个文件，后量子的保护会失效。收件人改成全部后量子，或全部 X25519。",
         badKeyFile: "这个文件里没有 AGE-SECRET-KEY-PQ-1 或 AGE-SECRET-KEY-1 开头的私钥。",
-        badRecipient: "备援密钥的格式不对，应该是 age1 开头的 62 个字符。",
+        badRecipient: "备援密钥的格式不对，应该是 age1pq1 开头的后量子公钥（约两千个字符），或 age1 开头的 62 个字符。",
         badIdentity: "私钥的格式不对，应该是 AGE-SECRET-KEY-PQ-1 开头的 77 个字符，或 AGE-SECRET-KEY-1 开头的 74 个字符。",
         wrongKey: "这把 passkey 或私钥对不上文件里的收件人。",
         unsupportedFile: "这个文件的收件人类型这一页不支持，用命令行工具解。",
@@ -732,13 +745,14 @@
       modePassphrase: "Passphrase",
       modePasskey: "Passkey",
       passkeyUnavailable: "Passkeys are unavailable in this browser. Only the passphrase works.",
-      backupRecipient: "Backup key (public, starts with age1)",
-      backupPlaceholder: "age1…",
+      backupRecipient: "Backup key (public, starts with age1pq1 or age1)",
+      backupPlaceholder: "age1pq1…",
       useBackup: "Also add a backup key",
       noBackupHint: "Without a backup key, losing the passkey, losing the password manager account, or moving to an environment without support means this file can never be opened again, by anyone.",
       backupHint: "This field is your own backup public key; to encrypt to someone else, switch the key to Public keys. If the passkey is lost, this is the only way in. Generate one on the passkey page, or with the button to the right. The secret is shown once.",
       genBackup: "Generate a backup key",
-      backupSecretShown: "Backup secret key, shown only once. Store it in your password manager, apart from the ciphertexts. The public key has been filled in above.",
+      weakBackupHint: "This is an X25519 backup key (starting with age1). Encryption still works, but the file is only as strong as X25519. Press Generate a backup key to replace it with a post-quantum one; older files still open with the old backup secret key.",
+      backupSecretShown: "Backup secret key (post-quantum, starts with AGE-SECRET-KEY-PQ-1), shown only once. Store it in your password manager, apart from the ciphertexts. The public key has been filled in above.",
       encryptPasskey: "Encrypt with the passkey and download",
       encryptedPasskey: "Encrypted. The header has both the passkey and the backup recipient. Passkey mode skips the decrypt-and-compare pass, which would need another fingerprint.",
       encryptedPasskeyOnly: "Encrypted. The header has the passkey as the only recipient. Passkey mode skips the decrypt-and-compare pass, which would need another fingerprint.",
@@ -746,7 +760,7 @@
       decryptChoice: "This file is encrypted to a passkey and a backup key. Decrypt with the passkey, or paste the backup secret.",
       decryptPasskeyOnly: "This file is encrypted to a passkey only. Decrypt with the passkey.",
       decryptBackupOnly: "This file is encrypted to a public key (age1 or age1pq1). Paste the matching secret key.",
-      backupIdentity: "Backup secret key (starts with AGE-SECRET-KEY-1)",
+      backupIdentity: "Backup secret key (starts with AGE-SECRET-KEY-PQ-1 or AGE-SECRET-KEY-1)",
       identityPlaceholder: "AGE-SECRET-KEY-…",
       decryptBackup: "Decrypt with the backup secret",
       passkeyPrompt: "Finish in the browser prompt",
@@ -830,7 +844,7 @@
         noRecipients: "Add at least one recipient first.",
         mixedRecipients: "Post-quantum keys (age1pq1) cannot be mixed with X25519 keys (age1) in one file. Mixed together, anyone who can break X25519 can open the whole file, and the post-quantum protection is lost. Make the recipients all post-quantum, or all X25519.",
         badKeyFile: "That file has no secret key starting with AGE-SECRET-KEY-PQ-1 or AGE-SECRET-KEY-1.",
-        badRecipient: "The backup key is malformed. It should be 62 characters starting with age1.",
+        badRecipient: "The backup key is malformed. It should be a post-quantum public key starting with age1pq1 (about two thousand characters), or 62 characters starting with age1.",
         badIdentity: "The secret key is malformed. It should be 77 characters starting with AGE-SECRET-KEY-PQ-1, or 74 characters starting with AGE-SECRET-KEY-1.",
         wrongKey: "This passkey or secret does not match any recipient in the file.",
         unsupportedFile: "This page cannot handle the recipient types in this file. Use the command-line tool.",
@@ -1350,7 +1364,7 @@
     const mode = state.file.mode;
     const pk = window.anoniPasskey;
     if (mode === "encrypt") {
-      if (!pk || (state.useBackup && !pk.looksLikeRecipient(state.backupRecipient))) {
+      if (!pk || (state.useBackup && !pk.looksLikeBackupRecipient(state.backupRecipient))) {
         state.error = "badRecipient";
         render();
         return;
@@ -1385,7 +1399,8 @@
         if (state.useBackup) encrypter.addRecipient(state.backupRecipient.trim());
         output = await encrypter.encrypt(state.file.bytes);
         // 沒有解回比對（要再按一次指紋），改成確認檔頭的收件人跟讀者選的一致
-        if (!passkeyHeaderOk(stanzaTypes(output), state.useBackup)) throw new Error("header");
+        const backupType = state.useBackup ? backupStanzaFor(state.backupRecipient) : null;
+        if (!passkeyHeaderOk(stanzaTypes(output), backupType)) throw new Error("header");
       } else {
         const input = decryptInput(age);
         const decrypter = new age.Decrypter();
@@ -1623,6 +1638,8 @@
   const vault = () => window.anoniVault;
   const looksLikeRecipient = (value) => !!(window.anoniPasskey && window.anoniPasskey.looksLikeRecipient(value));
   const looksLikeAnyRecipient = (value) => looksLikeRecipient(value) || looksLikePqRecipient(value);
+  // 備援欄位填的是舊式的 X25519 公鑰：照樣能加密，畫面註明保護只到 X25519
+  const x25519Backup = (value) => looksLikeRecipient(value);
   const inRecipientsMode = () => !!(state.file && state.file.mode === "encrypt" && state.keyMode === "recipients");
   // 簿子要存的那一把：公鑰模式是收件人的最後一行，passkey 模式是備援金鑰欄位
   function bookCandidate() {
@@ -1725,7 +1742,7 @@
   function vaultBackupRecipient() {
     const v = vault();
     const value = v && typeof v.backupRecipient === "function" ? v.backupRecipient() : null;
-    return value && looksLikeRecipient(value) ? value : null;
+    return value && looksLikeAnyRecipient(value) ? value : null;
   }
   function shortKey(recipient) {
     return recipient.slice(0, 8) + "…" + recipient.slice(-6);
@@ -1782,8 +1799,6 @@
       if (!entries.length) wrap.appendChild(el("p", "ag-hint", t.book.empty));
       if (inRecipientsMode()) wrap.appendChild(el("p", "ag-hint", t.book.lastLine));
       for (const entry of entries) {
-        // 備援金鑰欄位只收 X25519，後量子的那幾筆在 passkey 模式先不列
-        if (!inRecipientsMode() && !looksLikeRecipient(entry.recipient)) continue;
         const line = el("div", "ag-book-row");
         line.appendChild(el("span", "ag-book-name", entry.name || t.book.unnamed));
         line.appendChild(el("span", "ag-book-key", shortKey(entry.recipient)));
@@ -1849,7 +1864,10 @@
       const input = textField("text", state.backupRecipient, t.backupPlaceholder, (value) => {
         state.backupRecipient = value;
         const primary = root.querySelector(".ag-primary");
-        if (primary) primary.disabled = state.working || !(pk && pk.looksLikeRecipient(value));
+        if (primary) primary.disabled = state.working || !(pk && pk.looksLikeBackupRecipient(value));
+        // X25519 備援的提醒跟混用的錯誤一樣只切 hidden，打字時不整頁重畫
+        const weak = root.querySelector(".ag-weak-backup");
+        if (weak) weak.hidden = !x25519Backup(value);
         syncBookSave();
       });
       row.appendChild(input);
@@ -1869,6 +1887,9 @@
       row.appendChild(gen);
       label.appendChild(row);
       box.appendChild(label);
+      const weak = el("p", "ag-hint ag-warn ag-weak-backup", t.weakBackupHint);
+      weak.hidden = !x25519Backup(state.backupRecipient);
+      box.appendChild(weak);
       box.appendChild(el("p", "ag-hint", t.backupHint));
       if (state.shownSecret) {
         box.appendChild(el("p", "ag-secret", state.shownSecret));
@@ -1932,7 +1953,7 @@
       actions.appendChild(busy);
     } else if (file.mode === "encrypt") {
       const primary = button(t.encryptPasskey, "ag-primary", () => runPasskey("passkey"));
-      primary.disabled = !pk || (state.useBackup && !pk.looksLikeRecipient(state.backupRecipient));
+      primary.disabled = !pk || (state.useBackup && !pk.looksLikeBackupRecipient(state.backupRecipient));
       actions.appendChild(primary);
     } else {
       if (withPasskey) actions.appendChild(button(t.decryptPasskey, "ag-primary", () => runPasskey("passkey")));

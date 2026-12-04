@@ -92,7 +92,7 @@ Create a passkey for this site and store it in your password manager or keychain
 
 1. Press "Create passkey". The browser asks where to store it. Choose something that syncs (iCloud Keychain, Google Password Manager, Bitwarden, 1Password) so your other devices can use the same one. Before creating it, make sure that account is not shared with the person you are protecting against: a shared iCloud or Google account syncs the passkey onto their devices too, see [digital preparation for survivors of domestic abuse](../scenarios/domestic-violence.md). On an iPhone with no separate password manager app, "iCloud Keychain" is the built-in feature that already remembers your passwords; pick it. Chrome on Android lists the password managers enabled on the phone; if the app you want, such as Bitwarden, is missing, enable it first under Settings, Passwords & accounts, then come back. On Windows the browser first offers to keep it on this computer (Windows Hello); if this is your only computer, keep the default, and to sync pick your password manager or Google account instead. The dialog comes from the system in the system's language and ends by asking for the PIN, fingerprint or face you sign in with. Once created, the abilities this passkey has are listed on the page, and your password manager gains an entry named anoni.net that anyone who can browse the manager will see. "Nothing stored here" refers to the server side.
 2. For the checklist and similar tools, you are done here. Open [my preparation checklist](checklist.md) and press "Open with my existing key".
-3. For local file encryption, press "Test an unlock" first to confirm this environment can derive a key, then "Generate a backup key" and store the secret in your password manager, apart from the ciphertexts. Then go to [local file encryption](age.md) and choose the "passkey" mode.
+3. For local file encryption, press "Test an unlock" first to confirm this environment can derive a key, then "Generate a backup key" and store the secret in your password manager, apart from the ciphertexts. The backup key is post-quantum (its public key starts with `age1pq1`); decrypting with the age command line needs version 1.3.0 or later. Then go to [local file encryption](age.md) and choose the "passkey" mode.
 
 For where this key sits in a real workflow, see [walking a new colleague through a device review](case-onboarding.md).
 
@@ -154,6 +154,8 @@ When the passkey did not sync to the second device (say a phone on the iCloud Ke
 In an environment like Windows Hello, where the passkey stays on one machine, the other device has no passkey, so paste the backup secret key when decrypting. This route serves file encryption only. It depends on no cloud account, at the cost that the secret key shows up on clipboards and screens more often, and once it leaks the encryption is as good as gone.
 
 A syncing passkey on your main devices, with the backup secret key in a password manager as the last resort, stored apart from each other, suits most people.
+
+The passkey part is a symmetric key and is not threatened by quantum computers, so the strength of the whole file depends on the backup part. Older backup keys whose public key starts with `age1` are X25519. They still work for encrypting and decrypting, but files encrypted with one are only as strong as X25519. Generate a new post-quantum backup key above and use it instead. Older files still need the old backup secret key, so keep that one too.
 
 ## Things to keep in mind
 

@@ -33,7 +33,7 @@ const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 const start = src.indexOf('// --- 純邏輯');
 const end = src.indexOf('// --- 介面');
 assert.ok(start > 0 && end > start, 'passkey.js 裡找不到純邏輯與介面的分界註解');
-const tool = new Function(`${src.slice(start, end)}\n return { SITE_RP_ID, rpIdFor, looksLikeRecipient, looksLikeIdentity, looksLikePasskeyIdentity, prfSupport, classifyError };`)();
+const tool = new Function(`${src.slice(start, end)}\n return { SITE_RP_ID, rpIdFor, looksLikeRecipient, looksLikeIdentity, looksLikePqRecipient, looksLikePqIdentity, looksLikeBackupRecipient, looksLikeBackupIdentity, looksLikePasskeyIdentity, prfSupport, classifyError };`)();
 const STRINGS = new Function(`${src.match(/^  const STRINGS = \{[\s\S]*?\n  \};/m)[0]}\n return STRINGS;`)();
 
 // ---------------------------------------------------------------------------
@@ -161,6 +161,23 @@ test('age1 公鑰與 AGE-SECRET-KEY-1 私鑰只認對的形狀', () => {
   assert.equal(tool.looksLikePasskeyIdentity('AGE-SECRET-KEY-1QQQ'), false);
 });
 
+test('備援金鑰兩種都收：後量子（age1pq1、AGE-SECRET-KEY-PQ-1）與舊的 X25519，X25519 那兩支維持只認 X25519', () => {
+  const pqRec = 'age1pq1' + 'q'.repeat(1952);
+  const pqSec = 'AGE-SECRET-KEY-PQ-1' + 'Q'.repeat(58);
+  const xRec = 'age1' + 'q'.repeat(58);
+  const xSec = 'AGE-SECRET-KEY-1' + 'Q'.repeat(58);
+  assert.equal(tool.looksLikeBackupRecipient(pqRec), true);
+  assert.equal(tool.looksLikeBackupRecipient(xRec), true, '之前產生的 X25519 備援要照樣收');
+  assert.equal(tool.looksLikeBackupRecipient('age1pq1' + 'q'.repeat(20)), false, '太短的後量子公鑰不收');
+  assert.equal(tool.looksLikeBackupRecipient('age1tag1' + 'q'.repeat(58)), false, '其他種類不收');
+  assert.equal(tool.looksLikeBackupIdentity(pqSec), true);
+  assert.equal(tool.looksLikeBackupIdentity(xSec), true);
+  assert.equal(tool.looksLikeBackupIdentity('AGE-SECRET-KEY-PQ-1' + 'Q'.repeat(57)), false);
+  // 公鑰模式的混用檢查（#720）靠這兩支分辨 X25519，不能跟著放寬
+  assert.equal(tool.looksLikeRecipient(pqRec), false);
+  assert.equal(tool.looksLikeIdentity(pqSec), false);
+});
+
 test('能力判讀：沒有 WebAuthn 就不能用，有 getClientCapabilities 就看 extension:prf，沒有就未知', () => {
   assert.deepEqual(tool.prfSupport(false, null), { webauthn: false, prf: false });
   assert.deepEqual(tool.prfSupport(true, null), { webauthn: true, prf: null });
@@ -238,6 +255,40 @@ test('整個檔案加密給 passkey 與 X25519 備援：passkey 解得開、typa
   const wrong = await age.generateIdentity();
   const d3 = new age.Decrypter(); d3.addIdentity(wrong);
   await assert.rejects(d3.decrypt(new Uint8Array(out), 'uint8array'), /no identity matched/);
+});
+
+test('整個檔案加密給 passkey 與後量子備援：檔頭是 passkey 加 mlkem768x25519，passkey 與備援私鑰都解得開', async () => {
+  const { age } = typage;
+  const secretId = await age.generateHybridIdentity();
+  const recipient = await age.identityToRecipient(secretId);
+  assert.ok(tool.looksLikeBackupIdentity(secretId) && tool.looksLikeBackupRecipient(recipient), '產生的後量子金鑰形狀要通過頁面的檢查');
+  assert.ok(!tool.looksLikeRecipient(recipient), '後量子公鑰不該被當成 X25519');
+  const plain = crypto.randomBytes(5000);
+  const e = new age.Encrypter();
+  e.addRecipient(new age.webauthn.WebAuthnRecipient({ rpId: 'anoni.net' }));
+  e.addRecipient(recipient);
+  const out = Buffer.from(await e.encrypt(new Uint8Array(plain)));
+  const head = out.toString('latin1').split('\n');
+  const types = head.filter((l) => l.startsWith('-> ')).map((l) => l.slice(3).split(' ')[0]);
+  assert.deepEqual(types.sort(), ['age-encryption.org/fido2prf', 'mlkem768x25519'], '有 X25519 段落的話整份檔案只剩 X25519 的保護');
+  const d1 = new age.Decrypter(); d1.addIdentity(new age.webauthn.WebAuthnIdentity({ rpId: 'anoni.net' }));
+  assert.ok(Buffer.from(await d1.decrypt(new Uint8Array(out), 'uint8array')).equals(plain), 'passkey 解不開');
+  const d2 = new age.Decrypter(); d2.addIdentity(secretId);
+  assert.ok(Buffer.from(await d2.decrypt(new Uint8Array(out), 'uint8array')).equals(plain), '後量子備援私鑰解不開');
+  const d3 = new age.Decrypter(); d3.addIdentity(await age.generateHybridIdentity());
+  await assert.rejects(d3.decrypt(new Uint8Array(out), 'uint8array'), /no identity matched/);
+});
+
+test('產生備援金鑰明確呼叫 generateHybridIdentity，不依賴之後可能換種類的 generateIdentity', () => {
+  const block = code.match(/async function backupKey\(\) \{[\s\S]*?\n  \}/)[0];
+  assert.ok(/age\.generateHybridIdentity\(\)/.test(block), '備援金鑰要是後量子的');
+  assert.ok(!/age\.generate(X25519)?Identity\(/.test(block), '備援金鑰不該再產生 X25519');
+  for (const name of ['looksLikeBackupRecipient', 'looksLikeBackupIdentity', 'looksLikeRecipient', 'looksLikeIdentity']) {
+    assert.ok(new RegExp(`\\b${name}: ${name},`).test(code), `共用介面少了 ${name}`);
+  }
+  for (const lang of ['zh-TW', 'zh', 'en']) {
+    assert.ok(/age1pq1/.test(STRINGS[lang].backupPq) && /X25519/.test(STRINGS[lang].backupPq) && /1\.3\.0/.test(STRINGS[lang].backupPq), `${lang} 的備援說明沒交代後量子、X25519 與 age 版本`);
+  }
 });
 
 // ---------------------------------------------------------------------------
