@@ -21,8 +21,14 @@
  * 取消勾選之後那個後果直接寫在畫面上。passkey 模式不做加密後解回比對，那要再按一次指紋，
  * 改成檢查檔頭的收件人跟讀者選的一致。解密時看檔頭的段落類型
  * 決定要問密語、passkey 還是備援金鑰，用 age 命令列加密給 age1 公鑰的檔案也能用備援金鑰解。
- * 公鑰模式（#421）：收件人一行一個、允許多個，age1 與 age1pq1（後量子混合）都收。
- * 「產生金鑰」給一把 X25519，公鑰可以複製，私鑰只能下載成 key.txt，這一頁不留。加密後
+ * 公鑰模式（#421）：收件人一行一個、允許多個，age1 與 age1pq1（後量子混合）都收，但同一份
+ * 檔案只能是同一種。檔案金鑰包給每一位收件人，混進一把 X25519 的話，能破解 X25519 的人
+ * 拆那一段就拿到檔案金鑰，後量子的保護等於沒有，age 命令列 1.3.0 也拒絕這種組合。輸入時
+ * 就把錯誤顯示出來並停用加密鈕，加密流程與加密後的檔頭檢查各再擋一次。
+ * 「產生金鑰」預設給一把後量子混合金鑰（generateHybridIdentity），勾選才給 X25519
+ * （generateX25519Identity，不用 generateIdentity，typage 註明那支之後可能改傳後量子），
+ * 給需要相容 age 1.3.0 以前版本或其他工具的人。公鑰可以複製，私鑰只能下載成 key.txt，
+ * 這一頁不留。加密後
  * 檢查檔頭的段落數跟收件人數一致，剛產生的那把在收件人裡時順便解回來比對。解密貼私鑰或
  * 選 key.txt（拖進來也認得），檔頭只有 X25519 或 mlkem768x25519 段落就走這條。
  *
@@ -190,8 +196,10 @@
   function looksLikePqRecipient(text) {
     return new RegExp("^age1pq1" + BECH32_LOWER + "{100,}$").test(String(text || "").trim());
   }
+  // 後量子私鑰是 32 位元組的種子，bech32 之後跟 X25519 私鑰一樣是 58 個字元。公鑰是
+  // ML-KEM-768 加 X25519 的 1216 位元組，1952 個字元，整串約 1960 字。
   function looksLikePqIdentity(text) {
-    return new RegExp("^AGE-SECRET-KEY-PQ-1" + BECH32_UPPER + "{100,}$").test(String(text || "").trim());
+    return new RegExp("^AGE-SECRET-KEY-PQ-1" + BECH32_UPPER + "{58}$").test(String(text || "").trim());
   }
   // 收件人一行一個。空行略過，重複只留一筆，格式不對的另外列出來給讀者看。
   function parseRecipients(text, looksLikeX25519) {
@@ -211,10 +219,18 @@
     }
     return { list: list, bad: bad };
   }
-  // 公鑰模式加密完的檔頭：只能有 X25519 與後量子混合段落，數量跟收件人一樣
+  // 後量子與 X25519 收件人混在一起。list 是 parseRecipients 篩過的，每一行不是 age1 就是
+  // age1pq1，所以只要數後量子那幾把：有，但不是全部，就是混用。
+  function recipientsMixed(list) {
+    const pq = list.filter((line) => looksLikePqRecipient(line)).length;
+    return pq > 0 && pq < list.length;
+  }
+  // 公鑰模式加密完的檔頭：只能有 X25519 與後量子混合段落，數量跟收件人一樣，而且只能是同一種
   function recipientsHeaderOk(types, count) {
     if (!count || types.length !== count) return false;
-    return types.every((type) => type === STANZA_X25519 || type === STANZA_PQ);
+    if (!types.every((type) => type === STANZA_X25519 || type === STANZA_PQ)) return false;
+    const pq = types.filter((type) => type === STANZA_PQ).length;
+    return pq === 0 || pq === types.length;
   }
   // key.txt 的格式跟 age-keygen 一樣：# 開頭是註解，第一個非註解行就得是私鑰
   function parseIdentityText(text, looksLikeX25519Identity) {
@@ -432,6 +448,7 @@
     }
     #age-tool .ag-check { display: flex; gap: .4rem; align-items: flex-start; font-size: .74rem; margin: .6rem 0 0; cursor: pointer; }
     #age-tool .ag-check input { margin-top: .25rem; }
+    #age-tool .ag-row .ag-check { margin: 0; }
     #age-tool .ag-slow {
       border-left: .15rem solid #ef6c00; padding: .1rem 0 .1rem .6rem;
       margin: .8rem 0; font-size: .74rem; line-height: 1.7;
@@ -478,9 +495,9 @@
       decryptPasskey: "用 passkey 解開",
       decryptChoice: "這個檔案加密給 passkey 與備援金鑰。用 passkey 解，或貼備援私鑰。",
       decryptPasskeyOnly: "這個檔案只加密給 passkey，用 passkey 解。",
-      decryptBackupOnly: "這個檔案加密給 age1 公鑰，貼對應的私鑰解開。",
+      decryptBackupOnly: "這個檔案加密給公鑰（age1 或 age1pq1 開頭），貼對應的私鑰解開。",
       backupIdentity: "備援私鑰（AGE-SECRET-KEY-1 開頭）",
-      identityPlaceholder: "AGE-SECRET-KEY-1…",
+      identityPlaceholder: "AGE-SECRET-KEY-…",
       decryptBackup: "用備援私鑰解開",
       passkeyPrompt: "等你在瀏覽器的提示裡完成",
       passphrase: "密語",
@@ -509,14 +526,17 @@
       recipientsPlaceholder: "age1…",
       recipientsHint: "加密給這些公鑰，每一位都能用自己的私鑰解開。要自己也能解就把自己的公鑰放一行。",
       genKey: "產生金鑰",
-      genKeyHint: "產生了一把 X25519 金鑰。公鑰已加進收件人，私鑰只在下載的 key.txt 裡，這一頁不留，關掉就沒了。",
+      genKeyX25519: "改產生 X25519 金鑰",
+      genKeyTypeHint: "預設產生後量子金鑰（age1pq1 開頭），公鑰約兩千個字元，對方要用 age 1.3.0 以上才能解開。對方用更舊的 age 或其他工具時，勾選改產生 X25519 金鑰（age1 開頭）。",
+      genKeyHint: "產生了一把後量子金鑰。公鑰已加進收件人，私鑰只在下載的 key.txt 裡，這一頁不留，關掉就沒了。",
+      genKeyHintX25519: "產生了一把 X25519 金鑰。公鑰已加進收件人，私鑰只在下載的 key.txt 裡，這一頁不留，關掉就沒了。",
       publicKey: "公鑰",
       downloadKey: "下載 key.txt",
       encryptRecipients: "加密並下載",
       workingKeys: "處理中",
       encryptedRecipients: "加密完成，檔頭確認有 {n} 位收件人。這裡沒有私鑰，沒有解回比對。",
       encryptedRecipientsVerified: "加密完成，檔頭確認有 {n} 位收件人，並用剛產生的私鑰解回來比對，跟原檔一致。",
-      identityLabel: "私鑰（AGE-SECRET-KEY-1 開頭）",
+      identityLabel: "私鑰（AGE-SECRET-KEY-PQ-1 或 AGE-SECRET-KEY-1 開頭）",
       identityFile: "或選 key.txt",
       identityLoaded: "讀進 {name} 裡的私鑰了。",
       decryptIdentity: "用私鑰解開",
@@ -558,9 +578,10 @@
         noPrf: "這把 passkey 算不出加密金鑰。到 passkey 鑰匙頁看說明。選單裡有不只一把 anoni.net 的話，先換另一把試。",
         badRecipients: "有 {n} 行不是 age1 或 age1pq1 開頭的公鑰。",
         noRecipients: "先填至少一位收件人。",
-        badKeyFile: "這個檔案裡沒有 AGE-SECRET-KEY-1 開頭的私鑰。",
+        mixedRecipients: "後量子金鑰（age1pq1）不能跟 X25519 金鑰（age1）放在同一份檔案。混在一起的話，能破解 X25519 的人就能解開整份檔案，後量子的保護會失效。收件人改成全部後量子，或全部 X25519。",
+        badKeyFile: "這個檔案裡沒有 AGE-SECRET-KEY-PQ-1 或 AGE-SECRET-KEY-1 開頭的私鑰。",
         badRecipient: "備援金鑰的格式不對，應該是 age1 開頭的 62 個字元。",
-        badIdentity: "備援私鑰的格式不對，應該是 AGE-SECRET-KEY-1 開頭的 74 個字元。",
+        badIdentity: "私鑰的格式不對，應該是 AGE-SECRET-KEY-PQ-1 開頭的 77 個字元，或 AGE-SECRET-KEY-1 開頭的 74 個字元。",
         wrongKey: "這把 passkey 或私鑰對不上檔案裡的收件人。",
         unsupportedFile: "這個檔案的收件人類型這一頁不支援，用命令列工具解。",
         header: "加密完檔頭裡的收件人跟你選的不一樣，那是工具的問題。請不要用輸出的那一份，並回報。",
@@ -599,9 +620,9 @@
       decryptPasskey: "用 passkey 解开",
       decryptChoice: "这个文件加密给 passkey 与备援密钥。用 passkey 解，或贴备援私钥。",
       decryptPasskeyOnly: "这个文件只加密给 passkey，用 passkey 解。",
-      decryptBackupOnly: "这个文件加密给 age1 公钥，贴对应的私钥解开。",
+      decryptBackupOnly: "这个文件加密给公钥（age1 或 age1pq1 开头），贴对应的私钥解开。",
       backupIdentity: "备援私钥（AGE-SECRET-KEY-1 开头）",
-      identityPlaceholder: "AGE-SECRET-KEY-1…",
+      identityPlaceholder: "AGE-SECRET-KEY-…",
       decryptBackup: "用备援私钥解开",
       passkeyPrompt: "等你在浏览器的提示里完成",
       passphrase: "密语",
@@ -630,14 +651,17 @@
       recipientsPlaceholder: "age1…",
       recipientsHint: "加密给这些公钥，每一位都能用自己的私钥解开。要自己也能解就把自己的公钥放一行。",
       genKey: "生成密钥",
-      genKeyHint: "生成了一把 X25519 密钥。公钥已加进收件人，私钥只在下载的 key.txt 里，这一页不留，关掉就没了。",
+      genKeyX25519: "改为生成 X25519 密钥",
+      genKeyTypeHint: "默认生成后量子密钥（age1pq1 开头），公钥约两千个字符，对方要用 age 1.3.0 以上才能解开。对方用更旧的 age 或其他工具时，勾选改为生成 X25519 密钥（age1 开头）。",
+      genKeyHint: "生成了一把后量子密钥。公钥已加进收件人，私钥只在下载的 key.txt 里，这一页不留，关掉就没了。",
+      genKeyHintX25519: "生成了一把 X25519 密钥。公钥已加进收件人，私钥只在下载的 key.txt 里，这一页不留，关掉就没了。",
       publicKey: "公钥",
       downloadKey: "下载 key.txt",
       encryptRecipients: "加密并下载",
       workingKeys: "处理中",
       encryptedRecipients: "加密完成，文件头确认有 {n} 位收件人。这里没有私钥，没有解回比对。",
       encryptedRecipientsVerified: "加密完成，文件头确认有 {n} 位收件人，并用刚生成的私钥解回来比对，跟原文件一致。",
-      identityLabel: "私钥（AGE-SECRET-KEY-1 开头）",
+      identityLabel: "私钥（AGE-SECRET-KEY-PQ-1 或 AGE-SECRET-KEY-1 开头）",
       identityFile: "或选 key.txt",
       identityLoaded: "读进 {name} 里的私钥了。",
       decryptIdentity: "用私钥解开",
@@ -679,9 +703,10 @@
         noPrf: "这把 passkey 算不出加密密钥。到 passkey 钥匙页看说明。选单里有不只一把 anoni.net 的话，先换另一把试。",
         badRecipients: "有 {n} 行不是 age1 或 age1pq1 开头的公钥。",
         noRecipients: "先填至少一位收件人。",
-        badKeyFile: "这个文件里没有 AGE-SECRET-KEY-1 开头的私钥。",
+        mixedRecipients: "后量子密钥（age1pq1）不能跟 X25519 密钥（age1）放在同一个文件。混在一起的话，能破解 X25519 的人就能解开整个文件，后量子的保护会失效。收件人改成全部后量子，或全部 X25519。",
+        badKeyFile: "这个文件里没有 AGE-SECRET-KEY-PQ-1 或 AGE-SECRET-KEY-1 开头的私钥。",
         badRecipient: "备援密钥的格式不对，应该是 age1 开头的 62 个字符。",
-        badIdentity: "备援私钥的格式不对，应该是 AGE-SECRET-KEY-1 开头的 74 个字符。",
+        badIdentity: "私钥的格式不对，应该是 AGE-SECRET-KEY-PQ-1 开头的 77 个字符，或 AGE-SECRET-KEY-1 开头的 74 个字符。",
         wrongKey: "这把 passkey 或私钥对不上文件里的收件人。",
         unsupportedFile: "这个文件的收件人类型这一页不支持，用命令行工具解。",
         header: "加密完文件头里的收件人跟你选的不一样，那是工具的问题。请不要用输出的那一份，并回报。",
@@ -720,9 +745,9 @@
       decryptPasskey: "Decrypt with the passkey",
       decryptChoice: "This file is encrypted to a passkey and a backup key. Decrypt with the passkey, or paste the backup secret.",
       decryptPasskeyOnly: "This file is encrypted to a passkey only. Decrypt with the passkey.",
-      decryptBackupOnly: "This file is encrypted to an age1 public key. Paste the matching secret key.",
+      decryptBackupOnly: "This file is encrypted to a public key (age1 or age1pq1). Paste the matching secret key.",
       backupIdentity: "Backup secret key (starts with AGE-SECRET-KEY-1)",
-      identityPlaceholder: "AGE-SECRET-KEY-1…",
+      identityPlaceholder: "AGE-SECRET-KEY-…",
       decryptBackup: "Decrypt with the backup secret",
       passkeyPrompt: "Finish in the browser prompt",
       passphrase: "Passphrase",
@@ -751,14 +776,17 @@
       recipientsPlaceholder: "age1…",
       recipientsHint: "Encrypts to these public keys; each recipient opens it with their own secret key. Add your own public key as a line if you want to open it too.",
       genKey: "Generate a key",
-      genKeyHint: "An X25519 key was generated. The public key has been added to the recipients. The secret key exists only in the downloaded key.txt; this page keeps nothing, and closing it loses it.",
+      genKeyX25519: "Generate an X25519 key instead",
+      genKeyTypeHint: "By default this generates a post-quantum key (starting with age1pq1). Its public key is about two thousand characters long, and the recipient needs age 1.3.0 or later to decrypt. If they use an older age or another tool, tick the box to generate an X25519 key (starting with age1) instead.",
+      genKeyHint: "A post-quantum key was generated. The public key has been added to the recipients. The secret key exists only in the downloaded key.txt; this page keeps nothing, and closing it loses it.",
+      genKeyHintX25519: "An X25519 key was generated. The public key has been added to the recipients. The secret key exists only in the downloaded key.txt; this page keeps nothing, and closing it loses it.",
       publicKey: "Public key",
       downloadKey: "Download key.txt",
       encryptRecipients: "Encrypt and download",
       workingKeys: "Working",
       encryptedRecipients: "Encrypted. The header has {n} recipients. There is no secret key here, so no decrypt-and-compare pass.",
       encryptedRecipientsVerified: "Encrypted. The header has {n} recipients, and the output was decrypted with the key just generated and matches the original.",
-      identityLabel: "Secret key (starts with AGE-SECRET-KEY-1)",
+      identityLabel: "Secret key (starts with AGE-SECRET-KEY-PQ-1 or AGE-SECRET-KEY-1)",
       identityFile: "or pick key.txt",
       identityLoaded: "Loaded the secret key from {name}.",
       decryptIdentity: "Decrypt with the secret key",
@@ -800,9 +828,10 @@
         noPrf: "This passkey cannot derive an encryption key. See the passkey page. If the picker lists more than one anoni.net passkey, try the other one first.",
         badRecipients: "{n} line(s) are not public keys starting with age1 or age1pq1.",
         noRecipients: "Add at least one recipient first.",
-        badKeyFile: "That file has no secret key starting with AGE-SECRET-KEY-1.",
+        mixedRecipients: "Post-quantum keys (age1pq1) cannot be mixed with X25519 keys (age1) in one file. Mixed together, anyone who can break X25519 can open the whole file, and the post-quantum protection is lost. Make the recipients all post-quantum, or all X25519.",
+        badKeyFile: "That file has no secret key starting with AGE-SECRET-KEY-PQ-1 or AGE-SECRET-KEY-1.",
         badRecipient: "The backup key is malformed. It should be 62 characters starting with age1.",
-        badIdentity: "The backup secret is malformed. It should be 74 characters starting with AGE-SECRET-KEY-1.",
+        badIdentity: "The secret key is malformed. It should be 77 characters starting with AGE-SECRET-KEY-PQ-1, or 74 characters starting with AGE-SECRET-KEY-1.",
         wrongKey: "This passkey or secret does not match any recipient in the file.",
         unsupportedFile: "This page cannot handle the recipient types in this file. Use the command-line tool.",
         header: "After encrypting, the recipients in the header did not match what you chose. That is a bug in this tool. Do not use the output, and please report it.",
@@ -843,7 +872,8 @@
     recipients: "",          // 公鑰模式的收件人，一行一個
     recipientCount: 0,       // 上一次加密給了幾位，結果那行要用
     errorCount: 0,           // badRecipients 那則訊息要用的行數
-    generated: null,         // 剛產生的金鑰 { secret, recipient, created, url }，私鑰只在 key.txt 裡
+    generated: null,         // 剛產生的金鑰 { secret, recipient, created, url, pq }，私鑰只在 key.txt 裡
+    genX25519: false,        // 「產生金鑰」改給 X25519，預設是後量子
     book: { support: null, exists: false, unlocked: false, busy: null, choosing: false, entries: [], name: "", error: null, message: "" },
     shownSecret: null,       // 剛產生的備援私鑰，只顯示這一次
     passkeyOk: null,         // null 還在查，之後 true/false
@@ -1108,6 +1138,11 @@
   const looksLikeX25519Identity = (value) => !!(window.anoniPasskey && window.anoniPasskey.looksLikeIdentity(value));
   const looksLikeAnyIdentity = (value) => looksLikeX25519Identity(value) || looksLikePqIdentity(value);
   const parsedRecipients = () => parseRecipients(state.recipients, looksLikeX25519Recipient);
+  // 加密鈕能不能按：至少一位收件人，而且沒有混用。格式不對的行照舊留到按下去才說。
+  function recipientsReady() {
+    const parsed = parsedRecipients();
+    return !state.working && parsed.list.length > 0 && !recipientsMixed(parsed.list);
+  }
 
   // 收件人一行一個。剛產生的那把在收件人裡時，用它解回來比對；其餘只能檢查檔頭。
   async function runRecipients() {
@@ -1121,6 +1156,11 @@
     }
     if (!parsed.list.length) {
       state.error = "noRecipients";
+      render();
+      return;
+    }
+    if (recipientsMixed(parsed.list)) {
+      state.error = "mixedRecipients";
       render();
       return;
     }
@@ -1141,6 +1181,8 @@
     const age = loaded.age;
     const wantArmor = state.file.source === "text" || state.armorOut;
     try {
+      // 輸入時已經擋過，這裡再擋一次：typage 的 encrypt() 不檢查混用
+      if (recipientsMixed(parsed.list)) throw new Error("mixedRecipients");
       const encrypter = new age.Encrypter();
       for (const recipient of parsed.list) {
         try {
@@ -1163,26 +1205,33 @@
       finish(output, "encrypt", wantArmor, verified, age);
     } catch (err) {
       const reason = err && err.message;
-      state.error = ["badRecipients", "header", "verify"].indexOf(reason) >= 0 ? reason : "broken";
+      state.error = ["badRecipients", "mixedRecipients", "header", "verify"].indexOf(reason) >= 0 ? reason : "broken";
       if (reason === "badRecipients") state.errorCount = parsed.list.length; // 正則放行、typage 拒絕：整批列為可疑
     }
     state.working = false;
     render();
   }
 
-  // 產生一把 X25519。私鑰只進 key.txt 的下載連結，畫面上只放公鑰。
+  // 產生一把金鑰，預設後量子，勾選才給 X25519。私鑰只進 key.txt 的下載連結，畫面上只放公鑰。
   function generateKey() {
+    const pq = !state.genX25519;
     lib()
       .then((loaded) => {
         const age = loaded.age;
-        return age.generateIdentity().then((secret) => age.identityToRecipient(secret).then((recipient) => ({ secret: secret, recipient: recipient })));
+        const make = pq ? age.generateHybridIdentity : age.generateX25519Identity;
+        return make().then((secret) => age.identityToRecipient(secret).then((recipient) => ({ secret: secret, recipient: recipient })));
       })
       .then((key) => {
-        if (state.generated && state.generated.url) URL.revokeObjectURL(state.generated.url);
+        const previous = state.generated;
+        if (previous && previous.url) URL.revokeObjectURL(previous.url);
         const created = new Date().toISOString();
         const text = keyFileText(key.secret, key.recipient, created);
         const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
-        state.generated = { secret: key.secret, recipient: key.recipient, created: created, url: url };
+        state.generated = { secret: key.secret, recipient: key.recipient, created: created, url: url, pq: pq };
+        // 換了種類重新產生，上一把剛產生的就從收件人拿掉，不然兩種混在一起直接擋下
+        if (previous && previous.pq !== pq) {
+          state.recipients = state.recipients.split(/\r?\n/).filter((line) => line.trim() !== previous.recipient).join("\n");
+        }
         const lines = state.recipients.split(/\r?\n/).map((line) => line.trim());
         if (lines.indexOf(key.recipient) < 0) {
           state.recipients = (state.recipients.trim() ? state.recipients.replace(/\s+$/, "") + "\n" : "") + key.recipient + "\n";
@@ -1216,24 +1265,41 @@
     const area = textField("textarea", state.recipients, t.recipientsPlaceholder, (value) => {
       state.recipients = value;
       const primary = root.querySelector(".ag-primary");
-      if (primary) primary.disabled = state.working || !parsedRecipients().list.length;
+      if (primary) primary.disabled = !recipientsReady();
+      const warn = root.querySelector(".ag-mixed");
+      if (warn) warn.hidden = !recipientsMixed(parsedRecipients().list);
       syncBookSave();
     });
     area.className = "ag-paste ag-recipients";
     area.rows = 3;
     label.appendChild(area);
     box.appendChild(label);
+    // 混用在打字時就顯示，跟密語太短的提醒一樣只切 hidden，不整頁重畫
+    const mixed = el("p", "ag-error ag-mixed", t.errors.mixedRecipients);
+    mixed.hidden = !recipientsMixed(parsedRecipients().list);
+    box.appendChild(mixed);
     box.appendChild(el("p", "ag-hint", t.recipientsHint));
     const genRow = el("div", "ag-row");
     const gen = button(t.genKey, null, generateKey);
     gen.disabled = state.working;
     genRow.appendChild(gen);
+    const typeBox = el("label", "ag-check");
+    const typeCb = document.createElement("input");
+    typeCb.type = "checkbox";
+    typeCb.checked = state.genX25519;
+    typeCb.disabled = state.working;
+    typeCb.addEventListener("change", () => { state.genX25519 = typeCb.checked; });
+    typeBox.appendChild(typeCb);
+    typeBox.appendChild(document.createTextNode(t.genKeyX25519));
+    genRow.appendChild(typeBox);
     box.appendChild(genRow);
+    box.appendChild(el("p", "ag-hint", t.genKeyTypeHint));
     if (state.generated) {
       const pubLabel = el("label", "ag-label", t.publicKey);
       const pub = document.createElement("textarea");
       pub.className = "ag-out";
-      pub.rows = 2;
+      // 後量子公鑰約 1960 個字元，給多一點高度，其餘照樣能捲動
+      pub.rows = state.generated.pq ? 8 : 2;
       pub.readOnly = true;
       pub.spellcheck = false;
       pub.value = state.generated.recipient;
@@ -1246,7 +1312,7 @@
       dl.download = "key.txt";
       keyRow.appendChild(dl);
       box.appendChild(keyRow);
-      box.appendChild(el("p", "ag-hint", t.genKeyHint));
+      box.appendChild(el("p", "ag-hint", state.generated.pq ? t.genKeyHint : t.genKeyHintX25519));
     }
     renderBook(box);
     if (file.source === "file" && file.size <= ARMOR_MAX_BYTES) {
@@ -1269,7 +1335,7 @@
       primary.appendChild(document.createTextNode(t.workingKeys));
       primary.setAttribute("aria-busy", "true");
     }
-    primary.disabled = state.working || !parsedRecipients().list.length;
+    primary.disabled = !recipientsReady();
     actions.appendChild(primary);
     const another = button(t.another, null, resetFile);
     another.disabled = state.working;
