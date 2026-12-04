@@ -37,7 +37,7 @@ const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 const start = src.indexOf('// --- 純邏輯');
 const end = src.indexOf('// --- 介面');
 assert.ok(start > 0 && end > start, 'agecrypt.js 裡找不到純邏輯與介面的分界註解');
-const tool = new Function(`${src.slice(start, end)}\n return { sanitizeRecipients, STANZA_PQ, looksLikePqRecipient, looksLikePqIdentity, parseRecipients, recipientsHeaderOk, parseIdentityText, keyFileText, AGE_HEADER, MAX_BYTES, SCRYPT_LOG2_N, WORDS_SUGGESTED, SCRYPT_LABEL, SCRYPT_MAX_LOG2_N, CALIBRATE_LOG2_N, SLOW_MS, isAgeFile, outputName, randomBelow, pickWords, scryptSalt, estimateMs, plannedMs, scryptRecipient, scryptIdentity, AGE_ARMOR, AGE_ARMOR_END, ARMOR_MAX_BYTES, TEXT_NAME, isArmored, classifyText, decodeUtf8Text, STANZA_SCRYPT, STANZA_X25519, STANZA_PASSKEY, stanzaTypes, armorToBytes, keyModeFor, passkeyHeaderOk };`)();
+const tool = new Function(`${src.slice(start, end)}\n return { sanitizeRecipients, STANZA_PQ, looksLikePqRecipient, looksLikePqIdentity, parseRecipients, recipientsMixed, recipientsHeaderOk, parseIdentityText, keyFileText, AGE_HEADER, MAX_BYTES, SCRYPT_LOG2_N, WORDS_SUGGESTED, SCRYPT_LABEL, SCRYPT_MAX_LOG2_N, CALIBRATE_LOG2_N, SLOW_MS, isAgeFile, outputName, randomBelow, pickWords, scryptSalt, estimateMs, plannedMs, scryptRecipient, scryptIdentity, AGE_ARMOR, AGE_ARMOR_END, ARMOR_MAX_BYTES, TEXT_NAME, isArmored, classifyText, decodeUtf8Text, STANZA_SCRYPT, STANZA_X25519, STANZA_PASSKEY, stanzaTypes, armorToBytes, keyModeFor, passkeyHeaderOk };`)();
 const STRINGS = new Function(`${src.match(/^  const STRINGS = \{[\s\S]*?\n  \};/m)[0]}\n return STRINGS;`)();
 
 // ---------------------------------------------------------------------------
@@ -925,13 +925,28 @@ test('收件人一行一個：空行略過、重複只留一筆、age1pq1 照收
   assert.deepEqual(tool.parseRecipients('', ok), { list: [], bad: [] });
   assert.equal(tool.looksLikePqRecipient(pq), true);
   assert.equal(tool.looksLikePqRecipient(a), false);
-  assert.equal(tool.looksLikePqIdentity('AGE-SECRET-KEY-PQ-1' + 'Q'.repeat(120)), true);
+  assert.equal(tool.looksLikePqIdentity('AGE-SECRET-KEY-PQ-1' + 'Q'.repeat(58)), true);
+  assert.equal(tool.looksLikePqIdentity('AGE-SECRET-KEY-PQ-1' + 'Q'.repeat(120)), false, '後量子私鑰是 32 位元組的種子，58 個字元');
   assert.equal(tool.looksLikePqIdentity('AGE-SECRET-KEY-1' + 'Q'.repeat(58)), false);
 });
 
-test('公鑰模式的檔頭：只能有 X25519 與後量子段落，數量跟收件人一樣', () => {
+test('後量子與 X25519 收件人混在一起要認得出來', () => {
+  const a = 'age1' + 'q'.repeat(58);
+  const b = 'age1' + 'p'.repeat(58);
+  const pq = 'age1pq1' + 'q'.repeat(1952);
+  const pq2 = 'age1pq1' + 'p'.repeat(1952);
+  assert.equal(tool.recipientsMixed([a, pq]), true);
+  assert.equal(tool.recipientsMixed([pq, a, pq2]), true);
+  assert.equal(tool.recipientsMixed([a, b]), false);
+  assert.equal(tool.recipientsMixed([pq, pq2]), false);
+  assert.equal(tool.recipientsMixed([pq]), false);
+  assert.equal(tool.recipientsMixed([]), false);
+});
+
+test('公鑰模式的檔頭：只能有 X25519 或後量子段落其中一種，數量跟收件人一樣', () => {
   assert.equal(tool.recipientsHeaderOk(['X25519'], 1), true);
-  assert.equal(tool.recipientsHeaderOk(['X25519', tool.STANZA_PQ], 2), true);
+  assert.equal(tool.recipientsHeaderOk([tool.STANZA_PQ, tool.STANZA_PQ], 2), true);
+  assert.equal(tool.recipientsHeaderOk(['X25519', tool.STANZA_PQ], 2), false, '後量子與 X25519 混在同一份，後量子的保護就沒了');
   assert.equal(tool.recipientsHeaderOk(['X25519', 'X25519'], 1), false, '多一段就是多了收件人');
   assert.equal(tool.recipientsHeaderOk(['X25519'], 2), false, '少一段就是少了收件人');
   assert.equal(tool.recipientsHeaderOk(['X25519', 'scrypt'], 2), false, '混進密語段落');
@@ -948,7 +963,7 @@ test('key.txt：註解略過、第一個非註解行要是私鑰，格式跟 age
   assert.equal(tool.parseIdentityText(`\r\n# c\r\n  ${secret}  \r\n`, ok), secret, 'CRLF 與前後空白要容忍');
   assert.equal(tool.parseIdentityText('# only comments\n', ok), null);
   assert.equal(tool.parseIdentityText('hello\n' + secret, ok), null, '第一個非註解行不是私鑰就不收，免得把別的檔案當成金鑰');
-  assert.equal(tool.parseIdentityText('AGE-SECRET-KEY-PQ-1' + 'Q'.repeat(120), ok), 'AGE-SECRET-KEY-PQ-1' + 'Q'.repeat(120));
+  assert.equal(tool.parseIdentityText('AGE-SECRET-KEY-PQ-1' + 'Q'.repeat(58), ok), 'AGE-SECRET-KEY-PQ-1' + 'Q'.repeat(58));
 });
 
 test('後量子段落也走私鑰那條路', () => {
@@ -1012,6 +1027,50 @@ test('typage 的 key.txt 能被獨立實作讀回來用', async () => {
     assert.equal(parsed, identity);
     const plain = Buffer.from('short');
     assert.ok(nodeAgeDecryptWith(nodeAgeEncryptTo(plain, [recipient]), parsed).equals(plain));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('產生金鑰預設後量子，X25519 要明講，混用在加密流程裡再擋一次', () => {
+  assert.ok(/age\.generateHybridIdentity/.test(code), '預設要產生後量子金鑰');
+  assert.ok(/age\.generateX25519Identity/.test(code), 'X25519 選項要明確呼叫 generateX25519Identity');
+  assert.ok(!/age\.generateIdentity\b/.test(code), 'generateIdentity 之後可能改傳別的種類，不要依賴它');
+  assert.ok(/genX25519: false/.test(code), 'X25519 選項預設不勾');
+  assert.ok(/if \(recipientsMixed\(parsed\.list\)\) throw new Error\("mixedRecipients"\)/.test(code), '加密流程沒有再擋一次混用');
+  for (const lang of ['zh-TW', 'zh', 'en']) assert.ok(STRINGS[lang].errors.mixedRecipients, `${lang} 少了混用的錯誤訊息`);
+});
+
+test('後量子：typage 產生的金鑰長度合乎驗證規則，key.txt 讀得回來，加密再解密一致', async () => {
+  const { age, tmp } = await loadTypage();
+  try {
+    const identity = await age.generateHybridIdentity();
+    const recipient = await age.identityToRecipient(identity);
+    assert.equal(tool.looksLikePqIdentity(identity), true, `真的後量子私鑰沒通過格式檢查：${identity.length} 字`);
+    assert.equal(tool.looksLikePqRecipient(recipient), true, '真的後量子公鑰沒通過格式檢查');
+    assert.equal(identity.length, 77);
+    assert.equal(recipient.length, 1959);
+    const parsed = tool.parseIdentityText(tool.keyFileText(identity, recipient, new Date().toISOString()), () => false);
+    assert.equal(parsed, identity, 'key.txt 裡的後量子私鑰讀不回來');
+    const other = await age.identityToRecipient(await age.generateHybridIdentity());
+    assert.equal(tool.recipientsMixed([recipient, other]), false);
+    const plain = crypto.randomBytes(70000);
+    const enc = new age.Encrypter();
+    enc.addRecipient(other);
+    enc.addRecipient(recipient);
+    const file = await enc.encrypt(plain);
+    const types = tool.stanzaTypes(file);
+    assert.deepEqual(types, [tool.STANZA_PQ, tool.STANZA_PQ]);
+    assert.equal(tool.recipientsHeaderOk(types, 2), true);
+    const dec = new age.Decrypter();
+    dec.addIdentity(parsed);
+    assert.ok(Buffer.from(await dec.decrypt(file, 'uint8array')).equals(plain), '後量子私鑰解不開');
+    const x = nodeGenerateIdentity();
+    assert.equal(tool.recipientsMixed([recipient, x.recipient]), true);
+    const mixed = new age.Encrypter();
+    mixed.addRecipient(recipient);
+    mixed.addRecipient(x.recipient);
+    assert.equal(tool.recipientsHeaderOk(tool.stanzaTypes(await mixed.encrypt(plain)), 2), false, 'typage 照樣產得出混用的檔案，檔頭檢查要擋');
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

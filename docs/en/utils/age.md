@@ -129,7 +129,11 @@ Under the backup key and recipient fields there is an address book: give a frequ
 
 ## Encrypting to someone else's public key
 
-Switch the key to "Public keys" and list recipients one per line. Both X25519 keys starting with age1 and post-quantum hybrid keys starting with age1pq1 are accepted, and each recipient opens the file with their own secret key. Add your own public key as a line if you want to open it too. If you have no key yet, press "Generate a key": the public key is added to the recipients and the secret key can only be downloaded as `key.txt`. This page keeps nothing; close it and the key is gone. The file has the same format as `age-keygen` on the command line, so the two are interchangeable.
+Switch the key to "Public keys" and list recipients one per line. Each recipient opens the file with their own secret key. Add your own public key as a line if you want to open it too.
+
+There are two kinds of public key: post-quantum hybrid keys starting with age1pq1, and X25519 keys starting with age1. All recipients of one file must be the same kind. The file key is wrapped separately for each recipient, so if a single X25519 key is mixed in, anyone who can later break X25519 only has to open that one stanza to decrypt the whole file, and the post-quantum protection is gone. The tool refuses a mixed list, and so does the age command-line tool from 1.3.0.
+
+If you have no key yet, press "Generate a key". It generates a post-quantum key by default. The public key is about two thousand characters long, so copy all of it, and the recipient needs the age command-line tool 1.3.0 or later to decrypt. If they use an older age or another tool, tick "Generate an X25519 key instead" before pressing. The public key is added to the recipients and the secret key can only be downloaded as `key.txt`. This page keeps nothing; close it and the key is gone. The file has the same format as `age-keygen` on the command line (`age-keygen -pq` for a post-quantum key), so the two are interchangeable.
 
 After encrypting, the tool checks that the number of header stanzas matches the number of recipients; that is a count only, and a mistyped public key passes it. If the key just generated is among the recipients, it also decrypts the output with it and compares. With other people's public keys alone there is nothing local to decrypt with, so send a test file and have the recipient confirm it opens before sending the real one.
 
@@ -143,7 +147,7 @@ Passphrase mode has no keys to manage, at the cost that the strength of the encr
 
 - The whole file is processed in memory, and anything over 200 MB is refused up front. Split large backups, or use the command-line tool directly; installation is on [What is age?](../tools/what-is-age.md).
 - The file name is not inside the ciphertext. The output name is the original plus `.age`, visible to anyone. Give backups a name that gives nothing away.
-- Files encrypted to a key (a public key starting with `age1`) cannot be opened here. That needs the private key and the command-line tool.
+- Files encrypted to a post-quantum key (starting with `age1pq1`) need the age command-line tool 1.3.0 or later to decrypt. If the recipient's version is older, use an X25519 key instead.
 - The first use needs a connection to fetch the code. After that it stays on the device.
 - Browsers with the JavaScript JIT off compute scrypt fifty times slower or more. One pass took 50 seconds on a desktop in testing. IronFox turns the JIT off by default (Settings, Security), and Tor Browser's Safer level does too. The tool measures first and shows an estimate. The page stays usable while it works.
 
