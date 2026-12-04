@@ -47,7 +47,7 @@ What follows affects file encryption only. PRF support as of March 2026: Safari 
 
 iPhone and iPad carry two further limits. Apple's implementation does not pass the data PRF needs to anything other than the iCloud Keychain, so a passkey saved into a third-party password manager app on iOS is created successfully yet derives no key, and that one serves the stash only. The cross-device flow, meaning the one where you scan a QR code on another device, does not get PRF either. For file encryption on an iPhone, create the passkey on the iPhone and pick the iCloud Keychain.
 
-If the passkey is lost, the password manager account disappears, or you move to an environment without PRF, files encrypted with it are gone forever. That is why the flow on this site adds an X25519 backup key by default, and files are encrypted to both. That half can be turned off in the encryption tool, which leaves the passkey as the only way in. Keep the backup key apart from the ciphertexts.
+If the passkey is lost, the password manager account disappears, or you move to an environment without PRF, files encrypted with it are gone forever. That is why the flow on this site adds a backup key by default, and files are encrypted to both. New backup keys are post-quantum; an X25519 backup generated earlier still works, but files encrypted with it are only as strong as X25519. That half can be turned off in the encryption tool, which leaves the passkey as the only way in. Keep the backup key apart from the ciphertexts.
 
 ## What this site stores
 

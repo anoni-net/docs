@@ -173,6 +173,12 @@ test('登錄另一台：鑰匙限時顯示、鎖上就收、B 端經 keyFromIden
   assert.ok(/window\.qrcode\(0, "M"\)/.test(src) && /window\.jsQR\(pixels\.data, width, height\)/.test(src), 'QR 的產生與解碼要交給 vendor');
   assert.ok(!/new Image\(/.test(src) && /createImageBitmap\(file\)/.test(src), '照片用 createImageBitmap 解，不走 Image 與 object URL');
   assert.ok(!/setInterval\([^)]*save/i.test(src), '計時器不能拿來自動存');
+  // 新版顯示後量子編法，還沒更新的另一台顯示舊的 X25519 編法，同一組位元組，兩種都要收
+  const looksLikeKey = new Function(`${src.match(/^  const looksLikeKey = .*$/m)[0]}\n return looksLikeKey;`)();
+  assert.equal(looksLikeKey('AGE-SECRET-KEY-PQ-1' + 'Q'.repeat(58)), true, '後量子編法要收');
+  assert.equal(looksLikeKey('AGE-SECRET-KEY-1' + 'Q'.repeat(58)), true, '舊的 X25519 編法要收');
+  assert.equal(looksLikeKey('AGE-SECRET-KEY-PQ-1' + 'Q'.repeat(57)), false);
+  assert.equal(looksLikeKey('age1' + 'q'.repeat(58)), false, '公鑰不是鑰匙');
 });
 
 test('清除這台裝置是兩段式，第二下才呼叫 vault().clear()', () => {

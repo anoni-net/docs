@@ -17,9 +17,19 @@
  *
  * === 那 32 個位元組就是一把 age 私鑰 ===
  *
- * age 的 identity 本來就是 32 位元組的 X25519 私鑰，所以 user.id 直接拿來用，不必再
- * 衍生。加密走站上既有的 age 實作，輸出是標準 age 檔，備援公鑰當第二收件人，匯出的
- * 東西跟本機檔案加密那邊同一個格式，命令列也解得開。
+ * age 的後量子混合私鑰（AGE-SECRET-KEY-PQ-1）是 32 位元組的種子，typage 用 SHAKE256 把它
+ * 展開成 ML-KEM-768 與 X25519 兩把（vendor 的 recipients.js 的 generateHybridIdentity 與
+ * HybridIdentity，noble-post-quantum 的 hybrid.js 的 XWing），任意 32 位元組都是合法的
+ * 種子。所以 user.id 直接拿來用，不必再衍生。加密走站上既有的 age 實作，輸出是標準 age 檔，
+ * 備援公鑰當第二收件人，匯出的東西跟本機檔案加密那邊同一個格式，命令列（age 1.3.0 以上）
+ * 也解得開。
+ *
+ * 2026-12 之前同一組 32 位元組編成 X25519 私鑰（AGE-SECRET-KEY-1），資料加密給它自己的
+ * X25519 公鑰。passkey 不必重建：解密時兩種編法都試（同一個 Decrypter 加兩把 identity，
+ * typage 各自只認自己那種段落），每一次儲存都只加密給後量子公鑰，舊資料在下一次儲存時
+ * 就換成後量子。換了之後不再用那組位元組的 X25519 公鑰，那個純量現在是後量子的種子。
+ * 信封裡的備援公鑰若是舊的 X25519，照樣繼續加密給它，那時整份密文的保護只到 X25519，
+ * 畫面上提醒換一把後量子的備援（replaceBackup）。
  *
  * === 幾條規則 ===
  *
@@ -169,25 +179,34 @@
 
   // --- 金鑰的形狀轉換 ---
 
-  // age 的 identity 就是 32 位元組的 X25519 私鑰，bech32 編碼之後長成 AGE-SECRET-KEY-1…
-  // 編碼方式跟 typage 的 generateX25519Identity 一模一樣，那邊也是隨機 32 位元組直接編。
+  // 32 位元組編成 age 的後量子混合私鑰，bech32 之後長成 AGE-SECRET-KEY-PQ-1…
+  // 編碼方式跟 typage 的 generateHybridIdentity 一模一樣，那邊也是隨機 32 位元組直接編。
   async function identityOf(keyBytes) {
+    const { bech32 } = await import("@scure/base");
+    return bech32.encodeFromBytes("AGE-SECRET-KEY-PQ-", keyBytes).toUpperCase();
+  }
+
+  // 同一組位元組的舊編法，X25519 私鑰 AGE-SECRET-KEY-1…，只拿來解 2026-12 之前存的密文
+  async function legacyIdentityOf(keyBytes) {
     const { bech32 } = await import("@scure/base");
     return bech32.encodeFromBytes("AGE-SECRET-KEY-", keyBytes).toUpperCase();
   }
 
-  // 另一台顯示的字串解回 32 個位元組。只認 AGE-SECRET-KEY-1 開頭、解出來剛好 32 位元組的。
+  // 另一台顯示的字串解回 32 個位元組。新版顯示 AGE-SECRET-KEY-PQ-1，舊版顯示
+  // AGE-SECRET-KEY-1，底下是同一組位元組，兩種都認。前綴要跟解出來的一致、剛好 32 位元組。
   async function keyFromIdentity(text) {
     const { bech32 } = await import("@scure/base");
     const clean = String(text || "").trim().toUpperCase();
-    if (!/^AGE-SECRET-KEY-1[02-9AC-HJ-NP-Z]{58}$/.test(clean)) throw new Error("badKey");
+    const m = clean.match(/^AGE-SECRET-KEY-(PQ-)?1[02-9AC-HJ-NP-Z]{58}$/);
+    if (!m) throw new Error("badKey");
     let res;
     try {
       res = bech32.decodeToBytes(clean); // 校驗碼錯會丟 scure 自己的錯誤，統一成 badKey
     } catch (err) {
       throw new Error("badKey");
     }
-    if (String(res.prefix).toUpperCase() !== "AGE-SECRET-KEY-" || res.bytes.length !== KEY_BYTES) throw new Error("badKey");
+    const prefix = m[1] ? "AGE-SECRET-KEY-PQ-" : "AGE-SECRET-KEY-";
+    if (String(res.prefix).toUpperCase() !== prefix || res.bytes.length !== KEY_BYTES) throw new Error("badKey");
     return new Uint8Array(res.bytes);
   }
 
@@ -228,12 +247,24 @@
     return encrypter.encrypt(json);
   }
 
+  // identity 可以是一把或好幾把，typage 依序試
   async function decryptData(bytes, identity) {
     const age = await lib();
     const decrypter = new age.Decrypter();
-    decrypter.addIdentity(identity);
+    for (const one of [].concat(identity)) decrypter.addIdentity(one);
     const out = await decrypter.decrypt(bytes, "uint8array");
     return JSON.parse(new TextDecoder().decode(out));
+  }
+
+  // 用 passkey 的那組位元組解：後量子在前，舊的 X25519 編法在後，給還沒重新儲存過的舊資料
+  async function decryptWithKey(bytes, keyBytes) {
+    return decryptData(bytes, [await identityOf(keyBytes), await legacyIdentityOf(keyBytes)]);
+  }
+
+  // 備援公鑰是不是舊式的 X25519（age1 開頭、不是 age1pq1）。是的話密文的保護只到 X25519。
+  function isLegacyBackup(recipient) {
+    const value = String(recipient || "").trim();
+    return /^age1[02-9ac-hj-np-z]{58}$/.test(value);
   }
 
   // --- 對外的介面 ---
@@ -295,7 +326,7 @@
       let backup = null;
       if (blob) {
         // 解得開才算數，解不開代表這把 passkey 不是當初那一把。順便把備援公鑰讀回來。
-        backup = unwrapEnvelope(await decryptData(blob, await identityOf(keyBytes))).backupRecipient;
+        backup = unwrapEnvelope(await decryptWithKey(blob, keyBytes)).backupRecipient;
       }
       unlockedKey = keyBytes;
       currentBackup = backup;
@@ -319,7 +350,7 @@
       if (!unlockedKey) throw new Error("locked");
       const blob = await readBlob();
       if (!blob) return {};
-      return unwrapEnvelope(await decryptData(blob, await identityOf(unlockedKey))).data;
+      return unwrapEnvelope(await decryptWithKey(blob, unlockedKey)).data;
     },
 
     // 每一次儲存都加密給目前記著的備援公鑰。呼叫端不必再傳，也不能傳錯。
@@ -333,6 +364,27 @@
     // 這份密文有沒有備援公鑰。畫面要能講出「備援已設」或「沒有退路」。
     backupRecipient() {
       return currentBackup;
+    },
+
+    // 備援公鑰是舊式的 X25519，畫面據此提醒換一把後量子的
+    backupIsLegacy() {
+      return isLegacyBackup(currentBackup);
+    },
+
+    // 換一把備援公鑰，先把目前的內容讀回來，再加密給新的備援重新儲存。舊的 X25519 備援
+    // 換成後量子用這一支，舊的備援私鑰之後只解得開換之前匯出的那幾份。
+    async replaceBackup(recipient) {
+      if (!unlockedKey) throw new Error("locked");
+      const data = await api.read();
+      const previous = currentBackup;
+      currentBackup = recipient ? String(recipient).trim() : null;
+      try {
+        return await api.save(data);
+      } catch (err) {
+        // 沒存成功就退回原本的備援，不然下一次自動儲存會悄悄換掉讀者沒看過私鑰的那一把
+        currentBackup = previous;
+        throw err;
+      }
     },
 
     // 匯出就是那份密文，標準 age 檔，另一台裝置匯入或用命令列解都可以
@@ -354,7 +406,9 @@
       return unlockedKey.slice();
     },
 
-    // 給另一台登錄用的字串，跟 age 的私鑰同一種編碼。它就是資料金鑰本身，顯示的一方要限時、要警告。
+    // 給另一台登錄用的字串，跟 age 的後量子私鑰同一種編碼（AGE-SECRET-KEY-PQ-1），拿去命令列
+    // 也解得開匯出檔。另一台的 keyFromIdentity 也認舊的 AGE-SECRET-KEY-1，底下是同一組位元組。
+    // 它就是資料金鑰本身，顯示的一方要限時、要警告。
     async exportIdentity() {
       if (!unlockedKey) throw new Error("locked");
       return identityOf(unlockedKey);

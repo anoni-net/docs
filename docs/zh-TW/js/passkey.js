@@ -21,8 +21,14 @@
  * 用不了，Tor Browser 整個關閉 WebAuthn，頁面上直說。
  *
  * 備援金鑰是必要的一步。passkey 丟了、換到不支援 PRF 的環境、密碼管理員的帳號沒了，
- * 資料就永遠打不開。所以建立流程的最後一步是產生一把 X25519 備援身分，只顯示一次，
- * 請讀者存進密碼管理器、放在跟密文不同的地方。本機檔案加密的 passkey 模式強制要有它。
+ * 資料就永遠打不開。所以建立流程的最後一步是產生一把備援身分，只顯示一次，請讀者存進
+ * 密碼管理器、放在跟密文不同的地方。本機檔案加密的 passkey 模式預設加著它。
+ * 備援身分是後量子混合金鑰（generateHybridIdentity，age1pq1 開頭）。passkey 那一段是 PRF
+ * 經 HKDF 衍生的對稱金鑰，不怕量子電腦，檔案金鑰另外包給一把 X25519 備援的話，整份檔案就
+ * 只剩 X25519 的保護。之前產生的 X25519 備援（age1 開頭）照樣收，讀者已經存進密碼管理器了，
+ * 畫面上註明保護只到 X25519、建議換一把。檢查格式用 looksLikeBackupRecipient 與
+ * looksLikeBackupIdentity，兩種都認。looksLikeRecipient 與 looksLikeIdentity 維持只認
+ * X25519，公鑰模式的混用檢查（#720）靠它們分辨兩種公鑰。
  *
  * 只做 passkey（可被同步、可被列出的憑證），不做 USB 安全金鑰的非 discoverable 模式，
  * 那需要讀者保管識別字串才能解，是另一種工具。
@@ -53,6 +59,21 @@
   }
   function looksLikeIdentity(text) {
     return new RegExp("^AGE-SECRET-KEY-1" + BECH32_UPPER + "{58}$").test(String(text || "").trim());
+  }
+  // 後量子混合金鑰：公鑰是 age1pq1 加約 1,950 個字元（ML-KEM-768 加 X25519 共 1216 位元組），
+  // 私鑰是 32 位元組的種子，跟 X25519 一樣 58 個字元，前綴多了 PQ
+  function looksLikePqRecipient(text) {
+    return new RegExp("^age1pq1" + BECH32_LOWER + "{100,}$").test(String(text || "").trim());
+  }
+  function looksLikePqIdentity(text) {
+    return new RegExp("^AGE-SECRET-KEY-PQ-1" + BECH32_UPPER + "{58}$").test(String(text || "").trim());
+  }
+  // 備援金鑰兩種都收：新產生的是後量子，之前產生的 X25519 讀者已經存起來了
+  function looksLikeBackupRecipient(text) {
+    return looksLikeRecipient(text) || looksLikePqRecipient(text);
+  }
+  function looksLikeBackupIdentity(text) {
+    return looksLikeIdentity(text) || looksLikePqIdentity(text);
   }
   // typage 給 passkey 的識別字串，對 passkey 只是選憑證時的提示
   function looksLikePasskeyIdentity(text) {
@@ -129,10 +150,11 @@
     return true;
   }
 
-  // X25519 備援身分：私鑰只顯示一次，公鑰是加密時要一起加的收件人
+  // 備援身分：後量子混合金鑰。私鑰只顯示一次，公鑰是加密時要一起加的收件人。
+  // 明確呼叫 generateHybridIdentity，不用 generateIdentity（typage 那支目前給 X25519）。
   async function backupKey() {
     const age = await lib();
-    const secret = await age.generateIdentity();
+    const secret = await age.generateHybridIdentity();
     const recipient = await age.identityToRecipient(secret);
     return { secret: secret, recipient: recipient };
   }
@@ -157,6 +179,9 @@
     identity: identity,
     looksLikeRecipient: looksLikeRecipient,
     looksLikeIdentity: looksLikeIdentity,
+    looksLikePqRecipient: looksLikePqRecipient,
+    looksLikeBackupRecipient: looksLikeBackupRecipient,
+    looksLikeBackupIdentity: looksLikeBackupIdentity,
     looksLikePasskeyIdentity: looksLikePasskeyIdentity,
     classifyError: classifyError,
   };
@@ -217,7 +242,8 @@
       step3Body: "passkey 丟了、密碼管理員的帳號沒了、換到不支援的環境，用它加密的檔案就永遠打不開。備援金鑰是另一條路：本機檔案加密會把檔案同時加密給 passkey 與這把金鑰。暫存區沒有這一步，退路是清單頁的匯出或傳到另一台。",
       backup: "產生備援金鑰",
       backupSecret: "私鑰，只顯示這一次。存進密碼管理器，放在跟密文不同的地方。",
-      backupRecipient: "公鑰。加密時貼進「備援金鑰」欄位，可以公開。",
+      backupRecipient: "公鑰，約兩千個字元，複製時整段帶走。加密時貼進「備援金鑰」欄位，可以公開。",
+      backupPq: "新產生的備援金鑰是後量子的（公鑰 age1pq1 開頭），用命令列解要 age 1.3.0 以上。之前產生的 X25519 備援金鑰（age1 開頭）照樣能用，但用它加密的檔案只有 X25519 的保護，建議產生一把新的換上。舊檔案仍用舊的備援私鑰解。",
       copy: "複製",
       copied: "已複製",
       next: "接下來到本機檔案加密，選「passkey」模式。",
@@ -252,7 +278,8 @@
       step3Body: "passkey 丢了、密码管理器的账号没了、换到不支持的环境，用它加密的文件就永远打不开。备援密钥是另一条路：本机文件加密会把文件同时加密给 passkey 与这把密钥。暂存区没有这一步，退路是清单页的导出或传到另一台。",
       backup: "生成备援密钥",
       backupSecret: "私钥，只显示这一次。存进密码管理器，放在跟密文不同的地方。",
-      backupRecipient: "公钥。加密时贴进「备援密钥」栏位，可以公开。",
+      backupRecipient: "公钥，约两千个字符，复制时整段带走。加密时贴进「备援密钥」栏位，可以公开。",
+      backupPq: "新生成的备援密钥是后量子的（公钥 age1pq1 开头），用命令行解要 age 1.3.0 以上。之前生成的 X25519 备援密钥（age1 开头）照样能用，但用它加密的文件只有 X25519 的保护，建议生成一把新的换上。旧文件仍用旧的备援私钥解。",
       copy: "复制",
       copied: "已复制",
       next: "接下来到本机文件加密，选「passkey」模式。",
@@ -287,7 +314,8 @@
       step3Body: "If the passkey is lost, the password manager account disappears, or you move to an unsupported environment, files encrypted with it are gone forever. The backup key is the other way in: local file encryption encrypts each file to the passkey and this key at the same time. The stash has no such step; its way back is export or send to another device on the checklist page.",
       backup: "Generate a backup key",
       backupSecret: "Secret key, shown only once. Store it in your password manager, apart from the ciphertexts.",
-      backupRecipient: "Public key. Paste it into the “Backup key” field when encrypting. Safe to share.",
+      backupRecipient: "Public key, about two thousand characters long; copy all of it. Paste it into the “Backup key” field when encrypting. Safe to share.",
+      backupPq: "New backup keys are post-quantum (the public key starts with age1pq1); decrypting on the command line needs age 1.3.0 or later. An X25519 backup key generated earlier (starting with age1) still works, but files encrypted with it are only as strong as X25519. Generate a new one to replace it. Older files still open with the old backup secret key.",
       copy: "Copy",
       copied: "Copied",
       next: "Next, go to local file encryption and choose the “passkey” mode.",
@@ -419,6 +447,7 @@
     const step3 = el("div", "pk-step" + (state.backup ? " pk-step--done" : ""));
     step3.appendChild(el("p", "pk-title", t.step3));
     step3.appendChild(el("p", null, t.step3Body));
+    step3.appendChild(el("p", "pk-hint", t.backupPq));
     const row3 = el("div", "pk-row");
     if (state.generating) row3.appendChild(busyButton(t.backup));
     else row3.appendChild(button(t.backup, "pk-primary", () => guarded("backup", "generating", async () => {

@@ -37,7 +37,7 @@ const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 const start = src.indexOf('// --- 純邏輯');
 const end = src.indexOf('// --- 介面');
 assert.ok(start > 0 && end > start, 'agecrypt.js 裡找不到純邏輯與介面的分界註解');
-const tool = new Function(`${src.slice(start, end)}\n return { sanitizeRecipients, STANZA_PQ, looksLikePqRecipient, looksLikePqIdentity, parseRecipients, recipientsMixed, recipientsHeaderOk, parseIdentityText, keyFileText, AGE_HEADER, MAX_BYTES, SCRYPT_LOG2_N, WORDS_SUGGESTED, SCRYPT_LABEL, SCRYPT_MAX_LOG2_N, CALIBRATE_LOG2_N, SLOW_MS, isAgeFile, outputName, randomBelow, pickWords, scryptSalt, estimateMs, plannedMs, scryptRecipient, scryptIdentity, AGE_ARMOR, AGE_ARMOR_END, ARMOR_MAX_BYTES, TEXT_NAME, isArmored, classifyText, decodeUtf8Text, STANZA_SCRYPT, STANZA_X25519, STANZA_PASSKEY, stanzaTypes, armorToBytes, keyModeFor, passkeyHeaderOk };`)();
+const tool = new Function(`${src.slice(start, end)}\n return { sanitizeRecipients, STANZA_PQ, looksLikePqRecipient, looksLikePqIdentity, parseRecipients, recipientsMixed, recipientsHeaderOk, parseIdentityText, keyFileText, AGE_HEADER, MAX_BYTES, SCRYPT_LOG2_N, WORDS_SUGGESTED, SCRYPT_LABEL, SCRYPT_MAX_LOG2_N, CALIBRATE_LOG2_N, SLOW_MS, isAgeFile, outputName, randomBelow, pickWords, scryptSalt, estimateMs, plannedMs, scryptRecipient, scryptIdentity, AGE_ARMOR, AGE_ARMOR_END, ARMOR_MAX_BYTES, TEXT_NAME, isArmored, classifyText, decodeUtf8Text, STANZA_SCRYPT, STANZA_X25519, STANZA_PASSKEY, stanzaTypes, armorToBytes, keyModeFor, passkeyHeaderOk, backupStanzaFor };`)();
 const STRINGS = new Function(`${src.match(/^  const STRINGS = \{[\s\S]*?\n  \};/m)[0]}\n return STRINGS;`)();
 
 // ---------------------------------------------------------------------------
@@ -531,6 +531,19 @@ test('檔頭的段落類型決定要問哪種鑰匙：scrypt 問密語，passkey
   );
   assert.equal(tool.passkeyHeaderOk(['X25519'], false), false, '少了 passkey 本身也不行');
   assert.equal(tool.passkeyHeaderOk([], false), false);
+  // 備援可以是 X25519 或後量子混合，剛好兩段。給了類型就要對上那一種，避免檔頭多一段別的
+  const PK = 'age-encryption.org/fido2prf';
+  assert.equal(tool.passkeyHeaderOk([PK, tool.STANZA_PQ], true), true, '後量子備援要接受');
+  assert.equal(tool.passkeyHeaderOk([tool.STANZA_PQ, PK], tool.STANZA_PQ), true);
+  assert.equal(tool.passkeyHeaderOk([PK, 'X25519'], 'X25519'), true, '舊式 X25519 備援照樣接受');
+  assert.equal(tool.passkeyHeaderOk([PK, 'X25519'], tool.STANZA_PQ), false, '填了後量子備援，檔頭卻是 X25519');
+  assert.equal(tool.passkeyHeaderOk([PK, tool.STANZA_PQ], 'X25519'), false, '填了 X25519 備援，檔頭卻是後量子');
+  assert.equal(tool.passkeyHeaderOk([PK, tool.STANZA_PQ, 'X25519'], true), false, '多一段就不對');
+  assert.equal(tool.passkeyHeaderOk([PK, PK], true), false, '兩段 passkey 不算有備援');
+  assert.equal(tool.passkeyHeaderOk([PK, 'scrypt'], true), false, '別種段落不算備援');
+  assert.equal(tool.passkeyHeaderOk([PK, tool.STANZA_PQ], null), false, '沒選備援卻多一段後量子');
+  assert.equal(tool.backupStanzaFor('age1pq1' + 'q'.repeat(1952)), tool.STANZA_PQ);
+  assert.equal(tool.backupStanzaFor('age1' + 'q'.repeat(58)), 'X25519');
   // 寬鬆的 armor 解碼只給判斷類型用，要吃 CRLF，格式不對回 null
   const raw = header(['scrypt']);
   const armored = '-----BEGIN AGE ENCRYPTED FILE-----\r\n' + raw.toString('base64').match(/.{1,64}/g).join('\r\n') + '\r\n-----END AGE ENCRYPTED FILE-----\r\n';
@@ -780,13 +793,27 @@ test('passkey 模式：加密一定加備援公鑰、檔頭檢查兩個段落、
     '備援公鑰沒有跟著讀者的選擇加'
   );
   assert.ok(
-    /if \(!passkeyHeaderOk\(stanzaTypes\(output\), state\.useBackup\)\) throw new Error\("header"\)/.test(code),
+    /const backupType = state\.useBackup \? backupStanzaFor\(state\.backupRecipient\) : null;\s*if \(!passkeyHeaderOk\(stanzaTypes\(output\), backupType\)\) throw new Error\("header"\)/.test(code),
     '加密完沒有依讀者的選擇檢查檔頭'
   );
   assert.ok(
-    /state\.useBackup && !pk\.looksLikeRecipient\(state\.backupRecipient\)/.test(code),
+    /state\.useBackup && !pk\.looksLikeBackupRecipient\(state\.backupRecipient\)/.test(code),
     '選了備援時沒有先檢查公鑰形狀'
   );
+  // 備援欄位兩種都收，但公鑰模式的混用檢查仍靠只認 X25519 的 looksLikeRecipient（#720）
+  assert.ok(!/pk\.looksLikeRecipient\(state\.backupRecipient\)/.test(code), 'passkey 模式的備援欄位還在用只認 X25519 的檢查');
+  assert.ok(/const looksLikeX25519Recipient = \(value\) => !!\(window\.anoniPasskey && window\.anoniPasskey\.looksLikeRecipient\(value\)\)/.test(code), '公鑰模式的 X25519 判斷被換掉了');
+  // 填舊式 X25519 備援時，提醒只切 hidden，跟混用的錯誤一樣
+  assert.ok(/weak\.hidden = !x25519Backup\(value\)/.test(code), '輸入時沒有切換 X25519 備援的提醒');
+  assert.ok(/el\("p", "ag-hint ag-warn ag-weak-backup", t\.weakBackupHint\)/.test(code), '沒有 X25519 備援的提醒');
+  for (const lang of ['zh-TW', 'zh', 'en']) {
+    assert.ok(STRINGS[lang].weakBackupHint && /X25519/.test(STRINGS[lang].weakBackupHint), `${lang} 少了 X25519 備援的提醒`);
+    assert.ok(/AGE-SECRET-KEY-PQ-1/.test(STRINGS[lang].backupIdentity), `${lang} 的備援私鑰欄位沒提後量子`);
+    assert.ok(/age1pq1/.test(STRINGS[lang].backupRecipient), `${lang} 的備援公鑰欄位沒提後量子`);
+  }
+  // 收件人簿在 passkey 模式也列後量子的那幾筆，暫存區自己的備援也兩種都認
+  assert.ok(!/!inRecipientsMode\(\) && !looksLikeRecipient\(entry\.recipient\)/.test(code), 'passkey 模式還把後量子的簿子項目藏起來');
+  assert.ok(/return value && looksLikeAnyRecipient\(value\) \? value : null;/.test(code), '暫存區的後量子備援沒列進簿子');
 
   // 解密端只給檔頭裡真的有的選項。只加密給 passkey 的檔案貼備援私鑰也解不開，
   // 那個欄位與按鈕留在畫面上只會讓讀者以為自己貼錯東西。

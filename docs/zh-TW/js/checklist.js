@@ -201,7 +201,7 @@
       enrollClose: "關掉",
       enrollHere: "用另一台的鑰匙登錄這台",
       enrollHereHint: "passkey 沒有同步到這台時用。另一台解開之後按「登錄另一台裝置」，把那邊顯示的字串貼進來，或拍那邊的 QR code。這台會建一把用同一份鑰匙的 passkey，資料再用那邊的「傳到另一台」搬。",
-      enrollInputLabel: "另一台顯示的字串（AGE-SECRET-KEY-1 開頭）",
+      enrollInputLabel: "另一台顯示的字串（AGE-SECRET-KEY-PQ-1 或 AGE-SECRET-KEY-1 開頭）",
       enrollPhoto: "或拍另一台的 QR code",
       enrollGo: "登錄這台裝置",
       enrollBack: "返回",
@@ -251,7 +251,7 @@
         failed: "沒有成功。換一個瀏覽器或密碼管理器試試。",
         badFile: "檔案格式不對，要的是從清單匯出的 age 檔。",
         badImport: "帶過來的內容不是暫存區的密文。",
-        badKey: "這串不是暫存區的鑰匙，要 AGE-SECRET-KEY-1 開頭的 74 個字元。",
+        badKey: "這串不是暫存區的鑰匙，要 AGE-SECRET-KEY-PQ-1 開頭的 77 個字元，或 AGE-SECRET-KEY-1 開頭的 74 個字元。",
         noQr: "照片裡找不到 QR code，靠近一點、對正再拍一次。",
       },
     },
@@ -291,7 +291,7 @@
       enrollClose: "关掉",
       enrollHere: "用另一台的钥匙登录这台",
       enrollHereHint: "passkey 没有同步到这台时用。另一台解开之后按「登录另一台设备」，把那边显示的字串贴进来，或拍那边的 QR code。这台会创建一把用同一份钥匙的 passkey，数据再用那边的「传到另一台」搬。",
-      enrollInputLabel: "另一台显示的字串（AGE-SECRET-KEY-1 开头）",
+      enrollInputLabel: "另一台显示的字串（AGE-SECRET-KEY-PQ-1 或 AGE-SECRET-KEY-1 开头）",
       enrollPhoto: "或拍另一台的 QR code",
       enrollGo: "登录这台设备",
       enrollBack: "返回",
@@ -341,7 +341,7 @@
         failed: "没有成功。换一个浏览器或密码管理器试试。",
         badFile: "文件格式不对，要的是从清单导出的 age 文件。",
         badImport: "带过来的内容不是暂存区的密文。",
-        badKey: "这串不是暂存区的钥匙，要 AGE-SECRET-KEY-1 开头的 74 个字符。",
+        badKey: "这串不是暂存区的钥匙，要 AGE-SECRET-KEY-PQ-1 开头的 77 个字符，或 AGE-SECRET-KEY-1 开头的 74 个字符。",
         noQr: "照片里找不到 QR code，靠近一点、对正再拍一次。",
       },
     },
@@ -381,7 +381,7 @@
       enrollClose: "Close",
       enrollHere: "Enrol this device with a key from another",
       enrollHereHint: "For when the passkey did not sync to this device. Unlock on the other device, press Enrol another device, then paste the string shown there or photograph its QR code. This device gets a passkey with the same key; move the data afterwards with Send to another device over there.",
-      enrollInputLabel: "The string shown on the other device (starts with AGE-SECRET-KEY-1)",
+      enrollInputLabel: "The string shown on the other device (starts with AGE-SECRET-KEY-PQ-1 or AGE-SECRET-KEY-1)",
       enrollPhoto: "or photograph the other device's QR code",
       enrollGo: "Enrol this device",
       enrollBack: "Back",
@@ -431,7 +431,7 @@
         failed: "It did not work. Try another browser or password manager.",
         badFile: "That file is not an age file exported from here.",
         badImport: "What was handed over is not stash ciphertext.",
-        badKey: "That is not a stash key. It should be 74 characters starting with AGE-SECRET-KEY-1.",
+        badKey: "That is not a stash key. It should be 77 characters starting with AGE-SECRET-KEY-PQ-1, or 74 characters starting with AGE-SECRET-KEY-1.",
         noQr: "No QR code found in the photo. Get closer, line it up and try again.",
       },
     },
@@ -719,7 +719,9 @@
   // 一分鐘；B 拍照或貼上，用同一個 user.id 建一把新的 passkey。那串就是資料金鑰本身，
   // 顯示前先警告，關掉或鎖上就從記憶體拿掉，這一頁不留。
   const ENROLL_MS = 60 * 1000;
-  const looksLikeKey = (text) => /^AGE-SECRET-KEY-1[02-9AC-HJ-NP-Z]{58}$/i.test(String(text || "").trim());
+  // 新版顯示後量子編法（AGE-SECRET-KEY-PQ-1），還沒更新的另一台顯示舊的 AGE-SECRET-KEY-1，
+  // 底下是同一組 32 位元組，兩種都收，真正的檢查在 vault.js 的 keyFromIdentity
+  const looksLikeKey = (text) => /^AGE-SECRET-KEY-(PQ-)?1[02-9AC-HJ-NP-Z]{58}$/i.test(String(text || "").trim());
   let countdownNode = null;
   function stopEnrollTimer() {
     if (state.enroll.timer) clearInterval(state.enroll.timer);

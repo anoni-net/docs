@@ -8,6 +8,10 @@
  * 組，加密看起來照樣成功，讀者要等到換裝置解不開才發現，而那時候資料已經累積了一陣
  * 子。這裡把編碼、加密、解密的往返在 Node 上跑一遍，用的是 vendor 裡那份 typage。
  *
+ * 2026-12 起那 32 個位元組編成後量子混合私鑰（AGE-SECRET-KEY-PQ-1，32 位元組的種子），
+ * 之前編成 X25519 私鑰。舊資料要讀得回來，存一次之後檔頭換成 mlkem768x25519，信封裡
+ * 舊的 X25519 備援照樣保留，這段遷移也在這裡守著。
+ *
  * 另外守兩條規則：金鑰不進任何持久儲存，以及 passkey 一定要建成 discoverable。後者
  * 少了的話驗證時不會回傳 userHandle，整條路就斷了，而那在瀏覽器上不會報錯，只會拿到
  * 一個空值。
@@ -71,16 +75,22 @@ const harness = `
   ${grab(/^  async function identityOf\(keyBytes\) \{[\s\S]*?\n  \}/m).replace('await import("@scure/base")', 'await importBase()')}
   ${grab(/^  const KEY_BYTES = .*$/m)}
   ${grab(/^  function keyName\(date\) \{[\s\S]*?\n  \}/m)}
+  ${grab(/^  async function legacyIdentityOf\(keyBytes\) \{[\s\S]*?\n  \}/m).replace('await import("@scure/base")', 'await importBase()')}
   ${grab(/^  async function keyFromIdentity\(text\) \{[\s\S]*?\n  \}/m).replace('await import("@scure/base")', 'await importBase()')}
   ${grab(/^  async function recipientOf\(identity\) \{[\s\S]*?\n  \}/m)}
   ${grab(/^  async function encryptData\(data, keyBytes, backupRecipient\) \{[\s\S]*?\n  \}/m)}
   ${grab(/^  async function decryptData\(bytes, identity\) \{[\s\S]*?\n  \}/m)}
+  ${grab(/^  async function decryptWithKey\(bytes, keyBytes\) \{[\s\S]*?\n  \}/m)}
+  ${grab(/^  function isLegacyBackup\(recipient\) \{[\s\S]*?\n  \}/m)}
   ${grab(/^  const ENVELOPE_VERSION = .*$/m)}
   ${grab(/^  function wrapEnvelope\(data, backupRecipient\) \{[\s\S]*?\n  \}/m)}
   ${grab(/^  function unwrapEnvelope\(obj\) \{[\s\S]*?\n  \}/m)}
-  return { keyName, identityOf, keyFromIdentity, recipientOf, encryptData, decryptData, wrapEnvelope, unwrapEnvelope, ENVELOPE_VERSION };
+  return { keyName, identityOf, legacyIdentityOf, keyFromIdentity, recipientOf, encryptData, decryptData, decryptWithKey, isLegacyBackup, wrapEnvelope, unwrapEnvelope, ENVELOPE_VERSION };
 `;
 const vault = new Function('age', 'base', harness)(age, base);
+// 檔頭的段落類型，照順序
+const stanzaTypes = (bytes) =>
+  Buffer.from(bytes.slice(0, 8000)).toString('latin1').split('\n---')[0].split('\n').filter((l) => l.startsWith('-> ')).map((l) => l.slice(3).split(' ')[0]);
 
 let passed = 0;
 let failed = 0;
@@ -93,35 +103,57 @@ test('密碼管理器裡的名字帶日期與時分，同一天建的兩把分�
   assert.match(vault.keyName(), /^anoni\.net \d{4}-\d{2}-\d{2} \d{2}:\d{2}$/);
 });
 
-test('另一台顯示的字串解回同一把金鑰，壞的、別種前綴、長度不對都拒絕', async () => {
+test('另一台顯示的字串解回同一把金鑰，新舊兩種編法都收，壞的、別種前綴、長度不對都拒絕', async () => {
   const key = crypto.getRandomValues(new Uint8Array(32));
   const identity = await vault.identityOf(key);
+  assert.ok(identity.startsWith('AGE-SECRET-KEY-PQ-1'), '新版顯示後量子編法');
   assert.deepEqual(await vault.keyFromIdentity(identity), key, '編碼再解碼要回到同一把');
   assert.deepEqual(await vault.keyFromIdentity('  ' + identity.toLowerCase() + '\n'), key, '前後空白與小寫要容忍');
-  const theirs = await age.generateX25519Identity();
-  assert.equal((await vault.keyFromIdentity(theirs)).length, 32, 'typage 產的私鑰是同一種編碼');
-  for (const bad of ['', 'hello', identity.slice(0, -1), identity.slice(0, -1) + (identity.endsWith('Q') ? 'P' : 'Q'), await vault.recipientOf(identity), 'AGE-SECRET-KEY-PQ-1' + 'Q'.repeat(120)]) {
+  // 還沒更新的另一台顯示舊的 X25519 編法，底下是同一組位元組
+  const legacy = await vault.legacyIdentityOf(key);
+  assert.ok(legacy.startsWith('AGE-SECRET-KEY-1'));
+  assert.deepEqual(await vault.keyFromIdentity(legacy), key, '舊編法要解回同一把');
+  assert.equal((await vault.keyFromIdentity(await age.generateHybridIdentity())).length, 32, 'typage 產的後量子私鑰是同一種編碼');
+  assert.equal((await vault.keyFromIdentity(await age.generateX25519Identity())).length, 32, 'typage 產的 X25519 私鑰是同一種編碼');
+  // 前綴跟校驗碼對不上：把 PQ- 拿掉或補上，校驗碼就錯了
+  const swapped = identity.replace('AGE-SECRET-KEY-PQ-1', 'AGE-SECRET-KEY-1');
+  for (const bad of ['', 'hello', identity.slice(0, -1), identity.slice(0, -1) + (identity.endsWith('Q') ? 'P' : 'Q'), swapped, await vault.recipientOf(identity), 'AGE-SECRET-KEY-PQ-1' + 'Q'.repeat(120), 'AGE-PLUGIN-FIDO2PRF-1' + 'Q'.repeat(58)]) {
     await assert.rejects(() => vault.keyFromIdentity(bad), /badKey/, `不該收：${bad.slice(0, 30)}`);
+  }
+});
+
+test('任意 32 位元組都是合法的後量子種子：全零、全 0xff、隨機都算得出固定的公鑰並加解密往返', async () => {
+  // typage 的 HybridIdentity 只要求 32 位元組，noble 的 XWing 用 SHAKE256 把種子展開成
+  // ML-KEM-768 與 X25519 兩把，所以 passkey 的 user.id 可以原樣當種子
+  for (const key of [new Uint8Array(32), new Uint8Array(32).fill(0xff), crypto.getRandomValues(new Uint8Array(32))]) {
+    const identity = await vault.identityOf(key);
+    const r1 = await vault.recipientOf(identity);
+    const r2 = await vault.recipientOf(await vault.identityOf(key.slice()));
+    assert.equal(r1, r2, '同一組位元組要算出同一把公鑰');
+    assert.ok(r1.startsWith('age1pq1') && r1.length === 1959, `公鑰形狀不對：${r1.slice(0, 12)}… ${r1.length}`);
+    const blob = await vault.encryptData({ n: key[0] }, key, null);
+    assert.deepEqual(await vault.decryptData(blob, identity), { n: key[0] });
   }
 });
 
 test('那 32 個位元組編出來的 identity 跟 typage 自己產的同一個形狀', async () => {
   const key = new Uint8Array(32).fill(7);
   const identity = await vault.identityOf(key);
-  assert.match(identity, /^AGE-SECRET-KEY-1[0-9A-Z]+$/);
+  assert.match(identity, /^AGE-SECRET-KEY-PQ-1[0-9A-Z]{58}$/);
 
   const mine = await vault.identityOf(key);
   assert.equal(mine, identity, '同一把金鑰每次都要編出同一個 identity');
 
   // typage 自己產的那一把拿來比長度與前綴，確認我們沒有編成別的東西
-  const theirs = await age.generateX25519Identity();
+  const theirs = await age.generateHybridIdentity();
   assert.equal(identity.length, theirs.length);
+  assert.equal((await vault.legacyIdentityOf(key)).length, (await age.generateX25519Identity()).length, '舊編法跟 X25519 私鑰同形狀');
 });
 
 test('金鑰算得出收件人，而且不同金鑰算出不同收件人', async () => {
   const a = await vault.recipientOf(await vault.identityOf(new Uint8Array(32).fill(1)));
   const b = await vault.recipientOf(await vault.identityOf(new Uint8Array(32).fill(2)));
-  assert.match(a, /^age1[0-9a-z]+$/);
+  assert.match(a, /^age1pq1[0-9a-z]+$/);
   assert.notEqual(a, b);
 });
 
@@ -131,13 +163,81 @@ test('加密再解密，內容一個位元組不差', async () => {
   const blob = await vault.encryptData(data, key, null);
   const back = await vault.decryptData(blob, await vault.identityOf(key));
   assert.deepEqual(back, data);
+  assert.deepEqual(stanzaTypes(blob), ['mlkem768x25519'], '新資料只加密給後量子公鑰');
+  assert.deepEqual(await vault.decryptWithKey(blob, key), data, '解鎖用的 decryptWithKey 也要解得開');
+  await assert.rejects(async () => vault.decryptData(blob, await vault.legacyIdentityOf(key)), /no identity matched/, '同一組位元組的 X25519 編法不該解得開新資料');
 });
 
 test('換一把金鑰解不開', async () => {
   const key = crypto.getRandomValues(new Uint8Array(32));
   const other = crypto.getRandomValues(new Uint8Array(32));
   const blob = await vault.encryptData({ a: 1 }, key, null);
-  await assert.rejects(() => vault.decryptData(blob, vault.identityOf(other).then((i) => i)));
+  await assert.rejects(async () => vault.decryptData(blob, await vault.identityOf(other)), /no identity matched/);
+});
+
+test('帶了後量子備援公鑰時，檔頭兩段都是 mlkem768x25519，備援私鑰也解得開', async () => {
+  const key = crypto.getRandomValues(new Uint8Array(32));
+  const backupIdentity = await age.generateHybridIdentity();
+  const backupRecipient = await age.identityToRecipient(backupIdentity);
+  const blob = await vault.encryptData({ note: '後量子' }, key, backupRecipient);
+  assert.deepEqual(stanzaTypes(blob), ['mlkem768x25519', 'mlkem768x25519']);
+  assert.deepEqual(await vault.decryptData(blob, backupIdentity), { note: '後量子' });
+  assert.equal(vault.isLegacyBackup(backupRecipient), false);
+});
+
+test('舊資料遷移：X25519 編法加密的舊密文讀得回來，存一次之後換成後量子，舊的 X25519 備援照樣保留', async () => {
+  const key = crypto.getRandomValues(new Uint8Array(32));
+  const backupIdentity = await age.generateX25519Identity();
+  const backupRecipient = await age.identityToRecipient(backupIdentity);
+  // 照 2026-12 之前的 encryptData 做一份：加密給同一組位元組的 X25519 公鑰與 X25519 備援
+  const oldEnc = new age.Encrypter();
+  oldEnc.addRecipient(await age.identityToRecipient(await vault.legacyIdentityOf(key)));
+  oldEnc.addRecipient(backupRecipient);
+  const old = await oldEnc.encrypt(new TextEncoder().encode(JSON.stringify(vault.wrapEnvelope({ note: '舊的' }, backupRecipient))));
+  assert.deepEqual(stanzaTypes(old), ['X25519', 'X25519']);
+  await assert.rejects(async () => vault.decryptData(old, await vault.identityOf(key)), /no identity matched/, '只用後量子編法解不開舊資料，這正是要兩把都試的原因');
+
+  // 新程式解鎖：兩種編法都試，讀得回內容與備援公鑰
+  const opened = vault.unwrapEnvelope(await vault.decryptWithKey(old, key));
+  assert.deepEqual(opened.data, { note: '舊的' });
+  assert.equal(opened.backupRecipient, backupRecipient);
+  assert.equal(vault.isLegacyBackup(opened.backupRecipient), true, '舊的 X25519 備援要被認出來，畫面才提醒');
+
+  // 下一次儲存：自己那段換成後量子，備援維持原本的 X25519（A 方案）
+  const next = await vault.encryptData(vault.wrapEnvelope({ note: '存過一次' }, opened.backupRecipient), key, opened.backupRecipient);
+  assert.deepEqual(stanzaTypes(next), ['mlkem768x25519', 'X25519']);
+  assert.deepEqual(vault.unwrapEnvelope(await vault.decryptWithKey(next, key)).data, { note: '存過一次' });
+  assert.deepEqual(vault.unwrapEnvelope(await vault.decryptData(next, backupIdentity)).data, { note: '存過一次' }, '舊的備援私鑰要打得開遷移後的資料');
+  await assert.rejects(async () => vault.decryptData(next, await vault.legacyIdentityOf(key)), /no identity matched/, '遷移後不該再加密給那組位元組的 X25519 公鑰');
+
+  // 換成後量子備援之後，整份都是後量子
+  const pqBackup = await age.generateHybridIdentity();
+  const pqRecipient = await age.identityToRecipient(pqBackup);
+  const upgraded = await vault.encryptData(vault.wrapEnvelope({ note: '換了備援' }, pqRecipient), key, pqRecipient);
+  assert.deepEqual(stanzaTypes(upgraded), ['mlkem768x25519', 'mlkem768x25519']);
+  assert.deepEqual(vault.unwrapEnvelope(await vault.decryptData(upgraded, pqBackup)).data, { note: '換了備援' });
+  await assert.rejects(() => vault.decryptData(upgraded, backupIdentity), /no identity matched/, '換掉之後舊的備援私鑰不該打得開新的資料');
+});
+
+test('判斷備援是不是舊式的 X25519', () => {
+  assert.equal(vault.isLegacyBackup('age1' + 'q'.repeat(58)), true);
+  assert.equal(vault.isLegacyBackup('  age1' + 'q'.repeat(58) + '\n'), true);
+  assert.equal(vault.isLegacyBackup('age1pq1' + 'q'.repeat(1952)), false);
+  assert.equal(vault.isLegacyBackup(null), false);
+  assert.equal(vault.isLegacyBackup(''), false);
+});
+
+test('匯出匯入：匯出的字串是後量子私鑰，解得開匯出的密文，匯入回到同一組位元組', async () => {
+  const key = crypto.getRandomValues(new Uint8Array(32));
+  const blob = await vault.encryptData(vault.wrapEnvelope({ note: '帶走' }, null), key, null);
+  const exported = await vault.identityOf(key); // exportIdentity 回的就是 identityOf(unlockedKey)
+  assert.ok(/async exportIdentity\(\) \{\s*if \(!unlockedKey\) throw new Error\("locked"\);\s*return identityOf\(unlockedKey\);/.test(src), 'exportIdentity 要回後量子編法');
+  // 拿匯出的字串直接當 age 私鑰解匯出檔，命令列 age 1.3.0 以上做的是同一件事
+  assert.deepEqual(vault.unwrapEnvelope(await vault.decryptData(blob, exported)).data, { note: '帶走' });
+  const imported = await vault.keyFromIdentity(exported);
+  assert.deepEqual(imported, key);
+  assert.deepEqual(vault.unwrapEnvelope(await vault.decryptWithKey(blob, imported)).data, { note: '帶走' });
+  assert.deepEqual(await vault.keyFromIdentity(await vault.legacyIdentityOf(key)), key, '舊版另一台顯示的字串也要能匯入');
 });
 
 test('帶了備援公鑰時，備援私鑰也解得開同一份', async () => {
@@ -211,6 +311,19 @@ test('save 只認記憶體裡的備援公鑰，呼叫端傳不進第二個參數
   assert.ok(/async save\(data\) \{/.test(src), 'save 的簽名該只有 data');
   assert.ok(/wrapEnvelope\(data, currentBackup\), unlockedKey, currentBackup/.test(src), 'save 沒有用 currentBackup');
   assert.ok(/currentBackup = backup;/.test(src), 'unlock 沒有把備援公鑰讀回記憶體');
+});
+
+test('解鎖與讀取都兩種編法都試，儲存只加密給後量子；換備援先讀再存', () => {
+  const unlock = src.match(/async unlock\(\) \{[\s\S]*?\n    \}/)[0];
+  assert.ok(/decryptWithKey\(blob, keyBytes\)/.test(unlock), 'unlock 沒有用 decryptWithKey，舊資料會解不開');
+  const read = src.match(/async read\(\) \{[\s\S]*?\n    \}/)[0];
+  assert.ok(/decryptWithKey\(blob, unlockedKey\)/.test(read), 'read 沒有用 decryptWithKey');
+  const enc = src.match(/async function encryptData\(data, keyBytes, backupRecipient\) \{[\s\S]*?\n  \}/)[0];
+  assert.ok(!/legacyIdentityOf/.test(enc), '儲存不該再加密給 X25519 編法');
+  const replace = src.match(/async replaceBackup\(recipient\) \{[\s\S]*?\n    \}/)[0];
+  assert.ok(/const data = await api\.read\(\);[\s\S]*currentBackup = [\s\S]*return await api\.save\(data\)/.test(replace), 'replaceBackup 要先讀回內容再存');
+  assert.ok(/catch \(err\) \{\s*(\/\/.*\s*)?currentBackup = previous;\s*throw err;/.test(replace), '存失敗要退回原本的備援');
+  assert.ok(/backupIsLegacy\(\) \{\s*return isLegacyBackup\(currentBackup\);/.test(src));
 });
 
 test('鑰匙頁只建鑰匙不留痕跡，暫存區頁能用已有的鑰匙開', () => {

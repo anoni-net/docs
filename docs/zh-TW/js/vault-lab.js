@@ -6,6 +6,9 @@
  *
  * 金鑰從頭到尾不出現在畫面上，也不進剪貼簿。備援私鑰只在剛產生時顯示一次，那是讀者
  * 唯一要自己收好的東西。
+ *
+ * 產生的備援是後量子混合金鑰（generateHybridIdentity）。舊的 X25519 備援照樣收，解開後
+ * 畫面註明保護只到 X25519，並給一顆按鈕換成後量子的（vault.js 的 replaceBackup）。
  */
 (function () {
   const root = document.getElementById("vault-lab");
@@ -119,6 +122,7 @@
   const openExisting = () =>
     guard(async () => {
       await vault().openWithExisting(state.backupRecipient || null);
+      state.shownSecret = null; // 建立前顯示過的備援私鑰到此收起來，解開後的畫面只顯示換新的那一把
       state.unlocked = true;
       state.readOnly = false;
       state.data = {};
@@ -130,6 +134,7 @@
   const create = () =>
     guard(async () => {
       const made = await vault().create(state.backupRecipient || null);
+      state.shownSecret = null;
       state.unlocked = true;
       state.readOnly = false;
       state.data = {};
@@ -185,10 +190,21 @@
   const makeBackup = () =>
     guard(async () => {
       const age = await import("age-encryption");
-      const identity = await age.generateX25519Identity();
+      const identity = await age.generateHybridIdentity();
       state.backupRecipient = await age.identityToRecipient(identity);
       state.shownSecret = identity;
       say("備援私鑰只顯示這一次，存進密碼管理器。");
+    });
+
+  // 舊的 X25519 備援換成後量子：產生一把新的，內容重新加密給它，私鑰同樣只顯示一次
+  const upgradeBackup = () =>
+    guard(async () => {
+      const age = await import("age-encryption");
+      const identity = await age.generateHybridIdentity();
+      await vault().replaceBackup(await age.identityToRecipient(identity));
+      state.shownSecret = identity;
+      await refresh();
+      say("換好了，內容已重新加密給新的後量子備援。新的備援私鑰只顯示這一次，存進密碼管理器。舊的備援私鑰只解得開換之前匯出的檔案。");
     });
 
   const exportBlob = () =>
@@ -234,12 +250,12 @@
           "這台裝置上還沒有暫存區。已經在鑰匙頁建過 anoni.net 的鑰匙就用它開，密碼管理器裡只會有一筆；還沒有的話建一把新的。之後每次進來按一次指紋就好，不必記密語。"
         )
       );
-      const label = el("label", "vl-label", "備援金鑰（公鑰，age1 開頭，可留空）");
+      const label = el("label", "vl-label", "備援金鑰（公鑰，age1pq1 或 age1 開頭，可留空）");
       const row = el("div", "vl-row");
       const input = document.createElement("input");
       input.type = "text";
       input.className = "vl-backup";
-      input.placeholder = "age1…";
+      input.placeholder = "age1pq1…";
       input.value = state.backupRecipient;
       input.addEventListener("input", () => {
         state.backupRecipient = input.value;
@@ -250,6 +266,9 @@
       head.appendChild(label);
       head.appendChild(
         el("p", "vl-hint", "沒有 WebAuthn 的環境（例如 Tor Browser）只剩備援私鑰這條路，passkey 全丟了也一樣。留空就沒有那條退路。")
+      );
+      head.appendChild(
+        el("p", "vl-hint", "「產生一把」給的是後量子備援（age1pq1 開頭），用命令列解要 age 1.3.0 以上。填之前產生的 X25519 備援（age1 開頭）也可以，但暫存區的保護只到 X25519。")
       );
       if (state.shownSecret) {
         head.appendChild(el("p", "vl-secret", state.shownSecret));
@@ -269,11 +288,11 @@
     actions.appendChild(button("用 passkey 解開", "vl-primary", unlock));
     head.appendChild(actions);
 
-    const label = el("label", "vl-label", "或者貼備援私鑰（AGE-SECRET-KEY-1 開頭）");
+    const label = el("label", "vl-label", "或者貼備援私鑰（AGE-SECRET-KEY-PQ-1 或 AGE-SECRET-KEY-1 開頭）");
     const input = document.createElement("input");
     input.type = "password";
     input.className = "vl-secret-in";
-    input.placeholder = "AGE-SECRET-KEY-1…";
+    input.placeholder = "AGE-SECRET-KEY-…";
     label.appendChild(input);
     head.appendChild(label);
     head.appendChild(button("用備援私鑰解開", null, () => unlockBackup(input.value)));
@@ -282,10 +301,13 @@
   function renderUnlocked() {
     const note = (state.data && state.data.note) || "";
     // 備援有沒有設要講出來。沒有退路的人該知道自己沒有退路。
+    const legacy = !state.readOnly && !!vault().backupRecipient() && vault().backupIsLegacy();
     const backup = state.readOnly
       ? ""
       : vault().backupRecipient()
-        ? "備援金鑰已設，每次儲存都會一起加密給它。"
+        ? legacy
+          ? "備援金鑰是 X25519（age1 開頭），每次儲存都會一起加密給它，但暫存區的保護只到 X25519。建議按「換成後量子備援」，換之前匯出的檔案仍用舊的備援私鑰解。"
+          : "備援金鑰已設，每次儲存都會一起加密給它。"
         : "沒有備援金鑰，passkey 丟了這裡的東西就永遠打不開。";
     head.appendChild(
       el(
@@ -299,13 +321,20 @@
       )
     );
 
+    if (state.shownSecret) {
+      head.appendChild(el("p", "vl-secret", state.shownSecret));
+      head.appendChild(el("p", "vl-hint", "備援私鑰，只顯示這一次。存進密碼管理器，放在跟這台裝置不同的地方。"));
+    }
+
     const actions = el("div", "vl-actions");
     if (!state.readOnly) actions.appendChild(button("儲存", "vl-primary", save));
+    if (legacy) actions.appendChild(button("換成後量子備援", null, upgradeBackup));
     actions.appendChild(button("匯出", null, exportBlob));
     actions.appendChild(
       button("鎖上", null, () => {
         vault().lock();
         state.unlocked = false;
+        state.shownSecret = null;
         state.data = null;
         noteBox.value = "";
         say("鎖上了。");
