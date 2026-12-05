@@ -52,6 +52,8 @@ Frequently used public keys can be named and stored in the recipient book, so ne
 
 When you encrypt only to someone else's public key, you have nothing locally that can decrypt it to verify. On a first exchange, send a test file and ask them to confirm it opens before you send the real one. To keep a copy you can open yourself, add your own public key on its own line.
 
+Your own public key must be the same kind as theirs; the tool blocks a mix of the two. If they gave you a post-quantum key starting with `age1pq1`, use the post-quantum key the tool generates by default. If theirs is an X25519 key starting with `age1`, ask them to generate a new one with age 1.4.0 or later (post-quantum is the default there), or tick "Generate an X25519 key instead" to match them.
+
 ## The same path applies well beyond annual filings
 
 Any list or spreadsheet leaving the organisation works the same way:

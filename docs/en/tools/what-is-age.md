@@ -20,7 +20,7 @@ Three implementations open each other's files:
 - [rage](https://github.com/str4d/rage){target="_blank"}: a Rust implementation with the same command-line interface.
 - [typage](https://github.com/FiloSottile/typage){target="_blank"}: a TypeScript implementation that runs in the browser, which the tool on this site uses.
 
-A plugin mechanism lets hardware keys such as a YubiKey act as recipients, and the command-line tool can also encrypt directly to SSH public keys. Since 2025 the specification includes post-quantum hybrid recipient types, enabled in the command-line tool with `-pq`.
+A plugin mechanism lets hardware keys such as a YubiKey act as recipients, and the command-line tool can also encrypt directly to SSH public keys. In 2025 the specification added post-quantum hybrid recipient types (ML-KEM-768 plus X25519), supported by the command-line tool from 1.3.0. Since 1.4.0 in December 2026, `age-keygen` generates post-quantum keys by default, and encrypting to a classic X25519 key prints a warning.
 
 ## How to use it
 
@@ -43,7 +43,7 @@ age -r age1ql3z7hjy54pw3hyww5ayyfg7zqgvc7w3j2elw8zmrj2kg5sfn9aqmcac8p -o file.ag
 age -d -i key.txt -o file file.age
 ```
 
-The private key file written by `age-keygen` also carries the public key. That 62-character line starting with `age1` is the recipient you can hand out openly. `-r` can be repeated for several recipients, and any of them can open the same ciphertext. Adding `-a` turns the output into plain text that can be pasted into an email or a chat window.
+The private key file written by `age-keygen` also carries the public key, and that line is the recipient you can hand out openly. Version 1.4.0 and later generate a post-quantum key, whose public key starts with `age1pq1` and is about two thousand characters long. If the other person's age is older than 1.3.0, use `age-keygen -pq=false` for a 62-character X25519 key starting with `age1`, the kind used as the recipient in the example above. One file cannot mix the two kinds of recipient; age refuses to encrypt. `-r` can be repeated for several recipients, and any of them can open the same ciphertext. Adding `-a` turns the output into plain text that can be pasted into an email or a chat window.
 
 ## What the format looks like
 
@@ -69,8 +69,8 @@ PGP is software from 1991. OpenPGP is its public standard, and [RFC 9580](https:
 | | age | OpenPGP |
 |---|---|---|
 | What it does | Encrypts files, nothing else | Encryption, signatures, identity, web of trust |
-| Algorithms | One fixed set: X25519, ChaCha20-Poly1305, scrypt, HMAC-SHA-256 | Many to choose from, negotiated between the parties |
-| What a key looks like | One line of 62 characters | A block of thousands of characters, with identity and expiry |
+| Algorithms | One fixed set: X25519 or the ML-KEM-768 hybrid, ChaCha20-Poly1305, scrypt, HMAC-SHA-256 | Many to choose from, negotiated between the parties |
+| What a key looks like | One line: 62 characters for X25519, about two thousand for post-quantum | A block of thousands of characters, with identity and expiry |
 | Configuration | None | GnuPG's configuration file has hundreds of settings |
 | Integrity | Every 64 KiB chunk is authenticated; one changed byte and it will not decrypt | The legacy format's MDC only produced a warning; AEAD arrived in 2024 |
 | Signatures | No | Yes |
