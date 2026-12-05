@@ -541,6 +541,7 @@
       genKeyX25519: "改產生 X25519 金鑰",
       genKeyTypeHint: "預設產生後量子金鑰（age1pq1 開頭），公鑰約兩千個字元，對方要用 age 1.3.0 以上才能解開。對方用更舊的 age 或其他工具時，勾選改產生 X25519 金鑰（age1 開頭）。",
       genKeyHint: "產生了一把後量子金鑰。公鑰已加進收件人，私鑰只在下載的 key.txt 裡，這一頁不留，關掉就沒了。",
+      genKeyReplaced: "換了金鑰種類，上一把剛產生的公鑰已從收件人移除，兩種不能混用。那一把的 key.txt 已經下載的話，仍可以解開之前加密給它的檔案。",
       genKeyHintX25519: "產生了一把 X25519 金鑰。公鑰已加進收件人，私鑰只在下載的 key.txt 裡，這一頁不留，關掉就沒了。",
       publicKey: "公鑰",
       downloadKey: "下載 key.txt",
@@ -667,6 +668,7 @@
       genKeyX25519: "改为生成 X25519 密钥",
       genKeyTypeHint: "默认生成后量子密钥（age1pq1 开头），公钥约两千个字符，对方要用 age 1.3.0 以上才能解开。对方用更旧的 age 或其他工具时，勾选改为生成 X25519 密钥（age1 开头）。",
       genKeyHint: "生成了一把后量子密钥。公钥已加进收件人，私钥只在下载的 key.txt 里，这一页不留，关掉就没了。",
+      genKeyReplaced: "换了密钥种类，上一把刚生成的公钥已从收件人移除，两种不能混用。那一把的 key.txt 已经下载的话，仍可以解开之前加密给它的文件。",
       genKeyHintX25519: "生成了一把 X25519 密钥。公钥已加进收件人，私钥只在下载的 key.txt 里，这一页不留，关掉就没了。",
       publicKey: "公钥",
       downloadKey: "下载 key.txt",
@@ -793,6 +795,7 @@
       genKeyX25519: "Generate an X25519 key instead",
       genKeyTypeHint: "By default this generates a post-quantum key (starting with age1pq1). Its public key is about two thousand characters long, and the recipient needs age 1.3.0 or later to decrypt. If they use an older age or another tool, tick the box to generate an X25519 key (starting with age1) instead.",
       genKeyHint: "A post-quantum key was generated. The public key has been added to the recipients. The secret key exists only in the downloaded key.txt; this page keeps nothing, and closing it loses it.",
+      genKeyReplaced: "You switched key types, so the public key generated just before was removed from the recipients, since the two kinds cannot be mixed. If you downloaded its key.txt, it still opens files you encrypted to it.",
       genKeyHintX25519: "An X25519 key was generated. The public key has been added to the recipients. The secret key exists only in the downloaded key.txt; this page keeps nothing, and closing it loses it.",
       publicKey: "Public key",
       downloadKey: "Download key.txt",
@@ -1241,10 +1244,14 @@
         const created = new Date().toISOString();
         const text = keyFileText(key.secret, key.recipient, created);
         const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
-        state.generated = { secret: key.secret, recipient: key.recipient, created: created, url: url, pq: pq };
-        // 換了種類重新產生，上一把剛產生的就從收件人拿掉，不然兩種混在一起直接擋下
+        state.generated = { secret: key.secret, recipient: key.recipient, created: created, url: url, pq: pq, replaced: false };
+        // 換了種類重新產生，上一把剛產生的就從收件人拿掉，不然兩種混在一起直接擋下。
+        // 拿掉了就在畫面上說一聲，讀者才不會以為那把還在收件人裡
         if (previous && previous.pq !== pq) {
-          state.recipients = state.recipients.split(/\r?\n/).filter((line) => line.trim() !== previous.recipient).join("\n");
+          const before = state.recipients.split(/\r?\n/);
+          const kept = before.filter((line) => line.trim() !== previous.recipient);
+          state.recipients = kept.join("\n");
+          state.generated.replaced = kept.length < before.length;
         }
         const lines = state.recipients.split(/\r?\n/).map((line) => line.trim());
         if (lines.indexOf(key.recipient) < 0) {
@@ -1327,6 +1334,7 @@
       keyRow.appendChild(dl);
       box.appendChild(keyRow);
       box.appendChild(el("p", "ag-hint", state.generated.pq ? t.genKeyHint : t.genKeyHintX25519));
+      if (state.generated.replaced) box.appendChild(el("p", "ag-hint ag-replaced", t.genKeyReplaced));
     }
     renderBook(box);
     if (file.source === "file" && file.size <= ARMOR_MAX_BYTES) {
