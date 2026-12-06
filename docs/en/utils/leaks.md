@@ -85,7 +85,7 @@ Neither reads any of the values listed on this page.
 
 If you have installed the site as an app, each full page load sends one extra value to the self-hosted endpoint: the "Display mode" row in the table above. Readers in an ordinary browser tab send nothing. That single enumerated value is all that goes, with no other fields.
 
-Before December 2026, readers in a browser tab sent it too. Umami counts any visit that carries an event as engaged, so the documentation site's bounce rate always read 0% and could not be compared with the community's other sites. Now that only app modes send it, the number of browser-tab readers is page views minus the other modes.
+Before 2026-12-07, readers in a browser tab sent it too. Umami counts any visit that carries an event as engaged, so the documentation site's bounce rate always read 0% and could not be compared with the community's other sites. Now that only app modes send it, the number of browser-tab readers is page views minus the other modes.
 
 Why we want the number: interface decisions depend on it. A standalone window has no address bar, which removes one of the cues for judging whether a link is genuine, so the wording in tools like the QR code reader and the invisible character detector has to carry more weight. How much content offline reading should store by default also depends on how many people genuinely use the site as an app. Without the number those decisions are guesswork.
 
@@ -131,9 +131,9 @@ The merging is deliberate. Sent as exact types, one `otp` event would mean "this
 
 `danger` stays on its own: how often people scan a directly-executing protocol is itself a safety signal.
 
-#### Six site-wide events
+#### Site-wide events {#Five-site-wide-events}
 
-Five more started on 2026-08-23. These answer how the documentation itself should be written. A sixth, clicks on links to other pages of the site, started in December 2026.
+Five more started on 2026-08-23. These answer how the documentation itself should be written. A sixth, clicks on links to other pages of the site, started on 2026-12-07.
 
 | Event | When it is sent | Value |
 |---|---|---|
@@ -166,7 +166,7 @@ Three further ways. Turn the network off and open the page again; with no connec
 
 If your browser sends Do Not Track or Global Privacy Control, we send nothing at all as of 2026-08-23. The section "Think before enabling Do Not Track and GPC" below has the details.
 
-Browsers driven by automation tools (where `navigator.webdriver` is true, such as Selenium or Playwright) send nothing as of December 2026. Visits like these distort the bounce rate, time on page and pages per visit.
+Browsers driven by automation tools (where `navigator.webdriver` is true, such as Selenium or Playwright) send nothing as of 2026-12-07. Visits like these distort the bounce rate, time on page and pages per visit.
 
 No tool calls the analytics directly. They all go through one shared entry point, and that entry point lives in the same block as the analytics script, which the onion and IPFS builds strip out entirely. In those builds the tools have no way to send anything.
 
