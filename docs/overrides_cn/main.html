@@ -111,6 +111,7 @@
       "search-hit",
       "lang-switch",
       "read-depth",
+      "next-read-click",
     ];
 
     // 只留這四個。utm_term 刻意排除：它在廣告場景裝的是關鍵字，我們從來不設它，
@@ -166,6 +167,12 @@
       // Global Privacy Control 是同一件事的新寫法，一併尊重。
       if (window.navigator && window.navigator.globalPrivacyControl === true) return null;
 
+      // 自動化工具（Selenium、Puppeteer、Playwright 這類）控制的瀏覽器會把
+      // navigator.webdriver 設成 true。umami 的 script 只看 User-Agent，認不出它們，
+      // 這類造訪混在統計裡，跳出率、停留與頁數都會失真。偽裝過的自動化流量擋不到，
+      // 這一條先排除會自己表明身分的那一部分。
+      if (window.navigator && window.navigator.webdriver === true) return null;
+
       // event 是 pageview 與自訂事件，performance 是 Web Vitals。
       // identify 會把讀者標上持久識別，我們沒有呼叫它，這裡再擋一次。
       if (type !== "event" && type !== "performance") return null;
@@ -206,8 +213,12 @@
      小工具與版面要往哪個方向做，例如 standalone 沒有網址列，釣魚網址的判讀就
      少了一個線索，QR code 讀取器那類工具的提示要寫得更完整。
 
-     送出去的只有一個列舉值（standalone、browser 這幾種其中之一），沒有其他欄位。
+     送出去的只有一個列舉值（standalone、twa 這幾種其中之一），沒有其他欄位。
      揭露寫在 utils/leaks 那頁的「我們沒有在收集這些」一節。
+
+     在瀏覽器分頁裡看的讀者（browser）不送。2026-12-07 之前每次載入都送，umami 把
+     帶著自訂事件的造訪一律算成有互動，文件站的跳出率因此永遠是 0%，跟其他網站
+     沒辦法比。browser 約占九成七，用頁面瀏覽數扣掉其他模式就算得出來。
 
      umami 被擋掉或還沒載入完就什麼都不做。整段在 onion 與 IPFS 版會被 sed 掉。 -->
 <script>
@@ -243,6 +254,7 @@
         }
       }
     }
+    if (mode === "browser") return;
     try {
       window.umami.track("display-mode", { mode: mode });
     } catch (err) {

@@ -43,13 +43,16 @@ const harness = `
   ${grab(/^  function normalizeLang\(lang\) \{[\s\S]*?\n  \}/m)}
   ${grab(/^  function depthReached\(scrollTop, viewport, docHeight\) \{[\s\S]*?\n  \}/m)}
   ${grab(/^  function worthMeasuring\(viewport, docHeight\) \{[\s\S]*?\n  \}/m)}
+  ${grab(/^  const RELATED_HEADINGS = \[[\s\S]*?\n  \];/m)}
+  ${grab(/^  const PROJECT_HEADINGS = \[[\s\S]*?\n  \];/m)}
+  ${grab(/^  function nextReadBlock\(heading\) \{[\s\S]*?\n  \}/m)}
   ${grab(/^  const OPT_OUT_KEY = .*$/m)}
   ${grab(/^  const OPT_OUT_STRINGS = \{[\s\S]*?\n  \};/m)}
   ${grab(/^  function readOptOut\(storage\) \{[\s\S]*?\n  \}/m)}
   ${grab(/^  function writeOptOut\(storage, disabled\) \{[\s\S]*?\n  \}/m)}
   ${grab(/^  function renderOptOutViews\(views, off, t\) \{[\s\S]*?\n  \}/m)}
   ${grab(/^  const OPT_OUT_HOSTS = .*$/m)}
-  return { queryBucket, rankBucket, normalizeLang, depthReached, worthMeasuring,
+  return { queryBucket, rankBucket, normalizeLang, depthReached, worthMeasuring, nextReadBlock,
            OPT_OUT_KEY, OPT_OUT_STRINGS, OPT_OUT_HOSTS, readOptOut, writeOptOut,
            renderOptOutViews };
 `;
@@ -100,6 +103,7 @@ await check('級距的值都通得過 anoniBeforeSend 的 VALUE_RE', () => {
     M.rankBucket(0), M.rankBucket(1), M.rankBucket(5),
     M.normalizeLang('zh-TW'), M.normalizeLang('zh'), M.normalizeLang('en'),
     '25', '50', '75', '100',
+    M.nextReadBlock('相關閱讀'), M.nextReadBlock('Get involved'), M.nextReadBlock('其他'),
   ];
   for (const v of values) assert.ok(VALUE_RE.test(v), `「${v}」會被白名單擋掉`);
 });
@@ -129,6 +133,33 @@ await check('閱讀深度的邊界', () => {
   assert.equal(M.depthReached(3160, 800, 4000), 100);  // 99%
   assert.equal(M.depthReached(3200, 800, 4000), 100);  // 視窗底部碰到文件底部
   assert.equal(M.depthReached(0, 800, 0), 0, '文件高度為零不該除以零');
+});
+
+await check('文末小節的標題換算成區塊代號', () => {
+  // 三個語系實際在用的寫法。h2 的 textContent 會帶著永久連結的 ¶，前面可能有圖示留下的空白
+  assert.equal(M.nextReadBlock('相關閱讀¶'), 'related');
+  assert.equal(M.nextReadBlock('相关阅读¶'), 'related');
+  assert.equal(M.nextReadBlock('接下來¶'), 'related');
+  assert.equal(M.nextReadBlock('延伸閱讀¶'), 'related');
+  assert.equal(M.nextReadBlock('Where to go from here¶'), 'related');
+  assert.equal(M.nextReadBlock('Related reading¶'), 'related');
+  assert.equal(M.nextReadBlock('Next steps¶'), 'related');
+  assert.equal(M.nextReadBlock(' 下一步可參與的專案¶'), 'projects');
+  assert.equal(M.nextReadBlock(' 下一步可参与的项目¶'), 'projects');
+  assert.equal(M.nextReadBlock(' Where to go next¶'), 'projects');
+  assert.equal(M.nextReadBlock(' Tracks you can join¶'), 'projects');
+  // 「下一步」單獨是相關閱讀，「下一步可參與的專案」是專案，前者不能吃掉後者
+  assert.equal(M.nextReadBlock('下一步¶'), 'related');
+});
+
+await check('不在清單裡的小節算內文，點擊數不會漏掉', () => {
+  assert.equal(M.nextReadBlock('為什麼 Metadata 比直覺中還危險¶'), 'body');
+  assert.equal(M.nextReadBlock(''), 'body', '第一個 h2 之前的段落');
+  assert.equal(M.nextReadBlock(undefined), 'body');
+  // 只回三個固定值，標題文字本身不會被當成值送出去
+  for (const h of ['防火長城¶', 'Where to go from here', '']) {
+    assert.ok(['related', 'projects', 'body'].includes(M.nextReadBlock(h)));
+  }
 });
 
 await check('一屏看得完的頁面不量深度', () => {
