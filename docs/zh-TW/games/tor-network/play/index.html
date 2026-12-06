@@ -30,7 +30,10 @@
   <meta property="twitter:image" content="https://assets.anoni.net/games/tor-network.png" />
   <!-- 結構化資料。與 OG 同樣寫死，理由相同：這頁不經 mkdocs 模板，抓取的爬蟲不執行 JS。
        isBasedOn 逐筆列出所有外部資料，讓來源與授權在畫面之外也能被機器讀到，
-       內容要與畫面下方的來源聲明和根目錄 NOTICE 保持一致。 -->
+       內容要與畫面下方的來源聲明和根目錄 NOTICE 保持一致。
+       外部資料標成 CreativeWork，只有本專案自建、可以下載的資料標成 Dataset。
+       Google 把頁面上每個 Dataset 都當成這頁發布的資料集，要求要有 description，
+       外部資料標成 Dataset 會被 Search Console 列為缺少欄位的錯誤。 -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,7 +65,7 @@
         ],
         "isBasedOn": [
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "Onionoo 中繼資料",
             "description": "Tor Project 提供的中繼狀態查詢服務，列出每台中繼所在的國家、角色與頻寬。地球儀經自架的 onionoo.anoni.net 取回，只保留國家層級的台數與頻寬加總，沒有個別中繼的識別資訊。",
             "url": "https://metrics.torproject.org/onionoo.html",
@@ -70,7 +73,7 @@
             "creator": { "@type": "Organization", "name": "The Tor Project" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "Tor Metrics 使用者與橋接估計",
             "description": "Tor Project 依中繼收到的目錄請求反推的各國每日使用者人數與橋接使用量。地球儀用它呈現各國的 Tor 使用者估計，人數是信心區間相當寬的估計值，不是普查。",
             "url": "https://metrics.torproject.org/",
@@ -78,7 +81,7 @@
             "creator": { "@type": "Organization", "name": "The Tor Project" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "OONI tor 測試觀測",
             "description": "OONI Probe 在各地執行的 tor 測試，檢查能否連上 Tor 的目錄授權與橋接。地球儀取近 30 天各國沒有照預期完成的測試比率（OONI 稱為 anomaly），成因包含連線被擋、網路不穩與 ISP 故障。",
             "url": "https://ooni.org/",
@@ -86,7 +89,7 @@
             "creator": { "@type": "Organization", "name": "Open Observatory of Network Interference" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "Access Now #KeepItOn STOP 斷網事件",
             "description": "Access Now 的 #KeepItOn 聯盟整理的全球網路關閉事件資料集，每筆事件的成因由聯盟人工查證後標註。地球儀用它標出各國的斷網事件，資料不定期更新，不代表即時狀態。",
             "url": "https://www.accessnow.org/keepiton-data-dashboard/",
@@ -94,7 +97,7 @@
             "creator": { "@type": "Organization", "name": "Access Now" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "OpenStreetMap 海底電纜路徑",
             "description": "OpenStreetMap 貢獻者標註的海底電纜路徑，收錄以歐洲、地中海與大西洋較完整。地球儀把它畫成海面上的細線，主要跨洋走廊另外以兩端公開的登陸地點拉出大圓弧示意走向。",
             "url": "https://www.openstreetmap.org/copyright",
@@ -102,7 +105,7 @@
             "creator": { "@type": "Organization", "name": "OpenStreetMap contributors" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "OpenStreetMap 變電所與電廠位置、345kV 輸電線幾何",
             "description": "OpenStreetMap 貢獻者標註的台灣變電所與發電廠位置，以及 345kV 輸電線的走向。台電的電廠與變電所資料沒有座標，地球儀用名稱對應到這份資料取得位置，並畫出電網骨幹。",
             "url": "https://www.openstreetmap.org/copyright",
@@ -110,7 +113,7 @@
             "creator": { "@type": "Organization", "name": "OpenStreetMap contributors" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "OpenStreetMap Nominatim 地理編碼（再生能源場址座標）",
             "description": "OpenStreetMap 的 Nominatim 地理編碼服務，可以從地址查出座標。台電的再生能源場址資料只有地址，地球儀經 Nominatim 補上座標，並用縣市界驗過每一筆確實落在台電所述的縣市。",
             "url": "https://www.openstreetmap.org/copyright",
@@ -118,7 +121,7 @@
             "creator": { "@type": "Organization", "name": "OpenStreetMap contributors" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "Natural Earth 國界、海岸線與海底等深線",
             "description": "Natural Earth 發布的公有領域地圖資料。地球儀取 10m 比例尺的國界與海岸線畫底圖、判斷六角格屬於哪一國，另外取 200、1000、3000、5000 公尺四層等深線畫出海面的深淺。",
             "url": "https://www.naturalearthdata.com/",
@@ -126,7 +129,7 @@
             "creator": { "@type": "Organization", "name": "Natural Earth" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "World Bank Individuals using the Internet",
             "description": "World Bank 統計的各國上網人口比例（Individuals using the Internet）。地球儀把它放在國家卡片上，各國最新有值的年份不同，每一筆都標了年份。World Bank 沒有收錄台灣。",
             "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
@@ -134,7 +137,7 @@
             "creator": { "@type": "Organization", "name": "World Bank" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "國家數位近用調查",
             "description": "數位發展部對台灣 12 歲以上人口進行的電話抽樣調查，統計上網比例與數位使用情形。World Bank 沒有收錄台灣，地球儀國家卡片上台灣的上網人口比例改用這份調查，卡片上另外標出來源不同。",
             "url": "https://moda.gov.tw/digital-affairs/digital-service/operations/208",
@@ -142,7 +145,7 @@
             "creator": { "@type": "Organization", "name": "數位發展部" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "台灣電力公司再生能源各場址資料",
             "description": "台灣電力公司公開的自有再生能源場址清單，列出各場址的名稱、地址與裝置容量。地球儀在台灣專區標出各場址的位置，座標經 OpenStreetMap 的 Nominatim 從地址查出。",
             "url": "https://data.gov.tw/dataset/17141",
@@ -150,7 +153,7 @@
             "creator": { "@type": "Organization", "name": "台灣電力股份有限公司" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "台灣電力公司各縣市住宅、服務業及機關用電統計資料",
             "description": "台灣電力公司依縣市統計的住宅、服務業、機關與工業售電量。地球儀在台灣專區用它比較各縣市的售電量，也可以切換成工業用電佔比，看出科學園區所在縣市的用電結構。",
             "url": "https://data.gov.tw/dataset/29935",
@@ -158,7 +161,7 @@
             "creator": { "@type": "Organization", "name": "台灣電力股份有限公司" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "台灣電力公司本年度每日尖峰備轉容量率",
             "description": "台灣電力公司公布的本年度每日尖峰備轉容量率，代表每天用電尖峰時供電還剩多少餘裕。地球儀在台灣專區用它呈現近期的供電餘裕，與台電的用電統計放在同一區。",
             "url": "https://data.gov.tw/dataset/25850",
@@ -166,7 +169,7 @@
             "creator": { "@type": "Organization", "name": "台灣電力股份有限公司" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "台灣電力公司各機組發電量即時資訊（含外購電力）",
             "description": "台灣電力公司每十分鐘更新的各機組裝置容量與淨發電量，含外購電力。地球儀把機組聚成電廠，再對 OpenStreetMap 取得位置，畫面上是產生資料當下的快照。",
             "url": "https://data.gov.tw/dataset/8931",
@@ -174,7 +177,7 @@
             "creator": { "@type": "Organization", "name": "台灣電力股份有限公司" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "台灣電力公司二次變電所主變壓器裝置容量及負載",
             "description": "台灣電力公司公開的二次變電所主變壓器裝置容量與負載。資料本身沒有座標，地球儀用變電所名稱對應 OpenStreetMap 的位置，全台唯一的名稱才採用，並用縣市界驗過座標。",
             "url": "https://data.gov.tw/dataset/16960",
@@ -182,7 +185,7 @@
             "creator": { "@type": "Organization", "name": "台灣電力股份有限公司" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "鄉鎮市區界線（TWD97 經緯度）",
             "description": "內政部國土測繪中心發布的全台鄉鎮市區界線（TWD97 經緯度）。地球儀用它判定變電所座標落在哪個縣市，對照台電資料所述的縣市，確認從 OpenStreetMap 取得的座標對應到正確的變電所。",
             "url": "https://data.gov.tw/dataset/7441",
@@ -190,7 +193,7 @@
             "creator": { "@type": "Organization", "name": "內政部國土測繪中心" }
           },
           {
-            "@type": "Dataset",
+            "@type": "CreativeWork",
             "name": "直轄市、縣市界線（TWD97 經緯度）",
             "description": "內政部國土測繪中心發布的直轄市、縣市界線（TWD97 經緯度）。地球儀把原始資料的 33 萬個點簡化到 1 萬 3 千個，貼近台灣時畫成縣市界，同時當作台灣的海岸線。",
             "url": "https://data.gov.tw/dataset/7442",
