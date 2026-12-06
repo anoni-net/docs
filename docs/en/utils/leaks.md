@@ -83,7 +83,9 @@ Neither reads any of the values listed on this page.
 
 ### What we do send about your device and usage
 
-To the self-hosted endpoint, each full page load sends one extra value, the "Display mode" row in the table above: whether you are reading in a browser tab or have installed the site as an app. That single enumerated value is all that goes, with no other fields.
+If you have installed the site as an app, each full page load sends one extra value to the self-hosted endpoint: the "Display mode" row in the table above. Readers in an ordinary browser tab send nothing. That single enumerated value is all that goes, with no other fields.
+
+Before December 2026, readers in a browser tab sent it too. Umami counts any visit that carries an event as engaged, so the documentation site's bounce rate always read 0% and could not be compared with the community's other sites. Now that only app modes send it, the number of browser-tab readers is page views minus the other modes.
 
 Why we want the number: interface decisions depend on it. A standalone window has no address bar, which removes one of the cues for judging whether a link is genuine, so the wording in tools like the QR code reader and the invisible character detector has to carry more weight. How much content offline reading should store by default also depends on how many people genuinely use the site as an app. Without the number those decisions are guesswork.
 
@@ -101,7 +103,7 @@ The Utilities section sends seven further events. They all serve the same purpos
 | `qrread-fail` | A QR code could not be read | `cantOpen` or `notFound`, plus a format code |
 | `qrread-kind` | A QR code was read | A coarse category of the contents, see below |
 | `offline-action` | An action on the offline reading page | `add`, `remove`, `clear`, `auto-on`, `auto-off`, `images-on`, `images-off` |
-| `display-mode` | Each full page load | The display mode described above |
+| `display-mode` | Each full page load, when the site is opened as an app | The display mode described above; not sent from a browser tab |
 
 A recent example shows why the numbers matter. For a while the QR code reader failed completely on HEIC photos from an iPhone. The screen said "No QR code found", so people cropped and re-shot the picture, which could never work, because the image had never been decoded at all. Nobody knew how long that had been happening until someone reported it. `qrread-fail` counts "the browser could not open the image" separately from "the image really has no code", so the next occurrence surfaces on its own.
 
@@ -129,9 +131,9 @@ The merging is deliberate. Sent as exact types, one `otp` event would mean "this
 
 `danger` stays on its own: how often people scan a directly-executing protocol is itself a safety signal.
 
-#### Five site-wide events
+#### Six site-wide events
 
-Five more started on 2026-08-23. These answer how the documentation itself should be written.
+Five more started on 2026-08-23. These answer how the documentation itself should be written. A sixth, clicks on links to other pages of the site, started in December 2026.
 
 | Event | When it is sent | Value |
 |---|---|---|
@@ -140,12 +142,15 @@ Five more started on 2026-08-23. These answer how the documentation itself shoul
 | `search-hit` | A search result was clicked | `first`, `top3`, `rest` |
 | `lang-switch` | The language menu was used | Source and target language codes |
 | `read-depth` | You reached a quarter, half, three quarters, or the bottom | `25`, `50`, `75`, `100` |
+| `next-read-click` | A link in an article to another anoni.net page was clicked | The block the link sits in: `related` for related reading at the end, `projects` for the projects to join, `body` for the rest of the text |
 
 Not a single character of your search terms is sent. You might be searching for "Great Firewall" or "circumvention", and a record of that is a risk wherever it sits, including in our own database. A length bucket is enough to answer whether the index is usable, and the terms themselves would answer nothing further. The share of zero-result searches indicates which content is missing, and click position reflects whether the ranking is sound.
 
 Switch counts are the only signal that tells us whether a translation is being read at all, because the site ignores your browser's language setting and follows only what you picked. Readers moving from one language to another usually means the translation or the terminology has a problem, which is a pointer back to the content.
 
 Read depth answers whether an article should be split. Pages shorter than the viewport are skipped, since such a page is at the bottom the moment it loads and counting it would only inflate the average.
+
+Link clicks answer whether the related reading at the end of a page gets used. Most readers who arrive from search read one page and leave, and before adding or moving related links we need to know whether the existing ones are clicked. Only the block code is sent, not the destination page, the link text or the section heading.
 
 #### Staying out of the count
 
@@ -160,6 +165,8 @@ The same switch sits in the settings menu on every page, so on a new device or a
 Three further ways. Turn the network off and open the page again; with no connection there are no requests at all. Use [Tor Browser](../tools/what-is-tor.md) at the Safest level, where JavaScript is off and neither this page nor the analytics runs. Or use the onion build, which loads no analytics.
 
 If your browser sends Do Not Track or Global Privacy Control, we send nothing at all as of 2026-08-23. The section "Think before enabling Do Not Track and GPC" below has the details.
+
+Browsers driven by automation tools (where `navigator.webdriver` is true, such as Selenium or Playwright) send nothing as of December 2026. Visits like these distort the bounce rate, time on page and pages per visit.
 
 No tool calls the analytics directly. They all go through one shared entry point, and that entry point lives in the same block as the analytics script, which the onion and IPFS builds strip out entirely. In those builds the tools have no way to send anything.
 

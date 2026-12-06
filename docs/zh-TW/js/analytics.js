@@ -15,6 +15,7 @@
  *   search-hit   { rank: first | top3 | rest }    點了第幾組結果
  *   lang-switch  { from, to }                     語系切換，值是 zh-TW/zh-CN/en
  *   read-depth   { depth: 25 | 50 | 75 | 100 }    捲到的最深處
+ *   next-read-click { block: related | projects | body }  點了文章裡連到站內其他頁的連結
  *
  * 搜尋關鍵字本身一個字都不送。這個站的讀者可能正在搜「防火長城」「翻牆」，
  * 那種記錄留在任何地方都是風險。字數級距足夠回答「索引好不好用」，關鍵字內容不需要。
@@ -76,6 +77,27 @@
   // 平均值失真。要求文件至少比視窗高一半才開始計數。
   function worthMeasuring(viewport, docHeight) {
     return docHeight > viewport * 1.5;
+  }
+
+  // 文末導覽小節的標題，比對前先去掉頭尾空白、轉小寫。相關閱讀這一類算 related，
+  // 下一步可參與的專案這一類算 projects，其餘的站內連結都算 body。
+  // 標題寫法不在清單裡的，點擊照樣算進 body，總數不會漏，只是分不出區塊。
+  const RELATED_HEADINGS = [
+    "相關閱讀", "相关阅读", "延伸閱讀", "延伸阅读", "接下來", "接下来", "下一步",
+    "where to go from here", "related reading", "related concepts", "related",
+    "further reading", "next steps", "next",
+  ];
+  const PROJECT_HEADINGS = [
+    "下一步可參與的專案", "下一步可参与的项目",
+    "where to go next", "get involved", "tracks you can join",
+  ];
+
+  // 小節標題換算成區塊代號。只回三個固定值，標題文字本身不會送出去。
+  function nextReadBlock(heading) {
+    const text = String(heading || "").replace(/\u00b6/g, "").trim().toLowerCase();
+    if (PROJECT_HEADINGS.indexOf(text) >= 0) return "projects";
+    if (RELATED_HEADINGS.indexOf(text) >= 0) return "related";
+    return "body";
   }
 
   // ---------------------------------------------------------------- 搜尋
@@ -178,6 +200,39 @@
       },
       { passive: true }
     );
+  }
+
+  // ---------------------------------------------------------------- 站內的下一頁
+
+  // 流量規劃要看讀者讀完一頁之後有沒有往下一頁走。從搜尋進來的造訪平均只看 1.0 頁，
+  // 文末的相關閱讀有沒有人點、該不該補，靠這個數字回答。名稱與欄位跟新聞導讀的
+  // next-read-click 一致，兩站可以用同一個查詢比較。
+  //
+  // 只算文章內文裡、連到 anoni.net 其他頁的連結。同一頁的錨點、外部網站、側欄與頁首的
+  // 導覽都不算。送出去的只有區塊代號，連到哪一頁、連結文字、小節標題都不送。
+  function setupNextRead() {
+    const article = document.querySelector("article.md-content__inner");
+    if (!article) return;
+
+    article.addEventListener("click", function (event) {
+      const link = event.target.closest && event.target.closest("a[href]");
+      if (!link || !article.contains(link)) return;
+      if (link.host !== window.location.host) return;
+      if (link.pathname === window.location.pathname) return;
+
+      // 往上找到內文的直屬區塊，再往前找它所在小節的 h2
+      let node = link;
+      while (node.parentElement && node.parentElement !== article) node = node.parentElement;
+      let heading = "";
+      for (let prev = node; prev; prev = prev.previousElementSibling) {
+        if (prev.tagName === "H2") {
+          heading = prev.textContent;
+          break;
+        }
+      }
+      const block = nextReadBlock(heading);
+      track("next-read-click", { block: block });
+    });
   }
 
   // ---------------------------------------------------------------- 退出開關
@@ -336,6 +391,7 @@
     setupSearch();
     setupLangSwitch();
     setupReadDepth();
+    setupNextRead();
     setupOptOut();
   }
 

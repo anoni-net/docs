@@ -41,6 +41,7 @@ const ALLOWED = new Set([
   'search-hit',
   'lang-switch',
   'read-depth',
+  'next-read-click',
 ]);
 
 // data 裡允許出現的值。字面字串、或這幾個回傳固定列舉的函式與欄位。
@@ -57,6 +58,7 @@ const SAFE_VALUES = [
   /^rankBucket\([^)]*\)$/,                  // 點擊位置級距，只回 first/top3/rest
   /^from$|^to$/,                            // normalizeLang 的回傳，語系代號
   /^String\(marks\[i\]\)$/,                  // 閱讀深度，25/50/75/100
+  /^block$/,                                // nextReadBlock 的回傳，只有 related/projects/body
 ];
 
 let passed = 0;

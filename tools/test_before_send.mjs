@@ -172,6 +172,26 @@ await check('開了 Global Privacy Control 就一筆都不送', () => {
   assert.equal(send('performance', pageview('/x/')), null);
 });
 
+await check('自動化工具控制的瀏覽器一筆都不送', () => {
+  const { send, window } = load();
+  window.navigator.webdriver = true;
+  assert.equal(send('event', pageview('/x/')), null);
+  assert.equal(send('event', pageview('/x/', { name: 'read-depth', data: { depth: '25' } })), null);
+  assert.equal(send('performance', pageview('/x/')), null);
+});
+
+await check('一般瀏覽器的 webdriver 是 false，照常送出', () => {
+  const { send, window } = load();
+  window.navigator.webdriver = false;
+  assert.equal(send('event', pageview('/x/')).url, '/x/');
+});
+
+await check('站內下一頁的點擊事件送得出去，只帶區塊代號', () => {
+  const { send } = load();
+  const out = send('event', pageview('/x/', { name: 'next-read-click', data: { block: 'related' } }));
+  assert.deepEqual(out.data, { block: 'related' });
+});
+
 await check('壞掉的輸入不會讓它丟例外', () => {
   const { send } = load();
   assert.equal(send('event', null), null);
