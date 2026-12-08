@@ -1,13 +1,13 @@
 ---
 title: Signal Proxy
-description: Signal 在伊朗、中国、俄罗斯这些地区被封锁，proxy 让当地用户把连接绕回 Signal 服务器。说明运作方式、用户怎么套用、运营者看得到什么，以及在网络不受限的地区架一台的门槛与风险。
+description: Signal 在伊朗、中国、俄罗斯这些地区被封锁，proxy 让当地用户把连接绕回 Signal 服务器。说明运作方式、用户怎么套用，以及运营者看得到什么。
 icon: material/transit-connection-variant
 ---
 # :material-transit-connection-variant: Signal Proxy
 
 Signal Proxy 是一台架在没有封锁地区的转接服务器。被封锁地区的用户把它填进 Signal App，App 的连接先送到这台服务器，再由它转给 Signal 的正式服务器。在当地网络上看起来，用户只是连上一个普通的 HTTPS 网站。
 
-以下分两个部分。前半给需要用 proxy 连接的人，后半给想架一台提供出去的人。
+这一页写给需要用 proxy 连接的人。想架一台提供给被封锁地区的人，准备、步骤与风险评估写在社区首页的 [Signal Proxy 架设指南](https://anoni.net/zh-cn/join/setup-signal-proxy/){target="_blank"}。
 
 ## Signal 为什么在有些地方连不上
 
@@ -76,75 +76,33 @@ https://signal.tube/#proxy.example.com
 
 ## 自己架一台
 
-Signal 官方维护 [Signal-TLS-Proxy](https://github.com/signalapp/Signal-TLS-Proxy){target="_blank"}，用 Docker Compose 包好，架设门槛在抗审查基础建设里属于偏低的一类。这一段是给人在网络不受限地区的读者看的，架起来的 proxy 提供给被封锁地区的人使用。
+Signal 官方维护 [Signal-TLS-Proxy](https://github.com/signalapp/Signal-TLS-Proxy){target="_blank"}，用 Docker Compose 包好。架设的做法整理在社区首页的 [Signal Proxy 架设指南](https://anoni.net/zh-cn/join/setup-signal-proxy/){target="_blank"}，给人在网络不受限地区的读者看，下面各项对应到那一页的小节。
 
 ### 需要准备的东西
 
-- 一台 VPS，`80` 与 `443` 两个端口都要能对外开放。
-- 一个域名或子域名，A record 指到这台 VPS 的 IP。
-- 主机上装好 Docker。
-
-规格需求不高。Signal 在 2021 年的说明中提到，一台便宜的小型 VPS 就能负担数百个同时连接的用户。
+VPS、域名与 Docker 的条件，见[架设前的准备](https://anoni.net/zh-cn/join/setup-signal-proxy/#架设前的准备){target="_blank"}。
 
 ### 架设步骤
 
-```bash
-git clone https://github.com/signalapp/Signal-TLS-Proxy.git
-cd Signal-TLS-Proxy
-./init-certificate.sh
-docker compose up --detach
-```
-
-`init-certificate.sh` 会用 Let's Encrypt 取得 TLS 证书，执行前要先确认 DNS 已经生效，否则证书申请会失败。执行完之后 proxy 就在运作了，分享链接是 `https://signal.tube/#<你的域名>`。
+从 clone 到取得分享链接的指令，见[架设步骤](https://anoni.net/zh-cn/join/setup-signal-proxy/#架设步骤){target="_blank"}。
 
 ### 运维纪律
 
-官方对这个 repo 有一份稳定性政策，Signal 服务端的兼容性变更会尽量提前 30 天推上 repo。运营者要至少每 30 天检查一次更新，超过太久没更新，proxy 可能突然无法连上 Signal 服务。
-
-更新方式：
-
-```bash
-git pull
-docker compose down
-docker compose build
-docker compose up --detach
-```
-
-建议搭配一个外部监控，定期从 proxy 以外的网络确认 `443` 还通，服务中断时才不会等到用户回报。
+官方的稳定性政策与更新方式，见[更新与监控](https://anoni.net/zh-cn/join/setup-signal-proxy/#更新与监控){target="_blank"}。
 
 ### 分发策略
 
-地址暴露得越广，被封锁得越快。实务上的做法是公开表明「我有一台 Signal proxy」，地址走私信、加密邮件或小群组给出去。同一台服务器如果服务对象太集中在一个地区，也会加速被当地审查系统盯上。
-
-社区层级的做法是多备几台、分散在不同的网络供应商，一台被封就换下一台，这跟 Tor 网桥分发的逻辑相同。
+地址如何给出去才不会很快被封，见[地址的分发](https://anoni.net/zh-cn/join/setup-signal-proxy/#地址的分发){target="_blank"}。
 
 ### 架设端的风险评估
 
-Signal Proxy 只把流量转给 Signal 的服务器，不是任意目的地的通用出口。从法律风险看，它跟 [Tor Exit Relay](https://anoni.net/zh-cn/join/setup-tor-relay/){target="_blank"} 差距很大，Exit 会有任意用户的任意流量以你的 IP 出去，Signal Proxy 的目的地固定且单一，滥用空间小得多。
-
-就目前掌握的信息，台湾这类没有审查命令的地区，没有限制个人或组织提供转接服务的规定。以上是社区的整理，不构成法律意见。实际要留意的是主机商的服务条款，以及带宽用量是否超出方案限制。租用前可以先看主机商对 proxy 与 VPN 类服务的政策说明。人在对绕行审查工具有管制的司法管辖区，架设本身要另外评估，不能照搬。
+法律风险与主机商条款，见[架设端的风险评估](https://anoni.net/zh-cn/join/setup-signal-proxy/#架设端的风险评估){target="_blank"}。
 
 ## 常见问题
 
 ??? question "跟 VPN 差在哪？"
 
     VPN 把整台设备的流量都导过去，Signal Proxy 只服务 Signal 一个 App 的连接。范围小带来两个好处，一是设定在 App 内完成，不影响其他网络使用，二是流量特征单纯，比 VPN 难被辨识。需要绕行的是整体网络访问而非单一 App 时，[VPN 的风险与选择](./vpn-guide.md) 那篇比较适合。
-
-??? question "架一台要多少带宽？"
-
-    文字消息的流量很小，语音与视频通话才是带宽的主要来源。一般 VPS 方案附的流量额度通常足够，服务量大到需要担心时，会先在主机商的月流量账单上看出来。
-
-??? question "proxy 运营者会被要求交出用户数据吗？"
-
-    服务器上能留下的是连接 IP 与时间，消息内容与通讯对象都在端对端加密内，技术上无法取得。降低风险的做法是不开额外的连接记录、不长期保存 log。
-
-??? question "我可以只给特定几个人用吗？"
-
-    可以。不公开地址、只私下给指定对象，是 Signal 官方建议的分发方式。小规模的私人 proxy 反而比公开清单上的地址活得久。
-
-??? question "跟 Tor Snowflake 比，哪个贡献比较大？"
-
-    两者服务的对象不同。Snowflake 帮的是连不上 Tor 网络的人，涵盖整体网络浏览的匿名需求。Signal Proxy 只处理 Signal 的通讯需求，范围窄但直接对应「联络不上家人朋友」这个具体处境。架设门槛上，Snowflake 开分页就能运作，Signal Proxy 需要 VPS 与域名，跟 [WebTunnel 网桥](https://anoni.net/zh-cn/join/setup-tor-webtunnel/){target="_blank"} 接近。
 
 [^china]: [FOTN 2025 China](https://freedomhouse.org/country/china/freedom-net/2025){target="_blank"} - Freedom House。2025 年底官方公开示警见 [AI Cop Signals VPN Crackdown](https://chinamediaproject.org/2025/11/13/ai-cop-signals-vpn-crackdown/){target="_blank"} - China Media Project
 
@@ -162,6 +120,7 @@ Signal Proxy 只把流量转给 Signal 的服务器，不是任意目的地的�
 
 <div class="grid cards" markdown>
 
+- [:material-transit-connection-variant: Signal Proxy 架设指南](https://anoni.net/zh-cn/join/setup-signal-proxy/){target="_blank"}
 - [:material-snowflake: Tor Snowflake 网桥](./tor-snowflake.md)
 - [:material-tunnel-outline: Tor WebTunnel 网桥架设指南](https://anoni.net/zh-cn/join/setup-tor-webtunnel/){target="_blank"}
 - [:material-server-network: Tor Relay 架设指南](https://anoni.net/zh-cn/join/setup-tor-relay/){target="_blank"}

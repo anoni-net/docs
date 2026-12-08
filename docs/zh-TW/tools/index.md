@@ -21,7 +21,7 @@ icon: material/toolbox-outline
 - [Tor Browser 進階設定](./tor-browser-advanced.md)：橋接、安全等級、Onion 站點與身分隔離。
 - [手機上的 Tor](./tor-browser-mobile.md)：Android 的官方 Tor Browser 與 iOS 的 Onion Browser，安裝、第一次啟動、確認連線真的經由 Tor，以及什麼時候該改用電腦。
 - [Tor Snowflake](./tor-snowflake.md)：開瀏覽器分頁，幫受審查地區的使用者連上 Tor，台灣門檻最低的網路自由貢獻方式。
-- [Signal Proxy](./signal-proxy.md)：Signal 被封鎖的地區怎麼用 proxy 連回服務，以及在台灣架一台提供出去的門檻與風險。
+- [Signal Proxy](./signal-proxy.md)：Signal 被封鎖的地區怎麼用 proxy 連回服務，以及營運者看得到什麼。
 - [OnionShare](./onionshare.md)：透過 Tor 起臨時 onion service，匿名傳檔、收檔、架站、聊天。
 - [VPN 的風險與選擇](./vpn-guide.md)：VPN 的具體風險、怎麼挑值得信任的服務、各地能不能用，以及什麼時候該改用 Tor。
 - [加密 DNS 怎麼選、怎麼確認真的生效](./encrypted-dns.md)：DoH、DoT、DoQ 的差別，resolver 業者的挑選準則，各平台的欄位收什麼、失敗時會不會靜默退回明文。
@@ -58,7 +58,6 @@ icon: material/toolbox-outline
 - [密碼管理器入門](./password-manager.md)：Bitwarden、KeePassXC、1Password、Apple Passwords 的取捨，加上 TOTP、Passkey、硬體金鑰。
 - [Asian Diceware 密語字典](./asian-diceware.md)：社群參考 EFF 做的 7776 字密語詞表，混入亞洲外來語，教你怎麼用骰子或安全亂數產生好記又夠強的密語。
 - [什麼是 age](./what-is-age.md)：規格一頁、金鑰一行、沒有選項的檔案加密格式。怎麼用、格式長什麼樣、跟 PGP 差在哪，以及站上的檔案加密工具為什麼選它。
-- [什麼是 passkey](./what-is-passkey.md)：存在密碼管理器裡的憑證，站上拿它當資料的鑰匙。兩種機制各靠什麼、跟密語差在哪、綁網域與遺失的限制。
 - [郵件別名怎麼用，以及它把信任交給誰](./email-alias.md)：轉寄服務、自有網域 catch-all 與加號子地址的差別，別名把往來紀錄集中到誰手上，以及台灣哪些場合用得上、哪些場合接不上。
 - [RSS 訂閱入門](./rss.md)：不必註冊帳號、依發布時間排列的網站追蹤方式，閱讀器如何挑選、本機與雲端閱讀器的取捨，以及經由 Tor 讀取 onion 版本的 feed。
 - [加密貨幣的隱私光譜](./crypto-privacy-spectrum.md)：BTC、Monero、Zcash、穩定幣的隱私差異與自管錢包、multisig。

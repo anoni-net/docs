@@ -45,7 +45,6 @@ Introductions with the regional context built in, for readers new to a tool or w
 - [Email aliases, and who you hand your trust to](./email-alias.md) — forwarding services, catch-all on your own domain, and why plus-addressing protects nobody; which party ends up holding your correspondence record, and where aliases break.
 - [Asian Diceware passphrase wordlist](./asian-diceware.md) — a community-made, EFF-compatible Diceware list that blends in dictionary-attested Asian loanwords; how to roll up a memorable-yet-strong passphrase with dice or a secure RNG.
 - [What is age?](./what-is-age.md) — a file encryption format with a one-page spec, one-line keys and no options; how to use it, what the format looks like, how it differs from PGP, and why this site's file encryption tool chose it.
-- [What is a passkey?](./what-is-passkey.md) — a credential kept in your password manager that this site uses as the key to your data; the two mechanisms behind it, how it differs from a passphrase, and the domain-binding and loss limits.
 - [Using AI at work without leaking data](./ai-privacy.md) — where pasted text goes, why the consumer/business tier decides most of the risk, why deleting a conversation doesn't delete the data (three- and five-year retention figures from the providers themselves), and the questions to ask before trusting a service with work material.
 - [Cryptocurrency privacy spectrum](./crypto-privacy-spectrum.md) — where Bitcoin, Lightning, stablecoins, Monero, and Zcash actually sit on a transparency-to-privacy axis, and what that means for at-risk users in the region.
 - [Tails vs Whonix vs Qubes](./tails-vs-whonix-vs-qubes.md) — three different anonymity-OS philosophies (amnesia, isolation, compartmentalization), which threat each fits, routing setup depth to the projects.
@@ -59,7 +58,7 @@ Introductions with the regional context built in, for readers new to a tool or w
 Two hands-on guides that fit this site's regional-observatory work rather than the comparison table above:
 
 - [Tor Snowflake](./tor-snowflake.md) — if your connectivity is open and unfiltered, the lowest-barrier way to help Tor users in censored regions connect, from a single browser tab.
-- [Signal Proxy](./signal-proxy.md) — how people reach Signal where it is blocked, and what it takes to run a proxy from an unfiltered network for people whose network is not.
+- [Signal Proxy](./signal-proxy.md) — how people reach Signal where it is blocked, and what the proxy operator can see.
 - [OONI Run v2 for regional measurement](./ooni-run-v2.md) — how a shared, dynamic test list lets a community observe whether specific sites are censored across a region, plus the one CLI gotcha we hit.
 
 ## Where to go from here

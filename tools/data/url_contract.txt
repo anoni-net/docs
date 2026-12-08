@@ -2440,15 +2440,7 @@
 	#What-OONI-is-good-for-and-what-it-is-not
 	#What-the-OONI-project-does
 	#Where-to-go-next
-/en/tools/what-is-passkey/
-	#How-it-differs-from-a-passphrase
-	#Limits
-	#Related-reading
-	#Signature-algorithms-and-how-this-site-uses-passkeys
-	#Use-one-the-data-key-travels-inside-the-passkey
-	#Use-two-PRF-derives-a-key-on-the-spot
-	#What-is-a-passkey
-	#What-this-site-stores
+/en/tools/what-is-passkey/ -> /en/utils/passkey/
 /en/tools/what-is-tails/
 	#Common-questions
 	#Compared-with-Whonix-and-Qubes
@@ -2660,7 +2652,9 @@
 	#More-than-one-device
 	#Only-file-encryption-needs-the-iCloud-Keychain-on-iPhone-and-iPad
 	#Open-files-with-the-backup-secret-key
+	#Passkey-and-passphrase-compared
 	#Passkey-as-your-key
+	#Signature-algorithms
 	#The-stash
 	#Things-to-keep-in-mind
 	#What-this-key-can-do
@@ -3869,15 +3863,7 @@
 	#如何運作
 	#常見問題
 	#想讀懂測量資料
-/tools/what-is-passkey/
-	#什麼是-passkey
-	#用法一資料金鑰放在-passkey-裡
-	#用法二PRF-現場算出金鑰
-	#相關閱讀
-	#站上存了什麼
-	#簽章演算法與站上的用法
-	#跟密語差在哪
-	#限制
+/tools/what-is-passkey/ -> /utils/passkey/
 /tools/what-is-tails/
 	#Tails-的三個設計選擇
 	#Tails-適合做什麼不適合做什麼
@@ -4076,6 +4062,7 @@
 	#關掉位置權限
 	#離線可用
 /utils/passkey/
+	#passkey-與密語的差別
 	#passkey-鑰匙
 	#兩台以上的裝置
 	#只有檔案加密要在-iPhone-與-iPad-上選-iCloud-鑰匙圈
@@ -4086,6 +4073,7 @@
 	#注意
 	#用備援私鑰開檔案
 	#登錄另一台裝置
+	#簽章演算法
 	#讓-passkey-跟著你走
 	#這把鑰匙能做什麼
 /utils/passphrase/
@@ -6120,15 +6108,7 @@
 	#如何运作
 	#常见问题
 	#想读懂测量数据
-/zh-cn/tools/what-is-passkey/
-	#什么是-passkey
-	#用法一数据密钥放在-passkey-里
-	#用法二PRF-现场算出密钥
-	#相关阅读
-	#站上存了什么
-	#签名算法与站上的用法
-	#跟密语差在哪
-	#限制
+/zh-cn/tools/what-is-passkey/ -> /zh-cn/utils/passkey/
 /zh-cn/tools/what-is-tails/
 	#Tails-的三个设计选择
 	#Tails-适合做什么不适合做什么
@@ -6327,6 +6307,7 @@
 	#离线可用
 	#统计与识别的差别
 /zh-cn/utils/passkey/
+	#passkey-与密语的差别
 	#passkey-钥匙
 	#两台以上的设备
 	#只有文件加密要在-iPhone-与-iPad-上选-iCloud-钥匙串
@@ -6337,6 +6318,7 @@
 	#注意
 	#用备援私钥开文件
 	#登录另一台设备
+	#签名算法
 	#让-passkey-跟着你走
 	#这把钥匙能做什么
 /zh-cn/utils/passphrase/

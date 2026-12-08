@@ -340,7 +340,7 @@ In a workshop, just check the status. If it's off, turn it on at home, after mak
     2. Google account: search Settings for `Google`, go to your Google Account, then **Security & sign-in**, and check that **2-Step Verification** is on
     3. On the same screen, under **Your devices**, tap **Manage all devices**. Old phones and tablets appear here too. Only for a device you're sure you no longer use, or don't recognize at all, tap in and sign it out
 
-For accounts that still receive verification codes by SMS, switch to an authenticator app or a passkey where you can. The difference is covered in [what is a passkey?](./what-is-passkey.md) and [getting started with password managers](./password-manager.md). The signed-in devices list in LINE and other messaging apps deserves the same look; it is part of the yearly review in [my preparation checklist](../utils/checklist.md).
+For accounts that still receive verification codes by SMS, switch to an authenticator app or a passkey where you can. The difference is covered in [getting started with password managers](./password-manager.md). The signed-in devices list in LINE and other messaging apps deserves the same look; it is part of the yearly review in [my preparation checklist](../utils/checklist.md).
 
 ### 10. Loss and theft
 

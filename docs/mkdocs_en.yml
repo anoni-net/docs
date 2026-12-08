@@ -64,7 +64,6 @@ nav:
               - tools/signal-guide.md
               - tools/asian-diceware.md
               - tools/what-is-age.md
-              - tools/what-is-passkey.md
               - tools/email-alias.md
               - tools/rss.md
               - tools/ai-privacy.md
@@ -493,6 +492,8 @@ plugins:
         'changelog/arti.md': 'changelog/index.md'
         'changelog/tor-daemon.md': 'changelog/index.md'
         'changelog/ooni.md': 'changelog/index.md'
+        # 2026-12 What is a passkey? merged into Passkey as your key; the two pages overlapped almost word for word (toomore/anoni-net-ws#544)
+        'tools/what-is-passkey.md': 'utils/passkey.md'
         'blog/2025/07/tails-6-18-webtunnel.md': 'changelog/tails.md'
         'blog/2025/07/tor-tails-stronger-together.md': 'tools/what-is-tails.md'
         # 2026-12 部落格停止新增，操作段落併進手冊、內容已有承接的文章收掉轉址（toomore/anoni-net-ws#544）

@@ -53,7 +53,7 @@ offline_assets:
 
 [一般人平常该做到什么](../scenarios/everyday-baseline.md)跟[出差与研讨会的数字准备（东亚与东南亚）](../scenarios/asia-travel.md)列了该做的事，做到哪里没有地方记。这一页把那些小标题收成一份清单，勾了就加密存在这台设备上，钥匙是你的 passkey，下次按一次指纹就看得到进度。站上什么都不收，我们连你有没有清单都不知道。
 
-还没有 passkey 的话，先到[passkey 钥匙](passkey.md)创建一把，或直接在下面创建，两条路结果一样，不确定就到钥匙页照步骤做。passkey 是什么、限制在哪，见[什么是 passkey](../tools/what-is-passkey.md)。
+还没有 passkey 的话，先到[passkey 钥匙](passkey.md)创建一把，或直接在下面创建，两条路结果一样，不确定就到钥匙页照步骤做，passkey 是什么、限制在哪也写在那一页。
 
 <script type="importmap">
 {

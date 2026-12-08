@@ -311,8 +311,9 @@ test('三語系的 utils/passkey.md：import map 跟 age.md 相同、offline_ass
       `${lang} 的容器少了關閉 JavaScript 時的說明`
     );
     assert.ok(page.includes('<script src="../../js/passkey.js"></script>'), `${lang} 沒有載入 passkey.js`);
-    assert.ok(/what-is-passkey\.md/.test(page), `${lang} 沒有連到介紹頁`);
-    assert.ok(fs.existsSync(path.join(DOCS, lang, 'tools', 'what-is-passkey.md')), `${lang} 缺介紹頁`);
+    // 介紹頁 tools/what-is-passkey 在 2026-12 併進這一頁（toomore/anoni-net-ws#544），機制與限制寫在這裡
+    assert.ok(!fs.existsSync(path.join(DOCS, lang, 'tools', 'what-is-passkey.md')), `${lang} 的介紹頁已經併進鑰匙頁，不該再出現`);
+    assert.ok(/security\.webauth\.webauthn/.test(page), `${lang} 的鑰匙頁少了 Tor Browser 關閉 WebAuthn 的說明`);
     // age.md 先載 passkey.js 再載 agecrypt.js
     const a = agePage.indexOf('js/passkey.js'); const b = agePage.indexOf('js/agecrypt.js');
     assert.ok(a > 0 && b > a, `${lang} 的 age.md 要先載 passkey.js`);
@@ -323,7 +324,8 @@ test('三語系的 utils/passkey.md：import map 跟 age.md 相同、offline_ass
   }
   for (const yml of ['mkdocs.yml', 'mkdocs_cn.yml', 'mkdocs_en.yml']) {
     const s = fs.readFileSync(path.join(DOCS, yml), 'utf8');
-    assert.ok(s.includes('- utils/passkey.md') && s.includes('- tools/what-is-passkey.md'), `${yml} 的 nav 少了 passkey 頁`);
+    assert.ok(s.includes('- utils/passkey.md'), `${yml} 的 nav 少了 passkey 頁`);
+    assert.ok(s.includes("'tools/what-is-passkey.md': 'utils/passkey.md'"), `${yml} 少了介紹頁轉到鑰匙頁的 redirect`);
     assert.ok(s.indexOf('- utils/age.md') < s.indexOf('- utils/passkey.md'), `${yml} passkey 要排在 age 之後`);
   }
 });
