@@ -57,11 +57,9 @@ hide:
 
 </div>
 
-## :material-bullhorn-outline: 近期公告
+## :material-bullhorn-outline: 社群公告 { #近期公告 }
 
-<!-- latest-posts:5 -->
-
-更多請見 [:material-bullhorn-outline: 全部公告](./blog/index.md)。
+社群的公告、活動與文件站的更新消息都在社群首頁的[社群動態](https://anoni.net/updates/){target="_blank"}，文件站部落格的舊文章收在[部落格封存](./blog/index.md)。
 
 ## :material-account-switch-outline: 換個處境看看
 
