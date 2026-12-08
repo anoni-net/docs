@@ -84,7 +84,6 @@ nav:
           - scenarios/journalist.md
           - scenarios/activist.md
           - scenarios/election-observer.md
-          - scenarios/nonprofit-anonymous-donation.md
           - scenarios/lgbtq.md
           - scenarios/domestic-violence.md
           - scenarios/parents-youth.md
@@ -103,7 +102,6 @@ nav:
           - regional/taiwan-pdpa-2025.md
           - regional/taiwan-digital-wallet-privacy.md
           - regional/taiwan-realname-data-market.md
-          - regional/taiwan-vasp-2026.md
           - regional/taiwan-whistleblower-law.md
   - !ENV [NAV_UTILS, "Utilities"]:
       - utils/index.md
@@ -363,6 +361,9 @@ plugins:
         # 2026-10-14 #406 剩下四頁的盤點：台灣 Tor 使用者數搬到 Tor 中繼節點觀測底下，Brave GPU 指紋搬到技術文章
         'regional/taiwan-tor-users.md': 'https://anoni.net/en/projects/pulse/tor-users/'
         'blog/2026/08/brave-gpu-fingerprinting.md': 'https://anoni.net/en/articles/brave-gpu-fingerprinting/'
+        # 2026-12 文件站改成個人隱私手冊（toomore/anoni-net-ws#544），寫給組織的捐款管道與 VASP 法搬到匿名支付研究專題
+        'scenarios/nonprofit-anonymous-donation.md': 'https://anoni.net/en/join/payments-research/nonprofit-donation/'
+        'regional/taiwan-vasp-2026.md': 'https://anoni.net/en/join/payments-research/vasp/'
         # 2026-10-14 在地脈絡與社群區的三頁搬到社群首頁（toomore/anoni-net-ws#406）
         'regional/ooni-asn-coverage.md': 'https://anoni.net/en/projects/asn-coverage/asn-diversity/'
         'regional/ooni-checklist.md': 'https://anoni.net/en/join/ooni-test-list/'
@@ -389,7 +390,7 @@ plugins:
         'blog/2025/10/report-the-internet-coup.md': 'https://anoni.net/en/updates/2025/10/report-the-internet-coup/'
         'blog/2026/03/arti-2-2-0-released-http-connect-rpc-and-relay-development.md': 'changelog/index.md'
         'blog/2026/03/tails-7-6.md': 'changelog/tails.md'
-        'blog/2026/04/taiwan-vasp-draft-cabinet.md': 'regional/taiwan-vasp-2026.md'
+        'blog/2026/04/taiwan-vasp-draft-cabinet.md': 'https://anoni.net/en/join/payments-research/vasp/'
         'community/brand-assets.md': 'https://anoni.net/en/brand/'
         'activity/index.md': 'https://anoni.net/en/events/'
         'activity/gg2026.md': 'https://anoni.net/en/events/gg2026/'
@@ -546,7 +547,7 @@ plugins:
         'taiwan/pdpa-2025.md': 'regional/taiwan-pdpa-2025.md'
         'taiwan/digital-wallet-privacy.md': 'regional/taiwan-digital-wallet-privacy.md'
         'taiwan/tor-relay-watcher.md': 'https://anoni.net/en/projects/pulse/'
-        'taiwan/vasp-2026.md': 'regional/taiwan-vasp-2026.md'
+        'taiwan/vasp-2026.md': 'https://anoni.net/en/join/payments-research/vasp/'
         'taiwan/whistleblower-law.md': 'regional/taiwan-whistleblower-law.md'
   # 社群分享卡，說明見 mkdocs.yml 的同一段。
   # site_name 是版面用的短站名：en 的 site_name 是一整句副標，直接放進卡片會被

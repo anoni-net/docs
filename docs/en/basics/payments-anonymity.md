@@ -1,6 +1,6 @@
 ---
 title: Why anonymous payments matter
-description: A money trail ties to a real identity, a social graph, and a pattern of movement. Cash is the most mature anonymous payment, and that option keeps narrowing.
+description: A money trail ties to a real identity, a social graph, and a pattern of movement. Cash is the most mature anonymous payment and that option keeps narrowing; this page also covers how a donor picks a channel.
 icon: material/cash-multiple
 ---
 
@@ -12,13 +12,7 @@ Anonymous payment is one piece of the larger anonymity picture. It answers a nar
 
 ## Anonymous payment and the law
 
-Anonymous payment is not about evading the law or doing something illegal, and it should always be read alongside the rules:
-
-- Most countries mandate anti-money-laundering (AML) and counter-terrorist-financing (CFT) controls. These obligations fall on "financial institutions" and "service providers," and do not necessarily target individual users directly.
-- Within the bounds of self-custody (a wallet whose keys you hold yourself) and moving your own funds, most jurisdictions do not require an individual to disclose a real name on every transaction.
-- Providing payment services to others, issuing money-like assets, or converting on someone's behalf does fall inside the regulated perimeter.
-
-The community's stance on anonymous payment has always been clear: lawfulness is the premise, and the tools themselves are simply a matter of education and risk awareness. Regional statutory detail (for example Taiwan's rules for Virtual Asset Service Providers, VASPs) is covered in depth in our Chinese edition; this page stays at the level of principles that hold across jurisdictions.
+Anonymous payment starts from lawfulness: anti-money-laundering obligations fall mainly on financial institutions and service providers, and within self-custody and moving your own funds most jurisdictions do not require an individual to disclose a real name on every transaction (the legal scope is set out in the [anonymous payments track](https://anoni.net/en/join/payments-research/#Anonymous-payment-and-the-law){target="_blank"} on the community site).
 
 ## Why payment is a distinct dimension of metadata
 
@@ -35,11 +29,7 @@ From a threat-model standpoint, **any plan that treats payment as the last mile 
 
 ## Money is also used as a censorship tool
 
-The above is the passive-observation risk: metadata seen by others, analyzed, linked back to a real identity. Money has another side: it can also be actively wielded as a censorship tool. Over the past decade, financial intermediaries like PayPal, Venmo, and Stripe have repeatedly frozen accounts tied to the nature of someone's speech or their geographic risk — a US citizen teaching Persian poetry frozen out of PayPal, a Venmo payment blocked because the memo named a Bronx restaurant called Al-Aqsa, a long-time Tor relay operator cut off without warning. Former EFF Activism Director Rainey Reitman collected these in the book *[Transaction Denied](https://www.eff.org/deeplinks/2026/04/former-eff-activism-directors-new-book-transaction-denied-explores-what-happens){target="_blank"}*, which asks whether financial intermediaries should be arbiters of online speech.
-
-Financial censorship is not only a US story, and it is not always just an account being disabled. The 612 Humanitarian Relief Fund, which aided people arrested during Hong Kong's 2019 protests, wound down under pressure in 2021; five trustees, Cardinal Joseph Zen among them, were arrested in May 2022 on national-security grounds, though prosecutors ultimately convicted them only under the Societies Ordinance, for failing to register.[^hk] For a Hong Kong donor, the risk tier is far higher: beyond a receiving channel being cut off, the *purpose* of the funds can itself be characterized as endangering national security.
-
-For an individual, "payment privacy" covers both whether others can see what you paid for and whether your receiving channel can be cut off unilaterally. The community gathered these cases and mapped the regional picture in [when financial companies act as censors](../blog/posts/2026-financial-companies-as-censors.md).
+Beyond being seen, a receiving channel can be cut off unilaterally by a financial intermediary; PayPal, Venmo, and Stripe have all frozen accounts tied to the nature of someone's speech or their geographic risk (the cases are gathered under [money as a censorship tool](https://anoni.net/en/join/payments-research/#Money-as-a-censorship-tool){target="_blank"} on the community site and in [when financial companies act as censors](../blog/posts/2026-financial-companies-as-censors.md)).
 
 ## Cash is the most mature anonymous payment
 
@@ -71,7 +61,7 @@ You want to subscribe to a newsletter on a sensitive topic for a few dollars a m
 
 ### Organizational fundraising
 
-An advocacy organization needs a public fundraising channel but also wants donors to be able to choose anonymity. A traditional bank account is convenient but offers donors no anonymity; cash fundraising is anonymous but hard to scale, hard to do cross-border, and hard to audit. See the worked design in [anonymous donation channels for advocacy organizations](../scenarios/nonprofit-anonymous-donation.md).
+An advocacy organization needs a public fundraising channel but also wants donors to be able to choose anonymity. A traditional bank account is convenient but offers donors no anonymity; cash fundraising is anonymous but hard to scale, hard to do cross-border, and hard to audit. See the worked design in [anonymous donation channels for advocacy organizations](https://anoni.net/en/join/payments-research/nonprofit-donation/){target="_blank"}.
 
 ### Emergency funds
 
@@ -89,14 +79,45 @@ Beyond cash, the "more anonymous" payment options fall roughly on this spectrum:
 
 Every option is a trade-off: technical barrier, legality, counterparty acceptance, volatility, tax impact. There is no single "most anonymous" answer, only the combination that best fits your threat model. The tool-level comparison is in [the cryptocurrency privacy spectrum](../tools/crypto-privacy-spectrum.md).
 
+## Choosing a channel when you donate
+
+Giving to an organization working on a sensitive cause ties your money trail to its stance. Before picking a channel, answer two questions: who are you trying to stay out of view of (family, an employer, a specific government body, the organization itself, or several at once), and what data can they obtain (bank statements, social media, a shared device, a shared network)? Write the answers down first. Skip this step and most people reach straight for the tool that looks most anonymous, which usually does not match their actual threat.
+
+| Primary threat | Recommended | Avoid |
+|----------------|-------------|-------|
+| Hiding the money trail from family or an employer | Cash, prepaid, privacy coins | Credit card, shared bank account |
+| Hiding your identity from the organization | Cash with no email, privacy coin to self-custody | Bank transfer (the account name is recorded) |
+| Hiding from cross-border monitoring | Monero, Zcash shielded transactions | Bitcoin to a centralized exchange |
+| Simple personal preference for no record | Any cash rail | Any electronic payment |
+
+Zcash only hides a transaction if you use a *shielded* (z-address) transaction; an ordinary transparent Zcash transaction is as visible as Bitcoin.
+
+For small domestic support, cash, a store code, or a prepaid card is the least trouble, and you do not need to reach for cryptocurrency. A privacy coin is for supporting an organization abroad while maximizing anonymity, and the bar is noticeably higher:
+
+1. **Acquire the coin carefully**: if you buy BTC or ETH through a KYC exchange and then convert, that purchase already ties the coins to your identity. Acquire Monero (XMR) through a decentralized exchange (Bisq or Haveno) or a peer-to-peer swap instead, or ask the organization to accept Bitcoin directly and convert it on their end.
+2. **Set up a self-custody wallet**: use Cake Wallet or Feather, write the 25-word seed down offline, and keep it out of the cloud and out of any password manager linked to your main accounts.
+3. **Send**: if the organization offers an onion mirror, confirm the address on the onion version over Tor Browser to avoid a man-in-the-middle.
+
+The first step is where most donors give up, which is why low-barrier rails like prepaid cards and cash still matter. Choosing anonymity also usually means no tax-deductible receipt. How an organization designs its receiving channels is in [anonymous donation channels for advocacy organizations](https://anoni.net/en/join/payments-research/nonprofit-donation/){target="_blank"} on the community site.
+
+## Accounts flagged as high-risk
+
+Taking Taiwan's Virtual Asset Service Act as an example, the Act aims at providers offering services to the public and at stablecoin issuers. An individual using a self-custody wallet and occasionally moving their own assets is generally not running a business. Holding assets for others, or managing them for a fee over time, can fall within "offering services to the public", with the boundary depending on the specific facts and the authority's determination.
+
+Beyond the text, providers facing ambiguous rules often over-comply: they set reporting thresholds tighter than the law requires and widen what counts as suspicious. Over-compliance is itself lawful, and it reaches individuals in three ways:
+
+- Individual accounts with a long history of Tor use or self-custody can be classified as high-risk, raising the cost of appealing.
+- Small cross-border donations destined for Myanmar, Syria, Iran, or Afghanistan can trigger enhanced due diligence, or be refused outright.
+- Donors supporting Hong Kong media, Ukrainian grassroots organizations, or Uyghur human rights projects can be questioned about the purpose of a domestic transfer, or have an overseas channel closed without warning.
+
+The Act's structure, where it stands, and what it means for organizations are in [Taiwan's 2026 Virtual Asset Service Act](https://anoni.net/en/join/payments-research/vasp/){target="_blank"} on the community site.
+
 ## What's next
 
 - Take this concept into [how to build a threat model](./threat-model.md), and ask yourself "what traces mapping to my real identity does my payment behavior leave."
 - Read [what metadata is](./metadata.md) to see money as one dimension of metadata.
 - Tool level: [the cryptocurrency privacy spectrum](../tools/crypto-privacy-spectrum.md).
-- Scenario level: [anonymous donation channels for advocacy organizations](../scenarios/nonprofit-anonymous-donation.md).
+- Organization level: [anonymous donation channels for advocacy organizations](https://anoni.net/en/join/payments-research/nonprofit-donation/){target="_blank"}.
 - Advanced level: [zero-knowledge identity and payments](https://anoni.net/en/articles/zk-identity-payments/){target="_blank"}.
-- Regional level: [Taiwan's Virtual Asset Service Act](../regional/taiwan-vasp-2026.md).
+- Regional level: [Taiwan's Virtual Asset Service Act](https://anoni.net/en/join/payments-research/vasp/){target="_blank"}.
 - Community research: [the anonymous payments track](https://anoni.net/en/join/payments-research/){target="_blank"}.
-
-[^hk]: On the 612 Humanitarian Relief Fund trustees' case, see [Hong Kong court convicts Cardinal Zen and 5 others over failing to register protester relief fund as society](https://hongkongfp.com/2022/11/25/breaking-hong-kong-court-convicts-cardinal-zen-and-5-others-over-failing-to-register-protester-relief-fund-as-society/){target="_blank"}, Hong Kong Free Press. Their appeal was heard by the High Court in late 2025 and a ruling is pending.

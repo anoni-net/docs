@@ -91,13 +91,13 @@ hide:
 
     [:octicons-arrow-right-24: 出差準備](./scenarios/asia-travel.md)
 
-- :material-hand-coin-outline:{ .lg .middle style="color: var(--cat-payments);" } **倡議組織的匿名捐款管道**
+- :material-hand-coin-outline:{ .lg .middle style="color: var(--cat-payments);" } **捐款時的通道選擇**
 
     ---
 
-    捐款人不想被查到、組織仍需開立收據。含公益勸募條例與洗錢防制的限制。
+    支持敏感議題又不想留下金流紀錄，依要躲的對象挑選現金、預付卡或隱私幣。
 
-    [:octicons-arrow-right-24: 匿名捐款](./scenarios/nonprofit-anonymous-donation.md)
+    [:octicons-arrow-right-24: 匿名捐款](./basics/payments-anonymity.md#捐款時的通道選擇)
 
 </div>
 

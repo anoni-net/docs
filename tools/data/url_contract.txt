@@ -182,6 +182,7 @@
 	#關鍵字過濾
 /basics/payments-anonymity/
 	#匿名支付的法規範圍
+	#捐款時的通道選擇
 	#接下來
 	#替代方案的光譜
 	#為什麼匿名支付重要
@@ -191,6 +192,7 @@
 	#組織收款
 	#緊急資金調度
 	#線上訂閱
+	#被歸為高風險的帳戶
 	#跨境
 	#金流也會被拿來當審查工具
 /basics/phone-surveillance/
@@ -364,7 +366,7 @@
 /blog/2026/04/2026-coscup-anoni-track-cfp/ -> https://anoni.net/updates/2026/04/2026-coscup-anoni-track-cfp/
 /blog/2026/04/a-server-that-forgets-exploring-stateless-relays/ -> https://anoni.net/articles/stateless-relays/
 /blog/2026/04/ooni-probe-desktop-beta-2026/ -> /changelog/
-/blog/2026/04/taiwan-vasp-draft-cabinet/ -> /taiwan/vasp-2026/
+/blog/2026/04/taiwan-vasp-draft-cabinet/ -> https://anoni.net/join/payments-research/vasp/
 /blog/2026/04/what-is-differential-privacy/
 	#AOL-搜尋記錄外洩事件
 	#Apple
@@ -1001,8 +1003,10 @@
 	#Where-blocking-happens
 	#Where-to-go-from-here
 /en/basics/payments-anonymity/
+	#Accounts-flagged-as-high-risk
 	#Anonymous-payment-and-the-law
 	#Cash-is-the-most-mature-anonymous-payment
+	#Choosing-a-channel-when-you-donate
 	#Cross-border
 	#Emergency-funds
 	#Money-is-also-used-as-a-censorship-tool
@@ -1145,7 +1149,7 @@
 /en/blog/2026/04/2026-coscup-anoni-track-cfp/ -> https://anoni.net/en/updates/2026/04/2026-coscup-anoni-track-cfp/
 /en/blog/2026/04/a-server-that-forgets-exploring-stateless-relays/ -> https://anoni.net/en/articles/stateless-relays/
 /en/blog/2026/04/ooni-probe-desktop-beta-2026/ -> /en/changelog/
-/en/blog/2026/04/taiwan-vasp-draft-cabinet/ -> /en/regional/taiwan-vasp-2026/
+/en/blog/2026/04/taiwan-vasp-draft-cabinet/ -> https://anoni.net/en/join/payments-research/vasp/
 /en/blog/2026/04/what-is-differential-privacy/
 	#Civil-Society-and-Health-Data
 	#Further-Reading
@@ -1742,25 +1746,7 @@
 	#Window-three-the-advertising-identifier
 	#Window-two-what-the-carriers-sell-directly
 /en/regional/taiwan-tor-users/ -> https://anoni.net/en/projects/pulse/tor-users/
-/en/regional/taiwan-vasp-2026/
-	#Cross-border-sanctions-and-the-over-compliance-side-effect
-	#Defining-virtual-asset-and-where-NFTs-sit
-	#From-cabinet-approval-to-third-reading
-	#From-registration-to-licensing
-	#How-the-US-Crypto-Week-bills-of-2025-compare
-	#Penalties-and-what-the-sentences-actually-say
-	#Progress-in-the-Legislative-Yuan
-	#Related
-	#Sources
-	#Structure-of-the-Act-56-articles
-	#Taiwans-2026-Virtual-Asset-Service-Act
-	#The-exchanges-accounting-and-internal-control-guidance-for-listed-companies-holding-crypto-May-2026
-	#The-public-hearing-on-the-pre-announced-version-June-2025
-	#The-transition
-	#What-this-means-for-individual-users
-	#What-this-means-for-organizations
-	#Why-an-anonymity-community-tracks-financial-regulation
-	#Why-the-stablecoin-chapter-draws-attention
+/en/regional/taiwan-vasp-2026/ -> https://anoni.net/en/join/payments-research/vasp/
 /en/regional/taiwan-whistleblower-law/
 	#After
 	#Before
@@ -1969,28 +1955,7 @@
 	#Where-the-risk-lands
 	#Where-to-go-from-here
 	#Work-already-being-carried
-/en/scenarios/nonprofit-anonymous-donation/
-	#A-worked-flow-for-a-small-privacy-coin-donation
-	#Anonymous-donation-channels-for-advocacy-organizations
-	#Assess-your-own-threat-model-first
-	#Channel-mapping
-	#Common-first-time-mistakes-organizers-make
-	#Conversion-and-accounting
-	#Donors-can-choose-a-channel-without-exposing-themselves
-	#Four-internal-governance-must-haves
-	#How-organizers-accept-cryptocurrency-donations
-	#Organizers-can-build-an-optional-anonymous-channel
-	#Organizers-can-combine-cash-and-prepaid-cards
-	#Publishing-the-receiving-address
-	#Regional-context-across-Sinophone-Asia-Pacific
-	#Self-custody-versus-custodial
-	#The-three-trade-offs-that-must-hold-together
-	#Three-rails-and-their-trade-offs
-	#Three-takeaways-for-advocacy-organizations
-	#Timeline-current-to-July-2026-the-Storm-case-is-still-moving
-	#Whats-next
-	#Where-the-Tornado-Cash-sanctions-case-puts-the-legal-line
-	#Why-this-needs-its-own-guide
+/en/scenarios/nonprofit-anonymous-donation/ -> https://anoni.net/en/join/payments-research/nonprofit-donation/
 /en/scenarios/org-website-vulnerability/
 	#Checking-and-responding-to-a-critical-vulnerability-on-your-organisations-website
 	#Checks-after-patching
@@ -2179,7 +2144,7 @@
 /en/taiwan/ooni-checklist/ -> https://anoni.net/en/join/ooni-test-list/
 /en/taiwan/pdpa-2025/ -> /en/regional/taiwan-pdpa-2025/
 /en/taiwan/tor-relay-watcher/ -> https://anoni.net/en/projects/pulse/
-/en/taiwan/vasp-2026/ -> /en/regional/taiwan-vasp-2026/
+/en/taiwan/vasp-2026/ -> https://anoni.net/en/join/payments-research/vasp/
 /en/taiwan/whistleblower-law/ -> /en/regional/taiwan-whistleblower-law/
 /en/tools/
 	#Comparisons-and-hardening
@@ -3326,33 +3291,7 @@
 	#跟身邊的人談
 	#連坐
 	#風險落在哪些層次
-/scenarios/nonprofit-anonymous-donation/
-	#三種收款管道的取捨
-	#倡議組織的匿名捐款管道
-	#先評估自己的威脅模型
-	#內部風險管理三件事
-	#公益勸募條例
-	#台灣的脈絡
-	#對倡議組織的三個提醒
-	#捐款人如何選擇通道不暴露身分
-	#接下來
-	#換匯與會計
-	#操作流程以小額隱私幣為例
-	#政治獻金法
-	#時序
-	#求助管道
-	#洗錢防制與-VASP
-	#為什麼這個議題要單獨寫
-	#稅務
-	#組織方常見的第一次錯誤
-	#組織方建立可選的匿名收款管道
-	#組織方接受加密貨幣捐款的具體做法
-	#組織方現金與預付卡的搭配
-	#自管錢包與託管平台的選擇
-	#警示Tornado-Cash-制裁案例
-	#跨情境的共通取捨
-	#通道對應表
-	#顯示收款地址的網頁設計
+/scenarios/nonprofit-anonymous-donation/ -> https://anoni.net/join/payments-research/nonprofit-donation/
 /scenarios/org-website-vulnerability/
 	#不同處境的差異
 	#修補後的檢查
@@ -3638,24 +3577,7 @@
 	#預設值是誰設的又該由誰來改
 /taiwan/tor-relay-watcher/ -> https://anoni.net/projects/pulse/
 /taiwan/tor-users/ -> https://anoni.net/projects/pulse/tor-users/
-/taiwan/vasp-2026/
-	#上市公司持有證交所的會計與內控指引2026-05
-	#參考來源
-	#台灣-VASP-法-2026
-	#國際對照美國-2025-Crypto-Week-三法
-	#對一般使用者的影響
-	#對組織的影響交易所發行人NPO
-	#從登記制到許可制業者要先取得許可才能營業
-	#從行政院通過到三讀2026-04-至-2026-06
-	#法案架構行政院版-56-條總覽
-	#為什麼匿名網路社群會關心這件事
-	#穩定幣專章為什麼受矚目
-	#立法院審議進度
-	#罰則刑度寫了什麼
-	#虛擬資產的定義與-NFT-邊界
-	#行政院通過前的公聽會2025-06-12-預告版
-	#跨境制裁與過度合規副作用
-	#過渡期既有業者如何接軌
+/taiwan/vasp-2026/ -> https://anoni.net/join/payments-research/vasp/
 /taiwan/whistleblower-law/
 	#保護對象
 	#制度的落差法律不保護的地方
@@ -4654,6 +4576,7 @@
 /zh-cn/basics/payments-anonymity/
 	#为什么匿名支付重要
 	#为什么支付是-metadata-的独立维度
+	#捐款时的通道选择
 	#接下来
 	#替代方案的光谱
 	#法规面合法是前提
@@ -4662,6 +4585,7 @@
 	#紧急资金调度
 	#线上订阅
 	#组织收款
+	#被归为高风险的账户
 	#跨境
 	#金流也会被拿来当审查工具
 /zh-cn/basics/phone-surveillance/
@@ -4835,7 +4759,7 @@
 /zh-cn/blog/2026/04/2026-coscup-anoni-track-cfp/ -> https://anoni.net/zh-cn/updates/2026/04/2026-coscup-anoni-track-cfp/
 /zh-cn/blog/2026/04/a-server-that-forgets-exploring-stateless-relays/ -> https://anoni.net/zh-cn/articles/stateless-relays/
 /zh-cn/blog/2026/04/ooni-probe-desktop-beta-2026/ -> /zh-cn/changelog/
-/zh-cn/blog/2026/04/taiwan-vasp-draft-cabinet/ -> /zh-cn/taiwan/vasp-2026/
+/zh-cn/blog/2026/04/taiwan-vasp-draft-cabinet/ -> https://anoni.net/zh-cn/join/payments-research/vasp/
 /zh-cn/blog/2026/04/what-is-differential-privacy/
 	#AOL-搜索记录泄露事件
 	#Apple
@@ -5706,33 +5630,7 @@
 	#跟身边的人谈
 	#连坐
 	#风险落在哪些层次
-/zh-cn/scenarios/nonprofit-anonymous-donation/
-	#三种收款管道的取舍
-	#为什么这个议题要单独写
-	#倡议组织的匿名捐款管道
-	#先评估自己的威胁模型
-	#公益劝募条例
-	#内部风险管理三件事
-	#台湾的脉络
-	#对倡议组织的三个提醒
-	#捐款人如何选择通道不暴露身份
-	#换汇与会计
-	#接下来
-	#操作流程以小额隐私币为例
-	#政治献金法
-	#时序
-	#显示收款地址的网页设计
-	#求助管道
-	#洗钱防制与-VASP
-	#税务
-	#组织方常见的第一次错误
-	#组织方建立可选的匿名收款管道
-	#组织方接受加密货币捐款的具体做法
-	#组织方现金与预付卡的搭配
-	#自管钱包与托管平台的选择
-	#警示Tornado-Cash-制裁案例
-	#跨情境的共通取舍
-	#通道对应表
+/zh-cn/scenarios/nonprofit-anonymous-donation/ -> https://anoni.net/zh-cn/join/payments-research/nonprofit-donation/
 /zh-cn/scenarios/org-website-vulnerability/
 	#不同处境的差异
 	#修补后的检查
@@ -6019,22 +5917,7 @@
 	#默认值是谁设的又该由谁来改
 /zh-cn/taiwan/tor-relay-watcher/ -> https://anoni.net/zh-cn/projects/pulse/
 /zh-cn/taiwan/tor-users/ -> https://anoni.net/zh-cn/projects/pulse/tor-users/
-/zh-cn/taiwan/vasp-2026/
-	#中国对应制度速览
-	#为什么匿名网络社群会关心这件事
-	#从登记制到许可制制度上的跨度
-	#参考来源
-	#台湾-VASP-法-2026
-	#对一般用户的影响
-	#对组织的影响交易所发行人NPO
-	#法案架构行政院版-56-条总览
-	#稳定币专章为什么受瞩目
-	#立法院审议进度
-	#罚则刑度写了什么
-	#虚拟资产的定义与-NFT-边界
-	#行政院通过前的公听会2025-06-12-预告版
-	#跨境制裁与过度合规副作用
-	#过渡期既有业者如何接轨
+/zh-cn/taiwan/vasp-2026/ -> https://anoni.net/zh-cn/join/payments-research/vasp/
 /zh-cn/taiwan/whistleblower-law/
 	#中国对应制度速览
 	#为什么匿名网络社群会关心这件事

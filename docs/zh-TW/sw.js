@@ -276,10 +276,10 @@ const CORE_PAGES_ZH = [
   // 斷了，靠執行期快取的話讀者要在斷網前剛好打開過才用得到
   "scenarios/shutdown/",
   // taiwan（在地。whistleblower-law 依上面的判準排除，不是漏掉。
-  // tor-relay-watcher、ooni-checklist、ooni-asn-coverage、tor-users 2026-10 搬到社群首頁）
+  // tor-relay-watcher、ooni-checklist、ooni-asn-coverage、tor-users 2026-10 搬到社群首頁，
+  // vasp-2026 2026-12 搬到社群首頁的匿名支付研究專題）
   "taiwan/",
   "taiwan/pdpa-2025/",
-  "taiwan/vasp-2026/",
   "taiwan/realname-data-market/",
   "taiwan/digital-wallet-privacy/",
   // utils（小工具，收斷網現場用得到的四頁加索引）
@@ -313,7 +313,7 @@ const CORE_PAGES_ZH = [
 // 身分敏感度的判準與理由見 CORE_PAGES_ZH 上方那段長註解，新增頁面時照那個問，
 // 不要只看它放在哪個資料夾。依那條判準，這裡排除了 scenarios 的 journalist、
 // activist、lgbtq、domestic-violence、election-observer、mainland-speech、
-// singapore-malaysia-speech、nonprofit-anonymous-donation，以及
+// singapore-malaysia-speech，以及
 // regional/taiwan-whistleblower-law（它放在法規資料夾，但整篇是揭弊者本人的
 // 行動準備清單，按資料夾掃會漏掉，跟 zh 版排除 taiwan/whistleblower-law 同一個理由）。
 const CORE_PAGES_EN = [
@@ -384,10 +384,10 @@ const CORE_PAGES_EN = [
   // 斷了，靠執行期快取的話讀者要在斷網前剛好打開過才用得到
   "scenarios/shutdown/",
   // regional（在地脈絡。taiwan-whistleblower-law 依上面的判準排除，不是漏掉。
-  // tor-relay-watcher、ooni-checklist、ooni-asn-coverage、tor-users 2026-10 搬到社群首頁）
+  // tor-relay-watcher、ooni-checklist、ooni-asn-coverage、tor-users 2026-10 搬到社群首頁，
+  // taiwan-vasp-2026 2026-12 搬到社群首頁的匿名支付研究專題）
   "regional/",
   "regional/taiwan-pdpa-2025/",
-  "regional/taiwan-vasp-2026/",
   "regional/taiwan-realname-data-market/",
   "regional/taiwan-digital-wallet-privacy/",
   // utils（小工具，收斷網現場用得到的四頁加索引，理由見 CORE_PAGES_ZH 的同一段註解）

@@ -59,7 +59,7 @@ PayPal 是「依本國合規取捨而關閉境內交易功能」。2015 年《�
 
 Stripe 是「從一開始就不接這個市場」。台灣的個人或公司不能直接申請 Stripe 帳號，常見的繞道是註冊美國 LLC、申請 EIN、開美國銀行帳戶，再以美國公司名義使用 Stripe[^10]。這條路自己有合規成本（IRS Form 5472 未申報最低罰款 25,000 美元），對個人創作者來說門檻不低。2025 年 10 月 Stripe Tax 開始支援台灣遠端銷售的稅務登記[^12]，但 Stripe Tax 只處理稅務登記，台灣使用者仍然無法開立 Stripe 收款帳號。
 
-兩者跟傳統意義的「審查」不一樣，但對倡議組織、獨立媒體、創作者來說，效果跟被審查很像。依賴境外金流時，主要收款管道隨時可能消失，或者從沒存在過。境內第三方支付能補一部分，但跨境收款、KYC 國際趨同、《虛擬資產服務法》逐步上路，這幾股壓力同時收緊。相關的制度面討論可以接上 [台灣 VASP 法 2026](../../taiwan/vasp-2026.md)，組織端的應對可以接上 [倡議組織的匿名捐款管道](../../scenarios/nonprofit-anonymous-donation.md)。
+兩者跟傳統意義的「審查」不一樣，但對倡議組織、獨立媒體、創作者來說，效果跟被審查很像。依賴境外金流時，主要收款管道隨時可能消失，或者從沒存在過。境內第三方支付能補一部分，但跨境收款、KYC 國際趨同、《虛擬資產服務法》逐步上路，這幾股壓力同時收緊。相關的制度面討論可以接上 [台灣 VASP 法 2026](https://anoni.net/join/payments-research/vasp/){target="_blank"}，組織端的應對可以接上 [倡議組織的匿名捐款管道](https://anoni.net/join/payments-research/nonprofit-donation/){target="_blank"}。
 
 ## 接下來社群想推進什麼
 
@@ -70,8 +70,8 @@ Stripe 是「從一開始就不接這個市場」。台灣的個人或公司不�
 ## 相關閱讀
 
 - [為什麼匿名支付重要](../../basics/payments-anonymity.md)：金流為什麼是 metadata 的獨立維度
-- [倡議組織的匿名捐款管道](../../scenarios/nonprofit-anonymous-donation.md)：給組織與捐款人雙方的合法匿名捐款流程
-- [台灣 VASP 法 2026](../../taiwan/vasp-2026.md)：草案架構、罰則、對組織的影響
+- [倡議組織的匿名捐款管道](https://anoni.net/join/payments-research/nonprofit-donation/){target="_blank"}：給組織與捐款人雙方的合法匿名捐款流程
+- [台灣 VASP 法 2026](https://anoni.net/join/payments-research/vasp/){target="_blank"}：草案架構、罰則、對組織的影響
 - [匿名支付研究專題](https://anoni.net/join/payments-research/){target="_blank"}：社群討論入口、待翻譯資源、COSCUP 議程合作
 
 [^1]: [Former EFF Activism Director's New Book, Transaction Denied, Explores What Happens When Financial Companies Act like Censors](https://www.eff.org/deeplinks/2026/04/former-eff-activism-directors-new-book-transaction-denied-explores-what-happens){target="_blank"} - EFF Deeplinks

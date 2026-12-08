@@ -59,7 +59,7 @@ PayPal 是「依当地合规取舍而关闭台湾境内交易功能」。2015 �
 
 Stripe 是「从一开始就不接这个市场」。台湾的个人或公司不能直接申请 Stripe 账号，常见的绕道是注册美国 LLC、申请 EIN、开美国银行账户，再以美国公司名义使用 Stripe[^11]。这条路自己有合规成本（IRS Form 5472 未申报最低罚款 25,000 美元），对个人创作者来说门槛不低。2025 年 10 月 Stripe Tax 开始支持台湾远端销售的税务登记[^12]，但 Stripe Tax 只处理税务登记，台湾使用者仍然开不了 Stripe 收款账号。
 
-两者跟传统意义的「审查」不一样，但对倡议组织、独立媒体、创作者来说，效果跟被审查很像。依赖境外金流时，主要收款管道随时可能消失，或者从没存在过。境内第三方支付能补一部分，但跨境收款、KYC 国际趋同、《虚拟资产服务法》逐步上路，这几股压力同时收紧。相关的制度面讨论可以接上 [台湾 VASP 法 2026](../../taiwan/vasp-2026.md)，组织端的应对可以接上 [倡议组织的匿名捐款管道](../../scenarios/nonprofit-anonymous-donation.md)。
+两者跟传统意义的「审查」不一样，但对倡议组织、独立媒体、创作者来说，效果跟被审查很像。依赖境外金流时，主要收款管道随时可能消失，或者从没存在过。境内第三方支付能补一部分，但跨境收款、KYC 国际趋同、《虚拟资产服务法》逐步上路，这几股压力同时收紧。相关的制度面讨论可以接上 [台湾 VASP 法 2026](https://anoni.net/zh-cn/join/payments-research/vasp/){target="_blank"}，组织端的应对可以接上 [倡议组织的匿名捐款管道](https://anoni.net/zh-cn/join/payments-research/nonprofit-donation/){target="_blank"}。
 
 ## 华语六地区都有同样故事：中国大陆、香港、澳门、新加坡、马来西亚
 
@@ -82,8 +82,8 @@ Reitman 在书里没有展开亚洲案例，但她整理出的四个元素「合
 ## 相关阅读
 
 - [为什么匿名支付重要](../../basics/payments-anonymity.md)：金流为什么是 metadata 的独立维度
-- [倡议组织的匿名捐款管道](../../scenarios/nonprofit-anonymous-donation.md)：给组织与捐款人双方的合法匿名捐款流程
-- [台湾 VASP 法 2026](../../taiwan/vasp-2026.md)：草案架构、罚则、对组织的影响
+- [倡议组织的匿名捐款管道](https://anoni.net/zh-cn/join/payments-research/nonprofit-donation/){target="_blank"}：给组织与捐款人双方的合法匿名捐款流程
+- [台湾 VASP 法 2026](https://anoni.net/zh-cn/join/payments-research/vasp/){target="_blank"}：草案架构、罚则、对组织的影响
 - [匿名支付研究专题](https://anoni.net/zh-cn/join/payments-research/){target="_blank"}：社区讨论入口、待翻译资源、COSCUP 议程合作
 
 [^1]: [Former EFF Activism Director's New Book, Transaction Denied, Explores What Happens When Financial Companies Act like Censors](https://www.eff.org/deeplinks/2026/04/former-eff-activism-directors-new-book-transaction-denied-explores-what-happens){target="_blank"} - EFF Deeplinks

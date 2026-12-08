@@ -55,11 +55,6 @@ Start from the shared baseline, then pick the pages that match your role and sit
 
     Device prep, secure reporting, seized-device exposure, harassment, and cross-border accreditation.
 
-- :material-hand-coin-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[Anonymous donation channels for advocacy organizations](./nonprofit-anonymous-donation.md)**
-
-    ---
-
-    Legally anonymous giving that protects donors and keeps the organization accountable, with regional banking and crypto context.
 
 </div>
 

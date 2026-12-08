@@ -1,6 +1,6 @@
 ---
 title: 加密貨幣的隱私光譜
-description: 比特幣、以太坊、Monero、Zcash 與穩定幣的隱私差異，以及自管錢包與多重簽署。
+description: 比特幣、以太坊、Monero、Zcash 與穩定幣的隱私差異，以及自管錢包的選擇。
 icon: material/currency-btc
 ---
 
@@ -13,7 +13,6 @@ icon: material/currency-btc
 !!! tip "30 秒結論"
 
     - **個人匿名訂閱**：Monero（錢包用 Cake Wallet）或 BTC 閃電網路（Phoenix）。
-    - **組織跨境收款**：USDC 或 BTC，搭配 2-of-3 multisig。
     - **緊急資金調度**：預付禮物卡 + 現金優先，技術門檻夠才用 BTC。
 
     展開細節見下方各情境段。
@@ -58,11 +57,7 @@ icon: material/currency-btc
 
 ### 組織跨境收款
 
-威脅：捐款人匿名性、組織會計合規、跨境流動性。需求：可規模化、可稽核、合法揭露。
-
-- 主管道用比特幣或 USDC（流動性與會計工具最成熟），搭配 multisig（2-of-3 起跳，至少一把在組織外的會計師或理事手上）。為什麼用 multisig，看 [§multisig](#multisig)。
-- 願意承擔合規門檻的組織再加 Monero 或 Zcash 遮蔽池作為額外管道，明確標示「進階匿名」。
-- 完整流程與稅務見 [倡議組織的匿名捐款管道](../scenarios/nonprofit-anonymous-donation.md)。
+組織收款的管道選擇、多重簽署與稅務，見社群首頁的[倡議組織的匿名捐款管道](https://anoni.net/join/payments-research/nonprofit-donation/){target="_blank"}。
 
 ### 緊急資金調度（家暴倖存者準備離開）
 
@@ -88,13 +83,7 @@ icon: material/currency-btc
 
 CoinJoin 是比特幣早期的隱私強化路線：多名使用者把交易合併成一筆，外界無法分辨哪個輸入對應哪個輸出。代表性實作有 Wasabi Wallet、Samourai Wallet 的 Whirlpool 服務，以及在以太坊上的 Tornado Cash。
 
-!!! warning "法律風險：混幣服務的執法動向"
-
-    - **Tornado Cash**：2022 年 8 月被美國 OFAC 列入 SDN 清單（首次制裁「智慧合約地址」本身），2024 年 11 月第五巡迴法院裁定制裁逾越授權，OFAC 於 2025 年 3 月除名。開發者刑事訴追另案進行，混幣協調服務的法律風險仍未完全消除。
-    - **Samourai Wallet**：2024 年 4 月開發者被美國司法部起訴、服務關閉，2025 年 11 月兩位共同創辦人分別被判 5 年與 4 年有期徒刑。
-    - **Wasabi Wallet**：營運方 zkSNACKs 在 2024 年公告停止 CoinJoin 協調服務。
-
-對台灣使用者的判斷重點：技術本身沒有犯罪化，「協調服務」與「混幣輸出」在多數司法管轄會引發合規關切。詳細案例分析見 [倡議組織的匿名捐款管道](../scenarios/nonprofit-anonymous-donation.md) 的 Tornado Cash 段落。社群目前的立場是把這條路線當作背景知識，不再做為主推工具。在香港，除了同樣的合規關切，還要把國安監控擴大後的政治風險層級算進來，與敏感資金流沾邊的行為可能引來額外注意。美國 2025–2026 市場結構立法的整體脈絡，詳見 [台灣 VASP 法 2026](../taiwan/vasp-2026.md) 的國際對照段。
+Tornado Cash 曾被美國 OFAC 制裁，Samourai Wallet 的共同創辦人在 2025 年被判刑，Wasabi Wallet 也停止了 CoinJoin 協調服務。技術本身沒有被犯罪化，營運混幣協調服務與處理混幣輸出則在多數司法管轄會引發合規關切，社群因此不再把這條路線列為推薦工具（執法案例的時序見社群首頁的[倡議組織的匿名捐款管道](https://anoni.net/join/payments-research/nonprofit-donation/#混幣服務的執法案例){target="_blank"}）。
 
 ## 穩定幣：方便，但會被凍結
 
@@ -153,42 +142,13 @@ Zcash 的遮蔽交易（shielded transaction）走 zk-SNARKs 路線，鏈上看�
 
 硬體錢包（Ledger、Trezor、Coldcard、SeedSigner）是自管的進階選項：私鑰存在裝置內，簽署時不離開硬體。Ledger 在 2023 年的 Recover 服務爭議引發信任問題後，部分使用者轉向開源的 Coldcard 或 SeedSigner。
 
-## multisig：把鑰匙拆給多個人 {#multisig}
+## 多重簽署（multisig） {#multisig}
 
-multisig 把單一私鑰拆成多把鑰匙，需要其中 N 把同意才能花費。常見設定是 2-of-3（三把鑰匙、任兩把可動用）、3-of-5（五把鑰匙、任三把可動用）。
-
-multisig 對隱私與安全的價值：
-
-- **降低圖譜可追溯度**：把單一錢包拆成多個 multisig 地址後，不同用途的資金分散在不同地址，圖譜上難以還原成「同一個人」。
-- **降低單點失效**：單一鑰匙遺失或被盜不等於資金消失。對組織尤其重要。
-- **權責分離**：組織內可以由不同角色持有不同鑰匙，動用資金需要協作而非個人決定。
-
-各幣種對 multisig 的支援度不同：
-
-- **比特幣**：支援度最完整，Sparrow、Caravan、Specter 提供易用介面，社群成熟。
-- **以太坊**：透過智慧合約實作（Safe，前 Gnosis Safe），是 Web3 組織錢包的事實標準。
-- **Monero**：協議層支援，錢包軟體支援度與工具成熟度遠低於 BTC、ETH。實務上組織用 Monero 做 multisig 的案例不多。
-- **Zcash**：遮蔽池目前不支援 multisig，透明池可用但失去隱私優勢。
-
-multisig 的常見坑：
-
-- **金鑰備份**：N 把鑰匙都要有可靠的備份策略，否則 N-1 把遺失後資金永遠鎖死。
-- **社工攻擊**：攻擊者不必取得所有鑰匙，只要說服 N 個鑰匙持有人簽署一筆惡意交易即可。
-- **協作摩擦**：每次動用資金都要 N 個人協調，日常小額支付用不上。
-
-組織端的具體實作建議見 [倡議組織的匿名捐款管道](../scenarios/nonprofit-anonymous-donation.md)。
+多重簽署把單一私鑰拆成多把鑰匙，需要其中 N 把同意才能動用資金，主要用在組織的權責分離（各幣種的支援度與常見問題見社群首頁的[倡議組織的匿名捐款管道](https://anoni.net/join/payments-research/nonprofit-donation/#多重簽署){target="_blank"}）。
 
 ## 法規與在地
 
-!!! info "在地脈絡：VASP 法 2026"
-
-    台灣 VASP 法 2026 施行後，本地交易所對隱私功能的支援會明顯收緊：Monero 與 Zcash 遮蔽交易在本地對接的可能性降低，使用者要更倚賴 DEX、P2P、原子交換等管道。穩定幣發行進入專章管制，個人在自管錢包持有與移轉自有資產，多數情況不落入「經營虛擬資產服務業」的定義。詳見 [台灣 VASP 法 2026](../taiwan/vasp-2026.md)。
-
-!!! info "在地脈絡：香港 VATP 發牌制度（已生效）"
-
-    香港的階段跟台灣不同。台灣的 VASP 法 2026 年 6 月 30 日三讀通過，施行日待行政院指定。香港則自 2023 年 6 月起已實施 VATP（虛擬資產交易平台）發牌制度，法源是《打擊洗錢及恐怖分子資金籌集條例》（AMLO），證監會（SFC）是發牌與監理機關。散戶只能在持牌平台交易符合資格的代幣，Monero、Zcash 這類隱私幣因與 AML/KYC 要求衝突，實務上幾乎無法在持牌平台上架。也就是說，香港的收緊已經運作數年，台灣則在等施行日[^hk]。
-
-mixers 與 CoinJoin 的法律風險主要在美國司法管轄。對台灣使用者，個人持有不違法，對「協助他人混幣」、「營運混幣協調服務」要謹慎評估。社群長期立場是合法為前提、技術中立、把風險與選擇同時揭露給使用者。
+個人持有加密貨幣在台灣不違法，但 VASP 法施行後，本地交易所對 Monero 與 Zcash 遮蔽交易的支援可能更少，香港的持牌平台實務上已經無法交易隱私幣（法規與香港的對照見社群首頁的[台灣 VASP 法 2026](https://anoni.net/join/payments-research/vasp/#隱私幣的處境與香港的對照){target="_blank"}）。
 
 ## :material-chat-question: 一同瞭解
 
@@ -196,7 +156,7 @@ mixers 與 CoinJoin 的法律風險主要在美國司法管轄。對台灣使用
 
 - [:material-cash-multiple: 為什麼匿名支付重要](../basics/payments-anonymity.md)
 - [:material-shield-key-outline: 零知識身分驗證與支付](https://anoni.net/articles/zk-identity-payments/){target="_blank"}
-- [:material-handshake-outline: 倡議組織的匿名捐款](../scenarios/nonprofit-anonymous-donation.md)
+- [:material-handshake-outline: 倡議組織的匿名捐款](https://anoni.net/join/payments-research/nonprofit-donation/){target="_blank"}
 
 </div>
 
@@ -205,8 +165,6 @@ mixers 與 CoinJoin 的法律風險主要在美國司法管轄。對台灣使用
 <div class="grid cards" markdown>
 
 - [:material-folder-search-outline: 匿名支付研究專題](https://anoni.net/join/payments-research/){target="_blank"}
-- [:material-scale-balance: 台灣 VASP 法 2026](../taiwan/vasp-2026.md)
+- [:material-scale-balance: 台灣 VASP 法 2026](https://anoni.net/join/payments-research/vasp/){target="_blank"}
 
 </div>
-
-[^hk]: 香港 VATP 發牌制度自 2023 年 6 月生效見 [New Hong Kong Regulatory Requirements and Licensing Regime for Virtual Asset Trading Platforms](https://www.gibsondunn.com/wp-content/uploads/2023/06/new-hong-kong-regulatory-requirements-and-licensing-regime-for-virtual-asset-trading-platforms-finalised-as-legislation-takes-effect.pdf){target="_blank"} - Gibson Dunn、[持牌 VATP 名單](https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms){target="_blank"} - SFC。

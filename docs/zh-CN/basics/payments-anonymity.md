@@ -1,6 +1,6 @@
 ---
 title: 为什么匿名支付重要
-description: 金流记录连动真实身份、社会关系与行动轨迹，现金为什么是最成熟的匿名支付。
+description: 金流记录连动真实身份、社会关系与行动轨迹，现金为什么是最成熟的匿名支付，以及捐款时如何选择通道。
 icon: material/cash-multiple
 ---
 
@@ -25,13 +25,7 @@ icon: material/cash-multiple
 
 ## 金流也会被拿来当审查工具
 
-前面提到的是金流的被动观察风险，metadata 被别人看到、被分析、被关联回真实身份。金流还有另一面是被主动拿来当审查工具。
-
-过去十多年，PayPal、Venmo、Stripe 等金融中介反复关停或冻结特定使用者的账号。被波及的对象常常跟言论性质或地缘风险相关，像是教波斯诗歌的美国公民被 PayPal 冻结账号，纽约一位穆斯林市议员候选人因为 Venmo 转账备注出现「Al-Aqsa」（一间餐厅、也是知名清真寺的名字）而被挡，长年架设 Tor 中继节点、用 PayPal 支付服务器费用的个人被无预警关停账号。前 EFF Activism Director Rainey Reitman 在新书《Transaction Denied》整理了这条脉络，书中追问金融中介可不可以担任线上言论的仲裁者。
-
-金流审查也不只发生在美国。为 2019 年反送中运动被捕者提供人道援助的「612 人道支援基金」，在压力下于 2021 年宣布停止运作，五名信托人（包括陈日君枢机、前立法会议员吴霭仪、歌手何韵诗等）2022 年 5 月一度以《国安法》第 29 条「勾结外国势力」被捕，最终检方未循《国安法》起诉，改以《社团条例》未注册定罪、各被罚款[^hk]。对香港的捐款人而言，这里的风险层级远高于「账号被平台停用」，除了收款管道被切断，资金用途本身可能被定性为危害国家安全。
-
-对个人使用者来说，「金流隐私」既包含别人能否看到我付了什么，也包含我的收款管道会不会被单方面切断。社区在 [金融公司也能当审查者](../blog/posts/2026-financial-companies-as-censors.md) 一文中整理了相关案例与华语六地区的故事，[匿名支付研究专题](https://anoni.net/zh-cn/join/payments-research/){target="_blank"} 也持续追踪相关讨论。
+金流除了会被看到，收款管道也可能被金融中介单方面切断，PayPal、Venmo、Stripe 都有冻结特定用户账号的案例（整理见社区首页的[金融中介的审查](https://anoni.net/zh-cn/join/payments-research/#金融中介的审查){target="_blank"}与博客的[金融公司也能当审查者](../blog/posts/2026-financial-companies-as-censors.md)）。
 
 ## 现金是最成熟的匿名支付
 
@@ -83,24 +77,47 @@ icon: material/cash-multiple
 
 工具层面的详细比较见 [加密货币的隐私光谱](../tools/crypto-privacy-spectrum.md)。
 
+## 捐款时的通道选择
+
+捐款给敏感议题的组织，金流记录会把你跟组织的立场连在一起。选通道之前先回答两个问题：要躲的是谁（家人、雇主、特定政府单位、组织方自己，或好几个对象），以及对方能取得什么数据（银行流水、社交媒体、共用装置、共用网络）。答案写下来再选，略过这一步的人多半会挑看起来最匿名的工具，却对应不到自己的威胁。
+
+| 主要威胁 | 推荐通道 | 不推荐 |
+|----------|----------|--------|
+| 想躲家人或雇主看到金流 | 现金、预付卡、隐私币 | 信用卡、共用银行账户 |
+| 想躲组织方留下身份记录 | 不留 email 的现金捐赠、隐私币到自管钱包 | 银行汇款（户名会留） |
+| 想躲跨境监控 | Monero、Zcash 屏蔽交易 | 比特币到中心化交易所 |
+| 纯粹个人偏好不留记录 | 任意现金管道 | 任何电子支付 |
+
+同一法域内的小额支持用现金、超商代码或预付卡最简便，不必用到加密货币。跨境支持境外组织、又想把匿名做到最高时，才需要隐私币，门槛也明显高一截：
+
+1. **取得隐私币**：把已有的法币或主流币（BTC、ETH）兑换成 Monero（XMR），可选去中心化交易所（Bisq、Haveno），或请对方接受比特币后自行转换
+2. **建立自管钱包**：用 Cake Wallet 或 Feather，25 字种子片离线写下，存放在不会被翻到的地方，不存在云端，也不存在跟主要账号连动的密码管理器
+3. **发送**：组织同时提供 onion 入口时，透过 Tor Browser 连到 onion 版本确认收款地址，避免中间人风险
+
+最容易被低估的是第一步，多数人在取得隐私币时就因为门槛太高而放弃，预付卡与现金这类低门槛的通道因此仍然必要。选择匿名捐款通常也就无法取得可供列举扣除的收据。组织方如何设计收款管道，见社区首页的[倡议组织的匿名捐款管道](https://anoni.net/zh-cn/join/payments-research/nonprofit-donation/){target="_blank"}。
+
+## 被归为高风险的账户
+
+以台湾的《虚拟资产服务法》为例，法案主要规范对外提供服务的业者与稳定币发行人。个人用自管钱包、偶尔收发自有资产，通常不构成业务经营。替他人代持或长期收费代操，就可能落入对外提供服务的范围，边界要看具体事实与主管机关认定。
+
+条文之外，业者面对模糊的规则时常会过度合规，把申报门槛订得比法定要求更严、把可疑交易的范围放宽。过度合规本身合法，落到个人身上的情况有三种：
+
+- 长期使用 Tor 或自管钱包的个人账户，可能被归到高风险分类，申诉成本跟着升高
+- 目的地含缅甸、叙利亚、伊朗、阿富汗的小额跨境捐款，可能触发强化尽职审查（EDD）甚至直接被拒
+- 支持港媒、乌克兰基层、维吾尔人权专案的捐款人，可能在台湾的收款管道被询问用途，或在境外的收款管道被无预警关停
+
+法案的架构、施行进度与对组织的影响，见社区首页的[台湾 VASP 法 2026](https://anoni.net/zh-cn/join/payments-research/vasp/){target="_blank"}。
+
 ## 法规面：合法是前提
 
-匿名支付的讨论在实务上一定要连着法规谈：
-
-- 多数国家对洗钱防制（AML）、反恐融资（CFT）有强制要求，这些要求对「金融机构」与「服务提供者」有义务，不一定直接针对个人用户
-- 个人在「自管钱包」、「自有资金移转」的范围内，多数司法管辖不要求个人实名披露每一笔交易
-- 「对外提供支付服务」、「发行类货币资产」、「代为兑换」会落入监理范围
-
-社区推广匿名支付的立场一直清楚：合法是前提，工具是教育与风险理解的对象。各地的具体监理框架差异很大，台湾案例可见 [台湾 VASP 法 2026](../taiwan/vasp-2026.md)。
+匿名支付以合法为前提，洗钱防制的义务主要落在金融机构与服务提供者，个人在自管钱包、移转自有资金的范围内，多数司法管辖不要求逐笔实名披露（法规范围的整理见社区首页的[匿名支付研究专题](https://anoni.net/zh-cn/join/payments-research/#匿名支付的法规范围){target="_blank"}）。
 
 ## 接下来
 
 - 带这个概念进 [威胁模型如何建立](./threat-model.md)，问自己「我的支付行为留下哪些对应到真实身份的痕迹」
 - 看 [Metadata 是什么](./metadata.md)，理解金流是 metadata 的一个维度
 - 工具面：[加密货币的隐私光谱](../tools/crypto-privacy-spectrum.md)
-- 场景面：[倡议组织的匿名捐款管道](../scenarios/nonprofit-anonymous-donation.md)
+- 组织面：[倡议组织的匿名捐款管道](https://anoni.net/zh-cn/join/payments-research/nonprofit-donation/){target="_blank"}
 - 进阶面：[零知识身份验证与支付](https://anoni.net/zh-cn/articles/zk-identity-payments/){target="_blank"}
-- 台湾案例：[台湾 VASP 法 2026](../taiwan/vasp-2026.md)
+- 台湾案例：[台湾 VASP 法 2026](https://anoni.net/zh-cn/join/payments-research/vasp/){target="_blank"}
 - 社区研究入口：[匿名支付研究专题](https://anoni.net/zh-cn/join/payments-research/){target="_blank"}
-
-[^hk]: 「612 人道支援基金」信托人案见 [Cardinal Zen and 4 others appeal against conviction over failing to register protester relief fund as society](https://hongkongfp.com/2022/12/14/cardinal-zen-and-4-others-appeal-against-conviction-over-failing-to-register-protester-relief-fund-as-society/){target="_blank"} - Hong Kong Free Press。
