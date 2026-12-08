@@ -139,9 +139,9 @@ Passkey 是基於 [FIDO2 / WebAuthn](https://fidoalliance.org/passkeys/){target=
 
 金庫本身用 AES-256 這類對稱加密，量子電腦或 12 月「AI 破解加密」的新聞，都不需要因此更換密碼管理器或主密碼。分享項目與家庭、團隊功能另外用 RSA 公鑰加密，屬於長期的量子風險，等廠商升級即可[^pq-bitwarden]。
 
-passkey 與硬體金鑰的簽章多半用 P-256 橢圓曲線。12 月有密碼學家推測 256 位元的橢圓曲線可能已被削弱，NSA 沒有證實。1Password 12 月 4 日的說明寫明不需要更換 passkey、主密碼或調整設定[^pq-1password]，Yubico 也開了後量子硬體金鑰的測試計畫[^pq-yubico]。
+passkey 與硬體金鑰的簽章多半用 P-256 橢圓曲線。12 月有密碼學家推測 256 位元的橢圓曲線可能已被削弱，NSA 沒有證實。1Password 12 月 4 日的說明寫明不需要更換 passkey、主密碼或調整設定[^pq-1password]。Yubico 從 11 月 3 日開放後量子硬體金鑰的測試，官方寫明是測試與評估用，不適合正式使用[^pq-yubico]。YubiKey 的韌體寫入後無法更新[^pq-yubikey-fw]，手上的金鑰不會因為更新變成後量子，也不必為此提早汰換。
 
-passkey 與硬體金鑰防釣魚的效果仍遠高於密碼，繼續使用、保持更新即可。各方的說明整理在社群首頁的[〈AI 破解加密的傳言與各方的後量子應對〉](https://anoni.net/articles/ai-encryption-rumours/){target="_blank"}。
+passkey 與硬體金鑰防釣魚的效果仍遠高於密碼，繼續使用、保持更新即可。服務允許的話，登記兩把硬體金鑰，其中一把遺失或日後需要汰換時，帳號不會被鎖在外面。各方的說明整理在社群首頁的[〈AI 破解加密的傳言與各方的後量子應對〉](https://anoni.net/articles/ai-encryption-rumours/){target="_blank"}。
 
 ## 常見錯誤（避免踩坑）
 
@@ -226,3 +226,4 @@ Tails 使用者：把 `.kdbx` 存進 Persistent Storage 並另外備份到加密
 [^pq-bitwarden]: [Bitwarden Security Whitepaper](https://bitwarden.com/help/bitwarden-security-white-paper/){target="_blank"} - Bitwarden
 [^pq-1password]: [What the NSA's post-quantum guidance means for 1Password customers](https://1password.com/blog/what-nsas-post-quantum-guidance-means-for-1password-customers){target="_blank"} - 1Password
 [^pq-yubico]: [PQC Beta Program](https://www.yubico.com/pqc-beta-program){target="_blank"} - Yubico
+[^pq-yubikey-fw]: [YubiKey 5 Series Firmware Overview](https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html){target="_blank"} - Yubico
