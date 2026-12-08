@@ -1,6 +1,6 @@
 ---
 title: VPN 的風險與選擇
-description: VPN 把監看你流量的對象從 ISP 換成 VPN 業者，不等於匿名。這篇說明 VPN 的具體風險、如何挑一個值得信任的服務、自架的取捨，以及在台灣、港澳與跨境工作時各地能不能用該注意什麼。
+description: VPN 把監看你流量的對象從 ISP 換成 VPN 業者，不等於匿名。這篇說明 VPN 的具體風險、如何挑一個值得信任的服務，以及在台灣、港澳與跨境工作時各地能不能用該注意什麼。
 icon: material/vpn
 ---
 
@@ -49,7 +49,7 @@ VPN 做不到的事：
 
 - **信任集中**：不記錄不等於不能記錄。VPN 業者技術上看得到你的全部流量。多數業者宣稱 no-log（不記錄使用紀錄），但宣稱與實際做到之間仍有距離。沒有獨立稽核、沒有真實案例驗證的「不記錄」，只是行銷文案。少數業者有真實事件作為佐證，2023 年 4 月瑞典警方持搜索令到 Mullvad 辦公室，要查扣含使用者資料的電腦，因這類資料根本不存在而空手離去[^mullvad-raid]。能在被搜索後仍無資料可交，才是 no-log 的實質意義。
 - **司法管轄與資料留存法**：業者所在國的法律決定它能不能、必須不必須交出資料。部分國家有強制資料留存規範（例如越南的網安法要求境內業者留存資料），落在這些管轄區的服務，無論如何宣稱 no-log，仍受當地法律約束。挑服務時要看公司註冊在哪、伺服器在哪。
-- **所有權不透明**：很多看似獨立的品牌同屬一家母集團。Kape Technologies（前身是 Crossrider，其開發平台被大量濫用來散布 adware 與不受歡迎軟體，2018 年更名[^kape]）目前擁有 ExpressVPN、CyberGhost、Private Internet Access、ZenMate，還買下多個 VPN 評測網站，等於同時當球員與裁判。NordVPN 與 Surfshark 在 2022 年併進同一個母集團 Nord Security[^nord]。所有權集中不代表這些服務一定不安全，但「我比較了好幾家才選」的安全感，可能只是同一家公司的不同招牌。
+- **所有權不透明**：很多看似獨立的品牌同屬一家母集團。Kape Technologies 同時擁有 ExpressVPN、CyberGhost、Private Internet Access 等 VPN 品牌與多個 VPN 評測網站[^kape]，等於同時當球員與裁判。NordVPN 與 Surfshark 在 2022 年併進同一個母集團 Nord Security[^nord]。所有權集中不代表這些服務一定不安全，但「我比較了好幾家才選」的安全感，可能只是同一家公司的不同招牌。
 - **免費 VPN 的商業模式**：免費 VPN 要從別處賺錢。2016 年一份分析 Google Play 上 283 個 VPN App 的學術研究發現，38% 被多家防毒引擎標記含某種惡意程式、18% 完全不加密流量、84% 會洩漏 IPv6 流量，且 75% 內嵌第三方追蹤函式庫[^free-vpn]。這份研究是 2016 年的資料，但免費 VPN 靠使用者資料或廣告獲利的商業模式，至今沒有改變。要免費又可信，看後面非營利導向的選項。
 - **付款會留下身分軌跡**：用綁定真實姓名的信用卡訂閱 VPN，等於在業者那裡留下這個帳號是誰的對應。真的要把匿名性算進威脅模型，付款方式（現金，或 Monero 這種設計上難以追蹤金流的加密貨幣）跟註冊時要不要 email 一樣重要。註冊用的 email 若跟其他敏感服務共用，帳號之間會被串連，建議用獨立 email 加上 [密碼管理器](./password-manager.md) 隔離。
 - **連線洩漏**：就算開了 VPN，真實 IP 還是可能從幾個縫隙漏出去。常見的是 DNS 查詢（把網址轉成 IP 的查詢）沒走進 VPN 隧道、IPv6（較新的 IP 位址格式）流量沒被隧道接管、瀏覽器的 WebRTC（瀏覽器做即時通訊用的連線技術）直接暴露本機 IP。一個合格的 VPN 客戶端應具備 kill switch（VPN 斷線時立刻切斷所有流量的開關），避免 VPN 中斷的瞬間真實 IP 暴露。裝好後值得用線上 leak test 工具實測一次，怎麼測見最後的常見問題。
@@ -97,58 +97,27 @@ VPN 做不到的事：
 
 兩點提醒。第一，強審查系統會主動探測（active probing，主動連向可疑伺服器、測試它是不是 VPN 或 proxy，中國的防火長城就會這樣做），耐得住探測的混淆才頂得住。第二，混淆沒有一勞永逸，審查方會持續更新偵測，今天能用的協定下個月可能就被封，所以要備兩種以上並在出發前實際測試（詳情見後面的地區章節）。若混淆協定也遭封鎖，可改用 Tor 的 WebTunnel 或 Snowflake 橋接作為備援（設定方式見 [Tor Browser 的橋接設定](./tor-browser-advanced.md#連線Connection-Assist-與橋接)）。
 
-下面逐一介紹符合上述準則的服務，照你的威脅模型挑一個就好，不必全部看完。沒有特別技術背景、預算有限的話，從 Proton VPN 的免費方案或 Mullvad 開始最簡便。
+下面五個服務都符合上述準則，照你的威脅模型挑一個就好。沒有特別技術背景、預算有限的話，從 Proton VPN 的免費方案或 Mullvad 開始最簡便。前三家都有 iOS 與 Android 的官方 app，從官方網站或正規的 App 商店下載，不要用來路不明的免費 VPN App。
 
 ### Mullvad
 
-[Mullvad](https://mullvad.net/){target="_blank"} 在隱私設計上做得最徹底。註冊不需要 email，只給你一組隨機帳號編號。付款接受現金郵寄、Monero、Bitcoin，不需要把身分綁進去。2023 年 9 月完成全伺服器 RAM-only 遷移[^mullvad-ram]，基礎設施與 app 經 Cure53 等多家機構多次稽核、Web App 由 Assured 獨立稽核，客戶端開源。前面提到的瑞典警方搜索案例，就是 Mullvad no-log 政策的實證。
-
-**適合誰**：把匿名性算進威脅模型的人、想用現金或 Monero 不留身分軌跡的人、要一個經得起搜索的服務的記者與組織。
-
-**限制**：
-
-- 為了減少指紋已移除 port forwarding，某些 P2P 與自架服務情境會受影響
-- 定價單一（每月固定費率），沒有長約折扣
-- 解串流地理限制的能力不強，它的設計目標不在這
+[Mullvad](https://mullvad.net/){target="_blank"} 註冊不需要 email，付款接受現金郵寄與 Monero，前面提到的瑞典警方搜索案例就是它 no-log 的實證。適合把匿名性算進威脅模型的人，以及要一個經得起搜索的服務的記者與組織。限制是已經移除 port forwarding，解串流地理限制的能力也不強。
 
 ### Proton VPN
 
-[Proton VPN](https://protonvpn.com/){target="_blank"}（跟 Proton Mail 同一家瑞士公司）的最大優勢是有一個不限流量的免費方案，加上專為抗審查設計的 Stealth 協定（把 WireGuard 包進 TLS，用來穿越 DPI 封鎖[^stealth]）。客戶端全平台開源，連續多年通過 no-log 稽核，另有 Secure Core 多跳路由。
-
-**適合誰**：預算有限又要可信免費方案的人、在審查地區需要混淆的人、已經在用 Proton 生態的人。
-
-**限制**：
-
-- 免費方案的伺服器國家與速度受限，完整功能要付費
-- Stealth 宣稱能穿越強封鎖，但實際可達性隨封鎖更新而變，到中國這類地方仍要出發前實測，不能當成確定能用
+[Proton VPN](https://protonvpn.com/){target="_blank"} 有不限流量的免費方案，加上把 WireGuard 包進 TLS、用來穿越 DPI 封鎖的 Stealth 協定[^stealth]，適合預算有限、或在審查地區需要混淆的人。免費方案的伺服器國家與速度受限，Stealth 到中國這類地方仍要出發前實測，不能當成確定能用。
 
 ### IVPN
 
-[IVPN](https://www.ivpn.net/){target="_blank"} 是直布羅陀的老牌服務，嚴格 no-log、接受 Monero 與現金、支援多跳，客戶端以 GPLv3 開源，每年由 Cure53 稽核。它刻意拿掉聯盟行銷與限時促銷，避免用行銷話術扭曲使用者判斷。
-
-**適合誰**：重視透明與稽核紀錄、不想被行銷牽著走、需要多跳的進階使用者。
-
-**限制**：
-
-- 生態與伺服器數量比大廠小
-- 價格不算便宜，沒有免費方案
-- 混淆能力以多跳為主，強審查地的耐封度不如專門的混淆協定
+[IVPN](https://www.ivpn.net/){target="_blank"} 接受 Monero 與現金、支援多跳，每年由 Cure53 稽核，刻意不做聯盟行銷與限時促銷，適合重視透明與稽核紀錄的進階使用者。沒有免費方案，混淆以多跳為主，強審查地的耐封度不如專門的混淆協定。
 
 ### Riseup VPN、CalyxVPN
 
-[Riseup VPN](https://riseup.net/en/vpn){target="_blank"} 與 CalyxVPN 由非營利組織提供，技術上都建在 LEAP 的 Bitmask 平台，免費給人權與社運社群使用、不記錄使用者 IP。Calyx Institute 是美國 501(c)(3) 非營利，Riseup VPN 免費開放下載，而 Riseup 整體服務定位在認同其使命的行動者社群。
-
-**適合誰**：預算有限的行動者與社運社群、需要一個不靠賣資料維生的免費基本隱私工具。
-
-**限制**：
-
-- 容量、速度與伺服器選擇有限
-- Riseup 的定位是服務社運社群，使用前建議了解並認同其使命
-- 混淆能力有限，把它當日常基本隱私夠用，高敏感的匿名仍要走 Tor
+[Riseup VPN](https://riseup.net/en/vpn){target="_blank"} 與 CalyxVPN 由非營利組織免費提供給人權與社運社群，不記錄使用者 IP，適合預算有限的行動者。容量、速度與混淆能力都有限，當日常的基本隱私夠用，高敏感的匿名仍要走 Tor。Riseup 的服務定位在認同其使命的行動者社群，使用前先了解。
 
 ### 主流商用服務（ExpressVPN、NordVPN、Surfshark 等）
 
-這些大廠的優勢在速度、相容性（解地理限制、看串流）、客服與一鍵混淆，也都做過第三方稽核。取捨在所有權集中與行銷導向：ExpressVPN 屬 Kape（同時經營 VPN 評測網站），NordVPN 與 Surfshark 同屬 Nord Security。日常防公共 Wi-Fi 竊聽、解地理限制夠用，但真正高敏感、出錯賭不起的場景，可信度與透明度不如前面幾家。
+優勢在速度、相容性（解地理限制、看串流）與一鍵混淆，也都做過第三方稽核，取捨在所有權集中與行銷導向（ExpressVPN 屬 Kape，NordVPN 與 Surfshark 同屬 Nord Security）。日常防公共 Wi-Fi 竊聽、解地理限制夠用，出錯賭不起的高敏感場景，可信度與透明度不如前面幾家。
 
 ### 紅旗：這幾種要避開
 
@@ -160,19 +129,7 @@ VPN 做不到的事：
 
 ## 自架 VPN
 
-自架 VPN 是另一個選項，把信任從 VPN 業者轉移到你租用的 VPS 供應商與自身的維運能力。常見工具有三種：
-
-- **WireGuard**：現代、精簡的 VPN 協定，自己在一台 VPS 上執行。
-- **Algo VPN**：Trail of Bits 維護的一套 Ansible 腳本，幾分鐘在雲端主機架好 WireGuard，刻意縮小安裝範圍（攻擊面）以降低供應鏈風險[^algo]。
-- **Outline**：Google Jigsaw 開發、給記者與新聞編輯室抗審查用的自架方案，以 Shadowsocks 為基礎，2026 年 1 月起由獨立的 Outline Foundation 主導維運，Jigsaw 仍以貢獻夥伴參與[^outline]。
-
-要先想清楚的取捨：
-
-- 你不再信任 VPN 業者，但改信任你的 VPS 供應商（它一樣看得到伺服器流量），以及你自己的維運能力（設定有誤時沒有廠商可以協助排除）。
-- 自架 VPN 的出口 IP 通常是你獨享，反而更容易被溯源到個人。它提供的匿名保護有限，適合組織內部安全連線、個人繞過封鎖，不適合需要隱匿身分的高敏感場景。要匿名仍是 Tor。
-- 對抗審查時，Outline 這類 Shadowsocks 方案的混淆能力，常比商業 VPN 的標準協定更耐封。
-
-**適合誰**：有技術人力的組織、想完全掌控基礎設施、不信任商業業者的記者與技術型工作者。
+自架 VPN 把信任從 VPN 業者移到你租用的 VPS 供應商與自己的維運能力，出口 IP 通常是你獨享，反而更容易被溯源到個人，適合有技術人力的組織用在內部連線或繞過封鎖，不適合需要隱匿身分的場景（常見工具與取捨見社群首頁的[自架 VPN 的取捨](https://anoni.net/join/self-hosted-vpn/){target="_blank"}）。
 
 ## Tor VPN（Beta，目前僅 Android）
 
@@ -241,33 +198,13 @@ VPN 在某地能不能用沒有全球通用答案，會隨地區與時間變。�
 
 ## 常見問題
 
-??? question "免費 VPN 到底能不能用"
-
-    分兩種。來路不明的免費 App 多半靠賣你的資料或塞廣告賺錢，避開。可信的免費方案是少數有清楚金主的服務：Proton VPN 有不限流量的免費方案，Riseup 與 CalyxVPN 由非營利提供給人權社群。判準一樣是它靠什麼賺錢、有沒有被稽核。
-
-??? question "用了 VPN 我就匿名了嗎"
-
-    不會。VPN 換掉的是看得到你流量的人，不會讓你登入的網站、瀏覽器指紋、cookie 消失，你連 VPN 業者也得信任。要匿名請用 Tor，概念差別見 [匿名與隱私的差別](../basics/anonymity-vs-privacy.md)。
-
-??? question "VPN 跟 Tor 要不要疊著用"
-
-    多數人不用。先 VPN 後 Tor 可以對 ISP 藏住你在用 Tor，代價是多一個信任點與速度。先 Tor 後 VPN 很少見、會犧牲匿名。不確定就單用 Tor，它本身已經處理好你大部分要的匿名。
-
 ??? question "公司或組織要我裝它指定的 VPN，安全嗎"
 
     公司 VPN 的設計目的通常是保護公司網路、讓你連回內網，順帶能看到你經過它的流量。它保護的是組織，不是你個人隱私。上班用沒問題，但別拿公司 VPN 處理私人敏感的事，那等於把瀏覽紀錄交給雇主。
 
-??? question "在中國、緬甸這種地方該用哪種"
-
-    要有強混淆的方案，入境前裝好至少兩款並測試。中國 Tor 直連不通，優先用 WebTunnel、Snowflake、meek 當備援。緬甸連 VPN 服務與 Tor 都被當封鎖目標，使用本身可能觸法，要假設全程受監控、帶乾淨裝置。可用性隨封鎖天天變，務必出發前查最新回報，逐地見 [亞洲出差與研討會的數位準備](../scenarios/asia-travel.md)。
-
 ??? question "怎麼知道我的 VPN 有沒有洩漏"
 
     連著 VPN，開 [browserleaks.com](https://browserleaks.com/){target="_blank"} 這類能一次測 IP、DNS、WebRTC 洩漏的工具，看顯示的 IP 與 DNS 是否為 VPN 的、有沒有漏出你原本的真實 IP。它不屬於任何 VPN 業者，不過也沒有權威機構正式背書，當常用工具參考即可。確認客戶端的 kill switch 開著。換 Wi-Fi、手機切到行動網路時最容易短暫洩漏，這些時候再測一次。
-
-??? question "手機上的 VPN 要注意什麼"
-
-    前面推薦的 Mullvad、Proton VPN、IVPN 都有 iOS 與 Android 官方 app，從官方網站或正規 App 商店下載，別用來路不明的免費 VPN App（風險見前面的免費 VPN 段）。iOS 想用 Tor，Tor VPN 沒有 iOS 版，改用 Onion Browser（見前面 Tor VPN 段）。Android 想把整台裝置或選定 app 走 Tor，才有前面介紹的 Tor VPN（Beta）。
 
 ## :material-chat-question: 一同瞭解
 
@@ -291,7 +228,6 @@ VPN 在某地能不能用沒有全球通用答案，會隨地區與時間變。�
 </div>
 
 [^mullvad-raid]: [Mullvad VPN was subject to a search warrant. Customer data not compromised](https://mullvad.net/en/blog/2023/4/20/mullvad-vpn-was-subject-to-a-search-warrant-customer-data-not-compromised){target="_blank"} - Mullvad 官方部落格（2023-04-20）
-[^mullvad-ram]: [We have successfully completed our migration to RAM-only VPN infrastructure](https://mullvad.net/en/blog/we-have-successfully-completed-our-migration-to-ram-only-vpn-infrastructure){target="_blank"} - Mullvad 官方部落格（2023-09-20）
 [^kape]: [Kape Technologies (Formerly Crossrider) Now Owns ExpressVPN, CyberGhost, Private Internet Access, Zenmate](https://cyberinsider.com/kape-technologies-owns-expressvpn-cyberghost-pia-zenmate-vpn-review-sites/){target="_blank"} - Cyber Insider。另見 [Kape Technologies - Wikipedia](https://en.wikipedia.org/wiki/Kape_Technologies){target="_blank"}
 [^nord]: [Nord Security joins forces with Surfshark](https://nordvpn.com/blog/nord-security-surfshark-merger-agreement/){target="_blank"} - NordVPN 官方公告（2022-02-02）
 [^free-vpn]: [An Analysis of the Privacy and Security Risks of Android VPN Permission-enabled Apps](https://dl.acm.org/doi/10.1145/2987443.2987471){target="_blank"} - ACM IMC 2016（CSIRO、ICSI、UNSW）。資料為 2016 年，App 生態已演變，但免費 VPN 的基本商業模式問題至今未改變。
@@ -299,8 +235,6 @@ VPN 在某地能不能用沒有全球通用答案，會隨地區與時間變。�
 [^china]: [FOTN 2025 China](https://freedomhouse.org/country/china/freedom-net/2025){target="_blank"} - Freedom House。GFW 與翻牆連線指引見 [Tor 對中國的連線指引](https://support.torproject.org/censorship/connecting-from-china/){target="_blank"} - Tor Project。2025 年底官方公開示警見 [AI Cop Signals VPN Crackdown](https://chinamediaproject.org/2025/11/13/ai-cop-signals-vpn-crackdown/){target="_blank"} - China Media Project
 [^stealth]: [Defeat censorship with Stealth, our new VPN protocol](https://protonvpn.com/blog/stealth-vpn-protocol){target="_blank"} - Proton VPN 官方
 [^pg]: [VPN Services](https://www.privacyguides.org/zh-TW/vpn/){target="_blank"} - Privacy Guides（非商業、不收廣告主的開源隱私工具索引）
-[^algo]: [trailofbits/algo](https://github.com/trailofbits/algo){target="_blank"} - Trail of Bits（GitHub）
-[^outline]: [Introducing the Outline Foundation: An Independent Home for Outline](https://medium.com/jigsaw/introducing-the-outline-foundation-an-independent-home-for-outline-39fba2ab4e25){target="_blank"} - Jigsaw。記者應用案例見 [Google has a new tool to outsmart authoritarian internet censorship](https://www.technologyreview.com/2023/09/13/1079381/google-jigsaw-outline-vpn-internet-censorship/){target="_blank"} - MIT Technology Review
 [^torvpn-about]: [About Tor VPN](https://support.torproject.org/tor-vpn/getting-started/about-tor-vpn/){target="_blank"} - Tor Project 官方支援文件（含 Beta 警語）
 [^torvpn-install]: [Download and Install - Tor VPN](https://support.torproject.org/tor-vpn/getting-started/download-and-install/){target="_blank"} - Tor Project 官方支援文件。BSD 3-Clause 授權見 [Tor VPN Beta on F-Droid](https://f-droid.org/en/packages/org.torproject.vpn/){target="_blank"} - F-Droid
 [^torvpn-intro]: [Tor VPN Threat Model](https://support.torproject.org/tor-vpn/security/threat-model/){target="_blank"} - Tor Project 官方支援文件（每個 app 獨立 circuit 與信任模型）

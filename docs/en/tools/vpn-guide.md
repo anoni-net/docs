@@ -1,6 +1,6 @@
 ---
 title: "VPN: risks and how to choose"
-description: A VPN doesn't remove the party watching your traffic — it swaps your ISP for the VPN provider. This page covers the concrete risks, how to judge a trustworthy service, the trade-offs of self-hosting, and how to assess whether a VPN is usable where you are, with the Sinophone Asia-Pacific context anoni.net watches.
+description: A VPN doesn't remove the party watching your traffic — it swaps your ISP for the VPN provider. This page covers the concrete risks, how to judge a trustworthy service, and how to assess whether a VPN is usable where you are, with the Sinophone Asia-Pacific context anoni.net watches.
 icon: material/vpn
 ---
 
@@ -49,7 +49,7 @@ The trust question above, drawn out. The orange box is the node that knows both 
 
 - **Concentrated trust**: "Doesn't log" is not the same as "can't log". The VPN provider can technically see all your traffic. Most providers claim no-log (they don't keep usage records), but there is a gap between the claim and the practice. A "no-log" claim with no independent audit and no real-world case behind it is just marketing copy. A few providers have proof: in April 2023 Swedish police arrived at Mullvad's office with a search warrant to seize computers holding customer data, and left empty-handed because that data simply does not exist[^mullvad-raid]. Having nothing to hand over after a search is what no-log actually means.
 - **Jurisdiction and data-retention law**: The law of the country the provider operates in decides whether it can — and must — hand over data. Some countries mandate data retention (for example Vietnam's cybersecurity law requires in-country providers to retain data), so a service based in such a jurisdiction is bound by local law no matter how it markets its no-log policy. When picking a service, check where the company is registered and where its servers are.
-- **Opaque ownership**: Many seemingly independent brands belong to the same parent group. Kape Technologies (formerly Crossrider, whose developer platform was widely exploited to distribute adware and unwanted software, renamed in 2018[^kape]) now owns ExpressVPN, CyberGhost, Private Internet Access, and ZenMate, and has also bought several VPN review sites — playing both player and referee. NordVPN and Surfshark came under the same parent, Nord Security, in 2022[^nord]. This doesn't mean those services are necessarily unsafe, but the reassurance of "I compared several before choosing" may just be different signs over the same company.
+- **Opaque ownership**: Many seemingly independent brands belong to the same parent group. Kape Technologies owns ExpressVPN, CyberGhost, Private Internet Access, and other VPN brands as well as several VPN review sites[^kape], playing both player and referee. NordVPN and Surfshark came under the same parent, Nord Security, in 2022[^nord]. This doesn't mean those services are necessarily unsafe, but the reassurance of "I compared several before choosing" may just be different signs over the same company.
 - **The free-VPN business model**: A free VPN has to make money somewhere. A 2016 academic study of 283 VPN apps on Google Play found that 38% were flagged by antivirus engines as containing some form of malware, 18% did not encrypt traffic at all, and 84% leaked IPv6 traffic — and 75% embedded third-party tracking libraries[^free-vpn]. The data is from 2016 and the app ecosystem has changed, but the underlying model — free VPNs monetizing user data or ads — has not. For something free and trustworthy, see the non-profit options further down.
 - **Payment leaves an identity trail**: Subscribing to a VPN with a credit card tied to your real name leaves the provider a record of whose account this is. If anonymity is genuinely in your threat model, the payment method (cash, or a privacy coin like Monero that is designed to be hard to trace) matters as much as whether signup requires an email. If the signup email is shared with other sensitive services, accounts can be linked across them — use a dedicated email plus a [password manager](https://www.privacyguides.org/en/basics/passwords-overview/){target="_blank"} to isolate them.
 - **Connection leaks**: Even with the VPN on, your real IP can escape through a few gaps. The common ones are DNS queries (the lookups that turn a hostname into an IP) not going through the VPN tunnel, IPv6 (the newer IP-address format) traffic not being captured by the tunnel, and the browser's WebRTC (a browser real-time-communication feature) exposing your local IP directly. A competent VPN client should have a kill switch (a switch that cuts all traffic the moment the VPN drops), so your real IP isn't exposed in the instant the VPN disconnects. After setup, it's worth running a leak test once — see the FAQ at the end for how.
@@ -97,58 +97,27 @@ Each product page has its own marketing name, but they all point to the same obf
 
 Two cautions. First, strong censorship systems use active probing (actively connecting to a suspicious server to test whether it's a VPN or proxy — China's Great Firewall does this), so only obfuscation that withstands probing holds up. Second, obfuscation is never settled once and for all: censors keep updating their detection, and a protocol that works today may be blocked next month — so carry two or more options and actually test before you travel. If obfuscated protocols are also blocked, fall back to Tor's WebTunnel or Snowflake bridges (see [bridges in Tor Browser](./tor-browser-advanced.md#Bridges-for-where-Tor-is-blocked)).
 
-The services that meet the criteria above are described one by one below. Pick one that fits your threat model — you don't have to read them all. Without a particular technical background and on a limited budget, starting with Proton VPN's free plan or Mullvad is the least hassle.
+The five services below meet the criteria above; pick the one that fits your threat model. Without a particular technical background and on a limited budget, starting with Proton VPN's free plan or Mullvad is the least hassle. The first three all have official iOS and Android apps. Download them from the official site or a legitimate app store, never as a free VPN app of unknown provenance.
 
 ### Mullvad
 
-[Mullvad](https://mullvad.net/){target="_blank"} goes furthest on privacy by design. Signup needs no email — you just get a random account number. Payment accepts cash by mail, Monero, and Bitcoin, so you needn't tie your identity in. In September 2023 it completed a migration to RAM-only across all servers[^mullvad-ram]; its infrastructure and apps have been audited multiple times by firms including Cure53, its web app independently audited by Assured, and the client is open source. The Swedish police search mentioned earlier is the proof of Mullvad's no-log policy in practice.
-
-**Who it's for:** people who put anonymity in their threat model, those who want to pay with cash or Monero and leave no identity trail, and journalists and organizations who need a service that holds up under a search.
-
-**Limitations:**
-
-- Port forwarding was removed to reduce fingerprinting, which affects some P2P and self-hosting scenarios.
-- Single flat pricing (a fixed monthly rate), with no long-term discounts.
-- Weak at unblocking streaming geo-restrictions — that isn't its design goal.
+[Mullvad](https://mullvad.net/){target="_blank"} needs no email to sign up and accepts cash by mail and Monero, and the Swedish police search mentioned earlier is the proof of its no-log policy in practice. It suits people who put anonymity in their threat model, and journalists and organizations who need a service that holds up under a search. It has dropped port forwarding and is weak at unblocking streaming geo-restrictions.
 
 ### Proton VPN
 
-[Proton VPN](https://protonvpn.com/){target="_blank"} (the same Swiss company as Proton Mail) has its biggest advantage in an unlimited free plan, plus the Stealth protocol built for anti-censorship (wrapping WireGuard inside TLS to get through DPI blocking[^stealth]). The client is open source across platforms, it has passed no-log audits for several years running, and it offers Secure Core multi-hop routing.
-
-**Who it's for:** people on a limited budget who want a trustworthy free plan, people who need obfuscation in a censored region, and people already in the Proton ecosystem.
-
-**Limitations:**
-
-- The free plan is limited in server countries and speed; full features require payment.
-- Stealth claims to get through strong blocking, but real-world reachability changes as blocking is updated — for places like China you still need to test before you travel and cannot count on it working.
+[Proton VPN](https://protonvpn.com/){target="_blank"} has an unlimited free plan and the Stealth protocol, which wraps WireGuard inside TLS to get through DPI blocking[^stealth], so it suits people on a limited budget or who need obfuscation in a censored region. The free plan is limited in server countries and speed, and for places like China you still need to test Stealth before you travel.
 
 ### IVPN
 
-[IVPN](https://www.ivpn.net/){target="_blank"} is a long-established Gibraltar service: strict no-log, accepts Monero and cash, supports multi-hop, client open-sourced under GPLv3, and audited annually by Cure53. It deliberately drops affiliate marketing and limited-time promotions to avoid letting sales tactics distort user judgment.
-
-**Who it's for:** advanced users who value transparency and an audit record, who don't want to be led by marketing, and who need multi-hop.
-
-**Limitations:**
-
-- A smaller ecosystem and fewer servers than the big providers.
-- Not cheap, and no free plan.
-- Obfuscation is mainly via multi-hop, so its resistance in heavily censored regions is weaker than a dedicated obfuscation protocol.
+[IVPN](https://www.ivpn.net/){target="_blank"} accepts Monero and cash, supports multi-hop, is audited annually by Cure53, and deliberately avoids affiliate marketing and limited-time promotions. It suits advanced users who value transparency and an audit record. There is no free plan, and its obfuscation relies on multi-hop, which holds up less well in heavily censored regions than a dedicated obfuscation protocol.
 
 ### Riseup VPN, CalyxVPN
 
-[Riseup VPN](https://riseup.net/en/vpn){target="_blank"} and CalyxVPN are provided by non-profits, both built technically on LEAP's Bitmask platform, free for the human-rights and activist community, and not logging user IPs. The Calyx Institute is a US 501(c)(3) non-profit, and Riseup VPN is free to download, while Riseup as a whole is positioned for activists who share its mission.
-
-**Who it's for:** activists and movement communities on a limited budget who need a free, basic privacy tool that doesn't survive by selling data.
-
-**Limitations:**
-
-- Limited capacity, speed, and server choice.
-- Riseup is positioned to serve movement communities — understand and align with its mission before using it.
-- Obfuscation is limited; it's enough as everyday basic privacy, but high-sensitivity anonymity still needs Tor.
+[Riseup VPN](https://riseup.net/en/vpn){target="_blank"} and CalyxVPN are provided free by non-profits for the human-rights and activist community and don't log user IPs, which suits activists on a limited budget. Capacity, speed, and obfuscation are all limited: enough for everyday basic privacy, while high-sensitivity anonymity still needs Tor. Riseup is positioned for activists who share its mission, so read up on it before you use it.
 
 ### Mainstream commercial services (ExpressVPN, NordVPN, Surfshark, etc.)
 
-These large providers have their advantages in speed, compatibility (unblocking geo-restrictions, streaming), support, and one-tap obfuscation, and all have been third-party audited. The trade-off is concentrated ownership and a marketing orientation: ExpressVPN belongs to Kape (which also runs VPN review sites), and NordVPN and Surfshark both belong to Nord Security. They're enough for everyday protection against public Wi-Fi snooping and for unblocking geo-restrictions, but in genuinely high-sensitivity situations where a mistake is unaffordable, their trustworthiness and transparency fall short of the services above.
+Their strengths are speed, compatibility (unblocking geo-restrictions, streaming), and one-tap obfuscation, and all have been third-party audited. The trade-off is concentrated ownership and a marketing orientation: ExpressVPN belongs to Kape, and NordVPN and Surfshark both belong to Nord Security. They're enough for protection against public Wi-Fi snooping and for unblocking geo-restrictions, but where a mistake is unaffordable, their trustworthiness and transparency fall short of the services above.
 
 ### Red flags: avoid these
 
@@ -160,19 +129,7 @@ If you'd rather not just take our word for it, cross-check [Privacy Guides' VPN 
 
 ## Self-hosting a VPN
 
-Self-hosting a VPN is another option: it moves trust from the VPN provider to the VPS provider you rent and to your own operational competence. Three common tools:
-
-- **WireGuard:** a modern, lean VPN protocol you run yourself on a VPS.
-- **Algo VPN:** a set of Ansible scripts maintained by Trail of Bits that stands up WireGuard on a cloud host in minutes, deliberately keeping the install footprint (attack surface) small to reduce supply-chain risk[^algo].
-- **Outline:** an anti-censorship self-hosting solution developed by Google Jigsaw for journalists and newsrooms, based on Shadowsocks; since January 2026 it has been run by the independent Outline Foundation, with Jigsaw continuing as a contributing partner[^outline].
-
-Trade-offs to think through first:
-
-- You no longer trust the VPN provider, but you now trust your VPS provider (which can equally see the server's traffic) and your own operations (with no vendor to help when a setting is wrong).
-- A self-hosted VPN's exit IP is usually yours alone, which actually makes it easier to trace back to an individual. The anonymity it offers is limited; it suits secure internal connections for an organization and individual circumvention, not high-sensitivity scenarios that need to hide who you are. For anonymity it's still Tor.
-- Against censorship, the obfuscation of a Shadowsocks solution like Outline is often more resistant to blocking than a commercial VPN's standard protocol.
-
-**Who it's for:** organizations with technical staff, and journalists and technical workers who want full control over the infrastructure and don't trust commercial providers.
+Self-hosting moves trust from the VPN provider to the VPS provider you rent and to your own operational skills, and its exit IP is usually yours alone, which makes it easier to trace back to you. It suits organizations with technical staff for internal connections or circumvention, not situations where you need to hide who you are. Common tools and trade-offs are on the community site's [self-hosting a VPN](https://anoni.net/en/join/self-hosted-vpn/){target="_blank"} page.
 
 ## Tor VPN (Beta, Android only for now)
 
@@ -241,33 +198,13 @@ What actually matters is often what you left in your accounts and what you publi
 
 ## FAQ
 
-??? question "Can I use a free VPN or not?"
-
-    Two kinds. Free apps of unknown provenance mostly make money by selling your data or pushing ads — avoid them. Trustworthy free options are the few services with a clear funder: Proton VPN has an unlimited free plan, and Riseup and CalyxVPN are provided by non-profits for the rights community. The test is the same — how does it make money, and has it been audited?
-
-??? question "Does a VPN make me anonymous?"
-
-    No. A VPN changes who can see your traffic; it doesn't make the sites you log into, your browser fingerprint, or your cookies disappear, and you still have to trust the VPN provider. For anonymity use Tor.
-
-??? question "Should I stack VPN and Tor?"
-
-    Most people shouldn't. VPN-then-Tor hides from your ISP that you're using Tor, at the cost of one more trust point and some speed. Tor-then-VPN is rare and sacrifices anonymity. When unsure, use Tor alone — it already handles most of the anonymity you want.
-
 ??? question "My company requires its VPN — is it safe?"
 
     A company VPN is usually designed to protect the company network and let you connect back to the intranet, and along the way it can see the traffic passing through it. It protects the organization, not your personal privacy. Fine for work, but don't use a company VPN for private sensitive matters — that hands your browsing record to your employer.
 
-??? question "Which kind should I use in China, Myanmar, and the like?"
-
-    A strongly obfuscated option, installed and tested with at least two before you enter. In China, Tor doesn't connect directly — prefer WebTunnel, Snowflake, and meek as fallbacks. In Myanmar, both VPN services and Tor are treated as blocking targets and use itself may break the law, so assume monitoring throughout and bring a clean device. Reachability changes daily with the blocking, so always check the latest reports before you travel.
-
 ??? question "How do I tell if my VPN is leaking?"
 
     With the VPN connected, open a tool like [browserleaks.com](https://browserleaks.com/){target="_blank"} that tests IP, DNS, and WebRTC leaks at once, and check whether the IP and DNS shown are the VPN's and whether your original real IP is leaking. It belongs to no VPN provider, though no authority formally vouches for it either — treat it as a handy reference. Confirm the client's kill switch is on. Leaks are most likely when you switch Wi-Fi or your phone moves to mobile data, so test again at those moments.
-
-??? question "What should I watch for with a VPN on mobile?"
-
-    Mullvad, Proton VPN, and IVPN all have official iOS and Android apps — download from the official site or a legitimate app store, and don't use free VPN apps of unknown provenance (see the free-VPN risks above). To use Tor on iOS, there is no Tor VPN for iOS — use Onion Browser (see the Tor VPN section above). To route a whole Android device or selected apps through Tor, there's the Tor VPN (Beta) described above.
 
 ## :material-chat-question: Related reading
 
@@ -290,7 +227,6 @@ What actually matters is often what you left in your accounts and what you publi
 </div>
 
 [^mullvad-raid]: [Mullvad VPN was subject to a search warrant. Customer data not compromised](https://mullvad.net/en/blog/2023/4/20/mullvad-vpn-was-subject-to-a-search-warrant-customer-data-not-compromised){target="_blank"} — Mullvad official blog (2023-04-20)
-[^mullvad-ram]: [We have successfully completed our migration to RAM-only VPN infrastructure](https://mullvad.net/en/blog/we-have-successfully-completed-our-migration-to-ram-only-vpn-infrastructure){target="_blank"} — Mullvad official blog (2023-09-20)
 [^kape]: [Kape Technologies (Formerly Crossrider) Now Owns ExpressVPN, CyberGhost, Private Internet Access, Zenmate](https://cyberinsider.com/kape-technologies-owns-expressvpn-cyberghost-pia-zenmate-vpn-review-sites/){target="_blank"} — Cyber Insider. See also [Kape Technologies — Wikipedia](https://en.wikipedia.org/wiki/Kape_Technologies){target="_blank"}
 [^nord]: [Nord Security joins forces with Surfshark](https://nordvpn.com/blog/nord-security-surfshark-merger-agreement/){target="_blank"} — NordVPN official announcement (2022-02-02)
 [^free-vpn]: [An Analysis of the Privacy and Security Risks of Android VPN Permission-enabled Apps](https://dl.acm.org/doi/10.1145/2987443.2987471){target="_blank"} — ACM IMC 2016 (CSIRO, ICSI, UNSW). The data is from 2016 and the app ecosystem has evolved, but the basic business-model problem of free VPNs persists.
@@ -298,8 +234,6 @@ What actually matters is often what you left in your accounts and what you publi
 [^china]: [FOTN 2025 China](https://freedomhouse.org/country/china/freedom-net/2025){target="_blank"} — Freedom House. GFW and circumvention guidance: [Tor's guidance for connecting from China](https://support.torproject.org/censorship/connecting-from-china/){target="_blank"} — Tor Project. The late-2025 official warning: [AI Cop Signals VPN Crackdown](https://chinamediaproject.org/2025/11/13/ai-cop-signals-vpn-crackdown/){target="_blank"} — China Media Project
 [^stealth]: [Defeat censorship with Stealth, our new VPN protocol](https://protonvpn.com/blog/stealth-vpn-protocol){target="_blank"} — Proton VPN official
 [^pg]: [VPN Services](https://www.privacyguides.org/en/vpn/){target="_blank"} — Privacy Guides (a non-commercial, advertiser-free open-source privacy-tools index)
-[^algo]: [trailofbits/algo](https://github.com/trailofbits/algo){target="_blank"} — Trail of Bits (GitHub)
-[^outline]: [Introducing the Outline Foundation: An Independent Home for Outline](https://medium.com/jigsaw/introducing-the-outline-foundation-an-independent-home-for-outline-39fba2ab4e25){target="_blank"} — Jigsaw. Journalist use case: [Google has a new tool to outsmart authoritarian internet censorship](https://www.technologyreview.com/2023/09/13/1079381/google-jigsaw-outline-vpn-internet-censorship/){target="_blank"} — MIT Technology Review
 [^torvpn-about]: [About Tor VPN](https://support.torproject.org/tor-vpn/getting-started/about-tor-vpn/){target="_blank"} — Tor Project official support docs (includes the Beta warning)
 [^torvpn-install]: [Download and Install — Tor VPN](https://support.torproject.org/tor-vpn/getting-started/download-and-install/){target="_blank"} — Tor Project official support docs. BSD 3-Clause license: [Tor VPN Beta on F-Droid](https://f-droid.org/en/packages/org.torproject.vpn/){target="_blank"} — F-Droid
 [^torvpn-intro]: [Tor VPN Threat Model](https://support.torproject.org/tor-vpn/security/threat-model/){target="_blank"} — Tor Project official support docs (per-app circuit and trust model)
