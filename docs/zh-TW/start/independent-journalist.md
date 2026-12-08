@@ -62,7 +62,7 @@ offline_caution: true
 
 ### 台灣的法規
 
-- [揭弊者保護法](../taiwan/whistleblower-law.md)：來源是內部員工時，法律保護到哪裡
+- [揭弊者保護法](https://anoni.net/join/privacy-guide/whistleblower/){target="_blank"}：來源是內部員工時，法律保護到哪裡
 - [法規與通訊紀錄](../scenarios/journalist.md#法規與通訊紀錄)：調取的門檻與實務
 
 ## 不分身分都要做到的

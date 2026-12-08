@@ -22,9 +22,9 @@ Networked freedom is rarely contested at one layer alone. We frame it in three:
 
 **The personal-data and identity layer**: Whether you can know where data about you flows, who holds it, on what timeline it can be deleted, and to what extent you can influence those answers. Real-name infrastructure (Singpass, iAMSmart, mainland Chinese phone-ID binding), platform takedown rules, electronic-identity expansion, and data-protection law (Taiwan's PDPA 2025, comparable frameworks regionally) all sit here.
 
-**The financial-flow layer**: Whether a payment can be made without unnecessarily binding the transaction to a real-name identity, a long retention window, and cross-institution correlation. Card payments leak more behavioral metadata than messages do; regulating that metadata is increasingly contested. Taiwan's [VASP Act 2026](../regional/index.md) is one regional case; Singapore's banking-Singpass integration is another shape.
+**The financial-flow layer**: Whether a payment can be made without unnecessarily binding the transaction to a real-name identity, a long retention window, and cross-institution correlation. Card payments leak more behavioral metadata than messages do; regulating that metadata is increasingly contested. Taiwan's [VASP Act 2026](../regional/taiwan-vasp-2026.md) is one regional case; Singapore's banking-Singpass integration is another shape.
 
-These three layers are how the site is organized, and how the [Regional Observatory](../regional/index.md) is structured.
+These three layers are how the site is organized.
 
 ## East Asia
 
@@ -78,11 +78,11 @@ Open, verifiable measurement makes regional framing concrete. [OONI](https://oon
     <figcaption>Tor Metrics — Taiwan-region relays and guard nodes (the Sinophone-region anchor where this community works; illustrative snapshot)</figcaption>
 </figure>
 
-Beyond consuming this data, anoni.net runs [Tor Relay Watch](https://anoni.net/en/projects/pulse/){target="_blank"} (Pulse) to track Tor relays in Taiwan and fourteen other regions, and [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} (ASN Coverage) to map how completely OONI measurements cover each network in the region. Both are intended to feed the cross-region comparisons being assembled on the [Regional Observatory](../regional/index.md), which is in active drafting.
+Beyond consuming this data, anoni.net runs [Tor Relay Watch](https://anoni.net/en/projects/pulse/){target="_blank"} (Pulse) to track Tor relays in Taiwan and fourteen other regions, and [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} (ASN Coverage) to map how completely OONI measurements cover each network in the region.
 
 ## Where to go from here
 
-- [Regional observatory](../regional/index.md) — the empirical work and country-by-country observations
+- [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} and [Tor Relay Watch](https://anoni.net/en/projects/pulse/){target="_blank"} — the empirical work, on the community site
 - [How network blocking works and how to get around it](./network-censorship.md) — checking whether you are blocked, and what each circumvention tool can get around
 - [LGBTQ+ scenarios](../scenarios/lgbtq.md) — a worked-through showcase of how regional framing applies to one population
 - [About anoni.net](https://anoni.net/en/about/){target="_blank"} — how the community works and how to collaborate

@@ -33,7 +33,7 @@ icon: material/chat-question
 
 個資與身分的自由，在於你能不能掌握「關於你的資料」流向了哪裡、被誰持有、能否要求刪除。
 
-這個面向對應到社群熟悉的兩個概念，[威脅模型如何建立](./threat-model.md)（評估你保護什麼、防誰、付出多少成本）與 [Metadata 是什麼](./metadata.md)（為什麼通訊內容被加密還不夠）。在地脈絡上，[2025 個資法修法](../taiwan/pdpa-2025.md) 設立了個人資料保護委員會，把過去分散的監督權責集中、法規框架向 GDPR 靠攏（通報義務、資料保護長等設計），是台灣個資制度近年最大的一次調整。
+這個面向對應到社群熟悉的兩個概念，[威脅模型如何建立](./threat-model.md)（評估你保護什麼、防誰、付出多少成本）與 [Metadata 是什麼](./metadata.md)（為什麼通訊內容被加密還不夠）。在地脈絡上，[2025 個資法修法](https://anoni.net/join/privacy-guide/pdpa/){target="_blank"} 設立了個人資料保護委員會，把過去分散的監督權責集中、法規框架向 GDPR 靠攏（通報義務、資料保護長等設計），是台灣個資制度近年最大的一次調整。
 
 ### 金流的自由
 
@@ -93,7 +93,7 @@ Tor 網路在台灣也已經有公開可見的中繼與守護節點，社群的 
 社群的工作是一份持續累積、需要更多人加入的進行式，沒有單一的「完成」時刻。看你想從哪個方向切入，三條建議路徑：
 
 - **想先理解概念**：往 basics/ 其他四篇繼續走。[匿名、隱私、假名、機密性的差別](./anonymity-vs-privacy.md) 釐清詞彙，[威脅模型如何建立](./threat-model.md) 給判斷框架，[Metadata 是什麼](./metadata.md) 補上「機密 ≠ 匿名」的盲點，[為什麼匿名支付重要](./payments-anonymity.md) 把金流納入匿名思維。
-- **想看在地脈絡**：往 [taiwan/](../taiwan/index.md) 走。[個資法 2025 修法](../taiwan/pdpa-2025.md) 與 [VASP 法 2026](https://anoni.net/join/payments-research/vasp/){target="_blank"} 是兩個進行中的關鍵法規，[ASN 多樣性與台灣的觀測缺口](https://anoni.net/projects/asn-coverage/asn-diversity/){target="_blank"}、[OONI 網站檢測清單的維護](https://anoni.net/join/ooni-test-list/){target="_blank"}、[Tor 中繼節點觀測](https://anoni.net/projects/pulse/){target="_blank"} 則是社群長期維運的在地資料。
+- **想看在地脈絡**：[個資法 2025 修法](https://anoni.net/join/privacy-guide/pdpa/){target="_blank"} 與 [VASP 法 2026](https://anoni.net/join/payments-research/vasp/){target="_blank"} 是兩個進行中的關鍵法規，[ASN 多樣性與台灣的觀測缺口](https://anoni.net/projects/asn-coverage/asn-diversity/){target="_blank"}、[OONI 網站檢測清單的維護](https://anoni.net/join/ooni-test-list/){target="_blank"}、[Tor 中繼節點觀測](https://anoni.net/projects/pulse/){target="_blank"} 則是社群長期維運的在地資料。
 - **想參與實作**：往 [community/](https://anoni.net/join/){target="_blank"} 走。可以先看 [2026 年度路線圖](https://anoni.net/join/roadmap-2026/){target="_blank"}、[匿名支付研究專題](https://anoni.net/join/payments-research/){target="_blank"}、[如何參與與認領主題](https://anoni.net/join/){target="_blank"}，再依興趣選一個方向加入 Matrix 討論。
 
 執行 OONI 測試、架設 Tor 中繼、協助翻譯、寫一篇文章、把這頁分享給可能受用的人，每一個都算數。

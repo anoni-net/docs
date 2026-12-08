@@ -66,5 +66,5 @@ Two hands-on guides that fit this site's regional-observatory work rather than t
 
 - [Concepts](../basics/index.md) — the vocabulary and threat-modeling frame these tools serve
 - [Scenarios](../scenarios/index.md) — worked examples that put these tools to use for specific people
-- [Regional Observatory](../regional/index.md) — what is actually reachable, and where, in the region
+- [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} — which networks in the region have measurements, on the community site
 - Project docs: [Tor](https://support.torproject.org/){target="_blank"}, [Tails](https://tails.net/doc/){target="_blank"}, [OONI](https://ooni.org/){target="_blank"}, and [Privacy Guides](https://www.privacyguides.org/){target="_blank"} for tool recommendations

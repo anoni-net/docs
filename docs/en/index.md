@@ -27,7 +27,7 @@ Researchers, journalists and organisations looking for our measurement work will
 
 ## :material-rocket-launch-outline: Starting points { #Four-ways-to-use-this-site }
 
-If one of civil society, a newsroom, independent journalism, open-source development, or general reading describes you, [start by role](./start/index.md) has a reading path for each. To pick a topic directly, start from the four below.
+If one of civil society, a newsroom, independent journalism, open-source development, or general reading describes you, [start by role](./start/index.md) has a reading path for each. To pick a topic directly, start from the three below.
 
 <div class="grid cards" markdown>
 
@@ -54,14 +54,6 @@ If one of civil society, a newsroom, independent journalism, open-source develop
     Tor, Tails, OONI, messaging apps and password managers, with what each is for, where it falls short, and the threats it fits.
 
     [:octicons-arrow-right-24: Tools](./tools/index.md)
-
-- :material-island:{ .lg .middle style="color: var(--brand-cyan-500);" } **The regional picture**
-
-    ---
-
-    OONI measurements and Tor relays across the region, Taiwan's data protection, virtual asset and whistleblower laws, and the conditions in Mainland China, Hong Kong and Macau.
-
-    [:octicons-arrow-right-24: Regional](./regional/index.md)
 
 </div>
 

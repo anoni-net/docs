@@ -28,7 +28,7 @@ What we do publish, at the conceptual layer, is the framing that makes the rest 
 
 ## Where to go from here
 
-- [Regional observatory](../regional/index.md) for the empirical work and country-by-country observations
+- [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} on the community site for the empirical work
 - [Scenarios](../scenarios/index.md) for practical guides written with regional context
 - [About us](https://anoni.net/en/about/){target="_blank"} for the community behind this site
 - For introductory privacy material: [EFF SSD](https://ssd.eff.org/){target="_blank"}, [Privacy Guides](https://www.privacyguides.org/){target="_blank"}, [Tor Project Support](https://support.torproject.org/){target="_blank"}

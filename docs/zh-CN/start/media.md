@@ -64,7 +64,7 @@ offline_caution: true
 - [法规与通讯记录](../scenarios/journalist.md#法规与通讯记录)：台湾调取的门槛与实务
 - [香港的脉络](../scenarios/journalist.md#香港的脉络)：2020 年《国安法》之后的差异
 - [中国大陆的脉络](../scenarios/journalist.md#中国大陆的脉络)：风险最重的一端在境内协作者身上
-- [揭弊者保护法的技术观察](../taiwan/whistleblower-law.md)：台湾的内部员工愿意说话时，法律保护到哪里
+- [揭弊者保护法的技术观察](https://anoni.net/zh-cn/join/privacy-guide/whistleblower/){target="_blank"}：台湾的内部员工愿意说话时，法律保护到哪里
 
 ## 个人的基线也要顾
 

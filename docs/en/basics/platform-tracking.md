@@ -38,7 +38,7 @@ The third route is buying wholesale. Gravy Analytics purchased location data in 
 
 An app's developers control only the first route. On the other two they need not know who is logging their users, and the device raises no permission prompt for either. Part of what leaked from Gravy Analytics was inferred from IP addresses, which needs no cooperation from an app at all[^gravy]. Turning off an advertising identifier, still worth doing, narrows the resulting profile rather than closing it.
 
-No regulator across the Sinophone Asia-Pacific has brought a location-broker case on this scale. Taiwan's Personal Data Protection Commission is still waiting on its organizing statute, tracked in [Taiwan's 2025 data protection overhaul](../regional/taiwan-pdpa-2025.md), and enforcement sits with sector regulators in the meantime.
+No regulator across the Sinophone Asia-Pacific has brought a location-broker case on this scale. Taiwan's Personal Data Protection Commission is still waiting on its organizing statute, tracked in [Taiwan's 2025 data protection overhaul](https://anoni.net/en/join/privacy-guide/pdpa/){target="_blank"}, and enforcement sits with sector regulators in the meantime.
 
 ## What the evidence on microphones actually says
 

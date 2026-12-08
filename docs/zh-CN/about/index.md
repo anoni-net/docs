@@ -22,7 +22,6 @@ icon: material/book-information-variant
 |---|---|
 | [开始](../start/index.md) | 按身份整理的起步路径，从公民团体、媒体到一般读者 |
 | [指南](../guides/index.md) | 概念、工具、场景三个层次由浅到深，另有外部研究报告的中译 |
-| [在地脉络](../taiwan/index.md) | 台湾的连线观测、法规与制度 |
 | [小工具](../utils/index.md) | 在浏览器里运行的工具，数据不会上传 |
 | [软件更新日志](../changelog/index.md) | 匿名网络工具与常用操作系统的版本更新 |
 | [博客存档](../blog/index.md) | 2026 年 12 月以前的外部文章翻译与文档站更新，之后不再新增 |

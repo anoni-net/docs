@@ -187,6 +187,7 @@ The figures cited here are Taiwanese because that is where this site is based. T
 
 - **The national fraud reporting line and its published statistics**: Taiwan's is `165`, and its [public dashboard](https://165dashboard.tw/){target="_blank"} breaks down case counts and losses by fraud type, which is a fast way to see what is currently common. Many jurisdictions publish something comparable
 - **Your data protection authority**, and whether it can actually act on a complaint
+- **Digital identity wallets**: Taiwan's Digital Credential Wallet makes little difference to a one-off, low-risk check like collecting a parcel at a convenience store, compared with showing a physical card. The risk builds when the same credential is shown to many verifiers, because selective disclosure controls which fields you hand over but not whether verifiers can tell it is the same person. Carrying the physical card remains the more conservative option. The warning shown before presentation is the one point where you decide, and "not on the trust list" means the verifier is not registered. The technical analysis is in [What Taiwan's Digital Credential Wallet Protects](https://anoni.net/en/articles/digital-wallet-privacy/){target="_blank"} on the community site
 - **How fast your bank can freeze a transfer**: When money has already moved, call the fraud line and the bank at the same time with the transfer time and the receiving account. That interval decides whether anything is recoverable
 
 ## When to raise your standard

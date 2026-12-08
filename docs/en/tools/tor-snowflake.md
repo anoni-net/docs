@@ -9,7 +9,7 @@ Open a browser tab and help people in censored places connect to the Tor network
 
 ## Why run Snowflake
 
-In heavily censored places like Iran, China, or Belarus, Tor's entry nodes are detected and blocked over the long term. To reach Tor, local users have to route around this through "bridges" that outside volunteers provide. Snowflake turns your browser into a temporary bridge: a Tor user in a censored region connects to the Tor network through your browser. For the wider censorship picture, see the [regional observatory](../regional/index.md).
+In heavily censored places like Iran, China, or Belarus, Tor's entry nodes are detected and blocked over the long term. To reach Tor, local users have to route around this through "bridges" that outside volunteers provide. Snowflake turns your browser into a temporary bridge: a Tor user in a censored region connects to the Tor network through your browser. For the wider censorship picture, see [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} on the community site.
 
 If your own connectivity is open and unfiltered, this is the lowest-barrier way to contribute to internet freedom:
 

@@ -19,7 +19,7 @@ hide:
 
 ## :material-rocket-launch-outline: 從這裡開始
 
-知道自己屬於哪一類，[從你的身分開始](./start/index.md)有依身分整理的閱讀路徑。想直接挑主題，從下面四張卡開始。
+知道自己屬於哪一類，[從你的身分開始](./start/index.md)有依身分整理的閱讀路徑。想直接挑主題，從下面三張卡開始。
 
 <div class="grid cards" markdown>
 
@@ -46,14 +46,6 @@ hide:
     Tor、Tails、OONI、通訊軟體、密碼管理。每個工具的用途、限制與適用的威脅模型。
 
     [:octicons-arrow-right-24: 工具](./tools/index.md)
-
-- :material-island:{ .lg .middle style="color: var(--brand-cyan-500);" } **台灣現在什麼狀況**
-
-    ---
-
-    OONI 觀測資料、Tor Relay 分布、個資法與 VASP 法、揭弊者保護法的技術面。
-
-    [:octicons-arrow-right-24: 在地脈絡](./taiwan/index.md)
 
 </div>
 

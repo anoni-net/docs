@@ -8,7 +8,7 @@ icon: material/heart-multiple-outline
 
 For LGBTQ+ and sexual-minority readers, *whether*, *when*, and *to whom* to disclose identity is rarely a one-time decision. Family, workplace, school, and peer pressures can turn an unintended exposure into long-term harm. This guide is written to be useful in both pre-disclosure and post-disclosure situations: the question it tries to help with is *how to maintain connections while controlling the pace of exposure*.
 
-This page works alongside the conceptual frame in [Why networked freedom matters](../basics/internet-freedom.md) and the regional empirical work in the [Regional Observatory](../regional/index.md). We assume some familiarity with general digital safety; for the vocabulary, see our [anonymity, privacy, pseudonymity, and confidentiality](../basics/anonymity-vs-privacy.md) page, and for threat modeling and metadata as concepts, [EFF's Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"} and [Privacy Guides](https://www.privacyguides.org/){target="_blank"} are the English-language references we usually point to.
+This page works alongside the conceptual frame in [Why networked freedom matters](../basics/internet-freedom.md) and the regional empirical work in [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} on the community site. We assume some familiarity with general digital safety; for the vocabulary, see our [anonymity, privacy, pseudonymity, and confidentiality](../basics/anonymity-vs-privacy.md) page, and for threat modeling and metadata as concepts, [EFF's Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"} and [Privacy Guides](https://www.privacyguides.org/){target="_blank"} are the English-language references we usually point to.
 
 ## Why this matters
 
@@ -284,7 +284,7 @@ Most directly relevant to digital identity management:
 - **Relatively friendly legal environment**: The 2019 same-sex marriage law (Act for Implementation of J.Y. Interpretation No. 748) and the 2023 cross-jurisdictional same-sex marriage administrative order, along with the Gender Equality in Employment Act, the Gender Equality Education Act, and the 2022 Stalking and Harassment Prevention Act, form a basic protection framework.
 - **Difference vs. neighboring jurisdictions**: Taiwan's legal environment differs sharply from mainland China, Hong Kong, Macau, Singapore, and Malaysia. Cross-strait, Southeast Asian, and overseas-bound relationships, migrations, and job moves should anticipate this difference and prepare devices accordingly.
 - **Local practice**: Dating-app uptake is high; Grindr, HER, and Lex have substantial communities in Taipei, Taichung, and Kaohsiung, but identification risk is materially higher in smaller cities and rural areas. Workplace and campus "friendliness" varies widely.
-- **PDPA 2025**: When profile photos, conversations, or chat histories are leaked maliciously, the leaker may be liable under Taiwan's revised Personal Data Protection Act. Detail tracking is in Tier 2 drafting in [Regional](../regional/index.md).
+- **PDPA 2025**: When profile photos, conversations, or chat histories are leaked maliciously, the leaker may be liable under Taiwan's revised Personal Data Protection Act. The amendments are tracked in [Taiwan's 2025 Data Protection Overhaul](https://anoni.net/en/join/privacy-guide/pdpa/){target="_blank"} on the community site.
 - **Help channels**: 113 hotline (domestic violence, sexual assault, stalking — 24/7); the Taiwan Tongzhi Hotline Association[^10] (02-2392-1969, 07-281-1265); the Marriage Equality Coalition[^11]; the Taiwan LGBT Family Rights Advocacy[^12]; the 1925 mental-health hotline (Ministry of Health and Welfare; 1995 is the privately-run Lifeline Taiwan).
 
 ### Cross-border patterns
@@ -310,7 +310,7 @@ Common threads when moving across the region:
 - [What an ordinary person should actually do](./everyday-baseline.md) — the shared baseline underneath every scenario, which this page assumes you already have
 - [Maintaining multiple online identities](../basics/multiple-identities.md) — the full account-layering setup, correlation paths, and long-term maintenance
 - [Why networked freedom matters](../basics/internet-freedom.md) — the conceptual frame this guide builds on
-- [Regional Observatory](../regional/index.md) — the empirical regional work
+- [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} — the empirical regional work, on the community site
 - [Privacy Guides — messaging comparison](https://www.privacyguides.org/en/real-time-communication/){target="_blank"} — Signal, SimpleX, Briar, Matrix at a glance
 - [Privacy Guides — password managers](https://www.privacyguides.org/en/passwords/){target="_blank"} — the infrastructure for account separation
 - [About anoni.net](https://anoni.net/en/about/){target="_blank"} and [Community](https://anoni.net/en/join/){target="_blank"} — collaboration and contact

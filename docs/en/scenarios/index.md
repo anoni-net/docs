@@ -9,7 +9,7 @@ icon: material/account-group-outline
 
 Tools are neither good nor bad in the abstract. Their value depends on whether they map to a specific situation, threat model, and set of people the writer cares about. The scenarios in this section are written for readers whose situations sit across, between, or in the shadow of Sinophone Asia-Pacific jurisdictions: diaspora, cross-border travelers, people with family in less open environments, and people moving across the region for work, study, or refuge.
 
-Scenarios connect the [conceptual frame](../basics/internet-freedom.md) and the [regional observatory](../regional/index.md) to specific lived practice.
+Scenarios connect the [conceptual frame](../basics/internet-freedom.md) to specific lived practice.
 
 If none of them matches your situation, [what an ordinary person should actually do](./everyday-baseline.md) is the baseline the rest of this section builds on, and it lists what should make you escalate to a specific scenario.
 
@@ -42,6 +42,12 @@ Start from the shared baseline, then pick the pages that match your role and sit
     ---
 
     What a source needs at each stage, from first contact to after publication, including sources inside mainland China.
+
+- :material-account-voice:{ .lg .middle style="color: var(--cat-privacy);" } **[Digital preparation for insider whistleblowers](./whistleblower.md)**
+
+    ---
+
+    Preparing before, during, and after disclosing wrongdoing inside your own agency or company, and the digital traces a disclosure leaves.
 
 - :material-bullhorn-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[Activists and protest digital safety](./activist.md)**
 
@@ -147,7 +153,7 @@ If you work with a population whose situation isn't well covered by existing Eng
 
 ## Other paths
 
-- [Regional observatory](../regional/index.md) for empirical observations
+- [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} on the community site for empirical observations
 - [Basics: networked freedom](../basics/internet-freedom.md) for the conceptual frame
 - [About us](https://anoni.net/en/about/){target="_blank"} for the community behind the writing
 - For introductory privacy material outside our regional scope: [EFF Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"}, [Privacy Guides](https://www.privacyguides.org/){target="_blank"}

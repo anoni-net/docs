@@ -62,7 +62,7 @@ See [keeping multiple sources apart](../scenarios/journalist.md#Keeping-multiple
 ### The regional angle
 
 - [The regional angle that changes the advice](../scenarios/journalist.md#The-regional-angle-that-changes-the-advice): how the workflow shifts across the region
-- [Taiwan's whistleblower protection act](../regional/taiwan-whistleblower-law.md): how far the law protects an employee who speaks, as a Taiwan-specific worked example
+- [Taiwan's whistleblower protection act](https://anoni.net/en/join/privacy-guide/whistleblower/){target="_blank"}: how far the law protects an employee who speaks, as a Taiwan-specific worked example
 - [Posting on mainland Chinese platforms](../scenarios/mainland-speech.md): relevant when a source or collaborator is inside Mainland China
 
 ## Your own baseline still matters

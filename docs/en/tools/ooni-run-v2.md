@@ -34,7 +34,7 @@ The community runs an OONI Run link (`10328`, at [run.ooni.org/v2/10328](https:/
 
 Leaving the link running in the background after a one-time install is far more useful than running it by hand now and then. Our [census of every Run v2 link](https://anoni.net/en/articles/ooni-run-v2-usage-patterns/){target="_blank"} found that of 336 lists, 112 had zero lifetime measurements and 193 had fewer than 100. The lists that actually produce data all share one trait: a device that keeps running behind them.
 
-If you want to help, install that link in OONI Probe (Android; check OONI for current iOS support) and run it. How that connects to broader ASN coverage is in the [regional observatory](../regional/index.md).
+If you want to help, install that link in OONI Probe (Android; check OONI for current iOS support) and run it. How that connects to broader ASN coverage is in [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} on the community site.
 
 ## Running a list from the command line
 
@@ -44,7 +44,7 @@ To run a list on a server, in a research script or on a schedule, see [miniooni 
 
 <div class="grid cards" markdown>
 
-- [:material-access-point-network: Regional observatory](../regional/index.md)
+- [:material-access-point-network: OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"}
 - [:material-table-search: OONI Nettest Quick Reference](https://anoni.net/en/projects/asn-coverage/ooni-nettests-map/){target="_blank"}
 - [:material-code-json: The Structure of an OONI Measurement](https://anoni.net/en/projects/asn-coverage/ooni-data-format/){target="_blank"}
 - [:material-snowflake: Tor Snowflake](./tor-snowflake.md)

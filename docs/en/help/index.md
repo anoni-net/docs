@@ -173,7 +173,13 @@ Installation steps, what ends up on the device, and how to pick what to keep are
 
 - Change passwords on any account that could be affected
 - Warn key contacts to expect social engineering attempts
-- Further reading: [Taiwan's 2025 data protection overhaul](../regional/taiwan-pdpa-2025.md)
+- Further reading: [Taiwan's 2025 data protection overhaul](https://anoni.net/en/join/privacy-guide/pdpa/){target="_blank"}
+
+### A breach notice from a company
+
+Under Article 12 of Taiwan's Personal Data Protection Act as currently in force, an organization that violates the act, resulting in personal data being stolen, leaked, altered or otherwise infringed, must notify the people affected after investigating, with no deadline set. The amendments promulgated in November 2025 require notice whenever data is stolen, altered, damaged, destroyed or leaked, without the precondition of a violation, and have no commencement date yet (see [Taiwan's 2025 data protection overhaul](https://anoni.net/en/join/privacy-guide/pdpa/){target="_blank"} on the community site). Elsewhere, the duty depends on local law.
+
+Treat such a notice as real, but do not follow links inside it. Open the company's official site or app yourself and sign in there (how to spot messages impersonating a company is covered in [Recognizing and preventing phishing](../tools/phishing.md)). Then change that account's password and any other account that shared it, turn on two-factor authentication, and check for sessions or devices you do not recognize, following the steps in [account compromise](#account-compromise) above.
 
 ## Approaches, suspected profiling, and pressure on your family
 

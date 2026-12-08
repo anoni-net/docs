@@ -41,6 +41,12 @@ icon: material/account-group-outline
 
     從第一次接觸到報導刊出之後，消息來源在每個階段需要的保護，含台灣、香港與中國大陸的脈絡。
 
+- :material-account-voice:{ .lg .middle style="color: var(--cat-privacy);" } **[內部人員揭弊的數位準備](./whistleblower.md)**
+
+    ---
+
+    想揭露所屬機關或公司的不法時，行動前、行動中與行動後的準備，以及揭弊過程會留下的數位足跡。
+
 - :material-bullhorn-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[社運行動者的數位準備](./activist.md)**
 
     ---
