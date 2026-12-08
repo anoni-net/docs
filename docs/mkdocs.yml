@@ -133,28 +133,11 @@ nav:
           - utils/clean-url.md
           - utils/invisible.md
           - utils/leaks.md
-      # 走完一整條路徑的日常敘事，索引頁「工具怎麼接起來」那一節的卡片對應到這裡。
-      # 內容不是工具，排在五組工具之後，讓側邊欄前面幾列維持原本的順序。
-      # 分成兩組：日常情境不預設讀者的身分，工作情境對著站上服務的幾種工作寫。
-      - "日常情境":
-          - utils/case-profile.md
-          - utils/case-resume.md
-          - utils/case-secondhand.md
-          - utils/case-link.md
-      - "工作情境":
-          - utils/case-onboarding.md
-          - utils/case-roster.md
-          - utils/case-workshop.md
-          - utils/case-source-file.md
-          - utils/case-evidence.md
-      # 小工具區的頁面按下去就有反應，互動與呈現是同一種東西的另一種形式，收成子分組讓第一層短一點。
+      # utils/case-* 九篇情境不放側邊欄，從索引頁「工具怎麼接起來」的卡片進入（toomore/anoni-net-ws#544）。
+      # 遊戲與地球儀只留入口，各頁從 games/index.md 的卡片進入（toomore/anoni-net-ws#544）。
       # 排在 utils 那一串後面，index 頁的卡片順序不含它（那一串由
       # tools/test_utils_index_order.mjs 盯著，只認 utils/*.md）。
-      - !ENV [NAV_GAMES, "互動與呈現"]:
-          - games/index.md
-          - games/onion-routing.md
-          - games/onion-rendezvous.md
-          - games/tor-network.md
+      - !ENV [NAV_GAMES, "互動與呈現"]: games/index.md
   # 部落格 2026-12 起停止新增，移到「關於文件站」底下當封存（toomore/anoni-net-ws#544）。
   - !ENV [NAV_POST, "資訊更新"]:
       - !ENV [NAV_CHANGELOG, "軟體更新日誌"]:
