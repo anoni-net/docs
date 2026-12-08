@@ -1,22 +1,14 @@
----
-title: 文件站的視覺規範
-description: 只在 anoni.net/docs 用到的視覺規格：側欄的指南分類色、Material 的介面色、示意圖的用色與製作方式，以及社群分享卡的版型。給要畫示意圖或調整文件站樣式的貢獻者。
-icon: material/vector-square
----
+# 文件站的視覺規範
 
-# :material-vector-square: 文件站的視覺規範
+這份說明不發布到網站。2026-12 以前是文件站的「文件站的視覺規範」頁面（`community/visual-guide/`），舊網址轉到這裡（toomore/anoni-net-ws#544）。
 
-這一頁收錄只在文件站用到的視覺規格：側欄的指南分類色、Material 主題的介面色、示意圖的用色與製作方式，以及社群分享卡的版型。logo、wordmark 與共用色票屬於整個社群，寫在 anoni.net 的[品牌素材](https://anoni.net/brand/){target="_blank"}。
+這份說明收錄只在文件站用到的視覺規格：側欄的指南分類色、Material 主題的介面色、示意圖的用色與製作方式，以及社群分享卡的版型。logo、wordmark 與共用色票屬於整個社群，寫在 anoni.net 的[品牌素材](https://anoni.net/brand/)。
 
-<style scoped>
-.color-swatch { display: inline-block; width: 18px; height: 18px; border: 1px solid #cdcdcd; border-radius: 3px; vertical-align: middle; margin-right: 8px; }
-</style>
-
-## :material-palette: 文件站專用的配色
+## 文件站專用的配色
 
 ### 指南分類色（側欄導覽）
 
-桌面版左欄「指南」tab 底下的四個分類 chip（概念、工具、場景、報告）各用一個顏色區隔，文字、圖示與框同色。這組是導覽介面的識別色，跟[品牌素材](https://anoni.net/brand/){target="_blank"}的結構性次色屬於不同層級，兩組不要互相挪用。
+桌面版左欄「指南」tab 底下的四個分類 chip（概念、工具、場景、報告）各用一個顏色區隔，文字、圖示與框同色。這組是導覽介面的識別色，跟[品牌素材](https://anoni.net/brand/)的結構性次色屬於不同層級，兩組不要互相挪用。
 
 | Token | 亮色 | 暗色 | 分類 |
 |---|---|---|---|
@@ -44,28 +36,28 @@ Material 預設的 light blue 當主色時，在白底的對比只有 2.71:1，�
 
 | class | 用在哪 | 亮色 底 | 亮色 框 | 暗色 底 | 暗色 框 |
 |---|---|---|---|---|---|
-| `.card-c1` | 這一列是重點、主線路徑 | <span class="color-swatch" style="background:#e0f4ff"></span>`#e0f4ff` | <span class="color-swatch" style="background:#4dbfff"></span>`#4dbfff` | <span class="color-swatch" style="background:#0d2b38"></span>`#0d2b38` | <span class="color-swatch" style="background:#4dbfff"></span>`#4dbfff` |
-| `.card-ok` | 可以、低成本、風險低 | <span class="color-swatch" style="background:#e8f5e9"></span>`#e8f5e9` | <span class="color-swatch" style="background:#4caf50"></span>`#4caf50` | <span class="color-swatch" style="background:#17301a"></span>`#17301a` | <span class="color-swatch" style="background:#4caf50"></span>`#4caf50` |
-| `.card-w1` | 有條件、要注意、中等 | <span class="color-swatch" style="background:#fdf0e4"></span>`#fdf0e4` | <span class="color-swatch" style="background:#f8b878"></span>`#f8b878` | <span class="color-swatch" style="background:#2b1f16"></span>`#2b1f16` | <span class="color-swatch" style="background:#8a5420"></span>`#8a5420` |
-| `.card-no` | 不行、高成本、風險高 | <span class="color-swatch" style="background:#fdecea"></span>`#fdecea` | <span class="color-swatch" style="background:#d32f2f"></span>`#d32f2f` | <span class="color-swatch" style="background:#35181a"></span>`#35181a` | <span class="color-swatch" style="background:#e57373"></span>`#e57373` |
-| `.card` | 沒有好壞判斷的一般卡片 | <span class="color-swatch" style="background:#ffffff"></span>`#ffffff` | <span class="color-swatch" style="background:#cfd8dc"></span>`#cfd8dc` | <span class="color-swatch" style="background:#23292e"></span>`#23292e` | <span class="color-swatch" style="background:#4b565e"></span>`#4b565e` |
-| `.card-n` | 弱化、次要、已排除 | <span class="color-swatch" style="background:#f4f6f7"></span>`#f4f6f7` | <span class="color-swatch" style="background:#b0bec5"></span>`#b0bec5` | <span class="color-swatch" style="background:#1c2226"></span>`#1c2226` | <span class="color-swatch" style="background:#46515a"></span>`#46515a` |
+| `.card-c1` | 這一列是重點、主線路徑 | `#e0f4ff` | `#4dbfff` | `#0d2b38` | `#4dbfff` |
+| `.card-ok` | 可以、低成本、風險低 | `#e8f5e9` | `#4caf50` | `#17301a` | `#4caf50` |
+| `.card-w1` | 有條件、要注意、中等 | `#fdf0e4` | `#f8b878` | `#2b1f16` | `#8a5420` |
+| `.card-no` | 不行、高成本、風險高 | `#fdecea` | `#d32f2f` | `#35181a` | `#e57373` |
+| `.card` | 沒有好壞判斷的一般卡片 | `#ffffff` | `#cfd8dc` | `#23292e` | `#4b565e` |
+| `.card-n` | 弱化、次要、已排除 | `#f4f6f7` | `#b0bec5` | `#1c2226` | `#46515a` |
 
 分層圖用的 cyan 三階，由淺到深對應由下到上或由外到內：
 
 | class | 層級 | 亮色 底 | 亮色 框 | 暗色 底 | 暗色 框 |
 |---|---|---|---|---|---|
-| `.card-c1` | 最淺，第一層 | <span class="color-swatch" style="background:#e0f4ff"></span>`#e0f4ff` | <span class="color-swatch" style="background:#4dbfff"></span>`#4dbfff` | <span class="color-swatch" style="background:#0d2b38"></span>`#0d2b38` | <span class="color-swatch" style="background:#4dbfff"></span>`#4dbfff` |
-| `.card-c2` | 中間層 | <span class="color-swatch" style="background:#b3e3ff"></span>`#b3e3ff` | <span class="color-swatch" style="background:#26b3ff"></span>`#26b3ff` | <span class="color-swatch" style="background:#10394b"></span>`#10394b` | <span class="color-swatch" style="background:#26b3ff"></span>`#26b3ff` |
-| `.card-c3` | 最深，頂層 | <span class="color-swatch" style="background:#80d1ff"></span>`#80d1ff` | <span class="color-swatch" style="background:#0089bf"></span>`#0089bf` | <span class="color-swatch" style="background:#14495f"></span>`#14495f` | <span class="color-swatch" style="background:#4dbfff"></span>`#4dbfff` |
+| `.card-c1` | 最淺，第一層 | `#e0f4ff` | `#4dbfff` | `#0d2b38` | `#4dbfff` |
+| `.card-c2` | 中間層 | `#b3e3ff` | `#26b3ff` | `#10394b` | `#26b3ff` |
+| `.card-c3` | 最深，頂層 | `#80d1ff` | `#0089bf` | `#14495f` | `#4dbfff` |
 
 橘色三階給警示或成本遞增的分層，結構跟 cyan 三階一樣：
 
 | class | 層級 | 亮色 底 | 亮色 框 | 暗色 底 | 暗色 框 |
 |---|---|---|---|---|---|
-| `.card-w1` | 最淺 | <span class="color-swatch" style="background:#fdf0e4"></span>`#fdf0e4` | <span class="color-swatch" style="background:#f8b878"></span>`#f8b878` | <span class="color-swatch" style="background:#2b1f16"></span>`#2b1f16` | <span class="color-swatch" style="background:#8a5420"></span>`#8a5420` |
-| `.card-w2` | 中間層 | <span class="color-swatch" style="background:#f8b878"></span>`#f8b878` | <span class="color-swatch" style="background:#ef6c00"></span>`#ef6c00` | <span class="color-swatch" style="background:#7d4b19"></span>`#7d4b19` | <span class="color-swatch" style="background:#ff8c1a"></span>`#ff8c1a` |
-| `.card-w3` | 最深，飽和底 | <span class="color-swatch" style="background:#ef6c00"></span>`#ef6c00` | <span class="color-swatch" style="background:#c85a00"></span>`#c85a00` | <span class="color-swatch" style="background:#ff8c1a"></span>`#ff8c1a` | <span class="color-swatch" style="background:#ffa64d"></span>`#ffa64d` |
+| `.card-w1` | 最淺 | `#fdf0e4` | `#f8b878` | `#2b1f16` | `#8a5420` |
+| `.card-w2` | 中間層 | `#f8b878` | `#ef6c00` | `#7d4b19` | `#ff8c1a` |
+| `.card-w3` | 最深，飽和底 | `#ef6c00` | `#c85a00` | `#ff8c1a` | `#ffa64d` |
 
 底色越深，能放上去的文字色越少：
 
@@ -73,7 +65,7 @@ Material 預設的 light blue 當主色時，在白底的對比只有 2.71:1，�
 |---|---|---|
 | `.card`、`.card-n`、`.card-c1`、`.card-w1`、`.card-ok`、`.card-no` | `.t-main` 與 `.t-mute` 都可以 | 同左 |
 | `.card-c2`、`.card-c3`、`.card-w2` | 只用 `.t-main` | 只用 `.t-main` |
-| `.card-w3` | `.t-onfill` <span class="color-swatch" style="background:#212121"></span>`#212121` | `.t-onfill` <span class="color-swatch" style="background:#241708"></span>`#241708` |
+| `.card-w3` | `.t-onfill` `#212121` | `.t-onfill` `#241708` |
 
 `.t-mute` 的 `#546e7a` 在 `.card-c2` 是 3.95:1、`.card-c3` 是 3.21:1、`.card-w2` 是 3.12:1，三個都過不了 AA，所以那三種底只放 `.t-main`（9.3 到 11.8:1）。
 
@@ -85,11 +77,11 @@ Material 預設的 light blue 當主色時，在白底的對比只有 2.71:1，�
 
 | class | 用途 | 亮色 | 暗色 |
 |---|---|---|---|
-| `.t-main` | 主要文字 | <span class="color-swatch" style="background:#212121"></span>`#212121` | <span class="color-swatch" style="background:#eceff1"></span>`#eceff1` |
-| `.t-mute` | 次要文字、說明 | <span class="color-swatch" style="background:#546e7a"></span>`#546e7a` | <span class="color-swatch" style="background:#b0bec5"></span>`#b0bec5` |
-| `.t-onfill` | 飽和底色上的文字，見上方配對表 | <span class="color-swatch" style="background:#ffffff"></span>`#ffffff` | <span class="color-swatch" style="background:#241708"></span>`#241708` |
-| `.rule` | 分隔線 | <span class="color-swatch" style="background:#cfd8dc"></span>`#cfd8dc` | <span class="color-swatch" style="background:#46515a"></span>`#46515a` |
-| `.arrow` | 流程箭頭 | <span class="color-swatch" style="background:#90a4ae"></span>`#90a4ae` | <span class="color-swatch" style="background:#6b7780"></span>`#6b7780` |
+| `.t-main` | 主要文字 | `#212121` | `#eceff1` |
+| `.t-mute` | 次要文字、說明 | `#546e7a` | `#b0bec5` |
+| `.t-onfill` | 飽和底色上的文字，見上方配對表 | `#ffffff` | `#241708` |
+| `.rule` | 分隔線 | `#cfd8dc` | `#46515a` |
+| `.arrow` | 流程箭頭 | `#90a4ae` | `#6b7780` |
 
 同一個角色的卡片與標籤不要疊在一起。`.card-w1` 的標籤放進 `.card-w1` 的卡片裡，兩者底色相同，只剩框線在撐，換一個角色或者把外層改成 `.card-n`。
 
@@ -101,11 +93,11 @@ Material 預設的 light blue 當主色時，在白底的對比只有 2.71:1，�
 
 框色對頁面底色多半在 1.5 到 2.8:1，沒有到 WCAG 1.4.11 的 3:1。這一組的判斷是框色屬於加強，語意由框內的文字承擔，所以不強求。真的要靠顏色分辨的圖（散點圖、長條圖）不適用這個判斷，那種圖的每一個資料點都要標到文字。
 
-## :material-share-variant-outline: 社群分享卡（Open Graph）
+## 社群分享卡（Open Graph）
 
 把文件站的任何一頁貼到 Mastodon、LinkedIn、X、Bluesky 或聊天室，對方看到的預覽圖由建置流程自動產生，三個語系各一份，不需要人工做圖。
 
-版面沿用[品牌素材](https://anoni.net/brand/){target="_blank"}的色票。cyan-900 當底色，左緣三段色塊由上而下是 cyan-300、cyan-500、cyan-700，對應 logo 三個六角形的層次。左上角是 mono white logo 與站名，中間是頁面標題，下方依序是頁面描述與網址。頁面 front matter 有 `icon` 時，那個圖示會放大成 10% 透明的底紋擺在右側，沒有的話用 `material/hexagon-multiple-outline`，也就是 logo 的來源圖示。
+版面沿用[品牌素材](https://anoni.net/brand/)的色票。cyan-900 當底色，左緣三段色塊由上而下是 cyan-300、cyan-500、cyan-700，對應 logo 三個六角形的層次。左上角是 mono white logo 與站名，中間是頁面標題，下方依序是頁面描述與網址。頁面 front matter 有 `icon` 時，那個圖示會放大成 10% 透明的底紋擺在右側，沒有的話用 `material/hexagon-multiple-outline`，也就是 logo 的來源圖示。
 
 底色沒有用品牌主色 cyan-500，理由是讀得到字。白字放在 cyan-500 上對比只有 2.5:1，縮到社群平台的預覽尺寸就糊成一團，換到 cyan-900 之後是 11.5:1。描述用 cyan-100，對比 8.4:1，頁尾網址用 cyan-300，對比 5.6:1。
 
@@ -133,7 +125,7 @@ social:
 
 整張圖要自己做的場合（活動主視覺、互動區）走另一種寫法，front matter 填 `og.enabled: true` 與 `og.image`，文件站的模板會改用指定的圖片，並跳過自動產生的那一張。COSCUP 活動頁與互動區目前就是這樣做。
 
-## :material-vector-square: 貢獻技術圖示
+## 貢獻技術圖示
 
 技術圖示（流程圖、架構圖、對照矩陣、時間軸）有兩種做法：
 
@@ -225,7 +217,7 @@ grep -c mxfile your-diagram.drawio.svg
 
 ### 配色一致性：drawio palette 預設
 
-新圖示用[品牌素材](https://anoni.net/brand/){target="_blank"}的 brand cyan 9 階色票。建議在 drawio Desktop **Extras → Configuration** 貼上下方 JSON，把品牌色設為 picker 預設：
+新圖示用[品牌素材](https://anoni.net/brand/)的 brand cyan 9 階色票。建議在 drawio Desktop **Extras → Configuration** 貼上下方 JSON，把品牌色設為 picker 預設：
 
 ```json
 {
@@ -245,7 +237,7 @@ grep -c mxfile your-diagram.drawio.svg
 
 ### 手寫 SVG 的規則
 
-手寫的圖是被 `img` 標籤引用的獨立檔案，取不到頁面的 CSS 變數，顏色只能寫死 hex，照本頁上方「示意圖用色」那一組抄，class 名稱也一起沿用。
+手寫的圖是被 `img` 標籤引用的獨立檔案，取不到頁面的 CSS 變數，顏色只能寫死 hex，照這份說明上方「示意圖用色」那一組抄，class 名稱也一起沿用。
 
 #### 畫布寬度照手機訂
 
@@ -285,10 +277,9 @@ grep -c mxfile your-diagram.drawio.svg
 
 下面這張圖把每個版型元件與每個色票 token 各用一次。做新圖時照它抄，尺寸、內距與色值都在裡面。
 
-<figure markdown="span">
-    <img class="diagram-tall" src="https://assets.anoni.net/diagrams/diagram-reference-v4.zh-TW.svg" alt="示意圖版型範本，由上而下依序是六塊。帶 eyebrow、title、sub 與 lines 的卡片。兩欄標籤的卡片，四個標籤分別是良好、中等、警示、中性。有小標分段的卡片。一個分節標題。上下流程的三個節點與置中連接線。cyan 三階與橘色三階各三張卡片。">
-    <figcaption>每個元件與每個 token 各用一次，做新圖時照這張抄</figcaption>
-</figure>
+![示意圖版型範本，由上而下依序是六塊。帶 eyebrow、title、sub 與 lines 的卡片。兩欄標籤的卡片，四個標籤分別是良好、中等、警示、中性。有小標分段的卡片。一個分節標題。上下流程的三個節點與置中連接線。cyan 三階與橘色三階各三張卡片。](https://assets.anoni.net/diagrams/diagram-reference-v4.zh-TW.svg)
+
+*每個元件與每個 token 各用一次，做新圖時照這張抄。*
 
 固定的數字：畫布 400 寬，外距 12，卡片內距 14，所以文字可用寬度是 348。卡片上緣到第一行文字 24px，行距 17px。
 
@@ -379,7 +370,7 @@ alt 要把圖的內容說完整，不要只寫「示意圖」三個字。語音�
 
 如果某張圖也要做 SNS 卡片、印刷品、外部投影片用（不需要重編能力），再多 Export 一份純 SVG 或 PNG 即可。**這份 export 不要進 repo**（避免重複），放本機或社群素材庫即可。
 
-## :material-format-list-checks: 設定一覽
+## 設定一覽
 
 沒有實際畫面可拍的設定說明，例如需要門號註冊或登入帳號的 App，可以用 `.setting-panel` 把內文寫到的設定整理成一張清單。每一列是設定名稱、選單路徑與狀態，三個語系各自寫成該語系的介面名稱，深淺色跟著網站切換。
 
@@ -403,7 +394,7 @@ alt 要把圖的內容說完整，不要只寫「示意圖」三個字。語音�
 
 寬度 480 以下，狀態會排到路徑下方，名稱長的列不會被擠成好幾行。
 
-## :material-link-variant: 接下來
+## 接下來
 
-- [貢獻者百科](contributor-handbook.md)：整體貢獻流程、PR 規範、翻譯流程
-- [品牌素材](https://anoni.net/brand/){target="_blank"}：logo、wordmark、共用色票與各站的視覺分工
+- [貢獻者百科](https://anoni.net/join/contributor-handbook/)：整體貢獻流程、PR 規範、翻譯流程
+- [品牌素材](https://anoni.net/brand/)：logo、wordmark、共用色票與各站的視覺分工

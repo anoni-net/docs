@@ -96,7 +96,7 @@ Cloudflare 近 90 天的資料（排除子網域與 bot）顯示英文版佔文�
 
 ## 寫作規範多了六條自動檢查
 
-前面幾節的錯誤有一個共同的上游，規範寫了但沒有工具擋著，內容就會持續偏離，直到有人讀到為止。[貢獻者百科](../../community/contributor-handbook.md)寫著口語詞改書面語，而 `docs_style_lint.py` 只針對其中一個字實作了規則。全站掃描出 605 處那個字以外的口語詞，網站自己的工具對現況回報 `0 error`、`0 warn`。
+前面幾節的錯誤有一個共同的上游，規範寫了但沒有工具擋著，內容就會持續偏離，直到有人讀到為止。[貢獻者百科](https://anoni.net/join/contributor-handbook/){target="_blank"}寫著口語詞改書面語，而 `docs_style_lint.py` 只針對其中一個字實作了規則。全站掃描出 605 處那個字以外的口語詞，網站自己的工具對現況回報 `0 error`、`0 warn`。
 
 七月底那次清掃連同原本就攔得到的那個字，總共處理 669 處、158 個檔案，同時補上六條 linter 規則，全部列為 `warn`，因為替換詞取決於語境，不該讓機器直接替換。清掃過程中機械取代造成兩處實質損害，都已修復並補進例外清單：
 
@@ -131,7 +131,7 @@ macOS 那段寫著 `brew install ipfs`，Homebrew 的 formula 已經改名為 `k
 
 近兩週的 50 個 PR 裡有兩個來自社群夥伴。
 
-[wu858430049](https://github.com/wu858430049){target="_blank"} 補上了 [BECOME_ANONI 協定的簡中版](https://anoni.net/docs/zh-cn/community/become-anoni/){target="_blank"}，正本放在 repo 根目錄，位置比照 zh-TW，文件頁用 snippets 嵌入以維持單一來源，同一個 PR 一併修正兩個會讓頁面無法顯示的設定問題。翻譯是站上長期缺人的一條路線，簡中與英文都還有大量頁面沒有對應版本。
+[wu858430049](https://github.com/wu858430049){target="_blank"} 補上了 [BECOME_ANONI 協定的簡中版](https://anoni.net/zh-cn/join/become-anoni/){target="_blank"}，正本放在 repo 根目錄，位置比照 zh-TW，文件頁用 snippets 嵌入以維持單一來源，同一個 PR 一併修正兩個會讓頁面無法顯示的設定問題。翻譯是站上長期缺人的一條路線，簡中與英文都還有大量頁面沒有對應版本。
 
 [ChihChengLiang](https://github.com/ChihChengLiang){target="_blank"} 更新了 [COSCUP 2026](https://anoni.net/events/coscup-2026/){target="_blank"} 隱私支付實作工作坊的介紹。原本寫著不需自備電腦，在旁觀看即可，有意參與實作的人依此準備會不足。實際上現場已備妥模擬網路與模擬鏈，鼓勵參加者攜帶電腦實際操作。這一項不需要碰任何程式，需要的是知道現場實況並願意把那段文字改掉。
 

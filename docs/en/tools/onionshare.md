@@ -159,6 +159,6 @@ For a first sensitive transfer, try one mode end to end (Share Files is the simp
 
 - [:material-newspaper: Protecting your sources as a journalist](../scenarios/journalist.md)
 - [:material-snowflake: Tor Snowflake bridges](./tor-snowflake.md)
-- [:material-translate-variant: Localization and translation](../community/i18n.md)
+- [:material-translate-variant: Localization and translation](https://anoni.net/en/join/i18n/){target="_blank"}
 
 </div>

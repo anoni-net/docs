@@ -6,7 +6,7 @@
 
 ### `.claude/agents/`
 
-七個 subagent 對應[貢獻者百科](https://anoni.net/docs/community/contributor-handbook/)「AI 協作」一節的角色。角色的做法與回報格式寫在百科，agent 檔只負責掛上工具與模型，所以要調整角色先改百科。
+七個 subagent 對應[貢獻者百科](https://anoni.net/join/contributor-handbook/)「AI 協作」一節的角色。角色的做法與回報格式寫在百科，agent 檔只負責掛上工具與模型，所以要調整角色先改百科。
 
 | agent | 百科裡的角色 | 時機 |
 |---|---|---|
@@ -24,7 +24,7 @@
 
 ### `.claude/skills/translate-blog/`
 
-部落格 2026 年 12 月起不再新增，skill 改成說明外部文章改用的做法（併進手冊頁、交給新聞導讀或收進社群首頁的 `/library/`），細節寫在 `docs/zh-TW/community/i18n.md` 的「翻譯外部文章到 blog」。
+部落格 2026 年 12 月起不再新增，skill 改成說明外部文章改用的做法（併進手冊頁、交給新聞導讀或收進社群首頁的 `/library/`），細節寫在社群首頁[中文化與文件翻譯](https://anoni.net/join/i18n/)的「翻譯外部文章到 blog」（原始檔是 anoni-net/www 的 `pages/zh-TW/join/i18n.md`）。
 
 ### 不進版控的部分
 

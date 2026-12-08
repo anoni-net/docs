@@ -161,6 +161,6 @@ icon: material/share-circle
 
 - [:material-newspaper: 記者保護消息來源（場景）](../scenarios/journalist.md)
 - [:material-snowflake: Tor Snowflake 橋接點](./tor-snowflake.md)
-- [:material-translate-variant: 中文化與文件翻譯](../community/i18n.md)
+- [:material-translate-variant: 中文化與文件翻譯](https://anoni.net/join/i18n/){target="_blank"}
 
 </div>

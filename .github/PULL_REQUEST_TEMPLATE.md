@@ -36,4 +36,4 @@
 
 ---
 
-分支命名與 PR 描述規範見[貢獻者百科](https://anoni.net/docs/community/contributor-handbook/)。Branch naming and PR conventions: see the [Contributor Handbook](https://anoni.net/docs/community/contributor-handbook/).
+分支命名與 PR 描述規範見[貢獻者百科](https://anoni.net/join/contributor-handbook/)。Branch naming and PR conventions: see the [Contributor Handbook](https://anoni.net/en/join/contributor-handbook/).

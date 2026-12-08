@@ -1,6 +1,6 @@
 # AGENTS.md
 
-本文件寫給在 anoni-net/docs 工作的 AI 協作工具與使用它們的貢獻者，不限定哪一家的服務。Claude Code 從 `CLAUDE.md` 引入本文件，其他工具多半直接讀 `AGENTS.md`。寫作與協作的規則以[貢獻者百科](https://anoni.net/docs/community/contributor-handbook/)為準，這裡整理 repo 結構、開發指令與容易出錯的地方。
+本文件寫給在 anoni-net/docs 工作的 AI 協作工具與使用它們的貢獻者，不限定哪一家的服務。Claude Code 從 `CLAUDE.md` 引入本文件，其他工具多半直接讀 `AGENTS.md`。寫作與協作的規則以社群首頁的[貢獻者百科](https://anoni.net/join/contributor-handbook/)為準，這裡整理 repo 結構、開發指令與容易出錯的地方。
 
 ## 專案概述
 
@@ -114,7 +114,7 @@ Ubuntu 的 `sh` 是 dash，一進去就中止在 `Illegal option -o pipefail`。
   - `social`: Open Graph 社群分享卡。版型是 `docs/layouts/anoni.yml`，三個語系共用一份，
     語系差異（字型、卡片上的站名）寫在各自的 `mkdocs*.yml`。`cards_layout_dir` 相對於
     執行 mkdocs 的目錄，所以建置一律在 `docs/` 底下執行。設計說明見
-    `docs/zh-TW/community/visual-guide.md` 的「社群分享卡」一節
+    `docs/VISUAL_GUIDE.md` 的「社群分享卡」一節
 - **特殊功能**: 使用 `custom_dir` 設定客製化的 overrides（針對不同語言有不同的 overrides 目錄）
 
 ### 軟體更新日誌（changelog/）

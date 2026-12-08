@@ -189,7 +189,7 @@ Further reading: [The Scope of End-to-End Encryption](../basics/e2ee.md) explain
 <div class="grid cards" markdown>
 
 - [:material-account-group: Community services](https://anoni.net/en/services/){target="_blank"}
-- [:material-translate-variant: Localization and translation](../community/i18n.md)
+- [:material-translate-variant: Localization and translation](https://anoni.net/en/join/i18n/){target="_blank"}
 - [:material-file-document: CryptPad 2026.5.0 ships Traditional Chinese as a built-in locale](https://anoni.net/en/updates/2026/05/2026-cryptpad-zh-hant/){target="_blank"}
 
 </div>

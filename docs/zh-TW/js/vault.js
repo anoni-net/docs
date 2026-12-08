@@ -9,7 +9,7 @@
  *
  * 這裡改用核心欄位 user.id。建立 passkey 時把 32 個隨機位元組放進去，之後每次驗證都
  * 原樣回傳，任何 provider、任何裝置都一樣。2026-09-05 在 iPhone 配 Bitwarden 上實測
- * 過，量測頁留在 community/passkey-lab。
+ * 過。當時的量測頁 community/passkey-lab 在 2026-12 收掉（toomore/anoni-net-ws#544）。
  *
  * 代價要說清楚：金鑰跟著 credential 存在密碼管理器的 vault 裡，能解開 vault 的人就能
  * 解開這裡的資料。PRF 那條路的保證是「就算 vault 洩漏也算不出金鑰」，這條沒有。換到的

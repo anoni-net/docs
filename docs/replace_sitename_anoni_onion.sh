@@ -35,7 +35,8 @@ find ./ -path './onion' -prune -o \
 	-exec sed -i "s|https://anoni.net/docs|http://docs.${ONION_ROOT}|g" {} +
 
 # pymdownx snippets（--8<--）的正本放 repo 根目錄（base_path 含 '..'），
-# 例如 community/become-anoni.md 嵌入 ../BECOME_ANONI.md。這些檔在 docs/ 之外，
+# 原本是 community/become-anoni.md 嵌入 ../BECOME_ANONI.md，那一頁 2026-12 搬到社群首頁之後
+# 已經沒有頁面嵌入根目錄的檔案，這一段留著給日後的 snippet。這些檔在 docs/ 之外，
 # 上面 find ./ 掃不到，build 時會把含主站 URL 的原文 inline 進 output，
 # 害 onion 鏡像殘留 clearnet 連結。一併改寫 repo 根的 markdown snippet 來源。
 # 連到官網的兩條跟下面「連到官網的 Markdown 連結」那段相同，/docs 要先改，順序不能換。

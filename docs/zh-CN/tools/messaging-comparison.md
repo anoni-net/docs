@@ -309,7 +309,7 @@ E2EE 是房间级别的开关，不是默认全部启用。建立私人房间时
 
 - [:material-shield-lock-outline: 个人隐私指引研究专题](https://anoni.net/zh-cn/join/privacy-guide/){target="_blank"}
 - [:material-server-network-outline: 社区自架服务](https://anoni.net/zh-cn/services/){target="_blank"}
-- [:material-translate-variant: 中文化与文件翻译](../community/i18n.md)
+- [:material-translate-variant: 中文化与文件翻译](https://anoni.net/zh-cn/join/i18n/){target="_blank"}
 
 </div>
 

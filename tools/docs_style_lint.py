@@ -72,7 +72,7 @@ PROSE_RULES = [
 #
 # 這裡只實作能用純模式判斷的兩條。擬人化（文件說話、軟體「看到」）與翻漏（zh-TW
 # 具名資訊在 en 被換成上位詞）都要理解語意，不適合寫成 regex，前者靠人工 review，
-# 後者的判準寫在 docs/zh-TW/community/i18n.md。
+# 後者的判準寫在社群首頁的 https://anoni.net/join/i18n/（原始檔在 anoni-net/www）。
 PROSE_RULES_EN = [
     # 中文那條以「。」為判準，英文版換成句點。清單標籤（**Data source**: …）與
     # 句子成分（the **control day** uses …）都不帶句點，不會命中。
@@ -341,10 +341,14 @@ def changed_lines(ref: str, path: Path):
 RULE_DOCS = {
     # anoni-net/www 的 pages/<語系>/join/writing-style.md，寫作風格規範的原始檔
     "writing-style.md",
+    # 貢獻者百科，2026-12 搬到 anoni-net/www 的 pages/<語系>/join/contributor-handbook.md
+    # （toomore/anoni-net-ws#544）。依檔名比對，工作區的 pre-commit 掃 www 時照樣豁免
     "contributor-handbook.md",
     "docs-writing-style.md",
     "BECOME_ANONI.md",
     "BECOME_ANONI.zh-CN.md",
+    # www 的 pages/<語系>/join/become-anoni.md，照錄上面兩份 BECOME_ANONI
+    "become-anoni.md",
 }
 
 

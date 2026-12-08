@@ -96,7 +96,7 @@ Cloudflare 近 90 天的数据（排除子网域与 bot）显示英文版占文�
 
 ## 写作规范多了六条自动检查
 
-前面几节的错误有一个共同的上游，规范写了但没有工具挡着，内容就会持续偏离，直到有人读到为止。[贡献者百科](../../community/contributor-handbook.md)写着口语词改书面语，而 `docs_style_lint.py` 只针对其中一个字实现了规则。全站扫描出 605 处那个字以外的口语词，网站自己的工具对现况回报 `0 error`、`0 warn`。
+前面几节的错误有一个共同的上游，规范写了但没有工具挡着，内容就会持续偏离，直到有人读到为止。[贡献者百科](https://anoni.net/zh-cn/join/contributor-handbook/){target="_blank"}写着口语词改书面语，而 `docs_style_lint.py` 只针对其中一个字实现了规则。全站扫描出 605 处那个字以外的口语词，网站自己的工具对现况回报 `0 error`、`0 warn`。
 
 七月底那次清扫连同原本就挡得到的那个字，总共处理 669 处、158 个文件，同时补上六条 linter 规则，全部列为 `warn`，因为替换词取决于语境，不该让机器直接替换。清扫过程中机械替换造成两处实质损害，都已修复并补进例外清单：
 
@@ -131,7 +131,7 @@ macOS 那段写着 `brew install ipfs`，Homebrew 的 formula 已经改名为 `k
 
 近两周的 50 个 PR 里有两个来自社区伙伴。
 
-[wu858430049](https://github.com/wu858430049){target="_blank"} 补上了 [BECOME_ANONI](../../community/become-anoni.md) 协议的简中版，正本放在 repo 根目录，位置比照 zh-TW，文档页用 snippets 嵌入以维持单一来源，同一个 PR 一并修正两个会让页面无法显示的设定问题。翻译是站上长期缺人的一条路线，简中与英文都还有大量页面没有对应版本。
+[wu858430049](https://github.com/wu858430049){target="_blank"} 补上了 [BECOME_ANONI](https://anoni.net/zh-cn/join/become-anoni/){target="_blank"} 协议的简中版，正本放在 repo 根目录，位置比照 zh-TW，文档页用 snippets 嵌入以维持单一来源，同一个 PR 一并修正两个会让页面无法显示的设定问题。翻译是站上长期缺人的一条路线，简中与英文都还有大量页面没有对应版本。
 
 [ChihChengLiang](https://github.com/ChihChengLiang){target="_blank"} 更新了 [COSCUP 2026](https://anoni.net/zh-cn/events/coscup-2026/){target="_blank"} 隐私支付实现工作坊的介绍。原本写着不需自备电脑，在旁观看即可，有意参与实现的人依此准备会不足。实际上现场已备妥模拟网络与模拟链，鼓励参加者携带电脑实际操作。这一项不需要碰任何程序，需要的是知道现场实况并愿意把那段文字改掉。
 

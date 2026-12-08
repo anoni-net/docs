@@ -43,7 +43,7 @@ import { spawn } from 'node:child_process';
 
 const BASE = process.env.VAULT_BASE || 'http://localhost:8011/docs/';
 const PASSKEY_URL = new URL('utils/passkey/', BASE).href;
-const VAULT_URL = new URL('community/vault-lab/', BASE).href;
+const VAULT_URL = new URL('lab/vault-lab/', BASE).href;
 const CHECKLIST_URL = new URL('utils/checklist/', BASE).href;
 const THREAT_URL = new URL('utils/threat-model/', BASE).href;
 const AGE_URL = new URL('utils/age/', BASE).href;

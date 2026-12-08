@@ -199,8 +199,9 @@ def main() -> int:
     # index.md 的「一般大眾」卡片寫著「其他四種身分同樣要做到」，而 2026-08-29
     # 查的時候，公民團體、新聞媒體、獨立記者三頁一個字都沒提到它，讀者從那三條路徑
     # 進來走不到那一頁。開發者那頁有「不分身分都要做到的」那一節，另外三頁是漏掉了。
+    # 開發者那頁 2026-12 併進社群首頁的 /join/（toomore/anoni-net-ws#544），現在是四頁。
     #
-    # 這一項機械驗得出來：五頁都要連到 scenarios/everyday-baseline.md。身分特有的
+    # 這一項機械驗得出來：每一頁都要連到 scenarios/everyday-baseline.md。身分特有的
     # 建議永遠蓋不掉「帳號被盜、密碼重複用」這一層，那是每一種處境都要做到的。
     BASELINE = "scenarios/everyday-baseline.md"
     for lang in LANGS:

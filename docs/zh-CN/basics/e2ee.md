@@ -117,7 +117,7 @@ Signal 在 2026 年 8 月推出自动密钥验证，由 App 与第三方审计�
 - [后量子密码概观](https://anoni.net/zh-cn/articles/post-quantum/){target="_blank"}：量子计算机对现有加密的威胁与迁移时程
 - [零知识身份验证与支付](https://anoni.net/zh-cn/articles/zk-identity-payments/){target="_blank"}：证明身份或付款而不透露其他信息的密码学方法
 - [记者保护消息来源](../scenarios/journalist.md)、[社运行动者的数字准备](../scenarios/activist.md)：加密通讯在实际情境里的用法
-- [中文化与文件翻译](../community/i18n.md)：欢迎一起参与文档站的翻译
+- [中文化与文件翻译](https://anoni.net/zh-cn/join/i18n/){target="_blank"}：欢迎一起参与文档站的翻译
 
 [^1]: [Introducing Signal Secure Backups](https://signal.org/blog/introducing-secure-backups/){target="_blank"} - Signal
 [^2]: [LINE Encryption Report](https://www.lycorp.co.jp/en/privacy-security/security/transparency/encryption-report/2025/){target="_blank"} - LY Corporation

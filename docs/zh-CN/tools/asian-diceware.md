@@ -178,7 +178,7 @@ asian-diceware 是一份 7776 字、与 EFF 兼容的密语词表，可以当成
 <div class="grid cards" markdown>
 
 - [:material-source-branch: 参与 Tor Project](https://anoni.net/zh-cn/join/tor-project/){target="_blank"}
-- [:material-translate-variant: 中文化与文件翻译](../community/i18n.md)
+- [:material-translate-variant: 中文化与文件翻译](https://anoni.net/zh-cn/join/i18n/){target="_blank"}
 - [:material-hand-coin-outline: 匿名支付研究专题](https://anoni.net/zh-cn/join/payments-research/){target="_blank"}
 
 </div>
