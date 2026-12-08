@@ -145,9 +145,9 @@ Where to use one: high-sensitivity accounts, meaning personal email, banking, go
 
 The vault itself uses symmetric encryption such as AES-256, so neither quantum computers nor the December "AI breaks encryption" stories are a reason to change password manager or master password. Sharing and family or team features also use RSA public-key encryption, which is a long-term quantum risk that the vendors will upgrade[^pq-bitwarden].
 
-Passkeys and hardware keys mostly sign with the P-256 elliptic curve. In December a cryptographer suggested 256-bit elliptic curves may have been weakened, which the NSA has not confirmed. 1Password's 4 December guidance says customers do not need to replace passkeys, change their master password or turn on a setting[^pq-1password], and Yubico has opened a beta programme for post-quantum hardware keys[^pq-yubico].
+Passkeys and hardware keys mostly sign with the P-256 elliptic curve. In December a cryptographer suggested 256-bit elliptic curves may have been weakened, which the NSA has not confirmed. 1Password's 4 December guidance says customers do not need to replace passkeys, change their master password or turn on a setting[^pq-1password]. Yubico opened testing of a post-quantum hardware key on 3 November, describing it as early access for testing and evaluation, not production use[^pq-yubico]. YubiKey firmware cannot be updated once programmed[^pq-yubikey-fw], so the key you have will not become post-quantum through an update, and there is no need to replace it early.
 
-Passkeys and hardware keys still resist phishing far better than passwords, so keep using them and keep them updated. What each party has said is collected in [The "AI breaks encryption" rumours and the post-quantum response](https://anoni.net/en/articles/ai-encryption-rumours/){target="_blank"} on our community site.
+Passkeys and hardware keys still resist phishing far better than passwords, so keep using them and keep them updated. Where a service allows it, register two hardware keys, so losing one or replacing it later does not lock you out of the account. What each party has said is collected in [The "AI breaks encryption" rumours and the post-quantum response](https://anoni.net/en/articles/ai-encryption-rumours/){target="_blank"} on our community site.
 
 ## Common mistakes
 
@@ -234,3 +234,4 @@ Parts of this page are adapted from EFF [Surveillance Self-Defense](https://ssd.
 [^pq-bitwarden]: [Bitwarden Security Whitepaper](https://bitwarden.com/help/bitwarden-security-white-paper/){target="_blank"} - Bitwarden
 [^pq-1password]: [What the NSA's post-quantum guidance means for 1Password customers](https://1password.com/blog/what-nsas-post-quantum-guidance-means-for-1password-customers){target="_blank"} - 1Password
 [^pq-yubico]: [PQC Beta Program](https://www.yubico.com/pqc-beta-program){target="_blank"} - Yubico
+[^pq-yubikey-fw]: [YubiKey 5 Series Firmware Overview](https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html){target="_blank"} - Yubico
