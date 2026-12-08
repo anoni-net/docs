@@ -814,88 +814,21 @@
 /changelog/windows/ -> /changelog/os-browsers/
 /community/ -> https://anoni.net/join/
 /community/asn-coverage-howto/ -> https://anoni.net/projects/asn-coverage/howto/
-/community/become-anoni/
-	#0-怎麼用
-	#1-你是誰
-	#10-這份協定的邊界
-	#2-載入必讀的對外標準單一來源
-	#3-硬規則寫作風格違反就是錯
-	#4-譯名與用詞
-	#5-安全護欄這個領域的命脈任何情況都不可繞過
-	#6-你能做的任務
-	#7-產出規範
-	#8-交付前自我檢查
-	#9-載入確認
-	#BECOME_ANONI--anoninet-貢獻者-AI-載入協定
+/community/become-anoni/ -> https://anoni.net/join/become-anoni/
 /community/brand-assets/ -> https://anoni.net/brand/
 /community/campus-relay-faq/ -> https://anoni.net/join/relay-on-campus/faq/
 /community/campus-tor-relay-proposal/ -> https://anoni.net/join/relay-on-campus/proposal/
 /community/campus-tor-relay-sop/ -> https://anoni.net/join/relay-on-campus/sop/
-/community/contributor-handbook/
-	#AI-協作
-	#AI-產出的檢查
-	#Branch-命名
-	#Commit-訊息格式
-	#Issue-分類
-	#PR-描述
-	#PR-流程
-	#Review
-	#front-matter
-	#入口檔
-	#圖片與資源
-	#圖表
-	#執行-linter
-	#寫作風格規範
-	#拆頁或搬走段落要回頭檢查入口連結
-	#提問前先看哪裡
-	#搬檔改名刪頁要補-redirect
-	#文章格式
-	#檔名
-	#檔案命名與目錄
-	#目錄結構
-	#第一週的入門路徑
-	#結構化資料
-	#翻譯流程
-	#行為準則摘要
-	#角色
-	#註腳
-	#貢獻者百科
-	#跨檔連結規則
-	#這份百科是活文件
+/community/contributor-handbook/ -> https://anoni.net/join/contributor-handbook/
 /community/governance/ -> https://anoni.net/about/governance/
 /community/how-to-contribute/ -> https://anoni.net/join/
-/community/i18n/
-	#1-確認專案的翻譯平台與貢獻管道
-	#2-註冊翻譯平台帳號找對應子專案
-	#3-翻譯時保留三件事
-	#4-主動跟-upstream-維護者溝通
-	#5-release-之後持續維護
-	#6-跟社群分享
-	#CryptPadzh_Hantzh_Hans
-	#OONI-Blog
-	#OONI-工具
-	#Tor-文件翻譯
-	#zh-TW--en
-	#zh-TW--zh-CN
-	#上游翻譯工作流從-Weblate-到-release
-	#下一步
-	#中文化與文件翻譯
-	#文件站三語同步流程
-	#校對時要抓的是翻漏
-	#相關規則檔
-	#社群參與過的上游翻譯
-	#翻譯外部文章到-blog
+/community/i18n/ -> https://anoni.net/join/i18n/
 /community/onionoo-mcp/ -> https://anoni.net/projects/onionoo-mcp/
 /community/ooni-blocking-determination/ -> https://anoni.net/projects/asn-coverage/ooni-blocking-determination/
 /community/ooni-data-format/ -> https://anoni.net/projects/asn-coverage/ooni-data-format/
 /community/ooni-nettests-map/ -> https://anoni.net/projects/asn-coverage/ooni-nettests-map/
 /community/partners/ -> https://anoni.net/about/partners/
-/community/passkey-lab/
-	#passkey-userHandle-實驗
-	#已知的結果
-	#怎麼用
-	#為什麼要量
-	#這一頁留下了什麼
+/community/passkey-lab/ -> /utils/passkey/
 /community/payments-research/ -> https://anoni.net/join/payments-research/
 /community/pin-ipfs-mirror/ -> https://anoni.net/join/pin-ipfs-mirror/
 /community/privacy-guide/ -> https://anoni.net/join/privacy-guide/
@@ -906,61 +839,13 @@
 /community/setup-repo/ -> https://anoni.net/join/dev-setup/
 /community/setup-tor-relay/ -> https://anoni.net/join/setup-tor-relay/
 /community/setup-tor-webtunnel/ -> https://anoni.net/join/setup-tor-webtunnel/
-/community/skill-level/
-	#OONI-技能分級
-	#Tails-技能分級
-	#Tor-技能分級
-	#自我技能評估表
-	#評估完之後
+/community/skill-level/ -> https://anoni.net/join/skill-level/
 /community/tools/ -> https://anoni.net/services/
 /community/tor-project-ecosystem/ -> https://anoni.net/join/tor-project/
 /community/upload-sensitive/ -> https://anoni.net/join/upload-sensitive/
-/community/vault-lab/
-	#一把鑰匙服務兩件事
-	#備援金鑰
-	#加密暫存區實驗
-	#它怎麼運作
-	#換一台裝置
-	#跟站上檔案加密的差別
-/community/visual-guide/
-	#eyebrow-用-mutedalt-是唯一的權威文字
-	#不要用-Export
-	#中文標題的換行
-	#亮色模式的介面色
-	#單頁換掉卡片內容
-	#圖檔放在-assetsanoninet
-	#套到-markdown-文章
-	#如何儲存才會有-embedded-XML
-	#如何驗證有-XML
-	#手寫-SVG-的規則
-	#指南分類色側欄導覽
-	#接下來
-	#文件站專用的配色
-	#文件站的視覺規範
-	#斷行交給版面算
-	#橫的東西都翻成直的
-	#檔名帶語系
-	#流程用置中的連接線
-	#版型範本
-	#畫布寬度照手機訂
-	#發布
-	#示意圖用色
-	#社群分享卡Open-Graph
-	#純-SVG--PNG-export-的場合
-	#設定一覽
-	#貢獻技術圖示
-	#配色一致性drawio-palette-預設
-/community/zh-hant-naming/
-	#主張
-	#命名會影響認知
-	#常見回應
-	#引用
-	#為什麼
-	#為什麼我們用正體中文而非繁體中文
-	#相關閱讀
-	#繁字暗示的不對稱
-	#跟-zh_Hant--zh_Hans-的關係
-	#這是普及工作的一部分
+/community/vault-lab/ -> /lab/vault-lab/
+/community/visual-guide/ -> https://github.com/anoni-net/docs/blob/main/docs/VISUAL_GUIDE.md
+/community/zh-hant-naming/ -> https://anoni.net/about/zh-hant-naming/
 /contact/ -> https://anoni.net/contact/
 /en/
 	#Four-ways-to-use-this-site
@@ -1607,54 +1492,12 @@
 /en/changelog/windows/ -> /en/changelog/os-browsers/
 /en/community/ -> https://anoni.net/en/join/
 /en/community/asn-coverage-howto/ -> https://anoni.net/en/projects/asn-coverage/howto/
-/en/community/become-anoni/
-	#0-How-to-use-it
-	#1-Who-you-are
-	#10-The-limits-of-this-protocol
-	#2-The-public-standards-to-read-first
-	#3-Hard-rules-for-English-prose-breaking-these-is-an-error
-	#4-Terminology-and-positioning
-	#5-Safety-guardrails-the-core-of-this-field-never-bypassed
-	#6-What-you-can-be-asked-to-do
-	#7-Output-conventions
-	#8-Self-check-before-delivering
-	#9-Load-confirmation
-	#BECOME_ANONI--anoninet-contributor-AI-loading-protocol
+/en/community/become-anoni/ -> https://anoni.net/en/join/become-anoni/
 /en/community/brand-assets/ -> https://anoni.net/en/brand/
 /en/community/campus-relay-faq/ -> https://anoni.net/en/join/relay-on-campus/faq/
 /en/community/campus-tor-relay-proposal/ -> https://anoni.net/en/join/relay-on-campus/proposal/
 /en/community/campus-tor-relay-sop/ -> https://anoni.net/en/join/relay-on-campus/sop/
-/en/community/contributor-handbook/
-	#Branch-naming
-	#Charts
-	#Checking-AI-output
-	#Code-of-conduct-in-brief
-	#Commit-messages
-	#Contributor-Handbook
-	#Cross-file-links
-	#Directory-structure
-	#Entry-files
-	#Filenames
-	#Files-and-directories
-	#Footnotes
-	#Front-matter
-	#How-translation-works
-	#Images-and-assets
-	#Issue-labels
-	#Moving-renaming-or-deleting-a-page-needs-a-redirect
-	#PR-descriptions
-	#Page-format
-	#Pull-requests
-	#Review
-	#Roles
-	#Running-the-linter
-	#Splitting-or-moving-content-needs-the-inbound-links-checked
-	#Structured-data
-	#This-handbook-is-a-living-document
-	#Where-to-look-before-asking
-	#Working-with-AI-tools
-	#Writing-style
-	#Your-first-week
+/en/community/contributor-handbook/ -> https://anoni.net/en/join/contributor-handbook/
 /en/community/governance/ -> https://anoni.net/en/about/governance/
 /en/community/how-to-contribute/
 	#Discuss-first
@@ -1665,15 +1508,7 @@
 	#What-a-good-pull-request-looks-like
 	#What-makes-a-change-easy-to-accept
 	#When-youre-unsure
-/en/community/i18n/
-	#How-the-three-editions-relate
-	#Localization-and-Translation
-	#Proposing-a-new-language
-	#Terminology-and-glossary-consistency
-	#The-pull-request-workflow
-	#What-goes-missing-when-an-English-page-derives-from-zh-TW
-	#What-helping-with-en-actually-means
-	#Where-to-go-from-here
+/en/community/i18n/ -> https://anoni.net/en/join/i18n/
 /en/community/onionoo-mcp/ -> https://anoni.net/en/projects/onionoo-mcp/
 /en/community/ooni-blocking-determination/ -> https://anoni.net/en/projects/asn-coverage/ooni-blocking-determination/
 /en/community/ooni-data-format/ -> https://anoni.net/en/projects/asn-coverage/ooni-data-format/
@@ -1689,54 +1524,12 @@
 /en/community/setup-repo/ -> https://anoni.net/en/join/dev-setup/
 /en/community/setup-tor-relay/ -> https://anoni.net/en/join/setup-tor-relay/
 /en/community/setup-tor-webtunnel/ -> https://anoni.net/en/join/setup-tor-webtunnel/
-/en/community/skill-level/
-	#After-the-assessment
-	#OONI-skills
-	#Self-skills-evaluation-form
-	#Tails-skills
-	#Tor-skills
+/en/community/skill-level/ -> https://anoni.net/en/join/skill-level/
 /en/community/tools/ -> https://anoni.net/en/services/
 /en/community/tor-project-ecosystem/ -> https://anoni.net/en/join/tor-project/
 /en/community/upload-sensitive/ -> https://anoni.net/en/join/upload-sensitive/
-/en/community/visual-guide/
-	#Colours-used-only-on-the-docs-site
-	#Contributing-technical-diagrams
-	#Diagram-colours
-	#Diagram-files-live-on-assetsanoninet
-	#Do-not-use-Export
-	#Docs-Visual-Guide
-	#Filenames-carry-the-language
-	#Flows-use-a-centred-connector
-	#Guide-category-colours-sidebar-navigation
-	#Interface-colour-in-light-mode
-	#Keeping-colours-consistent
-	#Leave-line-breaks-to-the-layout
-	#Line-breaking-for-Chinese-titles
-	#Next
-	#Overriding-a-single-page
-	#Publishing
-	#Rules-for-hand-written-SVG
-	#Saving-so-the-XML-is-embedded
-	#Settings-overview
-	#Size-the-canvas-for-phones
-	#Social-cards-Open-Graph
-	#The-eyebrow-is-muted-and-the-alt-is-the-only-authoritative-text
-	#The-layout-reference
-	#Turn-horizontal-layouts-vertical
-	#Using-a-diagram-in-an-article
-	#Verifying-the-XML-is-there
-	#When-a-plain-SVG-or-PNG-is-needed
-/en/community/zh-hant-naming/
-	#Citing-this
-	#Common-responses
-	#How-this-relates-to-zh_Hant-and-zh_Hans
-	#It-is-part-of-the-advocacy-work
-	#Naming-shapes-understanding
-	#Related
-	#The-position
-	#What-繁-implies
-	#Why
-	#Why-We-Say-Orthodox-Chinese-Rather-Than-Complex-Chinese
+/en/community/visual-guide/ -> https://github.com/anoni-net/docs/blob/main/docs/VISUAL_GUIDE.md
+/en/community/zh-hant-naming/ -> https://anoni.net/en/about/zh-hant-naming/
 /en/contact/ -> https://anoni.net/en/contact/
 /en/event-workshop-2025-prepare/ -> https://anoni.net/en/events/workshop-2025-prepare/
 /en/event-workshop-2025/ -> https://anoni.net/en/events/workshop-2025/
@@ -1849,7 +1642,7 @@
 	#Things-to-try-without-a-network
 	#Three-steps-to-get-ready
 /en/ooni-asns-coverage/ -> https://anoni.net/en/projects/asn-coverage/asn-diversity/
-/en/ooni-i18n/ -> /en/community/i18n/
+/en/ooni-i18n/ -> https://anoni.net/en/join/i18n/
 /en/ooni-weblists/ -> https://anoni.net/en/join/ooni-test-list/
 /en/regional/
 	#Articles-in-this-section
@@ -2309,7 +2102,7 @@
 	#When-it-is-worth-bringing
 	#Where-to-go-from-here
 /en/setup-repo/ -> https://anoni.net/en/join/dev-setup/
-/en/setup-skill-level/ -> /en/community/skill-level/
+/en/setup-skill-level/ -> https://anoni.net/en/join/skill-level/
 /en/setup-tor-relay/ -> https://anoni.net/en/join/setup-tor-relay/
 /en/setup/ -> https://anoni.net/en/join/
 /en/sitemap.xml
@@ -2335,17 +2128,7 @@
 	#What-this-path-does-not-cover
 	#What-to-take-with-you
 	#Your-own-baseline-still-matters
-/en/start/developer/
-	#A-machine-that-stays-on-with-stable-bandwidth
-	#Developers-start-here
-	#Four-lines-you-can-pick-up
-	#Influence-inside-a-university-or-a-company
-	#Twenty-minutes-to-pick-a-direction
-	#What-this-path-does-not-cover
-	#What-to-take-with-you
-	#You-need-a-baseline-of-your-own
-	#You-write-code-and-work-with-data
-	#You-write-documentation-or-translate
+/en/start/developer/ -> https://anoni.net/en/join/
 /en/start/everyone/
 	#Apps-keep-asking-for-permissions-and-it-is-unclear-which-to-refuse
 	#Building-the-foundation-over-a-week
@@ -3229,6 +3012,13 @@
 	#實驗區
 	#怎麼回報
 	#現在有什麼
+/lab/vault-lab/
+	#一把鑰匙服務兩件事
+	#備援金鑰
+	#加密暫存區實驗
+	#它怎麼運作
+	#換一台裝置
+	#跟站上檔案加密的差別
 /lab/webrtc-transfer/
 	#三台以上
 	#兩台裝置怎麼測
@@ -3248,7 +3038,7 @@
 	#裝置上的離線內容
 	#離線閱讀
 /ooni-asns-coverage/ -> https://anoni.net/projects/asn-coverage/asn-diversity/
-/ooni-i18n/ -> /community/i18n/
+/ooni-i18n/ -> https://anoni.net/join/i18n/
 /ooni-weblists/ -> https://anoni.net/join/ooni-test-list/
 /regional/ -> /taiwan/
 /regional/tor-relay-watcher/ -> https://anoni.net/projects/pulse/
@@ -3684,7 +3474,7 @@
 	#認證頁面的處理
 	#雙卡手機的兩個號碼
 /setup-repo/ -> https://anoni.net/join/dev-setup/
-/setup-skill-level/ -> /community/skill-level/
+/setup-skill-level/ -> https://anoni.net/join/skill-level/
 /setup-tor-relay/ -> https://anoni.net/join/setup-tor-relay/
 /setup/ -> https://anoni.net/join/
 /sitemap.xml
@@ -3710,17 +3500,7 @@
 	#組織的網站
 	#組織的資料散在各種免費服務上
 	#這條路徑沒有處理的
-/start/developer/
-	#不分身分都要做到的
-	#二十分鐘先確認方向
-	#四條可以認領的線
-	#在學校或公司內部有影響力
-	#帶得走的東西
-	#會寫文件會翻譯
-	#會寫程式會處理資料
-	#有一台長期開機的機器與穩定頻寬
-	#這條路徑沒有處理的
-	#開發者從這裡開始
+/start/developer/ -> https://anoni.net/join/
 /start/everyone/
 	#一般大眾從這裡開始
 	#一週把基本功補起來
@@ -5499,67 +5279,15 @@
 /zh-cn/changelog/windows/ -> /zh-cn/changelog/os-browsers/
 /zh-cn/community/ -> https://anoni.net/zh-cn/join/
 /zh-cn/community/asn-coverage-howto/ -> https://anoni.net/zh-cn/projects/asn-coverage/howto/
-/zh-cn/community/become-anoni/
-	#0-怎么用
-	#1-你是谁
-	#10-这份协议的边界
-	#2-加载必读的对外标准单一来源
-	#3-硬规则写作风格违反就是错
-	#4-译名与用词
-	#5-安全护栏这个领域的命脉任何情况都不可绕过
-	#6-你能做的任务
-	#7-产出规范
-	#8-交付前自我检查
-	#9-加载确认
-	#BECOME_ANONI--anoninet-贡献者-AI-加载协议
+/zh-cn/community/become-anoni/ -> https://anoni.net/zh-cn/join/become-anoni/
 /zh-cn/community/brand-assets/ -> https://anoni.net/zh-cn/brand/
 /zh-cn/community/campus-relay-faq/ -> https://anoni.net/zh-cn/join/relay-on-campus/faq/
 /zh-cn/community/campus-tor-relay-proposal/ -> https://anoni.net/zh-cn/join/relay-on-campus/proposal/
 /zh-cn/community/campus-tor-relay-sop/ -> https://anoni.net/zh-cn/join/relay-on-campus/sop/
-/zh-cn/community/contributor-handbook/
-	#Branch-命名
-	#Commit-消息格式
-	#Issue-分类
-	#PR-描述
-	#PR-流程
-	#Review
-	#写作风格规范
-	#图片与资源
-	#执行-linter
-	#拆页或搬走段落要回头检查入口链接
-	#提问前先看哪里
-	#搬档改名删页要补-redirect
-	#文件名
-	#文件命名与目录
-	#目录结构
-	#第一周的入门路径
-	#翻译流程
-	#行为准则摘要
-	#贡献者百科
-	#跨档链接规则
-	#这份百科是活文件
+/zh-cn/community/contributor-handbook/ -> https://anoni.net/zh-cn/join/contributor-handbook/
 /zh-cn/community/governance/ -> https://anoni.net/zh-cn/about/governance/
 /zh-cn/community/how-to-contribute/ -> https://anoni.net/zh-cn/join/
-/zh-cn/community/i18n/
-	#1-确认项目的翻译平台与贡献管道
-	#2-注册翻译平台帐号找对应子项目
-	#3-翻译时保留三件事
-	#4-主动跟-upstream-维护者沟通
-	#5-release-之后持续维护
-	#6-跟社区分享
-	#CryptPadzh_Hantzh_Hans
-	#OONI-Blog
-	#OONI-工具
-	#Tor-文档翻译
-	#zh-TW--en
-	#zh-TW--zh-CN
-	#上游翻译工作流从-Weblate-到-release
-	#下一步
-	#中文化与文件翻译
-	#文件站三语同步流程
-	#校对时要抓的是翻漏
-	#相关规则文件
-	#社区参与过的上游翻译
+/zh-cn/community/i18n/ -> https://anoni.net/zh-cn/join/i18n/
 /zh-cn/community/onionoo-mcp/ -> https://anoni.net/zh-cn/projects/onionoo-mcp/
 /zh-cn/community/ooni-blocking-determination/ -> https://anoni.net/zh-cn/projects/asn-coverage/ooni-blocking-determination/
 /zh-cn/community/ooni-data-format/ -> https://anoni.net/zh-cn/projects/asn-coverage/ooni-data-format/
@@ -5575,54 +5303,12 @@
 /zh-cn/community/setup-repo/ -> https://anoni.net/zh-cn/join/dev-setup/
 /zh-cn/community/setup-tor-relay/ -> https://anoni.net/zh-cn/join/setup-tor-relay/
 /zh-cn/community/setup-tor-webtunnel/ -> https://anoni.net/zh-cn/join/setup-tor-webtunnel/
-/zh-cn/community/skill-level/
-	#OONI-技能分级
-	#Tails-技能分级
-	#Tor-技能分级
-	#自我技能评估表
-	#评估完之后
+/zh-cn/community/skill-level/ -> https://anoni.net/zh-cn/join/skill-level/
 /zh-cn/community/tools/ -> https://anoni.net/zh-cn/services/
 /zh-cn/community/tor-project-ecosystem/ -> https://anoni.net/zh-cn/join/tor-project/
 /zh-cn/community/upload-sensitive/ -> https://anoni.net/zh-cn/join/upload-sensitive/
-/zh-cn/community/visual-guide/
-	#eyebrow-用-mutedalt-是唯一的权威文字
-	#不要用-Export
-	#中文标题的换行
-	#亮色模式的界面色
-	#单页换掉卡片内容
-	#发布
-	#图档放在-assetsanoninet
-	#套到-markdown-文章
-	#如何储存才会有-embedded-XML
-	#如何验证有-XML
-	#手写-SVG-的规则
-	#指南分类色侧栏导览
-	#接下来
-	#文件名带语系
-	#文档站专用的配色
-	#文档站的视觉规范
-	#断行交给版面算
-	#横的东西都翻成竖的
-	#流程用居中的连接线
-	#版型范本
-	#画布宽度照手机订
-	#示意图用色
-	#社群分享卡Open-Graph
-	#纯-SVG--PNG-export-的场合
-	#设置一览
-	#贡献技术图示
-	#配色一致性drawio-palette-默认
-/zh-cn/community/zh-hant-naming/
-	#为什么
-	#为什么我们用正体中文而非繁体中文
-	#主张
-	#命名会影响认知
-	#常见回应
-	#引用
-	#相关阅读
-	#繁字暗示的不对称
-	#跟-zh_Hant--zh_Hans-的关系
-	#这是普及工作的一部分
+/zh-cn/community/visual-guide/ -> https://github.com/anoni-net/docs/blob/main/docs/VISUAL_GUIDE.md
+/zh-cn/community/zh-hant-naming/ -> https://anoni.net/zh-cn/about/zh-hant-naming/
 /zh-cn/contact/ -> https://anoni.net/zh-cn/contact/
 /zh-cn/event-workshop-2025-prepare/ -> https://anoni.net/zh-cn/events/workshop-2025-prepare/
 /zh-cn/event-workshop-2025/ -> https://anoni.net/zh-cn/events/workshop-2025/
@@ -5734,7 +5420,7 @@
 	#离线阅读
 	#设备上的离线内容
 /zh-cn/ooni-asns-coverage/ -> https://anoni.net/zh-cn/projects/asn-coverage/asn-diversity/
-/zh-cn/ooni-i18n/ -> /zh-cn/community/i18n/
+/zh-cn/ooni-i18n/ -> https://anoni.net/zh-cn/join/i18n/
 /zh-cn/ooni-weblists/ -> https://anoni.net/zh-cn/join/ooni-test-list/
 /zh-cn/regional/ -> /zh-cn/taiwan/
 /zh-cn/regional/tor-relay-watcher/ -> https://anoni.net/zh-cn/projects/pulse/
@@ -6168,7 +5854,7 @@
 	#设备名称
 	#酒店与会场的-Wi-Fi
 /zh-cn/setup-repo/ -> https://anoni.net/zh-cn/join/dev-setup/
-/zh-cn/setup-skill-level/ -> /zh-cn/community/skill-level/
+/zh-cn/setup-skill-level/ -> https://anoni.net/zh-cn/join/skill-level/
 /zh-cn/setup-tor-relay/ -> https://anoni.net/zh-cn/join/setup-tor-relay/
 /zh-cn/setup/ -> https://anoni.net/zh-cn/join/
 /zh-cn/sitemap.xml
@@ -6195,17 +5881,7 @@
 	#组织的数据散在各种免费服务上
 	#组织的网站
 	#这条路径没有处理的
-/zh-cn/start/developer/
-	#二十分钟先确认方向
-	#会写文档会翻译
-	#会写程序会处理数据
-	#你自己也需要一份基线
-	#四条可以认领的线
-	#在学校内部有影响力
-	#带得走的东西
-	#开发者从这里开始
-	#有一台长期开机的机器与稳定带宽
-	#这条路径没有处理的
+/zh-cn/start/developer/ -> https://anoni.net/zh-cn/join/
 /zh-cn/start/everyone/
 	#一周把基本功补起来
 	#一般大众从这里开始
