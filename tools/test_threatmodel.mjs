@@ -58,6 +58,8 @@ test('每一條建議指向的頁面在 docs/zh-TW 底下真的存在', () => {
   const reads = tool.RULES.filter((r) => r.kind === 'read');
   assert.ok(reads.length >= 10, `建議規則只有 ${reads.length} 條`);
   for (const rule of reads) {
+    // 搬到社群首頁的頁面寫完整網址，語系前綴由工具依頁面語系補上，不在文件站底下
+    if (rule.page.startsWith('https://')) continue;
     // ../../scenarios/journalist/ 對回 docs/<lang>/scenarios/journalist.md
     const rel = rule.page.replace(/^\.\.\/\.\.\//, '').replace(/\/$/, '');
     const file = path.join(DOCS, 'zh-TW', rel + '.md');
@@ -67,7 +69,7 @@ test('每一條建議指向的頁面在 docs/zh-TW 底下真的存在', () => {
 
 test('三個語系都找得到那些頁面，翻譯漏一頁就是死連結', () => {
   for (const lang of ['en', 'zh-CN']) {
-    for (const rule of tool.RULES.filter((r) => r.kind === 'read')) {
+    for (const rule of tool.RULES.filter((r) => r.kind === 'read' && !r.page.startsWith('https://'))) {
       const rel = rule.page.replace(/^\.\.\/\.\.\//, '').replace(/\/$/, '');
       const file = path.join(DOCS, lang, rel + '.md');
       assert.ok(fs.existsSync(file), `${lang} 少了 ${rel}.md，規則 ${rule.id} 會連到 404`);
