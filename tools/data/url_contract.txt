@@ -311,7 +311,7 @@
 /blog/2025/02/g0v-hackath65n/ -> https://anoni.net/updates/2025/02/g0v-hackath65n/
 /blog/2025/02/rightscon25-tor-tails-ooni/ -> https://anoni.net/updates/2025/02/rightscon25-tor-tails-ooni/
 /blog/2025/03/2025-probe-security-without-identification/ -> https://anoni.net/articles/ooni-anonymous-credentials/
-/blog/2025/03/arti_1_4_1_released/ -> /changelog/arti/
+/blog/2025/03/arti_1_4_1_released/ -> /changelog/
 /blog/2025/03/rightscon25-tor-tails-ooni-after/ -> https://anoni.net/updates/2025/03/rightscon25-tor-tails-ooni-after/
 /blog/2025/03/updates-202503/ -> https://anoni.net/updates/2025/03/updates-202503/
 /blog/2025/04/2025-ooni-explorer-thematic-censorship-pages/ -> /basics/network-censorship/
@@ -354,8 +354,8 @@
 /blog/2026/02/2026-discord-matrix-statement/ -> https://anoni.net/updates/2026/02/2026-discord-matrix-statement/
 /blog/2026/02/ooni-全新的匿名凭证系统/ -> /blog/
 /blog/2026/02/ooni-全新的匿名憑證系統/ -> https://anoni.net/articles/ooni-anonymous-credentials/
-/blog/2026/03/arti-2-2-0-released-http-connect-rpc-and-relay-development/ -> /changelog/arti/
-/blog/2026/03/arti_2_1_0_released/ -> /changelog/arti/
+/blog/2026/03/arti-2-2-0-released-http-connect-rpc-and-relay-development/ -> /changelog/
+/blog/2026/03/arti_2_1_0_released/ -> /changelog/
 /blog/2026/03/tails-7-6/ -> /changelog/tails/
 /blog/2026/03/tpa-adr/ -> https://anoni.net/articles/tpa-adr/
 /blog/2026/03/updates-202603/ -> https://anoni.net/updates/2026/03/updates-202603/
@@ -363,7 +363,7 @@
 /blog/2026/04/2026-code-audit-for-tor-vpn-completed-by-cure53/ -> /tools/vpn-guide/
 /blog/2026/04/2026-coscup-anoni-track-cfp/ -> https://anoni.net/updates/2026/04/2026-coscup-anoni-track-cfp/
 /blog/2026/04/a-server-that-forgets-exploring-stateless-relays/ -> https://anoni.net/articles/stateless-relays/
-/blog/2026/04/ooni-probe-desktop-beta-2026/ -> /changelog/ooni/
+/blog/2026/04/ooni-probe-desktop-beta-2026/ -> /changelog/
 /blog/2026/04/taiwan-vasp-draft-cabinet/ -> /taiwan/vasp-2026/
 /blog/2026/04/what-is-differential-privacy/
 	#AOL-搜尋記錄外洩事件
@@ -697,66 +697,10 @@
 	#現在要處理的
 	#組織裡負責資安的人
 	#軟體更新日誌
-/changelog/android/
-	#2026-年-10-月
-	#2026-年-11-月
-	#2026-年-4-月
-	#2026-年-5-月
-	#2026-年-6-月
-	#2026-年-7-月
-	#2026-年-8-月
-	#2026-年-9-月
-	#Android-安全修補等級
-	#先查自己的裝置落後多少
-	#這一頁為什麼沒有急迫程度分級
-/changelog/anti-censorship/
-	#Snowflake-2130
-	#Snowflake-21312121
-	#Snowflake-2140
-	#Snowflake-2141
-	#Snowflake-21502151
-	#Snowflake-2152
-	#Snowflake-2153
-	#Snowflake-2154
-	#WebTunnel-005
-	#WebTunnel-006
-	#WebTunnel-007
-	#lyrebird-0100
-	#lyrebird-0101
-	#lyrebird-081
-	#lyrebird-090
-	#三種傳輸適合什麼情況
-	#抗審查傳輸更新日誌
-/changelog/arti/
-	#Arti-141
-	#Arti-210
-	#Arti-220
-	#Arti-230
-	#Arti-240
-	#Arti-250
-	#Arti-251
-	#Arti-260
-	#Arti-270
-	#Arti-280
-	#Arti-290
-	#Arti-更新日誌
-	#c-tor-移植到-Rust-的進度
-	#中繼端做到哪裡
-/changelog/browsers/
-	#Chrome-2026-年-10-月
-	#Chrome-2026-年-11-月
-	#Chrome-2026-年-12-月
-	#Chrome-2026-年-7-月
-	#Chrome-2026-年-8-月
-	#Chrome-2026-年-9-月
-	#Firefox-2026-年-10-月
-	#Firefox-2026-年-11-月
-	#Firefox-2026-年-7-月
-	#Firefox-2026-年-8-月
-	#Firefox-2026-年-9-月
-	#兩個瀏覽器的發布節奏
-	#急迫程度怎麼判斷
-	#瀏覽器安全更新
+/changelog/android/ -> /changelog/os-browsers/
+/changelog/anti-censorship/ -> /tools/tor-browser-advanced/
+/changelog/arti/ -> /changelog/
+/changelog/browsers/ -> /changelog/os-browsers/
 /changelog/feed-android.xml
 /changelog/feed-iphone.xml
 /changelog/feed-linux.xml
@@ -767,42 +711,9 @@
 /changelog/feed-urgent.xml
 /changelog/feed-windows.xml
 /changelog/feed.xml
-/changelog/grapheneos/
-	#2026-年-10-月
-	#2026-年-11-月
-	#2026-年-6-月
-	#2026-年-7-月
-	#2026-年-8-月
-	#2026-年-9-月
-	#GrapheneOS-月度更新摘要
-/changelog/ios/
-	#iOS-26421878
-	#iOS-2651879同日另有-17711167161588
-	#iOS-2652iPadOS-2652
-	#iOS-2661iPadOS-2661同日另有-18710
-	#iOS-2662iPadOS-2662
-	#iOS-266iPadOS-266
-	#iOS-2671iPadOS-2671同日另有-2701
-	#iOS-271
-	#iOS-2721267318712
-	#iOS-272267218711
-	#iOS-27iPadOS-27同日另有-267
-	#iOS-安全更新
-	#你的機器走哪一條線
-	#急迫程度怎麼判斷
-/changelog/macos/
-	#macOS-Golden-Gate-2721Tahoe-2673Sequoia-1583
-	#macOS-Golden-Gate-272Tahoe-2672Sequoia-1582
-	#macOS-Golden-Gate-27同日另有-Tahoe-267Sequoia-158
-	#macOS-Tahoe-265
-	#macOS-Tahoe-2652
-	#macOS-Tahoe-2661Sequoia-1579Sonoma-1489
-	#macOS-Tahoe-2662
-	#macOS-Tahoe-266Sequoia-1578Sonoma-1488
-	#macOS-Tahoe-2671Sequoia-1581同日另有-Golden-Gate-2701
-	#macOS-安全更新
-	#三條維護線
-	#急迫程度怎麼判斷
+/changelog/grapheneos/ -> /tools/grapheneos/
+/changelog/ios/ -> /changelog/os-browsers/
+/changelog/macos/ -> /changelog/os-browsers/
 /changelog/messaging/
 	#2026-年-7-月到-9-月的狀況
 	#WhatsApp-2026-年-11-月
@@ -820,23 +731,29 @@
 	#OnionShare-273
 	#OnionShare-更新日誌
 	#急迫程度怎麼判斷
-/changelog/ooni/
-	#OONI-Probe-530
-	#OONI-Probe-600
-	#OONI-Probe-601
-	#OONI-Probe-602
-	#OONI-Probe-610
-	#OONI-Probe-611
-	#OONI-Probe-620
-	#OONI-Probe-621
-	#OONI-Probe-630
-	#OONI-Probe-631
-	#OONI-Probe-CLI-v3290
-	#OONI-Probe-CLI-v3291
-	#OONI-Probe-CLI-v3300
-	#OONI-Probe-CLI-v3310
-	#OONI-Probe-CLI-v3311
-	#OONI-更新日誌
+/changelog/ooni/ -> /changelog/
+/changelog/os-browsers/
+	#Android
+	#Android-2026-年-6-月
+	#Android-2026-年-9-月
+	#Chrome-2026-年-11-月
+	#Chrome-2026-年-9-月
+	#Chrome-與-Firefox
+	#Mac
+	#Windows-2026-年-10-月
+	#Windows-2026-年-11-月
+	#Windows-2026-年-4-月
+	#Windows-2026-年-8-月
+	#Windows-2026-年-9-月
+	#iOS-2671iPadOS-2671同日另有-2701
+	#iOS-2721267318712
+	#iOS-272267218711
+	#iPhone-與-iPad
+	#macOS-Golden-Gate-2721Tahoe-2673Sequoia-1583
+	#macOS-Tahoe-2661Sequoia-1579Sonoma-1489
+	#macOS-Tahoe-2671Sequoia-1581同日另有-Golden-Gate-2701
+	#作業系統與瀏覽器的已遭利用漏洞
+	#先查自己的版本
 /changelog/tails/
 	#Tails-618
 	#Tails-71
@@ -862,23 +779,7 @@
 	#Tails-791
 	#Tails-更新日誌
 	#急迫程度怎麼判斷
-/changelog/tor-daemon/
-	#conflux-是什麼
-	#tor-04910
-	#tor-04911
-	#tor-04912
-	#tor-04913
-	#tor-04914
-	#tor-04915
-	#tor-04916
-	#tor-04917
-	#tor-049604823
-	#tor-049704824
-	#tor-0498
-	#tor-0499
-	#tor-daemon-更新日誌
-	#兩條維護線
-	#急迫程度怎麼判斷
+/changelog/tor-daemon/ -> /changelog/
 /changelog/tor/
 	#Tor-Browser-15011
 	#Tor-Browser-15012
@@ -910,18 +811,7 @@
 	#Tor-Browser-160a9Alpha-測試通道
 	#Tor-更新日誌
 	#兩個發布通道
-/changelog/windows/
-	#2026-年-10-月
-	#2026-年-11-月
-	#2026-年-4-月
-	#2026-年-5-月
-	#2026-年-6-月
-	#2026-年-7-月
-	#2026-年-8-月
-	#2026-年-9-月
-	#Windows-安全更新
-	#先看清楚受影響的是哪一種產品
-	#急迫程度怎麼判斷
+/changelog/windows/ -> /changelog/os-browsers/
 /community/ -> https://anoni.net/join/
 /community/asn-coverage-howto/ -> https://anoni.net/projects/asn-coverage/howto/
 /community/become-anoni/
@@ -1330,7 +1220,7 @@
 /en/blog/2025/02/g0v-hackath65n/ -> https://anoni.net/en/updates/2025/02/g0v-hackath65n/
 /en/blog/2025/02/rightscon25-tor-tails-ooni/ -> https://anoni.net/en/updates/2025/02/rightscon25-tor-tails-ooni/
 /en/blog/2025/03/2025-probe-security-without-identification/ -> https://anoni.net/en/articles/ooni-anonymous-credentials/
-/en/blog/2025/03/arti_1_4_1_released/ -> /en/changelog/arti/
+/en/blog/2025/03/arti_1_4_1_released/ -> /en/changelog/
 /en/blog/2025/03/rightscon25-tor-tails-ooni-after/ -> https://anoni.net/en/updates/2025/03/rightscon25-tor-tails-ooni-after/
 /en/blog/2025/03/updates-202503/ -> https://anoni.net/en/updates/2025/03/updates-202503/
 /en/blog/2025/04/2025-ooni-explorer-thematic-censorship-pages/ -> /en/basics/network-censorship/
@@ -1360,8 +1250,8 @@
 /en/blog/2026/02/2026-discord-matrix-statement/ -> https://anoni.net/en/updates/2026/02/2026-discord-matrix-statement/
 /en/blog/2026/02/ooni-全新的匿名凭证系统/ -> https://anoni.net/en/articles/ooni-anonymous-credentials/
 /en/blog/2026/02/ooni-全新的匿名憑證系統/ -> https://anoni.net/en/articles/ooni-anonymous-credentials/
-/en/blog/2026/03/arti-2-2-0-released-http-connect-rpc-and-relay-development/ -> /en/changelog/arti/
-/en/blog/2026/03/arti_2_1_0_released/ -> /en/changelog/arti/
+/en/blog/2026/03/arti-2-2-0-released-http-connect-rpc-and-relay-development/ -> /en/changelog/
+/en/blog/2026/03/arti_2_1_0_released/ -> /en/changelog/
 /en/blog/2026/03/tails-7-6/ -> /en/changelog/tails/
 /en/blog/2026/03/tpa-adr/ -> https://anoni.net/en/articles/tpa-adr/
 /en/blog/2026/03/updates-202603/ -> https://anoni.net/en/updates/2026/03/updates-202603/
@@ -1369,7 +1259,7 @@
 /en/blog/2026/04/2026-code-audit-for-tor-vpn-completed-by-cure53/ -> /en/tools/vpn-guide/
 /en/blog/2026/04/2026-coscup-anoni-track-cfp/ -> https://anoni.net/en/updates/2026/04/2026-coscup-anoni-track-cfp/
 /en/blog/2026/04/a-server-that-forgets-exploring-stateless-relays/ -> https://anoni.net/en/articles/stateless-relays/
-/en/blog/2026/04/ooni-probe-desktop-beta-2026/ -> /en/changelog/ooni/
+/en/blog/2026/04/ooni-probe-desktop-beta-2026/ -> /en/changelog/
 /en/blog/2026/04/taiwan-vasp-draft-cabinet/ -> /en/regional/taiwan-vasp-2026/
 /en/blog/2026/04/what-is-differential-privacy/
 	#Civil-Society-and-Health-Data
@@ -1608,65 +1498,10 @@
 	#Security-contacts-in-organisations
 	#Software-Changelog
 	#Where-to-start
-/en/changelog/android/
-	#Android-Security-Patch-Levels
-	#April-2026
-	#August-2026
-	#First-check-how-far-behind-your-device-is
-	#July-2026
-	#June-2026
-	#May-2026
-	#November-2026
-	#October-2026
-	#September-2026
-	#Why-this-page-has-no-urgency-ratings
-/en/changelog/anti-censorship/
-	#Anti-Censorship-Transports-Changelog
-	#Snowflake-2130
-	#Snowflake-2131-2121
-	#Snowflake-2140
-	#Snowflake-2141
-	#Snowflake-2150-2151
-	#Snowflake-2152
-	#Snowflake-2153
-	#Snowflake-2154
-	#WebTunnel-005
-	#WebTunnel-006
-	#WebTunnel-007
-	#Which-transport-suits-which-situation
-	#lyrebird-0100
-	#lyrebird-0101
-	#lyrebird-081
-	#lyrebird-090
-/en/changelog/arti/
-	#Arti-141
-	#Arti-210
-	#Arti-220
-	#Arti-240
-	#Arti-250
-	#Arti-251
-	#Arti-260
-	#Arti-270
-	#Arti-280
-	#Arti-290
-	#Arti-Changelog
-	#How-far-the-relay-side-has-got
-	#c-tor-to-Rust-porting-progress
-/en/changelog/browsers/
-	#Browser-Security-Updates
-	#Chrome-August-2026
-	#Chrome-December-2026
-	#Chrome-July-2026
-	#Chrome-November-2026
-	#Chrome-October-2026
-	#Chrome-September-2026
-	#Firefox-August-2026
-	#Firefox-July-2026
-	#Firefox-November-2026
-	#Firefox-October-2026
-	#Firefox-September-2026
-	#How-often-each-browser-ships
-	#How-we-rate-urgency
+/en/changelog/android/ -> /en/changelog/os-browsers/
+/en/changelog/anti-censorship/ -> /en/tools/tor-browser-advanced/
+/en/changelog/arti/ -> /en/changelog/
+/en/changelog/browsers/ -> /en/changelog/os-browsers/
 /en/changelog/feed-android.xml
 /en/changelog/feed-iphone.xml
 /en/changelog/feed-linux.xml
@@ -1677,42 +1512,9 @@
 /en/changelog/feed-urgent.xml
 /en/changelog/feed-windows.xml
 /en/changelog/feed.xml
-/en/changelog/grapheneos/
-	#August-2026
-	#GrapheneOS-Monthly-Summary
-	#July-2026
-	#June-2026
-	#November-2026
-	#October-2026
-	#September-2026
-/en/changelog/ios/
-	#How-we-rate-urgency
-	#Which-release-line-is-your-device-on
-	#iOS-2642-1878
-	#iOS-265-1879-17711-16716-and-1588-shipped-the-same-day
-	#iOS-2652-iPadOS-2652
-	#iOS-266-iPadOS-266
-	#iOS-2661-iPadOS-2661-18710-shipped-the-same-day
-	#iOS-2662-iPadOS-2662
-	#iOS-2671-iPadOS-2671-2701-shipped-the-same-day
-	#iOS-27-iPadOS-27-267-shipped-the-same-day
-	#iOS-271
-	#iOS-272-2672-18711
-	#iOS-2721-2673-18712
-	#iOS-Security-Updates
-/en/changelog/macos/
-	#How-we-rate-urgency
-	#Three-maintenance-lines
-	#macOS-Golden-Gate-27-Tahoe-267-and-Sequoia-158-shipped-the-same-day
-	#macOS-Golden-Gate-272-Tahoe-2672-Sequoia-1582
-	#macOS-Golden-Gate-2721-Tahoe-2673-Sequoia-1583
-	#macOS-Security-Updates
-	#macOS-Tahoe-265
-	#macOS-Tahoe-2652
-	#macOS-Tahoe-266-Sequoia-1578-Sonoma-1488
-	#macOS-Tahoe-2661-Sequoia-1579-Sonoma-1489
-	#macOS-Tahoe-2662
-	#macOS-Tahoe-2671-Sequoia-1581-Golden-Gate-2701-shipped-the-same-day
+/en/changelog/grapheneos/ -> /en/tools/grapheneos/
+/en/changelog/ios/ -> /en/changelog/os-browsers/
+/en/changelog/macos/ -> /en/changelog/os-browsers/
 /en/changelog/messaging/
 	#How-we-rate-urgency
 	#July-to-September-2026
@@ -1730,20 +1532,29 @@
 	#OnionShare-272
 	#OnionShare-273
 	#OnionShare-Changelog
-/en/changelog/ooni/
-	#OONI-Changelog
-	#OONI-Probe-602
-	#OONI-Probe-610
-	#OONI-Probe-611
-	#OONI-Probe-620
-	#OONI-Probe-621
-	#OONI-Probe-630
-	#OONI-Probe-631
-	#OONI-Probe-CLI-v3290
-	#OONI-Probe-CLI-v3291
-	#OONI-Probe-CLI-v3300
-	#OONI-Probe-CLI-v3310
-	#OONI-Probe-CLI-v3311
+/en/changelog/ooni/ -> /en/changelog/
+/en/changelog/os-browsers/
+	#Actively-Exploited-Flaws-in-Operating-Systems-and-Browsers
+	#Android
+	#Android-June-2026
+	#Android-September-2026
+	#Check-your-own-version-first
+	#Chrome-November-2026
+	#Chrome-September-2026
+	#Chrome-and-Firefox
+	#Mac
+	#Windows-April-2026
+	#Windows-August-2026
+	#Windows-November-2026
+	#Windows-October-2026
+	#Windows-September-2026
+	#iOS-2671-iPadOS-2671-2701-shipped-the-same-day
+	#iOS-272-2672-18711
+	#iOS-2721-2673-18712
+	#iPhone-and-iPad
+	#macOS-Golden-Gate-2721-Tahoe-2673-Sequoia-1583
+	#macOS-Tahoe-2661-Sequoia-1579-Sonoma-1489
+	#macOS-Tahoe-2671-Sequoia-1581-Golden-Gate-2701-shipped-the-same-day
 /en/changelog/tails/
 	#How-we-rate-urgency
 	#Tails-618
@@ -1766,23 +1577,7 @@
 	#Tails-79
 	#Tails-791
 	#Tails-Changelog
-/en/changelog/tor-daemon/
-	#How-we-rate-urgency
-	#Two-maintenance-lines
-	#What-conflux-is
-	#tor-04910
-	#tor-04911
-	#tor-04912
-	#tor-04913
-	#tor-04914
-	#tor-04915
-	#tor-04916
-	#tor-04917
-	#tor-0496-04823
-	#tor-0497-04824
-	#tor-0498
-	#tor-0499
-	#tor-daemon-Changelog
+/en/changelog/tor-daemon/ -> /en/changelog/
 /en/changelog/tor/
 	#Tor-Browser-15015
 	#Tor-Browser-15016
@@ -1809,18 +1604,7 @@
 	#Tor-Browser-160a9-alpha
 	#Tor-Changelog
 	#Two-release-channels
-/en/changelog/windows/
-	#April-2026
-	#August-2026
-	#Check-which-kind-of-product-is-affected-first
-	#How-we-rate-urgency
-	#July-2026
-	#June-2026
-	#May-2026
-	#November-2026
-	#October-2026
-	#September-2026
-	#Windows-Security-Updates
+/en/changelog/windows/ -> /en/changelog/os-browsers/
 /en/community/ -> https://anoni.net/en/join/
 /en/community/asn-coverage-howto/ -> https://anoni.net/en/projects/asn-coverage/howto/
 /en/community/become-anoni/
@@ -5218,7 +5002,7 @@
 /zh-cn/blog/2025/02/g0v-hackath65n/ -> https://anoni.net/zh-cn/updates/2025/02/g0v-hackath65n/
 /zh-cn/blog/2025/02/rightscon25-tor-tails-ooni/ -> https://anoni.net/zh-cn/updates/2025/02/rightscon25-tor-tails-ooni/
 /zh-cn/blog/2025/03/2025-probe-security-without-identification/ -> https://anoni.net/zh-cn/articles/ooni-anonymous-credentials/
-/zh-cn/blog/2025/03/arti_1_4_1_released/ -> /zh-cn/changelog/arti/
+/zh-cn/blog/2025/03/arti_1_4_1_released/ -> /zh-cn/changelog/
 /zh-cn/blog/2025/03/rightscon25-tor-tails-ooni-after/ -> https://anoni.net/zh-cn/updates/2025/03/rightscon25-tor-tails-ooni-after/
 /zh-cn/blog/2025/03/updates-202503/ -> https://anoni.net/zh-cn/updates/2025/03/updates-202503/
 /zh-cn/blog/2025/04/2025-ooni-explorer-thematic-censorship-pages/ -> /zh-cn/basics/network-censorship/
@@ -5261,8 +5045,8 @@
 /zh-cn/blog/2026/02/2026-discord-matrix-statement/ -> https://anoni.net/zh-cn/updates/2026/02/2026-discord-matrix-statement/
 /zh-cn/blog/2026/02/ooni-全新的匿名凭证系统/ -> https://anoni.net/zh-cn/articles/ooni-anonymous-credentials/
 /zh-cn/blog/2026/02/ooni-全新的匿名憑證系統/ -> /zh-cn/blog/
-/zh-cn/blog/2026/03/arti-2-2-0-released-http-connect-rpc-and-relay-development/ -> /zh-cn/changelog/arti/
-/zh-cn/blog/2026/03/arti_2_1_0_released/ -> /zh-cn/changelog/arti/
+/zh-cn/blog/2026/03/arti-2-2-0-released-http-connect-rpc-and-relay-development/ -> /zh-cn/changelog/
+/zh-cn/blog/2026/03/arti_2_1_0_released/ -> /zh-cn/changelog/
 /zh-cn/blog/2026/03/tails-7-6/ -> /zh-cn/changelog/tails/
 /zh-cn/blog/2026/03/tpa-adr/ -> https://anoni.net/zh-cn/articles/tpa-adr/
 /zh-cn/blog/2026/03/updates-202603/ -> https://anoni.net/zh-cn/updates/2026/03/updates-202603/
@@ -5270,7 +5054,7 @@
 /zh-cn/blog/2026/04/2026-code-audit-for-tor-vpn-completed-by-cure53/ -> /zh-cn/tools/vpn-guide/
 /zh-cn/blog/2026/04/2026-coscup-anoni-track-cfp/ -> https://anoni.net/zh-cn/updates/2026/04/2026-coscup-anoni-track-cfp/
 /zh-cn/blog/2026/04/a-server-that-forgets-exploring-stateless-relays/ -> https://anoni.net/zh-cn/articles/stateless-relays/
-/zh-cn/blog/2026/04/ooni-probe-desktop-beta-2026/ -> /zh-cn/changelog/ooni/
+/zh-cn/blog/2026/04/ooni-probe-desktop-beta-2026/ -> /zh-cn/changelog/
 /zh-cn/blog/2026/04/taiwan-vasp-draft-cabinet/ -> /zh-cn/taiwan/vasp-2026/
 /zh-cn/blog/2026/04/what-is-differential-privacy/
 	#AOL-搜索记录泄露事件
@@ -5604,65 +5388,10 @@
 	#现在要处理的
 	#组织里负责信息安全的人
 	#软件更新日志
-/zh-cn/changelog/android/
-	#2026-年-10-月
-	#2026-年-11-月
-	#2026-年-4-月
-	#2026-年-5-月
-	#2026-年-6-月
-	#2026-年-7-月
-	#2026-年-8-月
-	#2026-年-9-月
-	#Android-安全补丁级别
-	#先查自己的设备落后多少
-	#这一页为什么没有紧急程度分级
-/zh-cn/changelog/anti-censorship/
-	#Snowflake-2130
-	#Snowflake-21312121
-	#Snowflake-2140
-	#Snowflake-2141
-	#Snowflake-21502151
-	#Snowflake-2152
-	#Snowflake-2153
-	#Snowflake-2154
-	#WebTunnel-005
-	#WebTunnel-006
-	#WebTunnel-007
-	#lyrebird-0100
-	#lyrebird-0101
-	#lyrebird-081
-	#lyrebird-090
-	#三种传输适合什么情况
-	#抗审查传输更新日志
-/zh-cn/changelog/arti/
-	#Arti-141
-	#Arti-210
-	#Arti-220
-	#Arti-240
-	#Arti-250
-	#Arti-251
-	#Arti-260
-	#Arti-270
-	#Arti-280
-	#Arti-290
-	#Arti-更新日志
-	#c-tor-移植到-Rust-的进度
-	#中继端做到哪里
-/zh-cn/changelog/browsers/
-	#Chrome-2026-年-10-月
-	#Chrome-2026-年-11-月
-	#Chrome-2026-年-12-月
-	#Chrome-2026-年-7-月
-	#Chrome-2026-年-8-月
-	#Chrome-2026-年-9-月
-	#Firefox-2026-年-10-月
-	#Firefox-2026-年-11-月
-	#Firefox-2026-年-7-月
-	#Firefox-2026-年-8-月
-	#Firefox-2026-年-9-月
-	#两个浏览器的发布节奏
-	#浏览器安全更新
-	#紧急程度怎么判断
+/zh-cn/changelog/android/ -> /zh-cn/changelog/os-browsers/
+/zh-cn/changelog/anti-censorship/ -> /zh-cn/tools/tor-browser-advanced/
+/zh-cn/changelog/arti/ -> /zh-cn/changelog/
+/zh-cn/changelog/browsers/ -> /zh-cn/changelog/os-browsers/
 /zh-cn/changelog/feed-android.xml
 /zh-cn/changelog/feed-iphone.xml
 /zh-cn/changelog/feed-linux.xml
@@ -5673,42 +5402,9 @@
 /zh-cn/changelog/feed-urgent.xml
 /zh-cn/changelog/feed-windows.xml
 /zh-cn/changelog/feed.xml
-/zh-cn/changelog/grapheneos/
-	#2026-年-10-月
-	#2026-年-11-月
-	#2026-年-6-月
-	#2026-年-7-月
-	#2026-年-8-月
-	#2026-年-9-月
-	#GrapheneOS-月度更新摘要
-/zh-cn/changelog/ios/
-	#iOS-26421878
-	#iOS-2651879同日另有-17711167161588
-	#iOS-2652iPadOS-2652
-	#iOS-2661iPadOS-2661同日另有-18710
-	#iOS-2662iPadOS-2662
-	#iOS-266iPadOS-266
-	#iOS-2671iPadOS-2671同日另有-2701
-	#iOS-271
-	#iOS-2721267318712
-	#iOS-272267218711
-	#iOS-27iPadOS-27同日另有-267
-	#iOS-安全更新
-	#你的机器走哪一条线
-	#紧急程度怎么判断
-/zh-cn/changelog/macos/
-	#macOS-Golden-Gate-2721Tahoe-2673Sequoia-1583
-	#macOS-Golden-Gate-272Tahoe-2672Sequoia-1582
-	#macOS-Golden-Gate-27同日另有-Tahoe-267Sequoia-158
-	#macOS-Tahoe-265
-	#macOS-Tahoe-2652
-	#macOS-Tahoe-2661Sequoia-1579Sonoma-1489
-	#macOS-Tahoe-2662
-	#macOS-Tahoe-266Sequoia-1578Sonoma-1488
-	#macOS-Tahoe-2671Sequoia-1581同日另有-Golden-Gate-2701
-	#macOS-安全更新
-	#三条维护线
-	#紧急程度怎么判断
+/zh-cn/changelog/grapheneos/ -> /zh-cn/tools/grapheneos/
+/zh-cn/changelog/ios/ -> /zh-cn/changelog/os-browsers/
+/zh-cn/changelog/macos/ -> /zh-cn/changelog/os-browsers/
 /zh-cn/changelog/messaging/
 	#2026-年-7-月到-9-月的情况
 	#WhatsApp-2026-年-11-月
@@ -5726,22 +5422,29 @@
 	#OnionShare-273
 	#OnionShare-更新日志
 	#紧急程度怎么判断
-/zh-cn/changelog/ooni/
-	#OONI-Explorer-主题审查页面
-	#OONI-Probe-602
-	#OONI-Probe-610
-	#OONI-Probe-611
-	#OONI-Probe-620
-	#OONI-Probe-621
-	#OONI-Probe-630
-	#OONI-Probe-631
-	#OONI-Probe-CLI-v3290
-	#OONI-Probe-CLI-v3291
-	#OONI-Probe-CLI-v3300
-	#OONI-Probe-CLI-v3310
-	#OONI-Probe-CLI-v3311
-	#OONI-Probe-Desktop-601-beta
-	#OONI-更新日志
+/zh-cn/changelog/ooni/ -> /zh-cn/changelog/
+/zh-cn/changelog/os-browsers/
+	#Android
+	#Android-2026-年-6-月
+	#Android-2026-年-9-月
+	#Chrome-2026-年-11-月
+	#Chrome-2026-年-9-月
+	#Chrome-与-Firefox
+	#Mac
+	#Windows-2026-年-10-月
+	#Windows-2026-年-11-月
+	#Windows-2026-年-4-月
+	#Windows-2026-年-8-月
+	#Windows-2026-年-9-月
+	#iOS-2671iPadOS-2671同日另有-2701
+	#iOS-2721267318712
+	#iOS-272267218711
+	#iPhone-与-iPad
+	#macOS-Golden-Gate-2721Tahoe-2673Sequoia-1583
+	#macOS-Tahoe-2661Sequoia-1579Sonoma-1489
+	#macOS-Tahoe-2671Sequoia-1581同日另有-Golden-Gate-2701
+	#先查自己的版本
+	#操作系统与浏览器的已遭利用漏洞
 /zh-cn/changelog/tails/
 	#Tails-618
 	#Tails-70
@@ -5766,23 +5469,7 @@
 	#Tails-791
 	#Tails-更新日志
 	#紧急程度怎么判断
-/zh-cn/changelog/tor-daemon/
-	#conflux-是什么
-	#tor-04910
-	#tor-04911
-	#tor-04912
-	#tor-04913
-	#tor-04914
-	#tor-04915
-	#tor-04916
-	#tor-04917
-	#tor-049604823
-	#tor-049704824
-	#tor-0498
-	#tor-0499
-	#tor-daemon-更新日志
-	#两条维护线
-	#紧急程度怎么判断
+/zh-cn/changelog/tor-daemon/ -> /zh-cn/changelog/
 /zh-cn/changelog/tor/
 	#Tor-Browser-15015
 	#Tor-Browser-15016
@@ -5809,18 +5496,7 @@
 	#Tor-Browser-160a9Alpha-测试通道
 	#Tor-更新日志
 	#两个发布通道
-/zh-cn/changelog/windows/
-	#2026-年-10-月
-	#2026-年-11-月
-	#2026-年-4-月
-	#2026-年-5-月
-	#2026-年-6-月
-	#2026-年-7-月
-	#2026-年-8-月
-	#2026-年-9-月
-	#Windows-安全更新
-	#先看清楚受影响的是哪一种产品
-	#紧急程度怎么判断
+/zh-cn/changelog/windows/ -> /zh-cn/changelog/os-browsers/
 /zh-cn/community/ -> https://anoni.net/zh-cn/join/
 /zh-cn/community/asn-coverage-howto/ -> https://anoni.net/zh-cn/projects/asn-coverage/howto/
 /zh-cn/community/become-anoni/

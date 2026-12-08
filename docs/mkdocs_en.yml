@@ -166,18 +166,9 @@ nav:
       - !ENV [NAV_CHANGELOG, "Software Changelog"]:
           - changelog/index.md
           - changelog/tor.md
-          - changelog/tor-daemon.md
-          - changelog/anti-censorship.md
           - changelog/tails.md
-          - changelog/arti.md
-          - changelog/ooni.md
           - changelog/onionshare.md
-          - changelog/ios.md
-          - changelog/macos.md
-          - changelog/windows.md
-          - changelog/grapheneos.md
-          - changelog/android.md
-          - changelog/browsers.md
+          - changelog/os-browsers.md
           - changelog/messaging.md
   # The community's own pages (about, how to take part, self-hosted services, the 2026
   # tracks, events) moved to the anoni.net top level in 2026-10, see
@@ -420,7 +411,7 @@ plugins:
         'blog/2026/07/games-globe-open-data.md': 'https://anoni.net/en/updates/2026/07/games-globe-open-data/'
         'blog/2026/05/report-madlink.md': 'https://anoni.net/en/updates/2026/05/report-madlink/'
         'blog/2025/10/report-the-internet-coup.md': 'https://anoni.net/en/updates/2025/10/report-the-internet-coup/'
-        'blog/2026/03/arti-2-2-0-released-http-connect-rpc-and-relay-development.md': 'changelog/arti.md'
+        'blog/2026/03/arti-2-2-0-released-http-connect-rpc-and-relay-development.md': 'changelog/index.md'
         'blog/2026/03/tails-7-6.md': 'changelog/tails.md'
         'blog/2026/04/taiwan-vasp-draft-cabinet.md': 'regional/taiwan-vasp-2026.md'
         'community/brand-assets.md': 'https://anoni.net/en/brand/'
@@ -502,9 +493,22 @@ plugins:
         'blog/2026/05/iran-blackout-webtunnel.md': 'https://anoni.net/en/updates/2026/05/iran-blackout-webtunnel/'
         'blog/2025/12/ntnu-nz.md': 'https://anoni.net/en/updates/2025/12/ntnu-nz/'
         'blog/2025/03/2025-probe-security-without-identification.md': 'https://anoni.net/en/articles/ooni-anonymous-credentials/'
-        'blog/2025/03/arti_1_4_1_released.md': 'changelog/arti.md'
+        'blog/2025/03/arti_1_4_1_released.md': 'changelog/index.md'
         'blog/2025/04/2025-ooni-explorer-thematic-censorship-pages.md': 'basics/network-censorship.md'
         'blog/2025/05/oniux-kernel-level-tor.md': 'https://anoni.net/en/articles/oniux/'
+        # 2026-12 the software changelog went from 15 pages to 6. The five OS and browser pages merged
+        # into one page of exploited flaws only; arti and tor-daemon (relay operators), OONI,
+        # anti-censorship, and GrapheneOS were retired
+        'changelog/windows.md': 'changelog/os-browsers.md'
+        'changelog/macos.md': 'changelog/os-browsers.md'
+        'changelog/ios.md': 'changelog/os-browsers.md'
+        'changelog/android.md': 'changelog/os-browsers.md'
+        'changelog/browsers.md': 'changelog/os-browsers.md'
+        'changelog/grapheneos.md': 'tools/grapheneos.md'
+        'changelog/anti-censorship.md': 'tools/tor-browser-advanced.md'
+        'changelog/arti.md': 'changelog/index.md'
+        'changelog/tor-daemon.md': 'changelog/index.md'
+        'changelog/ooni.md': 'changelog/index.md'
         'blog/2025/07/tails-6-18-webtunnel.md': 'changelog/tails.md'
         'blog/2025/07/tor-tails-stronger-together.md': 'tools/what-is-tails.md'
         # 2026-12 部落格停止新增，操作段落併進手冊、內容已有承接的文章收掉轉址（toomore/anoni-net-ws#544）
@@ -531,8 +535,8 @@ plugins:
         'blog/2025/10/tor-support-new-home.md': 'tools/what-is-tor.md'
         'blog/2026/02/ooni-全新的匿名凭证系统.md': 'https://anoni.net/en/articles/ooni-anonymous-credentials/'
         'blog/2026/02/ooni-全新的匿名憑證系統.md': 'https://anoni.net/en/articles/ooni-anonymous-credentials/'
-        'blog/2026/03/arti_2_1_0_released.md': 'changelog/arti.md'
-        'blog/2026/04/ooni-probe-desktop-beta-2026.md': 'changelog/ooni.md'
+        'blog/2026/03/arti_2_1_0_released.md': 'changelog/index.md'
+        'blog/2026/04/ooni-probe-desktop-beta-2026.md': 'changelog/index.md'
         'report/interseclab-the-internet-coup.md': 'https://anoni.net/en/library/interseclab-network-coup/'
         'report/interseclab-the-internet-coup/index_3.md': 'https://anoni.net/en/library/interseclab-network-coup/'
         'report/interseclab-the-internet-coup/index_5.md': 'https://anoni.net/en/library/interseclab-network-coup/'

@@ -33,7 +33,7 @@ anoni-net-docs/
 | 在地脈絡 | 台灣的觀測資料與法規制度（個資法、VASP、揭弊者保護） |
 | 小工具 | 在瀏覽器內執行的隱私工具：威脅模型盤點、密語產生、QR code 產生與讀取、metadata 清除、網址清理、隱形字元偵測、瀏覽器指紋示範 |
 | 互動與呈現 | 洋蔥路由與會合點的動畫，以及 Tor 中繼地球儀 |
-| 資訊更新 | 部落格與 Tor、Tails、Arti、OONI 的軟體更新日誌 |
+| 資訊更新 | 部落格與 Tor Browser、Tails、OnionShare、通訊軟體、作業系統與瀏覽器的軟體更新日誌 |
 | 社群 | 參與方式、翻譯流程、貢獻者百科、架設中繼與 onion 服務、讀懂觀測資料 |
 | 關於我們 | 專案介紹、聯絡方式、離線內容管理 |
 
@@ -204,7 +204,7 @@ A multilingual site built on [MkDocs Material](https://squidfunk.github.io/mkdoc
 | Local Context | Taiwan-specific measurement data and regulation (PDPA, VASP, whistleblower protection) |
 | Utilities | Privacy tools that run entirely in the browser: threat-model inventory, passphrase generator, QR code generator and reader, metadata stripper, URL cleaner, invisible-character detector, browser fingerprint demo |
 | Interactive | Onion routing and rendezvous animations, plus the Tor relay globe |
-| Updates | Blog plus changelogs for Tor, Tails, Arti, and OONI |
+| Updates | Blog plus changelogs for Tor Browser, Tails, OnionShare, messaging apps, and exploited flaws in operating systems and browsers |
 | Community | How to participate, translation workflow, contributor handbook, running relays and onion services, reading measurement data |
 | About | Project introduction, contact, offline content manager |
 

@@ -91,7 +91,7 @@ icon: material/cellphone-cog
 
     做完的樣子：「軟體更新」顯示「您的軟體為最新版本。」
 
-自動更新擋不掉剛被發現、廠商還來不及修補的漏洞。每次更新修了什麼、需不需要馬上裝，整理在 [iOS 安全更新](../changelog/ios.md) 與 [Android 安全修補等級](../changelog/android.md)。
+自動更新擋不掉剛被發現、廠商還來不及修補的漏洞。已經有人在利用、需要馬上裝的更新，整理在[作業系統與瀏覽器的已遭利用漏洞](../changelog/os-browsers.md)。
 
 ### 2. 裝置名稱
 

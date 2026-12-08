@@ -24,16 +24,23 @@
 條目的格式沿用各頁既有的寫法，不需要另外標記：
 
 - `## 標題` 開一則，下一個非空行是 `> 日期 · 連結`。日期取那一行第一個 ISO 日期。
-  GrapheneOS 那一行只有版本號（`2026091900`），改取其中最新的一個換算成日期。
+  只有版本號（`2026091900`，2026-12 收掉的 GrapheneOS 頁用過這種寫法）時，改取其中最新的
+  一個換算成日期。
   Android 那一行的日期是修補等級（2026-09-05），公告實際發布會晚幾天，差距不影響排序
 - 急迫程度取該則第一個 `urg-tag--*`，發布通道取第一個 `chan-tag--*`，標籤文字照抄
   頁面上的，所以三語系不必在這裡維護對照
 - 沒有日期那一行的小節（例如「急迫程度怎麼判斷」）不算條目
 
 各頁的顯示名稱、屬於哪些裝置與用途、分級的判準，寫在各頁 front matter 的 `digest`。
-判準要跟著標籤一起露出來，因為六頁的「立刻」意義不同：iOS、macOS、Windows 需要已被
-利用的證據，Tails 與 tor daemon 看的是官方的發布形式（見 docs/CHANGELOG_SOURCES.md）。
-兩種並排卻不寫判準，讀者會以為嚴重程度相同。
+判準要跟著標籤一起露出來，因為各頁的「立刻」意義不同：作業系統與瀏覽器、通訊軟體需要
+已被利用的證據，Tails 看的是官方的發布形式（見 docs/CHANGELOG_SOURCES.md）。兩種並排卻
+不寫判準，讀者會以為嚴重程度相同。
+
+一頁收好幾個產品時寫 `digest.tracks`，條目標題以線名開頭。線可以各自帶 `devices`，
+作業系統與瀏覽器那一頁靠它讓 iOS 的條目只出現在 iPhone 的篩選與 feed 裡。
+
+拿掉篩選項時，對應的 feed 已經有人訂閱，在 `changelog_digest.retired_feeds` 登記，
+feed 仍然產出，內容換成一則停止更新的說明（見 render_retired_feed）。
 
 篩選不用 JavaScript。Tor Browser 調到最安全等級會關掉 JavaScript，而這一頁的讀者
 正好有很多人在用它。做法是一組 radio 加上 `:has()` 選擇器，選中某個選項就藏起
@@ -116,6 +123,15 @@ class PageInfo:
     entries: list[Entry] = field(default_factory=list)
     # 一頁收好幾個產品時（瀏覽器頁的 Chrome 與 Firefox），各自是一條線，條目標題以線名開頭
     tracks: list[str] = field(default_factory=list)
+    # 線各自屬於哪些裝置。作業系統與瀏覽器那一頁同時收 iOS 與 Windows，裝置寫在頁面層級的話，
+    # 選 iPhone 會看到 Windows 的條目。沒寫的線沿用頁面的 devices
+    track_devices: dict[str, list[str]] = field(default_factory=dict)
+
+    def devices_of(self, entry: "Entry") -> list[str]:
+        for track, devices in self.track_devices.items():
+            if entry.heading.startswith(track):
+                return devices
+        return self.devices
 
 
 def _entry_date(quote_line: str) -> dt.date | None:
@@ -229,8 +245,8 @@ def _date(date: dt.date, fmt: str) -> str:
     return fmt.format(y=date.year, m=f"{date.month:02d}", d=f"{date.day:02d}")
 
 
-def _devices(page: PageInfo) -> str:
-    return html.escape(" ".join(page.devices))
+def _devices(page: PageInfo, entry: Entry) -> str:
+    return html.escape(" ".join(page.devices_of(entry)))
 
 
 def _empty_items(items_by_filter: dict[str, int], filter_ids: list[str], message: str) -> str:
@@ -248,7 +264,7 @@ def _empty_items(items_by_filter: dict[str, int], filter_ids: list[str], message
 def _count_by_filter(entries: list[Entry], pages: dict[str, PageInfo]) -> dict[str, int]:
     counts: dict[str, int] = {}
     for entry in entries:
-        for fid in pages[entry.page].devices:
+        for fid in pages[entry.page].devices_of(entry):
             counts[fid] = counts.get(fid, 0) + 1
     return counts
 
@@ -298,7 +314,7 @@ def _pinned_item(entry: Entry, pages: dict[str, PageInfo], cfg: dict, slugify) -
     if cfg.get("pinned_note"):
         meta.append(cfg["pinned_note"])
     return (
-        f'<li class="cl-pinned" data-cl="{_devices(page)}" markdown="span">{_tag(entry)}'
+        f'<li class="cl-pinned" data-cl="{_devices(page, entry)}" markdown="span">{_tag(entry)}'
         f'{_link(entry, page, slugify)}<span class="cl-meta">{html.escape(" · ".join(meta))}</span></li>'
     )
 
@@ -320,7 +336,7 @@ def render_now(entries: list[Entry], pages: dict[str, PageInfo], cfg: dict, slug
             meta.append(page.audience)
         meta_html = html.escape(" · ".join(meta))
         items.append(
-            f'<li data-cl="{_devices(page)}" markdown="span">{_tag(entry)}{_link(entry, page, slugify)}'
+            f'<li data-cl="{_devices(page, entry)}" markdown="span">{_tag(entry)}{_link(entry, page, slugify)}'
             f'<span class="cl-meta">{meta_html}</span></li>'
         )
     ids = [f["id"] for f in cfg["filters"]]
@@ -337,7 +353,7 @@ def render_recent(entries: list[Entry], pages: dict[str, PageInfo], cfg: dict, s
         page = pages[entry.page]
         shown = _date(entry.date, cfg["date_format"])
         items.append(
-            f'<li data-cl="{_devices(page)}" markdown="span">'
+            f'<li data-cl="{_devices(page, entry)}" markdown="span">'
             f'<time datetime="{entry.date.isoformat()}">{shown}</time>'
             f'<span class="cl-item">{_tag(entry)}{_link(entry, page, slugify)}</span></li>'
         )
@@ -372,7 +388,7 @@ def feed_entries(pages: list[PageInfo], key: str | None) -> list[Entry]:
     elif key is None:
         chosen = [e for p in pages for e in p.entries]
     else:
-        chosen = [e for p in pages if key in p.devices for e in p.entries]
+        chosen = [e for p in pages for e in p.entries if key in p.devices_of(e)]
     chosen.sort(key=lambda e: (-e.date.toordinal(), e.page, e.heading))
     return chosen[:FEED_ITEMS]
 
@@ -419,6 +435,43 @@ def render_feed(*, title: str, description: str, link: str, self_link: str, lang
     )
 
 
+def render_retired_feed(*, retired: dict, cfg: dict, link: str, self_link: str, language: str,
+                        built: dt.datetime) -> str:
+    """停用的篩選項：feed 網址仍然產出，裡面只有一則停止更新的說明。
+
+    篩選項拿掉之後 feed 若跟著消失，訂閱的人只會看到閱讀器報錯，不知道發生了什麼。
+    留一則說明告訴他們停了、為什麼、可以改看哪裡。guid 與日期寫死，重新建置時閱讀器
+    不會把它當成新的一則再推一次。
+    """
+    date = retired["date"]
+    if isinstance(date, str):
+        date = dt.date.fromisoformat(date)
+    pub = dt.datetime.combine(date, dt.time(0, 0), tzinfo=dt.timezone.utc)
+    guid = f"anoni-changelog:retired:{retired['id']}"
+    item = (
+        "    <item>\n"
+        f"      <title>{xml_escape(str(retired['title']))}</title>\n"
+        f"      <link>{xml_escape(link)}</link>\n"
+        f'      <guid isPermaLink="false">{xml_escape(guid)}</guid>\n'
+        f"      <pubDate>{format_datetime(pub)}</pubDate>\n"
+        f"      <description>{xml_escape(str(retired['notice']))}</description>\n"
+        "    </item>\n"
+    )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        "  <channel>\n"
+        f"    <title>{xml_escape(cfg['feed_title'].format(label=retired['label']))}</title>\n"
+        f"    <link>{xml_escape(link)}</link>\n"
+        f'    <atom:link href="{xml_escape(self_link)}" rel="self" type="application/rss+xml"/>\n'
+        f"    <description>{xml_escape(cfg['feed_description'])}</description>\n"
+        f"    <language>{xml_escape(language)}</language>\n"
+        f"    <lastBuildDate>{format_datetime(built)}</lastBuildDate>\n"
+        + item
+        + "  </channel>\n</rss>\n"
+    )
+
+
 def build_feeds(pages: list[PageInfo], cfg: dict, base_url: str, page_url, language: str,
                 built: dt.datetime, slugify) -> dict[str, str]:
     """回 `檔名 -> RSS 內容`。base_url 是首頁的絕對網址，page_url 把檔名換成頁面的絕對網址。"""
@@ -443,6 +496,12 @@ def build_feeds(pages: list[PageInfo], cfg: dict, base_url: str, page_url, langu
             entry_url=entry_url,
             cfg=cfg,
             built=built,
+        )
+    for retired in cfg.get("retired_feeds") or []:
+        name = feed_name(retired["id"])
+        feeds[name] = render_retired_feed(
+            retired=retired, cfg=cfg, link=base_url, self_link=base_url + name,
+            language=language, built=built,
         )
     return feeds
 
@@ -478,6 +537,7 @@ def load_pages(directory: Path, filter_ids: set[str]) -> list[PageInfo]:
         unknown = [d for d in devices if d not in filter_ids]
         if unknown:
             log.warning("changelog_digest：%s 的 devices 有未定義的篩選項 %s", path.name, unknown)
+        tracks, track_devices = parse_tracks(digest.get("tracks"), filter_ids, path.name)
         pages.append(
             PageInfo(
                 stem=path.stem,
@@ -486,10 +546,48 @@ def load_pages(directory: Path, filter_ids: set[str]) -> list[PageInfo]:
                 basis=digest.get("basis"),
                 audience=digest.get("audience"),
                 entries=parse_entries(path.stem, body),
-                tracks=[str(t) for t in (digest.get("tracks") or [])],
+                tracks=tracks,
+                track_devices=track_devices,
             )
         )
     return pages
+
+
+def parse_tracks(raw, filter_ids: set[str], filename: str) -> tuple[list[str], dict[str, list[str]]]:
+    """`digest.tracks` 的每一項可以只寫線名，或寫成 `{name: iOS, devices: [iphone]}`。"""
+    tracks, track_devices = [], {}
+    for item in raw or []:
+        if isinstance(item, dict):
+            name = str(item.get("name", ""))
+            devices = [str(d) for d in (item.get("devices") or [])]
+            unknown = [d for d in devices if d not in filter_ids]
+            if unknown:
+                log.warning("changelog_digest：%s 的 tracks.%s 有未定義的篩選項 %s", filename, name, unknown)
+            if devices:
+                track_devices[name] = devices
+        else:
+            name = str(item)
+        if name:
+            tracks.append(name)
+    return tracks, track_devices
+
+
+RETIRED_KEYS = ("id", "label", "date", "title", "notice")
+
+
+def check_retired(cfg: dict) -> str | None:
+    """`changelog_digest.retired_feeds` 有問題時回說明，沒問題回 None。"""
+    taken = {"all", "urgent"} | {f.get("id") for f in cfg["filters"]}
+    for retired in cfg.get("retired_feeds") or []:
+        missing = [k for k in RETIRED_KEYS if not isinstance(retired, dict) or k not in retired]
+        if missing:
+            return f"retired_feeds 缺少 {'、'.join(missing)}"
+        rid = str(retired["id"])
+        if not FILTER_ID.match(rid) or rid in taken:
+            # 同名的話兩份 feed 會寫到同一個檔案
+            return f"retired_feeds 的 id {rid!r} 只能用小寫英數與連字號，且不能跟篩選項、all、urgent 重複"
+        taken.add(rid)
+    return None
 
 
 REQUIRED = ("days", "date_format", "asof", "filter_label", "all", "latest",
@@ -537,6 +635,10 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
             log.warning("changelog_digest：篩選項 id %r 只能用小寫英數與連字號，且不能是 all 或 urgent",
                         f.get("id"))
             return markdown
+    problem = check_retired(cfg)
+    if problem:
+        log.warning("changelog_digest：%s", problem)
+        return markdown
 
     directory = Path(page.file.abs_src_path).parent
     pages = load_pages(directory, {f["id"] for f in cfg["filters"]})

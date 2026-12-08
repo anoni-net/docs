@@ -12,14 +12,15 @@ KEV 的收錄條件就是「已有被利用的證據」，一週只多幾筆，J
 查 Signal 會得到 Oracle 的 Demand Signal Repository。
 
 做法：抓 KEV，取期間內新增、屬於我們追蹤的產品的條目，檢查 CVE 編號有沒有出現在
-對應的頁面裡。只查 zh-TW，那是三語系的來源。沒出現的列出來，由人判斷要補在哪一則、
+對應的頁面裡。2026-12 起 iOS、macOS、Windows、Android 與瀏覽器合成一頁
+`os-browsers.md`，那一頁只收已遭利用的項目，KEV 收錄的正是它該有的東西。只查 zh-TW，那是三語系的來源。沒出現的列出來，由人判斷要補在哪一則、
 怎麼寫，這支不改任何內容。
 
 分三類輸出：
 
 - 要補：對得到頁面，頁面裡卻沒有這個 CVE。有這一類時結束碼是 1
 - 翻譯落後：zh-TW 有，zh-CN 或 en 沒有
-- 參考：追蹤的廠商但頁面不涵蓋的產品（Windows 頁只談桌面，SharePoint 這類伺服器
+- 參考：追蹤的廠商但頁面不涵蓋的產品（Windows 只談桌面，SharePoint 這類伺服器
   產品不收），或是多年前的舊漏洞最近才被收錄（CISA 常一次補收一批 2010 年前後的
   CVE，那些不會出現在任何一則月度整理裡）
 
@@ -59,16 +60,16 @@ class Rule:
 # KEV 的廠商與產品名要對到哪幾頁。順序有意義，第一條對上的就採用。
 # 要新增追蹤的產品時，先到 KEV 裡查它的 vendorProject 與 product 實際怎麼寫。
 RULES: tuple[Rule, ...] = (
-    Rule("Google", r"Chromium|V8|Skia|Dawn|ANGLE", ("browsers",)),
-    Rule("Mozilla", r"Firefox", ("browsers",)),
-    Rule("Google", r"Android|Pixel", ("android", "grapheneos")),
-    Rule("Apple", r".*", ("ios", "macos")),
+    Rule("Google", r"Chromium|V8|Skia|Dawn|ANGLE", ("os-browsers",)),
+    Rule("Mozilla", r"Firefox", ("os-browsers",)),
+    Rule("Google", r"Android|Pixel", ("os-browsers",)),
+    Rule("Apple", r".*", ("os-browsers",)),
     Rule("Meta Platforms", r"WhatsApp", ("messaging",)),
     Rule("Signal", r".*", ("messaging",)),
-    Rule("Tor Project", r".*", ("tor", "tor-daemon")),
-    # Windows 頁只談桌面 Windows。產品名帶 Windows 的，或是 Windows 內建元件
+    Rule("Tor Project", r".*", ("tor",)),
+    # 作業系統與瀏覽器那一頁的 Windows 只談桌面 Windows。產品名帶 Windows 的，或是 Windows 內建元件
     # （KEV 有時只寫元件名，例如 Internet Key Exchange (IKE) Service Extensions）
-    Rule("Microsoft", r"Windows|Win32k|Internet Key Exchange|DirectX|NTFS|SMB", ("windows",)),
+    Rule("Microsoft", r"Windows|Win32k|Internet Key Exchange|DirectX|NTFS|SMB", ("os-browsers",)),
 )
 
 # 追蹤的廠商裡，頁面刻意不涵蓋的部分。對上這些只列為參考，不算漏。

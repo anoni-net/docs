@@ -19,7 +19,7 @@ OnionShare 的发版节奏比 Tor Browser 与 Tails 慢很多，2.6.3 到 2.6.4 
 - <span class="urg-tag urg-tag--soon">尽快</span>该版含安全修补。OnionShare 的服务在运行期间是对外可触及的，修补通常关系到谁读得到你分享的内容。
 - <span class="urg-tag urg-tag--routine">一般</span>功能、依赖包与打包更新。
 
-这一页的「尽快」涵盖所有安全修补，不分类别与严重度，筛选比 iOS 那几页宽。看到尽快时要自己读一下条目内容判断轻重。
+这一页的「尽快」涵盖所有安全修补，不分类别与严重度，筛选比[操作系统与浏览器](os-browsers.md)那一页宽。看到尽快时要自己读一下条目内容判断轻重。
 
 发版节奏慢，目前没有出现过需要当天更新的等级，所以这一页还没有「立刻」。
 
@@ -56,7 +56,7 @@ OnionShare 的发版节奏比 Tor Browser 与 Tails 慢很多，2.6.3 到 2.6.4 
 - <span class="urg-tag urg-tag--soon">尽快</span>补完 2.6.4 那个符号链接（symlink）修补漏掉的一条路径，影响 2.6.4 与 2.6.5，桌面版与 `onionshare-cli` 都受影响。安全公告只附了概念验证，没有提到已被实际利用。
 - GHSA-2pj7-hh2q-hjrh 没有 CVE 编号，严重度评为中等（CVSS 4.8）。2.6.4 的 CVE-2026-54706 挡住了文件夹里的符号链接，分享内容只有单个文件时走的是另一条下载路径，那里没有检查。分享的那个文件本身是指向别处的符号链接时，获得 onion 地址的对方就能读到 OnionShare 进程读得到的任何本地文件。开发者附注，这需要用户分享错文件，或电脑已经遭到入侵才会发生。
 - 新增下载模式，可以直接在 OnionShare 里下载别人用 OnionShare 分享的文件，不必另外打开 Tor Browser。
-- 连接设置支持 WebTunnel 网桥（三种传输的差别见[抗审查传输更新日志](./anti-censorship.md)）。内置的 meek-azure 按上游改名为 meek。
+- 连接设置支持 WebTunnel 网桥（各种传输的差别见 [Tor Browser 进阶设定](../tools/tor-browser-advanced.md)）。内置的 meek-azure 按上游改名为 meek。
 - 接收模式可以设置上传大小的上限，分成单次上传与整段服务期间两种。开着接收模式等陌生人投递文件时，可以避免磁盘被塞满。
 - Linux 与 macOS 上的本地网页服务器改用 UNIX socket，不再开 TCP 端口。发布说明没有交代改动的理由。内置 Tor 与 OnionShare 的缓存从 `~/.config` 搬到 `XDG_CACHE_HOME`。
 - 内置的 tor 升到 0.4.9.14，验证 Tor 下载文件用的签名公钥也一并更新。修掉接收模式在自动停止的时间到了、大文件还在上传时抛出异常，以及大文件的压缩进度条数值溢出等问题。

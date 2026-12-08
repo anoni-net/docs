@@ -91,7 +91,7 @@ Updates patch security vulnerabilities, the flaws in the system that someone cou
 
     When it's done: the software update screen says your software is up to date.
 
-Automatic updates do not block a vulnerability that has only just been discovered and that the vendor hasn't patched yet. What each update fixes, and whether it needs installing right away, is tracked in [iOS security updates](../changelog/ios.md) and [Android security patch levels](../changelog/android.md).
+Automatic updates do not block a vulnerability that has only just been discovered and that the vendor hasn't patched yet. Updates fixing flaws that are already being exploited, the ones to install right away, are tracked in [Actively exploited flaws in operating systems and browsers](../changelog/os-browsers.md).
 
 ### 2. Device name
 

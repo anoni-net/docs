@@ -1,26 +1,30 @@
 # changelog/ 的資料源與維護方式
 
-`docs/<lang>/changelog/` 底下十四頁的上游在哪、怎麼取、判準怎麼定。這一份不會被建置（`docs_dir` 指向語系目錄），只給維護的人看。
+`docs/<lang>/changelog/` 底下五頁（首頁之外）的上游在哪、怎麼取、判準怎麼定。2026-12 從十四頁減到五頁，tor daemon、Arti、OONI、抗審查傳輸與 GrapheneOS 不再整理，iOS、macOS、Windows、Android 與瀏覽器五頁合併成 `os-browsers.md`，只收已遭利用的漏洞。這一份不會被建置（`docs_dir` 指向語系目錄），只給維護的人看。
 
 ## 資料源
 
 | 頁面 | 上游 | 取得方式 |
 |---|---|---|
 | `tor.md` | Tor Browser 公告 | `blog.torproject.org/new-release-tor-browser-<版本無點號>/`，Alpha 是 `new-alpha-release-tor-browser-<版本>` |
-| `tor-daemon.md` | c-tor ChangeLog | `gitlab.torproject.org/tpo/core/tor/-/raw/main/ChangeLog`（2 MB） |
-| `anti-censorship.md` | Snowflake、lyrebird 的 ChangeLog | GitLab API 的 `repository/files/ChangeLog/raw?ref=main` |
-| `arti.md` | Arti CHANGELOG | `gitlab.torproject.org/tpo/core/arti/-/raw/main/CHANGELOG.md` |
-| `ooni.md` | probe-multiplatform 與 probe-cli | GitHub releases API，兩條線版本號不同 |
 | `onionshare.md` | GitHub releases 與 GHSA | `api.github.com/repos/onionshare/onionshare/security-advisories/<GHSA>` |
 | `tails.md` | Tails 公告 | `tails.net/news/version_7.11/`，版本號用點號 |
-| `ios.md`、`macos.md` | Apple 安全性更新 | 總表 `support.apple.com/en-us/100100`，個別公告用數字 ID |
-| `windows.md` | MSRC CVRF | `api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Aug`，單月 4 到 12 MB |
-| `android.md` | Android 安全公告與 Pixel 更新公告 | `source.android.com/docs/security/bulletin/2026/2026-08-01`，Pixel 的在 `bulletin/pixel/2026/2026-08-01`。Pixel 那份晚一週左右發布，利用狀態可能只寫在那一份（2026 年 9 月的 CVE-2026-58704），兩份都要看 |
-| `grapheneos.md` | GrapheneOS 發布 | `grapheneos.org/releases.atom` |
-| `browsers.md` | Chrome 桌面穩定版公告與 Mozilla 安全公告 | `chromereleases.googleblog.com/feeds/posts/default?alt=json`（一次最多 150 則，用 `start-index` 往前翻），Mozilla 的 `github.com/mozilla/foundation-security-advisories` 底下 `announce/<年>/mfsa<年>-<編號>.yml` |
+| `os-browsers.md` 的 iOS、macOS | Apple 安全性更新 | 總表 `support.apple.com/en-us/100100`，個別公告用數字 ID |
+| `os-browsers.md` 的 Windows | MSRC CVRF | `api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Aug`，單月 4 到 12 MB |
+| `os-browsers.md` 的 Android | Android 安全公告與 Pixel 更新公告 | `source.android.com/docs/security/bulletin/2026/2026-08-01`，Pixel 的在 `bulletin/pixel/2026/2026-08-01`。Pixel 那份晚一週左右發布，利用狀態可能只寫在那一份（2026 年 9 月的 CVE-2026-58704），兩份都要看 |
+| `os-browsers.md` 的 Chrome、Firefox | Chrome 桌面穩定版公告與 Mozilla 安全公告 | `chromereleases.googleblog.com/feeds/posts/default?alt=json`（一次最多 150 則，用 `start-index` 往前翻），Mozilla 的 `github.com/mozilla/foundation-security-advisories` 底下 `announce/<年>/mfsa<年>-<編號>.yml` |
+| `os-browsers.md` 全部 | CISA 已知遭利用漏洞目錄（KEV） | 見下方「用 KEV 回頭對一遍」 |
 | `messaging.md` | WhatsApp 安全公告與 Signal 的發布 | WhatsApp 以 NVD API 查 Meta 的 CNA（`sourceIdentifier=cve-assign@fb.com`），Signal 看三個 repo 的 GitHub releases 與 security advisories |
 
-## 十個會踩的坑
+## 作業系統與瀏覽器那一頁的收錄範圍
+
+`os-browsers.md` 只收「立刻」等級的條目，也就是上游標注已被實際利用，或漏洞進了 CISA 的 KEV。Windows 另外要影響桌面版，被利用的漏洞只在 SharePoint、Exchange 這類伺服器產品，或在 Microsoft Defender 這種跟著定義檔自動更新的元件上，那個月不收（2026 年 5 月與 7 月因此沒收）。沒有已被利用項目的月份與版本不立條目，讀者要做的只有打開自動更新。
+
+條目照日期由新到舊排，不分產品分組。標題一定以產品名開頭（`iOS 27.2.1、26.7.3`、`Windows 2026 年 11 月`、`Chrome 2026 年 11 月`），front matter 的 `digest.tracks` 靠標題開頭判斷條目屬於哪個產品，再依各線的 `devices` 決定出現在哪個篩選項。新增產品時兩邊都要補。
+
+上游事後才標注已被利用、或 KEV 事後才收錄的漏洞，補在收錄那個月的條目或新立一則，原本修補的那一則（若已在頁面上）加一句指過去。
+
+## 八個會踩的坑
 
 ### MSRC 的嚴重度是每個受影響產品各記一筆
 
@@ -40,25 +44,17 @@ Apple 一天發三到五份公告時，各條線的公告會出現大量同名�
 
 Apple 會在發布幾週後修訂舊公告、補進新的 CVE，總表不會因此出現新的一列。9 月 14 日那一輪在 10 月 19 日修訂，iOS 27 從 126 個變成 145 個，Golden Gate 27 從 210 個變成 242 個，還有一項的 `Impact:` 被調降。每次更新時把最近一兩輪的公告重新數一次，搜尋「Entry added」與「Entry updated」，數字變了就在原條目補一句修訂，不要直接覆寫初版的數字。
 
-### GrapheneOS 的「List of additional fixed CVEs」不是當月修補
-
-那是 security preview release 提前套用未來數月公告的清單，會逐版累積，原文寫明涵蓋哪幾個月的公告。誤讀成當月涵蓋範圍會讓整頁的數據失去意義。
-
 ### Android 公告的網址 2026 年起多一層年份目錄
 
 舊格式 `/bulletin/2026-08-01` 會 404，新格式是 `/bulletin/2026/2026-08-01`。另外 2026 年 7 月與 8 月的公開頁面沒有 CVE 明細表，6 月那份還有 119 個，7 月與 8 月只剩說明文字，用瀏覽器完整渲染也一樣。9 月與 10 月的公告又有明細。
 
 ### c-tor 的 ChangeLog 在 `main` 分支不是最新的
 
-2026 年 8 月時 `main` 上只到 0.4.9.9，0.4.9.10 與 0.4.9.11 要從各自的 tag 讀（`repository/files/ChangeLog/raw?ref=tor-0.4.9.11`）。只讀 `main` 會漏掉最新兩版。
+`tor.md` 與 `tails.md` 的條目提到內建的 tor 時會查這一份。2026 年 8 月時 `main` 上只到 0.4.9.9，0.4.9.10 與 0.4.9.11 要從各自的 tag 讀（`repository/files/ChangeLog/raw?ref=tor-0.4.9.11`）。只讀 `main` 會漏掉最新兩版。
 
 ### 同一個安全釋出常有多個 TROVE 編號
 
-0.4.9.9 有十個（TROVE-2026-013 到 022），0.4.9.7 有六個。只挑前幾個寫會漏掉影響範圍不同的項目，例如 0.4.9.11 的 TROVE-2026-026 影響的是一般用戶端，不是 onion 服務營運者。
-
-### WebTunnel 沒有維護 ChangeLog
-
-那個檔案在 repo 裡是 404，只能看 tag 訊息與提交訊息，條目要寫明資料源比其他專案薄。
+寫內建的 tor 修了什麼時要注意。0.4.9.9 有十個（TROVE-2026-013 到 022），0.4.9.7 有六個。只挑前幾個寫會漏掉影響範圍不同的項目，例如 0.4.9.11 的 TROVE-2026-026 影響的是一般用戶端，不是 onion 服務營運者。
 
 ### Mozilla 公告裡的「could have been exploited」是固定套語
 
@@ -70,24 +66,24 @@ Apple 會在發布幾週後修訂舊公告、補進新的 CVE，總表不會因�
 
 ## 用 KEV 回頭對一遍
 
-上游的利用標注不一定出現在我們讀的那份公告裡，也可能在頁面寫完之後才出現。整理完一輪之後執行 `python3 tools/check_changelog_kev.py`，它會抓 CISA 的已知遭利用漏洞目錄，把近 60 天新增、屬於我們追蹤的產品的 CVE 跟 zh-TW 的頁面對一遍，列出頁面裡還沒有的。`.github/workflows/changelog-kev.yml` 每週一也會執行一次，有漏的就開一張 issue。
+上游的利用標注不一定出現在我們讀的那份公告裡，也可能在頁面寫完之後才出現。整理完一輪之後執行 `python3 tools/check_changelog_kev.py`，它會抓 CISA 的已知遭利用漏洞目錄，把近 60 天新增、屬於我們追蹤的產品的 CVE 跟 zh-TW 的頁面（主要是 `os-browsers.md`）對一遍，列出頁面裡還沒有的。`.github/workflows/changelog-kev.yml` 每週一也會執行一次，有漏的就開一張 issue。
 
-列出來的項目要自己判斷補在哪一則。KEV 收錄的常是幾個月前就修掉的漏洞（Windows IKE 的 CVE-2026-33824 是 4 月修、8 月收錄），這種補在收錄那個月的條目，原本修補的那一則加一句指過去。
+列出來的項目要自己判斷補在哪一則。`os-browsers.md` 只收已遭利用的項目，KEV 列出的每一筆都是它該有的。KEV 收錄的常是幾個月前就修掉的漏洞（Windows IKE 的 CVE-2026-33824 是 4 月修、8 月收錄），這種補在收錄那個月的條目，原本修補的那一則加一句指過去。
 
-MSRC 的 `Exploited:Yes` 不一定會跟著事後的證據更新。8 月修掉的 SharePoint CVE-2026-65660 在 9 月 25 日進了 KEV，CVRF 的修訂紀錄也寫了「Microsoft had reliable evidence of observed attacks」，到 10 月 21 日 `Threats` 裡仍是 `Exploited:No`。只數那個欄位會漏掉，所以 Windows 頁一定要再對一次 KEV。產品對到哪幾頁寫在腳本的 `RULES`，新增追蹤的產品時先到 KEV 查它的 `vendorProject` 與 `product` 實際怎麼寫。
+MSRC 的 `Exploited:Yes` 不一定會跟著事後的證據更新。8 月修掉的 SharePoint CVE-2026-65660 在 9 月 25 日進了 KEV，CVRF 的修訂紀錄也寫了「Microsoft had reliable evidence of observed attacks」，到 10 月 21 日 `Threats` 裡仍是 `Exploited:No`。只數那個欄位會漏掉，所以 Windows 一定要再對一次 KEV。產品對到哪幾頁寫在腳本的 `RULES`，新增追蹤的產品時先到 KEV 查它的 `vendorProject` 與 `product` 實際怎麼寫。
 
 ## 急迫程度分級
 
-有三色標籤的八頁：`ios`、`macos`、`windows`、`browsers`、`messaging`、`tails`、`tor-daemon`、`onionshare`。CSS 是 `docs/<lang>/stylesheets/extra.css` 裡的 `.urg-tag`，`tor.md` 另有 `.chan-tag` 標穩定版與 Alpha。
+有三色標籤的四頁：`os-browsers`、`messaging`、`tails`、`onionshare`。CSS 是 `docs/<lang>/stylesheets/extra.css` 裡的 `.urg-tag`，`tor.md` 另有 `.chan-tag` 標穩定版與 Alpha。
 
 判準基礎不同，各頁開頭都寫明了，改的時候不要弄混：
 
-- `ios`、`macos`、`windows`、`browsers`、`messaging` 的「立刻」需要證據，也就是上游標注可能已被實際利用，或進了 CISA 目錄
-- `messaging` 不收沒有安全公告的版本，只會出現「立刻」與「儘快」
-- `tails`、`tor-daemon` 的「立刻」看的是官方發布形式（緊急釋出、security release），不代表已有攻擊
+- `os-browsers` 只有「立刻」一級，需要證據，也就是上游標注已被實際利用，或進了 CISA 目錄
+- `messaging` 的「立刻」同樣需要證據，不收沒有安全公告的版本，只會出現「立刻」與「儘快」
+- `tails` 的「立刻」看的是官方發布形式（緊急釋出），不代表已有攻擊
 - `onionshare` 的「儘快」涵蓋所有安全修補，不分類別，篩選比其他頁寬，且還沒有「立刻」
 
-不套標籤的頁面：`arti`（開發進度）、`ooni`（量測工具）、`anti-censorship`（偽裝手法的來回調整）、`android`（拿不到利用狀態）、`grapheneos`（自動更新）。各頁都要說明為什麼沒有。
+`tor.md` 不套急迫程度標籤，首頁固定列出它目前的穩定版（見 `changelog_digest.pinned`）。
 
 ## 每則條目都要寫明利用狀態
 
