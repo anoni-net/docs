@@ -49,6 +49,10 @@ iPhone and iPad carry two further limits. Apple's implementation does not pass t
 
 If the passkey is lost, the password manager account disappears, or you move to an environment without PRF, files encrypted with it are gone forever. That is why the flow on this site adds a backup key by default, and files are encrypted to both. New backup keys are post-quantum; an X25519 backup generated earlier still works, but files encrypted with it are only as strong as X25519. That half can be turned off in the encryption tool, which leaves the passkey as the only way in. Keep the backup key apart from the ciphertexts.
 
+## Signature algorithms and how this site uses passkeys
+
+Passkey sign-ins mostly use the P-256 elliptic curve for signatures. In December 2026 a cryptographer suggested 256-bit elliptic curves may have been weakened, which the NSA has not confirmed. Neither of this site's uses relies on that signature to protect your data: in use one, the data key is a field stored in the passkey and handed back unchanged, and in use two, PRF is a symmetric secret inside the authenticator. Newly generated backup keys, which files are also encrypted to, are post-quantum as well. For passkeys you use to sign in to other services, see [Getting Started with Password Managers](./password-manager.md).
+
 ## What this site stores
 
 Nothing. Browsers do not let a page ask whether a passkey exists for a domain, every such query shows a prompt, so the site cannot even tell whether you created one. The key page is empty every time you open it. Every unlock needs your approval on the spot.

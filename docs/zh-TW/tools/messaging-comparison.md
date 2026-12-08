@@ -188,6 +188,24 @@ LINE 屬於「有部分加密的社交平台」，稱不上「加密通訊工具
 - **隱私風險不在「對話內容會洩漏」**：在「跟誰、什麼時候、多頻繁」的圖譜分析能力，這層 Meta 集團掌握得很完整
 - **企業帳號與廣告整合**：WhatsApp Business API 與 Meta 廣告系統的整合會持續擴張，這對隱私敏感使用者是長期警示
 
+## 後量子加密的進度
+
+量子電腦的風險在於「現在收集、未來解密」，今天被錄下的加密訊息，日後有能力時可能被解開。要保密好幾年的對話，適合放在已經加上後量子保護的工具裡。2026 年 12 月「AI 破解加密」的新聞與各方的說明，整理在社群首頁的[〈AI 破解加密的傳言與各方的後量子應對〉](https://anoni.net/articles/ai-encryption-rumours/){target="_blank"}。
+
+| 工具 | 後量子保護 | 依據 |
+|------|----------|------|
+| Signal | 有，建立對話與對話中的金鑰更新都有 | 2023 年加入 PQXDH，2025 年加入 SPQR[^pq-signal] |
+| SimpleX | 有 | 2024 年 3 月的 v5.6 起[^pq-simplex] |
+| (對照) iMessage | 有（PQ3） | 2024 年起[^pq-imessage] |
+| Matrix/Element | 還沒有 | 規格的討論仍未結案[^pq-matrix] |
+| (對照) LINE | 還沒有 | 2025 年 12 月版的白皮書寫明訊息用 Curve25519、通話用 P-256，沒有提到後量子[^pq-line] |
+| (對照) WhatsApp | 沒有查到官方說明 | |
+| (對照) Telegram | 沒有 | Secret Chat 用 2048 位元的 Diffie-Hellman，一般對話本來就沒有端對端加密[^pq-telegram] |
+| Session | 已宣布 | 2025 年 12 月宣布新版協定改用 ML-KEM，當時協定還沒定案[^pq-session] |
+| Briar | 沒有查到相關說明 | |
+
+手上的工具不必因此刪除。LINE 的分流原則不變，敏感、要保密多年的對話改用 Signal 或 SimpleX，一般生活留在原本的工具。
+
 ## 在台灣與香港的補充
 
 幾個跟台灣、香港使用情境特別相關的補充：
@@ -259,4 +277,11 @@ LINE 屬於「有部分加密的社交平台」，稱不上「加密通訊工具
 </div>
 
 [^1]: [Bridgefy, the messenger promising secure, private chat for activists, was a bug-ridden mess](https://blog.cryptographyengineering.com/2020/08/24/anatomy-of-a-bad-idea-bridgefys-broken-encryption/){target="_blank"} - Cryptography Engineering blog
+[^pq-signal]: [Signal Protocol and Post-Quantum Ratchets](https://signal.org/blog/spqr/){target="_blank"} - Signal
+[^pq-simplex]: [SimpleX Chat v5.6 (beta): adding quantum resistance to Signal double ratchet algorithm](https://simplex.chat/blog/20240314-simplex-chat-v5-6-quantum-resistance-signal-double-ratchet-algorithm.html){target="_blank"} - SimpleX
+[^pq-imessage]: [iMessage with PQ3: The new state of the art in quantum-secure messaging at scale](https://security.apple.com/blog/imessage-pq3/){target="_blank"} - Apple Security Research
+[^pq-matrix]: [Quantum-resistant crypto（matrix-org/matrix-spec#975）](https://github.com/matrix-org/matrix-spec/issues/975){target="_blank"} - Matrix
+[^pq-line]: [LINE Encryption Overview v2.2](https://www.lycorp.co.jp/en/privacy-security/line-encryption-whitepaper-ver2.2.pdf){target="_blank"} - LY Corporation
+[^pq-telegram]: [End-to-End Encryption, Secret Chats](https://core.telegram.org/api/end-to-end){target="_blank"} - Telegram
+[^pq-session]: [Session messenger adds PFS, PQE, and other improvements](https://www.privacyguides.org/news/2025/12/03/session-messenger-adds-pfs-pqe-and-other-improvements/){target="_blank"} - Privacy Guides
 [^hk]: 香港《國安法》後監控與通訊紀錄作為證據的脈絡見 [Internet censorship in Hong Kong](https://hongkongfp.com/2024/10/12/internet-censorship-in-hong-kong/){target="_blank"} - Hong Kong Free Press。VPN/Tor 在港的政治風險見本站 [VPN 的風險與選擇](./vpn-guide.md) 的香港小節。

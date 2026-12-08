@@ -141,6 +141,14 @@ Where to use one: high-sensitivity accounts, meaning personal email, banking, go
 
 **Buy at least two**: one for daily use, one spare kept somewhere safe. With only one, losing it locks you out and sends you through an account recovery process you would rather not experience.
 
+## Quantum computers and the December 2026 news
+
+The vault itself uses symmetric encryption such as AES-256, so neither quantum computers nor the December "AI breaks encryption" stories are a reason to change password manager or master password. Sharing and family or team features also use RSA public-key encryption, which is a long-term quantum risk that the vendors will upgrade[^pq-bitwarden].
+
+Passkeys and hardware keys mostly sign with the P-256 elliptic curve. In December a cryptographer suggested 256-bit elliptic curves may have been weakened, which the NSA has not confirmed. 1Password's 4 December guidance says customers do not need to replace passkeys, change their master password or turn on a setting[^pq-1password], and Yubico has opened a beta programme for post-quantum hardware keys[^pq-yubico].
+
+Passkeys and hardware keys still resist phishing far better than passwords, so keep using them and keep them updated. What each party has said is collected in [The "AI breaks encryption" rumours and the post-quantum response](https://anoni.net/en/articles/ai-encryption-rumours/){target="_blank"} on our community site.
+
 ## Common mistakes
 
 - **Forgetting to delete the export**: Exports from a browser or an old manager are plaintext CSV or JSON. Leaving the file behind after importing means it is sitting there when the machine is stolen or the file leaks
@@ -223,3 +231,6 @@ Parts of this page are adapted from EFF [Surveillance Self-Defense](https://ssd.
 [^ssd-pw]: [Creating Strong Passwords](https://ssd.eff.org/module/creating-strong-passwords){target="_blank"} - EFF Surveillance Self-Defense, last reviewed 2023-08-18.
 [^google-ode]: [Get started with on-device encryption](https://support.google.com/accounts/answer/11350823?hl=en){target="_blank"} - Google Account Help, checked 2026-11.
 [^raivo]: [PSA: Raivo OTP for iOS was acquired by Mobime a few months ago](https://www.ghacks.net/2023/12/19/psa-raivo-otp-for-ios-was-acquired-by-mobime-a-few-months-ago/){target="_blank"} - gHacks, December 2023. Privacy Guides community discussion at the time noted the new owner's policy covering Facebook and Google AdMob trackers and IP logging. Verified 2026-08.
+[^pq-bitwarden]: [Bitwarden Security Whitepaper](https://bitwarden.com/help/bitwarden-security-white-paper/){target="_blank"} - Bitwarden
+[^pq-1password]: [What the NSA's post-quantum guidance means for 1Password customers](https://1password.com/blog/what-nsas-post-quantum-guidance-means-for-1password-customers){target="_blank"} - 1Password
+[^pq-yubico]: [PQC Beta Program](https://www.yubico.com/pqc-beta-program){target="_blank"} - Yubico
