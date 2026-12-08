@@ -206,6 +206,24 @@ E2EE 是房间级别的开关，不是默认全部启用。建立私人房间时
 - **隐私风险不在「对话内容会泄漏」**：在「跟谁、什么时候、多频繁」的图谱分析能力，这层 Meta 集团掌握得很完整
 - **企业账号与广告整合**：WhatsApp Business API 与 Meta 广告系统的整合会持续扩张，这对隐私敏感使用者是长期警示
 
+## 后量子加密的进度
+
+量子计算机的风险在于「现在收集、未来解密」，今天被录下的加密消息，日后有能力时可能被解开。要保密好几年的对话，适合放在已经加上后量子保护的工具里。2026 年 12 月「AI 破解加密」的新闻与各方的说明，整理在社区网站的[〈AI 破解加密的传言与各方的后量子应对〉](https://anoni.net/zh-cn/articles/ai-encryption-rumours/){target="_blank"}。
+
+| 工具 | 后量子保护 | 依据 |
+|------|----------|------|
+| Signal | 有，创建对话与对话中的密钥更新都有 | 2023 年加入 PQXDH，2025 年加入 SPQR[^pq-signal] |
+| SimpleX | 有 | 2024 年 3 月的 v5.6 起[^pq-simplex] |
+| (对照) iMessage | 有（PQ3） | 2024 年起[^pq-imessage] |
+| Matrix/Element | 还没有 | 规格的讨论仍未结案[^pq-matrix] |
+| (对照) LINE | 还没有 | 2025 年 12 月版的白皮书写明消息用 Curve25519、通话用 P-256，没有提到后量子[^pq-line] |
+| (对照) WhatsApp | 没有查到官方说明 | |
+| (对照) Telegram | 没有 | Secret Chat 用 2048 位的 Diffie-Hellman，一般对话本来就没有端对端加密[^pq-telegram] |
+| Session | 已宣布 | 2025 年 12 月宣布新版协议改用 ML-KEM，当时协议还没定案[^pq-session] |
+| Briar | 没有查到相关说明 | |
+
+手上的工具不必因此删除。LINE 的分流原则不变，敏感、要保密多年的对话改用 Signal 或 SimpleX，一般生活留在原本的工具。
+
 ## 在中国大陆与香港的补充
 
 几个跟中国大陆、香港使用情境特别相关的补充：
@@ -297,3 +315,10 @@ E2EE 是房间级别的开关，不是默认全部启用。建立私人房间时
 
 [^1]: [Bridgefy, the messenger promising secure, private chat for activists, was a bug-ridden mess](https://blog.cryptographyengineering.com/2020/08/24/anatomy-of-a-bad-idea-bridgefys-broken-encryption/){target="_blank"} - Cryptography Engineering blog
 [^hk]: 香港《国安法》后监控与通讯记录作为证据的脉络见 [Internet censorship in Hong Kong](https://hongkongfp.com/2024/10/12/internet-censorship-in-hong-kong/){target="_blank"} - Hong Kong Free Press。
+[^pq-signal]: [Signal Protocol and Post-Quantum Ratchets](https://signal.org/blog/spqr/){target="_blank"} - Signal
+[^pq-simplex]: [SimpleX Chat v5.6 (beta): adding quantum resistance to Signal double ratchet algorithm](https://simplex.chat/blog/20240314-simplex-chat-v5-6-quantum-resistance-signal-double-ratchet-algorithm.html){target="_blank"} - SimpleX
+[^pq-imessage]: [iMessage with PQ3: The new state of the art in quantum-secure messaging at scale](https://security.apple.com/blog/imessage-pq3/){target="_blank"} - Apple Security Research
+[^pq-matrix]: [Quantum-resistant crypto（matrix-org/matrix-spec#975）](https://github.com/matrix-org/matrix-spec/issues/975){target="_blank"} - Matrix
+[^pq-line]: [LINE Encryption Overview v2.2](https://www.lycorp.co.jp/en/privacy-security/line-encryption-whitepaper-ver2.2.pdf){target="_blank"} - LY Corporation
+[^pq-telegram]: [End-to-End Encryption, Secret Chats](https://core.telegram.org/api/end-to-end){target="_blank"} - Telegram
+[^pq-session]: [Session messenger adds PFS, PQE, and other improvements](https://www.privacyguides.org/news/2025/12/03/session-messenger-adds-pfs-pqe-and-other-improvements/){target="_blank"} - Privacy Guides

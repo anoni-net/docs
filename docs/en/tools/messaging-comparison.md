@@ -93,6 +93,24 @@ For Registration Lock, usernames, disappearing messages, and group settings, see
 
 And the inverse, the mistakes this page is meant to prevent: don't treat a phone-anchored tool as anonymous under a real-name SIM regime, don't assume an opt-in encryption mode is on when you never switched it on, and don't read strong content encryption as protection for the social graph. Strong content encryption with exposed metadata is still confidentiality, not anonymity.
 
+## Post-quantum protection
+
+The quantum risk is "harvest now, decrypt later": encrypted messages recorded today could be decrypted once someone has the capability. Conversations that need to stay private for years belong in tools that already add post-quantum protection. The December 2026 "AI breaks encryption" stories and what each party has said are collected in [The "AI breaks encryption" rumours and the post-quantum response](https://anoni.net/en/articles/ai-encryption-rumours/){target="_blank"} on our community site.
+
+| Tool | Post-quantum protection | Basis |
+|---|---|---|
+| **Signal** | Yes, both when a conversation starts and for ongoing key updates | PQXDH added in 2023, SPQR in 2025[^pq-signal] |
+| **SimpleX** | Yes | Since v5.6, March 2024[^pq-simplex] |
+| *(baseline)* **iMessage** | Yes (PQ3) | Since 2024[^pq-imessage] |
+| **Matrix / Element** | Not yet | Discussion in the spec is still open[^pq-matrix] |
+| *(baseline)* **LINE** | Not yet | The December 2025 whitepaper lists Curve25519 for messages and P-256 for calls, with no mention of post-quantum[^pq-line] |
+| *(baseline)* **WhatsApp** | No official statement found | |
+| *(baseline)* **Telegram** | No | Secret Chats use 2048-bit Diffie-Hellman; ordinary chats have no end-to-end encryption at all[^pq-telegram] |
+| **Session** | Announced | ML-KEM announced for Protocol V2 in December 2025, which was not yet finalized at the time[^4] |
+| **Briar** | Nothing found | |
+
+There is no need to delete the tools you already use. Keep sensitive conversations that must stay private for years on Signal or SimpleX, and everyday chat where it is.
+
 ## Where to go from here
 
 - [Privacy Guides — real-time communication](https://www.privacyguides.org/en/real-time-communication/){target="_blank"} — the canonical, regularly-updated tool recommendations; start here for *which one to install*.
@@ -111,3 +129,9 @@ And the inverse, the mistakes this page is meant to prevent: don't treat a phone
 [^8]: [GSMA — Mandatory Registration of Prepaid SIM Cards](https://www.gsma.com/public-policy/wp-content/uploads/2021/08/GSMA-Mandatory-Registration-of-Prepaid-SIM-Cards-2021.pdf){target="_blank"} — GSMA, for the regional picture of identity-linked SIM registration.
 [^9]: [Anatomy of a bad idea: Bridgefy's broken encryption](https://blog.cryptographyengineering.com/2020/08/24/anatomy-of-a-bad-idea-bridgefys-broken-encryption/){target="_blank"} — Cryptography Engineering, on the 2020 findings against Bridgefy's encryption design.
 [^10]: [Internet censorship in Hong Kong](https://hongkongfp.com/2024/10/12/internet-censorship-in-hong-kong/){target="_blank"} — Hong Kong Free Press; and [Hong Kong: New Security Law a Full-Scale Assault on Rights](https://www.hrw.org/news/2024/03/19/hong-kong-new-security-law-full-scale-assault-on-rights){target="_blank"} — Human Rights Watch, on surveillance and prosecutions since the 2020 National Security Law.
+[^pq-signal]: [Signal Protocol and Post-Quantum Ratchets](https://signal.org/blog/spqr/){target="_blank"} — Signal
+[^pq-simplex]: [SimpleX Chat v5.6 (beta): adding quantum resistance to Signal double ratchet algorithm](https://simplex.chat/blog/20240314-simplex-chat-v5-6-quantum-resistance-signal-double-ratchet-algorithm.html){target="_blank"} — SimpleX
+[^pq-imessage]: [iMessage with PQ3: The new state of the art in quantum-secure messaging at scale](https://security.apple.com/blog/imessage-pq3/){target="_blank"} — Apple Security Research
+[^pq-matrix]: [Quantum-resistant crypto (matrix-org/matrix-spec#975)](https://github.com/matrix-org/matrix-spec/issues/975){target="_blank"} — Matrix
+[^pq-line]: [LINE Encryption Overview v2.2](https://www.lycorp.co.jp/en/privacy-security/line-encryption-whitepaper-ver2.2.pdf){target="_blank"} — LY Corporation
+[^pq-telegram]: [End-to-End Encryption, Secret Chats](https://core.telegram.org/api/end-to-end){target="_blank"} — Telegram

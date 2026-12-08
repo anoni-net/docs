@@ -135,6 +135,14 @@ Passkey 是基於 [FIDO2 / WebAuthn](https://fidoalliance.org/passkeys/){target=
 
 **至少買兩支**：一支日常用、一支備用（鎖在家裡的保險櫃或信任的家人那邊）。只買一支遺失就被鎖死，要走服務的「帳號回復」流程，那是你不會想經歷的麻煩。
 
+## 量子電腦與 2026 年 12 月的新聞
+
+金庫本身用 AES-256 這類對稱加密，量子電腦或 12 月「AI 破解加密」的新聞，都不需要因此更換密碼管理器或主密碼。分享項目與家庭、團隊功能另外用 RSA 公鑰加密，屬於長期的量子風險，等廠商升級即可[^pq-bitwarden]。
+
+passkey 與硬體金鑰的簽章多半用 P-256 橢圓曲線。12 月有密碼學家推測 256 位元的橢圓曲線可能已被削弱，NSA 沒有證實。1Password 12 月 4 日的說明寫明不需要更換 passkey、主密碼或調整設定[^pq-1password]，Yubico 也開了後量子硬體金鑰的測試計畫[^pq-yubico]。
+
+passkey 與硬體金鑰防釣魚的效果仍遠高於密碼，繼續使用、保持更新即可。各方的說明整理在社群首頁的[〈AI 破解加密的傳言與各方的後量子應對〉](https://anoni.net/articles/ai-encryption-rumours/){target="_blank"}。
+
 ## 常見錯誤（避免踩坑）
 
 社群實際遇過的踩坑案例：
@@ -215,3 +223,6 @@ Tails 使用者：把 `.kdbx` 存進 Persistent Storage 並另外備份到加密
 [^ssd-pw]: [Creating Strong Passwords](https://ssd.eff.org/module/creating-strong-passwords){target="_blank"} - EFF Surveillance Self-Defense，審閱日 2023-08-18。
 [^google-ode]: [開始使用裝置端加密功能](https://support.google.com/accounts/answer/11350823?hl=zh-Hant){target="_blank"} - Google 帳戶說明，查證日 2026-11。
 [^raivo]: [PSA: Raivo OTP for iOS was acquired by Mobime a few months ago](https://www.ghacks.net/2023/12/19/psa-raivo-otp-for-ios-was-acquired-by-mobime-a-few-months-ago/){target="_blank"} - gHacks，2023 年 12 月。Privacy Guides 社群同期討論指出新東家的隱私政策含 Facebook 與 Google AdMob 追蹤器並收集 IP 等 log 資料。查證日 2026-08。
+[^pq-bitwarden]: [Bitwarden Security Whitepaper](https://bitwarden.com/help/bitwarden-security-white-paper/){target="_blank"} - Bitwarden
+[^pq-1password]: [What the NSA's post-quantum guidance means for 1Password customers](https://1password.com/blog/what-nsas-post-quantum-guidance-means-for-1password-customers){target="_blank"} - 1Password
+[^pq-yubico]: [PQC Beta Program](https://www.yubico.com/pqc-beta-program){target="_blank"} - Yubico
