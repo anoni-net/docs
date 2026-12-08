@@ -143,7 +143,7 @@ Android 的官方版、iOS 的 Onion Browser、兩者跟桌面版的差距，以
 
 ## 接下來
 
-設定調好之後，可以開一個 [Tor Snowflake](./tor-snowflake.md) 分頁，幫審查地區的人連上 Tor，這是台灣門檻最低的貢獻方式。任務敏感度更高、想連作業系統一起隔離時，再往 [Tails](./what-is-tails.md) 升級。
+設定調好之後，可以開一個 [Tor Snowflake](https://anoni.net/join/tor-snowflake/){target="_blank"} 分頁，幫審查地區的人連上 Tor，這是台灣門檻最低的貢獻方式。任務敏感度更高、想連作業系統一起隔離時，再往 [Tails](./what-is-tails.md) 升級。
 
 ## :material-chat-question: 一同瞭解
 
@@ -151,7 +151,7 @@ Android 的官方版、iOS 的 Onion Browser、兩者跟桌面版的差距，以
 
 - [:material-chat-question: 什麼是 Tor](./what-is-tor.md)
 - [:material-chat-question: 威脅模型如何建立](../basics/threat-model.md)
-- [:material-chat-question: 什麼是匿名網路](./what-is-anonymity-network.md)
+- [:material-chat-question: 什麼是匿名網路](https://anoni.net/about/anonymity-network/){target="_blank"}
 
 </div>
 
@@ -159,7 +159,7 @@ Android 的官方版、iOS 的 Onion Browser、兩者跟桌面版的差距，以
 
 <div class="grid cards" markdown>
 
-- [:material-snowflake: Tor Snowflake 橋接點](./tor-snowflake.md)
+- [:material-snowflake: Tor Snowflake 橋接點](https://anoni.net/join/tor-snowflake/){target="_blank"}
 - [:material-server-network: Tor Relay 架設指南](https://anoni.net/join/setup-tor-relay/){target="_blank"}
 - [:material-translate-variant: 中文化與文件翻譯](https://anoni.net/join/i18n/){target="_blank"}
 

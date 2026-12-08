@@ -65,7 +65,7 @@ icon: material/hook
 
 也可以把可疑的連結與檔案送到 [VirusTotal](https://www.virustotal.com/){target="_blank"}，它會用多家防毒引擎檢查並回報結果。新的惡意軟體與針對性攻擊常常查不出來，結果只能參考[^ssd]。
 
-兩種做法都要把檔案交給別人的伺服器。上傳到 Google 雲端硬碟的內容，Google 的員工看得到，送到 VirusTotal 的檔案，該服務其他有權限的使用者也可能取得。檔案內容敏感時不要用這兩種方式[^ssd]。經常需要開啟陌生文件的人，可以考慮 Tails 或 Qubes 這類限制惡意軟體影響範圍的作業系統（差別見 [Tails、Whonix、Qubes 的差別](./tails-vs-whonix-vs-qubes.md)）。
+兩種做法都要把檔案交給別人的伺服器。上傳到 Google 雲端硬碟的內容，Google 的員工看得到，送到 VirusTotal 的檔案，該服務其他有權限的使用者也可能取得。檔案內容敏感時不要用這兩種方式[^ssd]。經常需要開啟陌生文件的人，可以考慮 Tails 或 Qubes 這類限制惡意軟體影響範圍的作業系統（差別見 [Tails、Whonix、Qubes 的差別](https://anoni.net/articles/tails-vs-whonix-vs-qubes/){target="_blank"}）。
 
 ### 硬體金鑰與 passkey
 

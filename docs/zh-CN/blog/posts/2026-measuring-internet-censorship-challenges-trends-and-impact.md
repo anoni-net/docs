@@ -112,8 +112,8 @@ OONI Probe 的测量本身会产生可被网络侧观察到的流量。在网络
 
 ## 延伸阅读
 
-- [什么是 OONI](../../tools/what-is-ooni.md)
+- [什么是 OONI](https://anoni.net/zh-cn/projects/asn-coverage/what-is-ooni/){target="_blank"}
 - [OONI 网站检测清单](https://anoni.net/zh-cn/join/ooni-test-list/){target="_blank"}
 - [Tor 中继节点观测](https://anoni.net/zh-cn/projects/pulse/){target="_blank"}
 - [ASNs 自治网络观测数据分析](https://anoni.net/zh-cn/projects/asn-coverage/asn-diversity/){target="_blank"}
-- [OONI Run v2 操作说明](../../tools/ooni-run-v2.md)
+- [OONI Run v2 操作说明](https://anoni.net/zh-cn/projects/asn-coverage/ooni-run-v2/){target="_blank"}

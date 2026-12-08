@@ -86,7 +86,7 @@ The lapse will not make surveillance disappear, and it will not zero out the pri
 
 ## Related reading
 
-- [Why internet freedom matters](../../basics/internet-freedom.md): the structural framing behind authorities like 702
+- [Why internet freedom matters](https://anoni.net/en/about/internet-freedom/){target="_blank"}: the structural framing behind authorities like 702
 - [Upstream vs. PRISM](https://www.eff.org/pages/upstream-prism){target="_blank"} — EFF, on the two 702 collection methods
 - [Section 702, Explained](https://www.brennancenter.org/our-work/research-reports/section-702-foreign-intelligence-surveillance-act){target="_blank"} — Brennan Center
 

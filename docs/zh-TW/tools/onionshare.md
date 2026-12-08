@@ -139,7 +139,7 @@ icon: material/share-circle
 
 ??? question "OnionShare 跟 Tor Bridge、Snowflake 有關係嗎？"
 
-    沒有直接關係。Tor Bridge、[Snowflake](./tor-snowflake.md) 是「幫助別人連上 Tor 網路」的入口節點，OnionShare 則是「在 Tor 網路上提供服務」的工具。兩者是 Tor 生態裡不同位置的角色。
+    沒有直接關係。Tor Bridge、[Snowflake](https://anoni.net/join/tor-snowflake/){target="_blank"} 是「幫助別人連上 Tor 網路」的入口節點，OnionShare 則是「在 Tor 網路上提供服務」的工具。兩者是 Tor 生態裡不同位置的角色。
 
 ## 接下來
 
@@ -160,7 +160,7 @@ icon: material/share-circle
 <div class="grid cards" markdown>
 
 - [:material-newspaper: 記者保護消息來源（場景）](../scenarios/journalist.md)
-- [:material-snowflake: Tor Snowflake 橋接點](./tor-snowflake.md)
+- [:material-snowflake: Tor Snowflake 橋接點](https://anoni.net/join/tor-snowflake/){target="_blank"}
 - [:material-translate-variant: 中文化與文件翻譯](https://anoni.net/join/i18n/){target="_blank"}
 
 </div>

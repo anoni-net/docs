@@ -137,7 +137,7 @@ The decision:
 
 ??? question "Is OnionShare related to Tor bridges or Snowflake?"
 
-    Not directly. Bridges and [Snowflake](./tor-snowflake.md) are entry points helping other people reach the Tor network. OnionShare provides a service on the Tor network. They occupy different positions in the same ecosystem.
+    Not directly. Bridges and [Snowflake](https://anoni.net/en/join/tor-snowflake/){target="_blank"} are entry points helping other people reach the Tor network. OnionShare provides a service on the Tor network. They occupy different positions in the same ecosystem.
 
 ## Next steps
 
@@ -158,7 +158,7 @@ For a first sensitive transfer, try one mode end to end (Share Files is the simp
 <div class="grid cards" markdown>
 
 - [:material-newspaper: Protecting your sources as a journalist](../scenarios/journalist.md)
-- [:material-snowflake: Tor Snowflake bridges](./tor-snowflake.md)
+- [:material-snowflake: Tor Snowflake bridges](https://anoni.net/en/join/tor-snowflake/){target="_blank"}
 - [:material-translate-variant: Localization and translation](https://anoni.net/en/join/i18n/){target="_blank"}
 
 </div>

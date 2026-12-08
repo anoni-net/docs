@@ -19,7 +19,7 @@ icon: simple/torproject
 
 [Tor（The Onion Router）](https://www.torproject.org/){target="_blank"} 是一個由志工營運、透過多層加密與隨機路徑把網路連線匿名化的開源網路。對正體中文使用者來說，Tor 解決的問題很具體：當你連上一個網站時，預設會把 IP 位址、瀏覽指紋、連線時序留給對方與沿路所有觀察者。Tor 把這條鏈拆成三段，讓沒有任何單一節點同時知道「你是誰」與「你在連什麼」。
 
-跟 VPN 的差別常被混淆。VPN 把你的流量集中到一個信任的服務提供者：你信任 VPN 業者不記錄、不交資料，業者本身就是個單點。Tor 把信任分散，沒有任何節點能同時看到完整路徑，因此不需要信任任一節點就能達成匿名。要看更完整的對照與選擇邏輯，可以接著讀 [什麼是匿名網路](./what-is-anonymity-network.md) 與 [威脅模型如何建立](../basics/threat-model.md)。VPN 本身的具體風險、怎麼挑值得信任的服務、什麼時候 VPN 夠用而不必動用 Tor，見 [VPN 的風險與選擇](./vpn-guide.md)。
+跟 VPN 的差別常被混淆。VPN 把你的流量集中到一個信任的服務提供者：你信任 VPN 業者不記錄、不交資料，業者本身就是個單點。Tor 把信任分散，沒有任何節點能同時看到完整路徑，因此不需要信任任一節點就能達成匿名。要看更完整的對照與選擇邏輯，可以接著讀 [什麼是匿名網路](https://anoni.net/about/anonymity-network/){target="_blank"} 與 [威脅模型如何建立](../basics/threat-model.md)。VPN 本身的具體風險、怎麼挑值得信任的服務、什麼時候 VPN 夠用而不必動用 Tor，見 [VPN 的風險與選擇](./vpn-guide.md)。
 
 ## Onion routing 如何運作
 
@@ -56,9 +56,9 @@ Tor 的節點分兩類：公開的中繼點（Relay）與隱藏的橋接點（Br
 
 - **Obfs4**：把 Tor 流量看起來像隨機亂碼，避免被 DPI 直接特徵識別。
 - **meek**：把流量包裝成連到大型 CDN 的 HTTPS 連線（早年也用過 Google、Amazon、Azure，後來各家陸續關閉了 domain fronting），審查者要嘛全擋、要嘛放行。
-- **[Snowflake](./tor-snowflake.md)**：把流量包裝成 WebRTC（視訊會議常用協議），由全球志工的瀏覽器分頁臨時當橋接。
+- **[Snowflake](./tor-browser-advanced.md#連線Connection-Assist-與橋接)**：把流量包裝成 WebRTC（視訊會議常用協議），由全球志工的瀏覽器分頁臨時當橋接。
 
-在台灣，使用 Tor 不需要橋接（直接用公開中繼就連得上），也可以開 [Snowflake 瀏覽器分頁](./tor-snowflake.md) 變成橋接給審查地區的人用，這是門檻最低的網路自由貢獻方式。香港對外連線同樣不受全面封鎖、技術上可行，但參與前要評估國安監控的風險，見 [Tor Snowflake 橋接點](./tor-snowflake.md) 的香港小節。
+在台灣，使用 Tor 不需要橋接（直接用公開中繼就連得上），也可以開 [Snowflake 瀏覽器分頁](https://anoni.net/join/tor-snowflake/){target="_blank"} 變成橋接給審查地區的人用，這是門檻最低的網路自由貢獻方式。香港對外連線同樣不受全面封鎖、技術上可行，但參與前要評估國安監控的風險，見社群首頁 [Tor Snowflake 橋接點](https://anoni.net/join/tor-snowflake/){target="_blank"} 給香港讀者的提醒。
 
 ## Tor 適合做什麼、不適合做什麼
 
@@ -121,7 +121,7 @@ Tor 很難做到完全匿名，知道它的限制，可以避開多數意外[^ss
 
 ## 接下來
 
-下載安裝 Tor Browser 是起點，[Tor 官方下載頁](https://www.torproject.org/zh-TW/download/){target="_blank"} 有 Windows、macOS、Linux、Android 版本（iOS 因為平台限制官方推薦 Onion Browser）。裝好後先讀 [Tor Browser 進階設定](./tor-browser-advanced.md) 處理橋接、安全等級、隔離策略，再看 [Tor Snowflake](./tor-snowflake.md) 學習如何貢獻一個分頁的橋接。
+下載安裝 Tor Browser 是起點，[Tor 官方下載頁](https://www.torproject.org/zh-TW/download/){target="_blank"} 有 Windows、macOS、Linux、Android 版本（iOS 因為平台限制官方推薦 Onion Browser）。裝好後先讀 [Tor Browser 進階設定](./tor-browser-advanced.md) 處理橋接、安全等級、隔離策略，再看 [Tor Snowflake](https://anoni.net/join/tor-snowflake/){target="_blank"} 學習如何貢獻一個分頁的橋接。
 
 更投入的人可以接 [Tor Relay 架設指南](https://anoni.net/join/setup-tor-relay/){target="_blank"} 或 [Tor Relay 校園建立](https://anoni.net/join/relay-on-campus/){target="_blank"}，把本地頻寬接進全球網路。
 
@@ -131,7 +131,7 @@ Tor 很難做到完全匿名，知道它的限制，可以避開多數意外[^ss
 
 - [:material-chat-question: 威脅模型如何建立](../basics/threat-model.md)
 - [:material-chat-question: 匿名與隱私不一樣](../basics/anonymity-vs-privacy.md)
-- [:material-chat-question: 什麼是匿名網路](./what-is-anonymity-network.md)
+- [:material-chat-question: 什麼是匿名網路](https://anoni.net/about/anonymity-network/){target="_blank"}
 
 </div>
 
@@ -139,7 +139,7 @@ Tor 很難做到完全匿名，知道它的限制，可以避開多數意外[^ss
 
 <div class="grid cards" markdown>
 
-- [:material-snowflake: 啟動 Tor Snowflake 橋接](./tor-snowflake.md)
+- [:material-snowflake: 啟動 Tor Snowflake 橋接](https://anoni.net/join/tor-snowflake/){target="_blank"}
 - [:material-school-outline: Tor Relay 校園建立](https://anoni.net/join/relay-on-campus/){target="_blank"}
 - [:material-server-network: Tor Relay 架設指南](https://anoni.net/join/setup-tor-relay/){target="_blank"}
 

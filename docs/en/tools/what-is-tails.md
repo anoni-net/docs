@@ -101,7 +101,7 @@ Tails, [Whonix](https://www.whonix.org/){target="_blank"}, and [Qubes OS](https:
 - **Whonix**: two virtual machines, a gateway running Tor and a workstation, running inside your everyday operating system. Suited to needing a Tor environment long-term without changing machines
 - **Qubes OS**: divides the whole computer into isolated virtual machines, with each group of applications in its own qube. Suited to the highest security requirements, for users willing to pay the learning cost
 
-The full reasoning and who each suits is in [Tails vs Whonix vs Qubes](./tails-vs-whonix-vs-qubes.md).
+The full reasoning and who each suits is in [Tails vs Whonix vs Qubes](https://anoni.net/en/articles/tails-vs-whonix-vs-qubes/){target="_blank"}.
 
 ## Installing
 
@@ -178,7 +178,7 @@ Follow the [Tails installation guide](https://tails.net/install/index.en.html){t
 <div class="grid cards" markdown>
 
 - [:material-chat-question: How to build a threat model](../basics/threat-model.md)
-- [:material-chat-question: Tails vs Whonix vs Qubes](./tails-vs-whonix-vs-qubes.md)
+- [:material-chat-question: Tails vs Whonix vs Qubes](https://anoni.net/en/articles/tails-vs-whonix-vs-qubes/){target="_blank"}
 - [:material-share-variant-outline: OnionShare](./onionshare.md)
 
 </div>

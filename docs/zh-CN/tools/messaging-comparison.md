@@ -239,7 +239,7 @@ E2EE 是房间级别的开关，不是默认全部启用。建立私人房间时
 | Briar (Bluetooth、Wi-Fi mesh) | 可 | 不需要外网，限实体距离 |
 | Matrix（境外 homeserver） | 不可 | 网桥 |
 
-网桥选项 Tor Snowflake、WebTunnel 在 2025 年底仍是境内较稳定的进入路径，操作细节见 [Tor Browser 进阶设定](./tor-browser-advanced.md) 的网桥段落，原理见 [Tor Snowflake 网桥](./tor-snowflake.md)。
+网桥选项 Tor Snowflake、WebTunnel 在 2025 年底仍是境内较稳定的进入路径，操作细节见 [Tor Browser 进阶设定](./tor-browser-advanced.md) 的网桥段落，原理见 [Tor Snowflake 网桥](https://anoni.net/zh-cn/join/tor-snowflake/){target="_blank"}。
 
 **微信是社会基础建设，先承认再分流**：跟家人、单位、政府服务（医保、社保、政务通办）、商业服务（外卖、约车、医院挂号、预约缴费）都切不掉。务实做法是分流：
 
@@ -291,7 +291,7 @@ E2EE 是房间级别的开关，不是默认全部启用。建立私人房间时
 
 ??? question "P2P 消息工具（Briar、SimpleX）会被防火墙挡吗"
 
-    在中国大陆，Briar 默认走 Tor，会遇到跟 Tor Browser 一样的封锁，需要 Snowflake 网桥（见 [Tor Snowflake 网桥](./tor-snowflake.md)）。Briar 的 Bluetooth 与 Wi-Fi Direct 不受 ISP 层级封锁影响，是 Briar 在境内的主要价值，限制是实体距离。SimpleX 的官方 server 是普通 HTTPS 端点，部分 IP 或域名层级受影响，可能需要换 server 或自架。境内 DPI（深度包检测）比一般地区更积极，对 P2P 工具的检测与封锁会持续演化，工具选择要把这层成本算进去。
+    在中国大陆，Briar 默认走 Tor，会遇到跟 Tor Browser 一样的封锁，需要 Snowflake 网桥（见 [Tor Browser 进阶设定](./tor-browser-advanced.md#连线Connection-Assist-与桥接)）。Briar 的 Bluetooth 与 Wi-Fi Direct 不受 ISP 层级封锁影响，是 Briar 在境内的主要价值，限制是实体距离。SimpleX 的官方 server 是普通 HTTPS 端点，部分 IP 或域名层级受影响，可能需要换 server 或自架。境内 DPI（深度包检测）比一般地区更积极，对 P2P 工具的检测与封锁会持续演化，工具选择要把这层成本算进去。
 
 ## :material-chat-question: 一同了解
 

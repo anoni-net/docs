@@ -32,7 +32,7 @@ Blocking can happen on your device (school or work devices, or spyware), on the 
 
 ## Checking whether you are blocked
 
-[OONI Probe](../tools/what-is-ooni.md)'s Web Connectivity test compares results from your network with a control server[^ooni-wc]. A single anomaly is not proof of censorship. Look at results over time on [OONI Explorer](https://explorer.ooni.org/){target="_blank"}, separated by network (ASN)[^ooni-interp]. Before running it, read OONI's risk page: anyone monitoring your connection can see you running it, active measurement may be illegal in some countries, and results are published by default with your approximate location and network[^ooni-risks].
+[OONI Probe](https://anoni.net/en/projects/asn-coverage/what-is-ooni/){target="_blank"}'s Web Connectivity test compares results from your network with a control server[^ooni-wc]. A single anomaly is not proof of censorship. Look at results over time on [OONI Explorer](https://explorer.ooni.org/){target="_blank"}, separated by network (ASN)[^ooni-interp]. Before running it, read OONI's risk page: anyone monitoring your connection can see you running it, active measurement may be illegal in some countries, and results are published by default with your approximate location and network[^ooni-risks].
 
 ## Ways around blocking
 
@@ -51,7 +51,7 @@ Adapted from [How to: Understand and Circumvent Network Censorship](https://ssd.
 
 ## Where to go from here
 
-- [What is OONI](../tools/what-is-ooni.md): where public censorship measurements come from
+- [What is OONI](https://anoni.net/en/projects/asn-coverage/what-is-ooni/){target="_blank"}: where public censorship measurements come from
 - [VPN: risks and how to choose](../tools/vpn-guide.md): choosing a provider, obfuscation, and regional availability
 - [What is Tor](../tools/what-is-tor.md): using Tor Browser
 

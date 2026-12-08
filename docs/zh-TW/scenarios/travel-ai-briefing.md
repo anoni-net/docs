@@ -200,7 +200,7 @@ CIVICUS Monitor 評級。是否有 foreign-agent／NGO 註冊法、誹謗或冒�
 - [出差與研討會的數位準備（東亞與東南亞）](./asia-travel.md)：十四地已預填好審查、VPN、SIM 與入境查機，只去東亞東南亞、或趕時間不想自行架設 prompt 時，直接查那篇更快。
 - [威脅模型](../basics/threat-model.md)：先想清楚對手是誰、能取得什麼。
 - [用 AI 工作時怎麼避免資料外洩](../tools/ai-privacy.md)：這頁的兩個提醒框在那邊有完整版，包含消費版與企業版的分野、資料保留期限與該問供應商的問題。
-- [什麼是 OONI](../tools/what-is-ooni.md)、[什麼是 Tor](../tools/what-is-tor.md)、[Snowflake](../tools/tor-snowflake.md)、[通訊軟體比較](../tools/messaging-comparison.md)
+- [什麼是 OONI](https://anoni.net/projects/asn-coverage/what-is-ooni/){target="_blank"}、[什麼是 Tor](../tools/what-is-tor.md)、[Tor 的橋接](../tools/tor-browser-advanced.md#連線Connection-Assist-與橋接)、[通訊軟體比較](../tools/messaging-comparison.md)
 - [AI 助理的 Tor 節點查詢](https://anoni.net/projects/onionoo-mcp/){target="_blank"}：把上面【數位環境 2】那題交給 AI 自己查。接上這個網址，AI 助理就能用中文問出某地有幾個 Tor 節點、頻寬多少、落在哪些電信網路，數字來自 Tor Project 官方 Onionoo。
 - [一般人平常該做到什麼](./everyday-baseline.md)：不分身分都要做到的那些，這一頁假設你已經做到
 

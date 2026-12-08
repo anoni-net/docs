@@ -53,7 +53,7 @@ og:
 ## 延伸阅读
 
 - 三跳路由与匿名原理：[什么是 Tor](../tools/what-is-tor.md)
-- 封锁时的网桥：[Tor Snowflake 网桥](../tools/tor-snowflake.md)
+- 封锁时的网桥：[Tor Browser 的网桥设定](../tools/tor-browser-advanced.md#连线Connection-Assist-与桥接)
 - 其他两件作品：[互动与呈现](index.md)
 
 <script type="application/ld+json">

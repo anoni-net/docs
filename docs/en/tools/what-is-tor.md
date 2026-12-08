@@ -19,7 +19,7 @@ icon: simple/torproject
 
 [Tor (The Onion Router)](https://www.torproject.org/){target="_blank"} is a volunteer-operated open source network that anonymizes connections through layered encryption and randomized paths. The problem it solves is concrete: connecting to a website normally hands your IP address, browser fingerprint, and connection timing to that site and to every observer along the way. Tor splits the chain into three segments, so that no single point knows both who you are and what you are connecting to.
 
-The difference from a VPN gets muddled often enough to be worth stating plainly. A VPN concentrates your traffic at one trusted provider. You trust that provider not to log and not to hand data over, and the provider is a single point. Tor distributes the trust: no node sees the full path, so anonymity does not require trusting any one of them. For the fuller comparison and how to choose, read [what is an anonymity network](./what-is-anonymity-network.md) and [how to build a threat model](../basics/threat-model.md). For the specific risks of a VPN, how to pick one worth trusting, and when a VPN suffices without reaching for Tor, see [VPN: risks and how to choose](./vpn-guide.md).
+The difference from a VPN gets muddled often enough to be worth stating plainly. A VPN concentrates your traffic at one trusted provider. You trust that provider not to log and not to hand data over, and the provider is a single point. Tor distributes the trust: no node sees the full path, so anonymity does not require trusting any one of them. For the fuller comparison and how to choose, read [what is an anonymity network](https://anoni.net/en/about/anonymity-network/){target="_blank"} and [how to build a threat model](../basics/threat-model.md). For the specific risks of a VPN, how to pick one worth trusting, and when a VPN suffices without reaching for Tor, see [VPN: risks and how to choose](./vpn-guide.md).
 
 ## How onion routing works
 
@@ -56,13 +56,13 @@ Bridges combine with **pluggable transports** to disguise the traffic itself:
 
 - **obfs4** makes Tor traffic look like random noise, defeating direct signature matching by deep packet inspection
 - **meek** wraps traffic to look like an HTTPS connection to a large CDN. Google, Amazon, and Azure were used in earlier years until they shut down domain fronting. The censor's choice becomes blocking everything or allowing it
-- **[Snowflake](./tor-snowflake.md)** wraps traffic as WebRTC, the protocol video calls use, with volunteers' browser tabs around the world serving as temporary bridges
+- **[Snowflake](./tor-browser-advanced.md#Bridges-for-where-Tor-is-blocked)** wraps traffic as WebRTC, the protocol video calls use, with volunteers' browser tabs around the world serving as temporary bridges
 
 ### What this looks like across the region
 
 - **Mainland China**: public relays are blocked, so a direct connection generally fails. Bridges with obfs4, Snowflake, or WebTunnel are the working configurations, and which one works shifts over time as detection changes
-- **Taiwan**: no bridge needed, since public relays connect directly. Opening a [Snowflake browser tab](./tor-snowflake.md) to serve as a bridge for people in censored regions is the lowest-effort contribution to networked freedom available
-- **Hong Kong**: connections are technically unfiltered and running Snowflake is feasible, though anyone considering it should weigh the national security monitoring environment first. The Hong Kong section of [Tor Snowflake](./tor-snowflake.md) covers this
+- **Taiwan**: no bridge needed, since public relays connect directly. Opening a [Snowflake browser tab](https://anoni.net/en/join/tor-snowflake/){target="_blank"} to serve as a bridge for people in censored regions is the lowest-effort contribution to networked freedom available
+- **Hong Kong**: connections are technically unfiltered and running Snowflake is feasible, though anyone considering it should weigh the national security monitoring environment first. The note for Hong Kong readers on [Tor Snowflake](https://anoni.net/en/join/tor-snowflake/){target="_blank"} covers this
 - **Singapore and Malaysia**: Tor is reachable, and the questions that matter are about what is linked to a verified identity rather than about whether the connection works
 
 ## What Tor is good for, and what it is not
@@ -126,7 +126,7 @@ This section is adapted from EFF Surveillance Self-Defense's [How to: Use Tor](h
 
 ## Next steps
 
-Downloading Tor Browser is the starting point. The [official download page](https://www.torproject.org/download/){target="_blank"} covers Windows, macOS, Linux, and Android. On iOS, platform restrictions mean the Tor Project recommends Onion Browser. Once installed, read [Tor Browser advanced settings](./tor-browser-advanced.md) for bridges, security levels, and isolation, then [Tor Snowflake](./tor-snowflake.md) to learn how to contribute a bridge from one browser tab.
+Downloading Tor Browser is the starting point. The [official download page](https://www.torproject.org/download/){target="_blank"} covers Windows, macOS, Linux, and Android. On iOS, platform restrictions mean the Tor Project recommends Onion Browser. Once installed, read [Tor Browser advanced settings](./tor-browser-advanced.md) for bridges, security levels, and isolation, then [Tor Snowflake](https://anoni.net/en/join/tor-snowflake/){target="_blank"} to learn how to contribute a bridge from one browser tab.
 
 If you want to go further, [how to run a Tor relay](https://anoni.net/en/join/setup-tor-relay/){target="_blank"} and [Tor relays on campus](https://anoni.net/en/join/relay-on-campus/){target="_blank"} connect local bandwidth to the global network.
 
@@ -136,7 +136,7 @@ If you want to go further, [how to run a Tor relay](https://anoni.net/en/join/se
 
 - [:material-chat-question: How to build a threat model](../basics/threat-model.md)
 - [:material-chat-question: Anonymity and privacy are not the same thing](../basics/anonymity-vs-privacy.md)
-- [:material-chat-question: What is an anonymity network](./what-is-anonymity-network.md)
+- [:material-chat-question: What is an anonymity network](https://anoni.net/en/about/anonymity-network/){target="_blank"}
 
 </div>
 
@@ -144,7 +144,7 @@ If you want to go further, [how to run a Tor relay](https://anoni.net/en/join/se
 
 <div class="grid cards" markdown>
 
-- [:material-snowflake: Run a Tor Snowflake bridge](./tor-snowflake.md)
+- [:material-snowflake: Run a Tor Snowflake bridge](https://anoni.net/en/join/tor-snowflake/){target="_blank"}
 - [:material-school-outline: Tor relays on campus](https://anoni.net/en/join/relay-on-campus/){target="_blank"}
 - [:material-server-network: Tor Relay Setup Guide](https://anoni.net/en/join/setup-tor-relay/){target="_blank"}
 

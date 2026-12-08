@@ -35,7 +35,7 @@ VPN 做不到的事：
 
 就算用了 VPN，连接的时间、流量大小、你登录的账号与浏览器指纹这些 metadata 都还在，VPN 处理的只有连接层。这层为什么是独立的风险见 [Metadata 是什么](../basics/metadata.md)。
 
-这跟 Tor 的差别在信任如何分配。Tor 把连接经过三个互相独立的中继（relay，由志愿者运作的中转节点），没有任何一个节点同时知道你是谁、你连去哪，所以你不需要信任任何单一节点。VPN 把信任集中在一家业者身上，匿名性取决于这家业者有没有说谎、会不会被传唤。完整对照见 [什么是匿名网络](./what-is-anonymity-network.md)。
+这跟 Tor 的差别在信任如何分配。Tor 把连接经过三个互相独立的中继（relay，由志愿者运作的中转节点），没有任何一个节点同时知道你是谁、你连去哪，所以你不需要信任任何单一节点。VPN 把信任集中在一家业者身上，匿名性取决于这家业者有没有说谎、会不会被传唤。完整对照见 [什么是匿名网络](https://anoni.net/zh-cn/about/anonymity-network/){target="_blank"}。
 
 <figure markdown="span">
     <img class="diagram-tall" src="https://assets.anoni.net/diagrams/vpn-trust-shift-v4.zh-CN.svg"
@@ -95,7 +95,7 @@ VPN 做不到的事：
 - 把 WireGuard 包进 TLS 的伪装（Proton VPN 的 Stealth）
 - 各家自有名称：ExpressVPN 的自动混淆、NordVPN 的 NordWhisper、Surfshark 的 Camouflage Mode、Astrill 的 StealthVPN
 
-两点提醒。第一，强审查系统会主动探测（active probing，主动连向可疑服务器、测试它是不是 VPN 或 proxy，中国的防火长城就会这样做），耐得住探测的混淆才顶得住。第二，混淆没有一劳永逸，审查方会持续更新检测，今天能用的协议下个月可能就被封，所以要备两种以上并在出发前实际测试（详情见后面的地区章节）。若混淆协议也遭封锁，可改用 Tor 的 WebTunnel 或 Snowflake 网桥作为备援（设定方式见 [Tor Browser 的网桥设定](./tor-browser-advanced.md#连线Connection-Assist-与网桥)）。
+两点提醒。第一，强审查系统会主动探测（active probing，主动连向可疑服务器、测试它是不是 VPN 或 proxy，中国的防火长城就会这样做），耐得住探测的混淆才顶得住。第二，混淆没有一劳永逸，审查方会持续更新检测，今天能用的协议下个月可能就被封，所以要备两种以上并在出发前实际测试（详情见后面的地区章节）。若混淆协议也遭封锁，可改用 Tor 的 WebTunnel 或 Snowflake 网桥作为备援（设定方式见 [Tor Browser 的网桥设定](./tor-browser-advanced.md#连线Connection-Assist-与桥接)）。
 
 下面五个服务都符合上述准则，照你的威胁模型挑一个就好。没有特别技术背景、预算有限的话，从 Proton VPN 的免费方案或 Mullvad 开始最简便。前三家都有 iOS 与 Android 的官方 app，从官方网站或正规的 App 商店下载，不要用来路不明的免费 VPN App。
 
@@ -147,7 +147,7 @@ Tor Project 自己也做了一个叫 Tor VPN 的 app。它以系统的 VPN 机�
 - 目前只有 Android。iOS 上没有 Tor VPN，要在 iPhone、iPad 用 Tor 改用 Tor 官方推荐的 [Onion Browser](https://onionbrowser.com/){target="_blank"}，可搭配 Guardian Project 的 Orbot 强化防漏[^ios-tor]。要在 Linux 桌面做类似的全流量 Tor 隔离，可看社区介绍的 [oniux 内核层级隔离工具](https://anoni.net/zh-cn/articles/oniux/){target="_blank"}。
 - 跟 Guardian Project 的 Orbot 功能高度重叠，差别在开发团队与底层引擎（Orbot 用较旧的 C 版 Tor，Tor VPN 用 Arti），官方目前没有明说哪个取代哪个[^torvpn-orbot]。
 
-连不上 Tor 网络时要处理的是网桥，出口位置解决的是另一件事。Tor Project 在开发期间的可用性测试里发现，想绕过封锁的用户会去调整出口位置，他们需要的功能是网桥，所以目前的版本要先把 app 连上 Tor 网络，之后才能选择出口[^torvpn-beta]。1.4.0 beta 起加入 WebTunnel 网桥，把 Tor 流量包进 HTTPS 连接，看起来像连往一般网站，审查方比较难检测与封锁[^torvpn-beta]。网桥的类型与选择见 [Tor Snowflake 网桥](./tor-snowflake.md)。要去有封锁的地区，出发前先装好、熟悉操作，在当地可能打不开下载页。Google Play 在中国大陆无法使用，可以改从 F-Droid 或官方下载页取得 APK。
+连不上 Tor 网络时要处理的是网桥，出口位置解决的是另一件事。Tor Project 在开发期间的可用性测试里发现，想绕过封锁的用户会去调整出口位置，他们需要的功能是网桥，所以目前的版本要先把 app 连上 Tor 网络，之后才能选择出口[^torvpn-beta]。1.4.0 beta 起加入 WebTunnel 网桥，把 Tor 流量包进 HTTPS 连接，看起来像连往一般网站，审查方比较难检测与封锁[^torvpn-beta]。网桥的类型与选择见 [Tor Browser 进阶设定](./tor-browser-advanced.md#连线Connection-Assist-与桥接)。要去有封锁的地区，出发前先装好、熟悉操作，在当地可能打不开下载页。Google Play 在中国大陆无法使用，可以改从 F-Droid 或官方下载页取得 APK。
 
 安全性上，Tor Project 在 2025 年委托 Cure53 对 Tor VPN 的 Android 版与 Onionmasq 网络层做了源代码审计，2026 年 4 月公开报告，结论是核心路由稳固、没有根本性问题，待改善的是输入验证、DNS 处理、明文配置存储等项目。公告与报告全文见 Tor Project 的 [Code audit for Tor VPN completed by Cure53](https://blog.torproject.org/code-audit-tor-vpn/){target="_blank"}。
 
@@ -173,7 +173,7 @@ VPN 在某地能不能用没有全球通用答案，会随地区与时间变。�
 
 - 使用 VPN 本身可能被 DPI 辨识、被标记。
 - 街头临检与入境查机可能搜查设备里的 VPN App 与社区内容，缅甸与部分地区已有案例（详见 [亚洲出差与研讨会的数字准备](../scenarios/asia-travel.md)）。
-- 高敏感任务带干净设备（一台没有平常账号、没有个人数据的专用机，例如重设出厂或另外准备的手机），全程假设受监控。VPN 连不上时改走 Tor 的 WebTunnel、Snowflake 网桥，设定见 [Tor Browser 的网桥设定](./tor-browser-advanced.md#连线Connection-Assist-与网桥)。
+- 高敏感任务带干净设备（一台没有平常账号、没有个人数据的专用机，例如重设出厂或另外准备的手机），全程假设受监控。VPN 连不上时改走 Tor 的 WebTunnel、Snowflake 网桥，设定见 [Tor Browser 的网桥设定](./tor-browser-advanced.md#连线Connection-Assist-与桥接)。
 
 ## VPN 还是 Tor
 

@@ -87,7 +87,7 @@ For English-language readers who want the underlying material, EFF's [Financial 
 
 ## Related reading
 
-- [Internet Freedom](../../basics/internet-freedom.md): why the broader internet freedom frame matters for payment infrastructure
+- [Internet Freedom](https://anoni.net/en/about/internet-freedom/){target="_blank"}: why the broader internet freedom frame matters for payment infrastructure
 - [LGBTQ+ scenarios](../../scenarios/lgbtq.md): a scenario page covering anonymous social participation, which intersects with payment privacy
 - _Existing English coverage is sparse on payments. Several Mandarin anchor pages are linked above and will be ported to English on the roadmap._
 

@@ -64,7 +64,7 @@ All four run on your own device and upload nothing.
 
 - [What is Tor?](../tools/what-is-tor.md): most people have heard the name, and the uses and limits are worth reading properly
 - [Interactive visualisations](../games/index.md): three pieces built around Tor — a puzzle that walks a three-hop circuit, an animation of two circuits meeting at a rendezvous point, and a globe of every relay
-- [Help run a network measurement](../tools/ooni-run-v2.md): install OONI Probe, add the community list, and leave it running in the background to keep reporting which carriers can reach what
+- [Help run a network measurement](https://anoni.net/en/projects/asn-coverage/ooni-run-v2/){target="_blank"}: install OONI Probe, add the community list, and leave it running in the background to keep reporting which carriers can reach what
 
 ## What to take with you
 

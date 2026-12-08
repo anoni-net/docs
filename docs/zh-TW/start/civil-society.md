@@ -50,7 +50,7 @@ offline_caution: true
 
 ### 組織的網站
 
-- [組織網站遇到重大漏洞時的確認與應對](../scenarios/org-website-vulnerability.md)：網站的哪一層歸誰更新、要問主機商或外包商什麼，以及修補後的檢查
+- [組織網站遇到重大漏洞時的確認與應對](https://anoni.net/join/org-website-vulnerability/){target="_blank"}：網站的哪一層歸誰更新、要問主機商或外包商什麼，以及修補後的檢查
 
 ### 對外的線索與捐款
 

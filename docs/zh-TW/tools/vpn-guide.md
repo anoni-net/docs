@@ -35,7 +35,7 @@ VPN 做不到的事：
 
 就算用了 VPN，連線的時間、流量大小、你登入的帳號與瀏覽器指紋這些 metadata 都還在，VPN 處理的只有連線層。這層為什麼是獨立的風險見 [Metadata 是什麼](../basics/metadata.md)。
 
-這跟 Tor 的差別在信任如何分配。Tor 把連線經過三個互相獨立的中繼（relay，由志工運作的中轉節點），沒有任何一個節點同時知道你是誰、你連去哪，所以你不需要信任任何單一節點。VPN 把信任集中在一家業者身上，匿名性取決於這家業者有沒有說謊、會不會被傳喚。完整對照見 [什麼是匿名網路](./what-is-anonymity-network.md)。
+這跟 Tor 的差別在信任如何分配。Tor 把連線經過三個互相獨立的中繼（relay，由志工運作的中轉節點），沒有任何一個節點同時知道你是誰、你連去哪，所以你不需要信任任何單一節點。VPN 把信任集中在一家業者身上，匿名性取決於這家業者有沒有說謊、會不會被傳喚。完整對照見 [什麼是匿名網路](https://anoni.net/about/anonymity-network/){target="_blank"}。
 
 <figure markdown="span">
     <img class="diagram-tall" src="https://assets.anoni.net/diagrams/vpn-trust-shift-v4.zh-TW.svg"
@@ -147,7 +147,7 @@ Tor Project 自己也做了一個叫 Tor VPN 的 app。它以系統的 VPN 機�
 - 目前只有 Android。iOS 上沒有 Tor VPN，要在 iPhone、iPad 用 Tor 改用 Tor 官方推薦的 [Onion Browser](https://onionbrowser.com/){target="_blank"}，可搭配 Guardian Project 的 Orbot 強化防漏[^ios-tor]。要在 Linux 桌面做類似的全流量 Tor 隔離，可看社群介紹的 [oniux 核心層級隔離工具](https://anoni.net/articles/oniux/){target="_blank"}。
 - 跟 Guardian Project 的 Orbot 功能高度重疊，差別在開發團隊與底層引擎（Orbot 用較舊的 C 版 Tor，Tor VPN 用 Arti），官方目前沒有明說哪個取代哪個[^torvpn-orbot]。
 
-連不上 Tor 網路時要處理的是橋接，出口位置解決的是另一件事。Tor Project 在開發期間的可用性測試裡發現，想繞過封鎖的使用者會去調整出口位置，他們需要的功能是橋接，所以目前的版本要先把 app 連上 Tor 網路，之後才能選擇出口[^torvpn-beta]。1.4.0 beta 起加入 WebTunnel 橋接，把 Tor 流量包進 HTTPS 連線，看起來像連往一般網站，審查方比較難偵測與封鎖[^torvpn-beta]。橋接的類型與選擇見 [Tor Snowflake 橋接點](./tor-snowflake.md)。要去有封鎖的地區，出發前先裝好、熟悉操作，在當地可能連不上下載頁。
+連不上 Tor 網路時要處理的是橋接，出口位置解決的是另一件事。Tor Project 在開發期間的可用性測試裡發現，想繞過封鎖的使用者會去調整出口位置，他們需要的功能是橋接，所以目前的版本要先把 app 連上 Tor 網路，之後才能選擇出口[^torvpn-beta]。1.4.0 beta 起加入 WebTunnel 橋接，把 Tor 流量包進 HTTPS 連線，看起來像連往一般網站，審查方比較難偵測與封鎖[^torvpn-beta]。橋接的類型與選擇見 [Tor Browser 進階設定](./tor-browser-advanced.md#連線Connection-Assist-與橋接)。要去有封鎖的地區，出發前先裝好、熟悉操作，在當地可能連不上下載頁。
 
 安全性上，Tor Project 在 2025 年委託 Cure53 對 Tor VPN 的 Android 版與 Onionmasq 網路層做了原始碼稽核，2026 年 4 月公開報告，結論是核心路由穩固、沒有根本性問題，待改善的是輸入驗證、DNS 處理、明文設定存儲等項目。公告與報告全文見 Tor Project 的 [Code audit for Tor VPN completed by Cure53](https://blog.torproject.org/code-audit-tor-vpn/){target="_blank"}。
 

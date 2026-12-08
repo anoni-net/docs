@@ -8,7 +8,7 @@ icon: material/wall-fire
 
 政府、电信运营商、学校与公司都可能在网络上挡掉特定的网站或服务。封锁之前需先看得到流量，所以封锁与监控用的是同一套能力，能减少网络管理者看到的内容的工具，同时也让选择性封锁更难运行[^ssd-cens]。多数情况下都有办法绕过封锁取得信息，但绕过的方法各自有代价：有些只解决一种封锁，有些会让网络管理者知道你在使用绕过工具，在部分国家，使用本身就有法律风险[^ssd-cens]。
 
-本页依 EFF Surveillance Self-Defense 的〈How to: Understand and Circumvent Network Censorship〉改写，补上台湾的封锁制度与中国大陆的法规（出处见[本页的来源与核对](#本页的来源与核对)）。网络自由为什么重要见 [网络自由为什么重要](./internet-freedom.md)，整个网络被切断时的准备见 [网络中断时的准备与应对](../scenarios/shutdown.md)。
+本页依 EFF Surveillance Self-Defense 的〈How to: Understand and Circumvent Network Censorship〉改写，补上台湾的封锁制度与中国大陆的法规（出处见[本页的来源与核对](#本页的来源与核对)）。网络自由为什么重要见 [网络自由为什么重要](https://anoni.net/zh-cn/about/internet-freedom/){target="_blank"}，整个网络被切断时的准备见 [网络中断时的准备与应对](../scenarios/shutdown.md)。
 
 !!! tip "时间有限的话，先看这几点"
 
@@ -61,7 +61,7 @@ HTTPS 加密了网址的路径与网页内容，域名在连接开始时仍以�
 
 ## 封锁的确认方式
 
-[OONI Probe](../tools/what-is-ooni.md) 可以帮你判断遇到的是哪一种封锁[^ssd-cens]。它的网站连接测试（Web Connectivity）从你的网络与 OONI 的对照服务器各做一次 DNS 查询、TCP 连接与 HTTP 请求，比对两边的结果，判断是 DNS、TCP/IP 还是 HTTP 层的封锁[^ooni-wc]。
+[OONI Probe](https://anoni.net/zh-cn/projects/asn-coverage/what-is-ooni/){target="_blank"} 可以帮你判断遇到的是哪一种封锁[^ssd-cens]。它的网站连接测试（Web Connectivity）从你的网络与 OONI 的对照服务器各做一次 DNS 查询、TCP 连接与 HTTP 请求，比对两边的结果，判断是 DNS、TCP/IP 还是 HTTP 层的封锁[^ooni-wc]。
 
 单次的「异常」不等于封锁，网络不稳、网站故障、网站依国家提供不同内容都会造成异常。比较可靠的判断方式是看 [OONI Explorer](https://explorer.ooni.org/){target="_blank"} 上同一个网站的长期结果，并依网络运营商（ASN，自治系统编号）分开看，同一家运营商反复出现相同的错误，才是比较强的封锁信号[^ooni-interp]。
 
@@ -118,7 +118,7 @@ Signal 或 WhatsApp 被封锁时，可以通过 Proxy 连接。消息仍然是�
 
 ## 相关阅读
 
-- [什么是 OONI](../tools/what-is-ooni.md)：网络审查的公开观测数据从哪里来
+- [什么是 OONI](https://anoni.net/zh-cn/projects/asn-coverage/what-is-ooni/){target="_blank"}：网络审查的公开观测数据从哪里来
 - [VPN 的风险与选择](../tools/vpn-guide.md)：挑选标准、混淆与各地区的可用性
 - [什么是 Tor](../tools/what-is-tor.md)：Tor Browser 的基本用法与注意事项
 - [在中国大陆的公开平台传播信息](../scenarios/mainland-speech.md)：实名环境下的风险与取舍

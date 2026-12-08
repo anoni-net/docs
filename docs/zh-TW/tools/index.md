@@ -9,18 +9,23 @@ icon: material/toolbox-outline
 
 這個分類介紹幾個在匿名網路討論中最常被提到的工具（還沒看過[概念層](../basics/index.md)的話，可以先翻一下打底）。文章按連線、環境、觀測、日常基本功四個層次排列，每個層次解決一類問題，挑跟你情境相關的那一群開始讀就好，不必整本看完。動工具之前可以先看 [威脅模型如何建立](../basics/threat-model.md)，確認自己在抗誰，避免把工具直接當答案的誤區。
 
-## 先看這篇
+## 四個層次的關係 { #先看這篇 }
 
-- [什麼是匿名網路](./what-is-anonymity-network.md)：匿名網路解決什麼問題、後續工具家族如何分工，第一次來建議先讀這篇。
+<figure markdown="span">
+    <img class="diagram-tall" src="https://assets.anoni.net/diagrams/tool-layers-v4.zh-TW.svg"
+        alt="四個工具層的結構關係。連線層的 Tor 工具家族是核心，環境層的匿名作業系統把整個連線層包在裡面，讓系統預設走 Tor 而且關機不留痕跡。觀測層獨立在旁邊，記錄的是連線遇到了什麼，把封鎖與降速轉成有時間、地點、ASN 的公開資料，它不保護連線。日常隱私基本功橫跨在最底下，通訊軟體、密碼管理與匿名支付這些不管你用哪一層都要。四層不是階梯，挑跟情境相關的那一群讀就好。">
+    <figcaption>四層之間，哪一層包住哪一層。四層不是階梯，也沒有先後順序。挑跟你情境相關的那一群讀就好，判斷依據回到威脅模型。</figcaption>
+</figure>
+
+環境層把連線層整個包在裡面，所以裝了 Tails 等於同時有了連線層。觀測層獨立在旁邊，記錄連線遇到了什麼，本身不保護連線。日常基本功橫跨在最底下，不管上面用哪一層都要。匿名、隱私與規避審查的差別，以及新聞媒體、公民團體為什麼需要匿名網路，寫在社群首頁的[匿名網路](https://anoni.net/about/anonymity-network/){target="_blank"}。
 
 ## 連線層：Tor 工具家族
 
-想匿名瀏覽、傳檔、或貢獻網路自由基礎建設的人，從這群開始。其中 Signal Proxy 與 VPN 兩篇不屬於 Tor 家族，同樣是繞行封鎖會用到的連線工具，放這裡對照著讀。
+想匿名瀏覽、傳檔的人，從這群開始。其中 Signal Proxy 與 VPN 兩篇不屬於 Tor 家族，同樣是繞行封鎖會用到的連線工具，放這裡對照著讀。想開一個瀏覽器分頁，替受審查地區的人轉發 Tor 連線，見社群首頁的 [Tor Snowflake 橋接點](https://anoni.net/join/tor-snowflake/){target="_blank"}。
 
 - [什麼是 Tor](./what-is-tor.md)：Tor 如何使用、跟 VPN 差在哪、什麼時候不該用。
 - [Tor Browser 進階設定](./tor-browser-advanced.md)：橋接、安全等級、Onion 站點與身分隔離。
 - [手機上的 Tor](./tor-browser-mobile.md)：Android 的官方 Tor Browser 與 iOS 的 Onion Browser，安裝、第一次啟動、確認連線真的經由 Tor，以及什麼時候該改用電腦。
-- [Tor Snowflake](./tor-snowflake.md)：開瀏覽器分頁，幫受審查地區的使用者連上 Tor，台灣門檻最低的網路自由貢獻方式。
 - [Signal Proxy](./signal-proxy.md)：Signal 被封鎖的地區怎麼用 proxy 連回服務，以及營運者看得到什麼。
 - [OnionShare](./onionshare.md)：透過 Tor 起臨時 onion service，匿名傳檔、收檔、架站、聊天。
 - [VPN 的風險與選擇](./vpn-guide.md)：VPN 的具體風險、怎麼挑值得信任的服務、各地能不能用，以及什麼時候該改用 Tor。
@@ -30,17 +35,14 @@ icon: material/toolbox-outline
 
 要把整個作業系統一起切開的高敏感任務（採訪、處理外來檔案、行動現場），從這群開始。
 
-- [什麼是 Tails](./what-is-tails.md)：從 USB 啟動、預設走 Tor、關機後不留痕跡的可攜式系統。
-- [Tails、Whonix、Qubes 的差別](./tails-vs-whonix-vs-qubes.md)：三套常見匿名作業系統的取捨，依角色推薦適合的選擇。
+- [什麼是 Tails](./what-is-tails.md)：從 USB 啟動、預設走 Tor、關機後不留痕跡的可攜式系統，以及何時該改用 Tails。跟 Whonix、Qubes 的比較在社群首頁的[技術文章](https://anoni.net/articles/tails-vs-whonix-vs-qubes/){target="_blank"}。
 - [GrapheneOS：高度隱私的行動作業系統](./grapheneos.md)：把 Android 安全強化並去 Google 化的手機系統，以及 Google 收緊 AOSP 後它面臨的處境。
 
 ## 觀測層：網路審查的可驗證紀錄
 
-想把「連不上」、「跑很慢」變成可引用的公開資料，或想做封鎖測量活動的人，從這群開始。
+想確認自己遇到的是否為封鎖，見[網路封鎖的手法與繞過方式](../basics/network-censorship.md#封鎖的確認方式)，裡面寫了 OONI Probe 的用法與結果的讀法。
 
-- [什麼是 OONI](./what-is-ooni.md)：把網路干預變成有時間、地點、ASN 對得上的觀測紀錄。
-- [OONI Run v2 操作說明](./ooni-run-v2.md)：建立動態檢測名單，協助觀察特定網站是否被審查或封鎖。
-- [AI 助理的 Tor 節點查詢](https://anoni.net/projects/onionoo-mcp/){target="_blank"}：社群自架的查詢服務，不用寫程式，在 claude.ai 接上後盤點某國有多少 Tor 中繼、頻寬多大、落在哪些電信網路。
+想把「連不上」、「跑很慢」變成可引用的公開資料，或想發起封鎖測量活動的人，相關的工具放在社群首頁的 [OONI 觀測涵蓋率](https://anoni.net/projects/asn-coverage/){target="_blank"}底下，包含[什麼是 OONI](https://anoni.net/projects/asn-coverage/what-is-ooni/){target="_blank"} 與 [OONI Run v2 操作說明](https://anoni.net/projects/asn-coverage/ooni-run-v2/){target="_blank"}。想盤點某國有多少 Tor 中繼、頻寬多大、落在哪些電信網路，可以用社群自架的 [AI 助理的 Tor 節點查詢](https://anoni.net/projects/onionoo-mcp/){target="_blank"}。
 
 ## 日常隱私基本功
 

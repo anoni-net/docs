@@ -144,5 +144,5 @@ icon: material/shield-search
 - 对手是「平台业者」这一级时，[社交平台怎么收集你的数据](./platform-tracking.md) 说明他们实际取得什么
 - 要填第二题的「对手有什么能力」，[监控现在做得到什么](./surveillance-capability.md) 按四层列出能力边界与证据
 - 威胁模型指向「要把某些活动跟本名切开」时，接着看 [怎么维持多个网络身分](./multiple-identities.md) 决定要几层与怎么维持
-- 回头看 [网络自由为什么重要](./internet-freedom.md)，你所在地区的网络自由处境正是你建立威胁模型的情境依据
+- 回头看 [网络自由为什么重要](https://anoni.net/zh-cn/about/internet-freedom/){target="_blank"}，你所在地区的网络自由处境正是你建立威胁模型的情境依据
 - 进入 [工具层](../tools/index.md) 挑对应的工具，记得回到这份威胁模型验证选择

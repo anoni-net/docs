@@ -8,7 +8,7 @@ icon: material/heart-multiple-outline
 
 For LGBTQ+ and sexual-minority readers, *whether*, *when*, and *to whom* to disclose identity is rarely a one-time decision. Family, workplace, school, and peer pressures can turn an unintended exposure into long-term harm. This guide is written to be useful in both pre-disclosure and post-disclosure situations: the question it tries to help with is *how to maintain connections while controlling the pace of exposure*.
 
-This page works alongside the conceptual frame in [Why networked freedom matters](../basics/internet-freedom.md) and the regional empirical work in [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} on the community site. We assume some familiarity with general digital safety; for the vocabulary, see our [anonymity, privacy, pseudonymity, and confidentiality](../basics/anonymity-vs-privacy.md) page, and for threat modeling and metadata as concepts, [EFF's Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"} and [Privacy Guides](https://www.privacyguides.org/){target="_blank"} are the English-language references we usually point to.
+This page works alongside the conceptual frame in [Why networked freedom matters](https://anoni.net/en/about/internet-freedom/){target="_blank"} and the regional empirical work in [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} on the community site. We assume some familiarity with general digital safety; for the vocabulary, see our [anonymity, privacy, pseudonymity, and confidentiality](../basics/anonymity-vs-privacy.md) page, and for threat modeling and metadata as concepts, [EFF's Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"} and [Privacy Guides](https://www.privacyguides.org/){target="_blank"} are the English-language references we usually point to.
 
 ## Why this matters
 
@@ -309,7 +309,7 @@ Common threads when moving across the region:
 
 - [What an ordinary person should actually do](./everyday-baseline.md) — the shared baseline underneath every scenario, which this page assumes you already have
 - [Maintaining multiple online identities](../basics/multiple-identities.md) — the full account-layering setup, correlation paths, and long-term maintenance
-- [Why networked freedom matters](../basics/internet-freedom.md) — the conceptual frame this guide builds on
+- [Why networked freedom matters](https://anoni.net/en/about/internet-freedom/){target="_blank"} — the conceptual frame this guide builds on
 - [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} — the empirical regional work, on the community site
 - [Privacy Guides — messaging comparison](https://www.privacyguides.org/en/real-time-communication/){target="_blank"} — Signal, SimpleX, Briar, Matrix at a glance
 - [Privacy Guides — password managers](https://www.privacyguides.org/en/passwords/){target="_blank"} — the infrastructure for account separation

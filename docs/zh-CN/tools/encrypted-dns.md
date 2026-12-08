@@ -156,7 +156,7 @@ DoT 的第 853 端口很容易被挡掉。DoH 混在 HTTPS 里比较难用端口
 
 台湾读者换掉 DNS 的常见动机是解析比较快，或者某些域名在运营商的 resolver 上连不到。第二个动机要看封锁发生在哪一层，DNS 层的封锁换 resolver 有用，IP 或 SNI 层的封锁换谁回答你都连不上。
 
-换掉之前值得知道你会一并失去什么，中华电信的色情守门员、数位发展部与 TWNIC 的打诈域名封锁，都是在 DNS 这一层运作的，站上 [什么是 OONI](./what-is-ooni.md) 对这些机制与它们在观测数据里的样子有完整说明。换到境外 resolver 之后这几层一起失效，换来的是查询不被运营商看到，失去的是那些封锁原本挡下的钓鱼与诈骗域名。家里有长辈或小孩的话，这个取舍要自己衡量，过滤型 resolver 是一个折衷。
+换掉之前值得知道你会一并失去什么，中华电信的色情守门员、数位发展部与 TWNIC 的打诈域名封锁，都是在 DNS 这一层运作的，社区首页的 [什么是 OONI](https://anoni.net/zh-cn/projects/asn-coverage/what-is-ooni/){target="_blank"} 对这些机制与它们在观测数据里的样子有完整说明。换到境外 resolver 之后这几层一起失效，换来的是查询不被运营商看到，失去的是那些封锁原本挡下的钓鱼与诈骗域名。家里有长辈或小孩的话，这个取舍要自己衡量，过滤型 resolver 是一个折衷。
 
 想留在台湾境内的话，TWNIC 营运的 Quad101 是目前唯一的公共选项，地址 `101.101.101.101` 与 `101.102.103.104`，启用 DNSSEC 验证[^quad101]。用这页的四项准则看它，有三件事应先了解。
 
@@ -224,7 +224,7 @@ DoT 的第 853 端口很容易被挡掉。DoH 混在 HTTPS 里比较难用端口
 
 <div class="grid cards" markdown>
 
-- [:material-access-point-network: 什么是 OONI](./what-is-ooni.md)
+- [:material-access-point-network: 什么是 OONI](https://anoni.net/zh-cn/projects/asn-coverage/what-is-ooni/){target="_blank"}
 - [:material-chart-bar: 台湾 ASN 覆盖率](https://anoni.net/zh-cn/projects/asn-coverage/asn-diversity/){target="_blank"}
 - [:material-shield-account-outline: 个人隐私指引](https://anoni.net/zh-cn/join/privacy-guide/){target="_blank"}
 
