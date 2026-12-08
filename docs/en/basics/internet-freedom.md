@@ -22,7 +22,7 @@ Networked freedom is rarely contested at one layer alone. We frame it in three:
 
 **The personal-data and identity layer**: Whether you can know where data about you flows, who holds it, on what timeline it can be deleted, and to what extent you can influence those answers. Real-name infrastructure (Singpass, iAMSmart, mainland Chinese phone-ID binding), platform takedown rules, electronic-identity expansion, and data-protection law (Taiwan's PDPA 2025, comparable frameworks regionally) all sit here.
 
-**The financial-flow layer**: Whether a payment can be made without unnecessarily binding the transaction to a real-name identity, a long retention window, and cross-institution correlation. Card payments leak more behavioral metadata than messages do; regulating that metadata is increasingly contested. Taiwan's [VASP Act 2026](../regional/taiwan-vasp-2026.md) is one regional case; Singapore's banking-Singpass integration is another shape.
+**The financial-flow layer**: Whether a payment can be made without unnecessarily binding the transaction to a real-name identity, a long retention window, and cross-institution correlation. Card payments leak more behavioral metadata than messages do; regulating that metadata is increasingly contested. Taiwan's [VASP Act 2026](https://anoni.net/en/join/payments-research/vasp/){target="_blank"} is one regional case; Singapore's banking-Singpass integration is another shape.
 
 These three layers are how the site is organized.
 
