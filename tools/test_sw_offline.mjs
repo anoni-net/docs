@@ -1216,9 +1216,8 @@ test('狀態查詢依網址挑對語系的預設清單', async (load) => {
     { type: 'OFFLINE_STATUS', url: 'https://anoni.net/docs/en/offline/' },
     { postMessage: (data) => replies.push(data) }
   );
-  // en 的章節路徑跟 zh 不同（在地脈絡叫 regional/ 不叫 taiwan/）
-  assert.ok(replies[0].precached.includes('regional/taiwan-pdpa-2025/'));
-  assert.ok(!replies[0].precached.includes('taiwan/pdpa-2025/'));
+  // en 的預設清單多收了 about/，zh 沒有（在地脈絡的 regional/ 與 taiwan/ 2026-12 都搬到社群首頁）
+  assert.ok(replies[0].precached.includes('about/'));
 });
 
 test('按過全部存到裝置就記下來，狀態查詢回報得出來', async (load) => {

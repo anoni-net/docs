@@ -22,7 +22,6 @@ Where a page goes depends on who it is written for. Anything that assumes the re
 |---|---|
 | [Start](../start/index.md) | Starting paths by role, from civil society and newsrooms to everyday readers |
 | [Guides](../guides/index.md) | Concepts, tools and scenarios, from basic to in-depth, plus translated research reports |
-| [Regional](../regional/index.md) | Network measurement and regulation in Taiwan |
 | [Utilities](../utils/index.md) | Tools that run in your browser and never upload your data |
 | [Software Changelog](../changelog/index.md) | Release updates for anonymity tools and common operating systems |
 | [Blog archive](../blog/index.md) | Translated articles and site updates published before December 2026, no longer added to |

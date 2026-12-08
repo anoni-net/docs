@@ -79,7 +79,7 @@ Once you know your role, the pages that path links to can be stored on your phon
 | A complete workflow for a specific risk | [Scenarios](../scenarios/index.md) |
 | What a tool does, its limits, how to configure it | [Tools](../tools/index.md) |
 | What anonymity, privacy, and metadata actually mean | [Concepts](../basics/index.md) |
-| Measurement and regulation across the region | [Regional observatory](../regional/index.md) |
+| Measurement and regulation across the region | [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} and the [regulatory explainers](https://anoni.net/en/join/privacy-guide/){target="_blank"} on the community site |
 | Joining the community | [Community](https://anoni.net/en/join/){target="_blank"} |
 | Help right now | [Emergency help](../help/index.md) |
 

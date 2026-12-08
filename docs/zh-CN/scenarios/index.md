@@ -41,6 +41,12 @@ icon: material/account-group-outline
 
     从第一次接触到报导刊出之后，消息来源在每个阶段需要的保护，含台湾、香港与中国大陆的脉络。
 
+- :material-account-voice:{ .lg .middle style="color: var(--cat-privacy);" } **[内部人员揭弊的数字准备](./whistleblower.md)**
+
+    ---
+
+    想揭露所属机关或公司的不法时，行动前、行动中与行动后的准备，以及揭弊过程会留下的数字足迹。
+
 - :material-bullhorn-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[社运行动者的数字准备](./activist.md)**
 
     ---

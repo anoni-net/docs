@@ -60,8 +60,8 @@ See [anonymous donation channels for advocacy organizations](https://anoni.net/e
 
 ### Regulation, as a worked example
 
-- [Taiwan's 2025 data protection overhaul](../regional/taiwan-pdpa-2025.md): what changed for organizations holding personal data
-- [Taiwan's whistleblower protection act](../regional/taiwan-whistleblower-law.md): how far the law protects an employee who speaks
+- [Taiwan's 2025 data protection overhaul](https://anoni.net/en/join/privacy-guide/pdpa/){target="_blank"}: what changed for organizations holding personal data
+- [Taiwan's whistleblower protection act](https://anoni.net/en/join/privacy-guide/whistleblower/){target="_blank"}: how far the law protects an employee who speaks
 - [Governance charter](https://anoni.net/en/about/governance/){target="_blank"}: how this community makes decisions and handles disputes, useful as a reference when drafting your own
 
 ## Your own baseline still matters

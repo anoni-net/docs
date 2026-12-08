@@ -87,7 +87,7 @@ Two more things are weaker on a phone than on a laptop:
 - [Tor Project Support](https://support.torproject.org/){target="_blank"} — searchable answers for connection errors, censorship circumvention, and managing identities.
 - [Threat modeling](../basics/threat-model.md) — decide which of these settings you actually need before changing anything.
 - [Tails vs Whonix vs Qubes](./tails-vs-whonix-vs-qubes.md) — when the browser alone isn't enough and you want the operating system to enforce isolation.
-- [Regional Observatory](../regional/index.md) — what is reachable, and where, across the region, which informs whether you'll need bridges.
+- [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} — the community site's view of which networks in the region have measurements, which informs whether you'll need bridges.
 
 [^1]: [Security Settings](https://support.torproject.org/security-settings/){target="_blank"} — Tor Project Support.
 [^2]: [Anti-Fingerprinting](https://support.torproject.org/anti-fingerprinting/){target="_blank"} — Tor Project Support. Letterboxing rounds the content window to a multiple of 200×100 pixels to keep users in shared size buckets.

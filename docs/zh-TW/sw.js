@@ -256,9 +256,9 @@ const CORE_PAGES_ZH = [
   // 是的話就不要放進 CORE_PAGES。讀者主動點開時 runtime 快取仍會存下來離線
   // 可讀，那是他自己的選擇，不是網站替他決定的。
   //
-  // 依這個判準，這次移除了 scenarios 的 journalist、activist、lgbtq，以及
-  // taiwan/whistleblower-law（它放在法規資料夾，但整篇是揭弊者本人的行動準備
-  // 清單，性質跟 journalist 一樣，按資料夾掃會漏掉）。
+  // 依這個判準，這次移除了 scenarios 的 journalist、activist、lgbtq。揭弊者本人
+  // 的行動準備清單原本放在 taiwan/whistleblower-law，2026-12 法規分析搬到社群首頁
+  // 之後，個人段落改寫成 scenarios/whistleblower，同樣依這條判準不收。
   // domestic-violence、election-observer 等頁本來就不在清單裡，同樣不要加。
   //
   // 旅行類保留：讀者是「任何出國的人」，不指向特定受威脅身分。
@@ -275,13 +275,8 @@ const CORE_PAGES_ZH = [
   // 不是用第二人稱指導單一受威脅身分的準備清單。而且這一頁的使用時機就是網路已經
   // 斷了，靠執行期快取的話讀者要在斷網前剛好打開過才用得到
   "scenarios/shutdown/",
-  // taiwan（在地。whistleblower-law 依上面的判準排除，不是漏掉。
-  // tor-relay-watcher、ooni-checklist、ooni-asn-coverage、tor-users 2026-10 搬到社群首頁，
-  // vasp-2026 2026-12 搬到社群首頁的匿名支付研究專題）
-  "taiwan/",
-  "taiwan/pdpa-2025/",
-  "taiwan/realname-data-market/",
-  "taiwan/digital-wallet-privacy/",
+  // taiwan（在地。tor-relay-watcher、ooni-checklist、ooni-asn-coverage、tor-users
+  // 2026-10 搬到社群首頁，vasp-2026 與其餘各頁 2026-12 搬到社群首頁，這一區已經沒有頁面）
   // utils（小工具，收斷網現場用得到的四頁加索引）
   //
   // 這一區其他工具留給執行期快取，落差不大：它們是「手上有個東西想查一下」的工具，
@@ -313,9 +308,7 @@ const CORE_PAGES_ZH = [
 // 身分敏感度的判準與理由見 CORE_PAGES_ZH 上方那段長註解，新增頁面時照那個問，
 // 不要只看它放在哪個資料夾。依那條判準，這裡排除了 scenarios 的 journalist、
 // activist、lgbtq、domestic-violence、election-observer、mainland-speech、
-// singapore-malaysia-speech，以及
-// regional/taiwan-whistleblower-law（它放在法規資料夾，但整篇是揭弊者本人的
-// 行動準備清單，按資料夾掃會漏掉，跟 zh 版排除 taiwan/whistleblower-law 同一個理由）。
+// singapore-malaysia-speech、whistleblower（nonprofit-anonymous-donation 2026-12 搬到社群首頁）。
 const CORE_PAGES_EN = [
   "",
   "offline/",
@@ -383,13 +376,7 @@ const CORE_PAGES_EN = [
   // 不是用第二人稱指導單一受威脅身分的準備清單。而且這一頁的使用時機就是網路已經
   // 斷了，靠執行期快取的話讀者要在斷網前剛好打開過才用得到
   "scenarios/shutdown/",
-  // regional（在地脈絡。taiwan-whistleblower-law 依上面的判準排除，不是漏掉。
-  // tor-relay-watcher、ooni-checklist、ooni-asn-coverage、tor-users 2026-10 搬到社群首頁，
-  // taiwan-vasp-2026 2026-12 搬到社群首頁的匿名支付研究專題）
-  "regional/",
-  "regional/taiwan-pdpa-2025/",
-  "regional/taiwan-realname-data-market/",
-  "regional/taiwan-digital-wallet-privacy/",
+  // regional（在地。各頁 2026-10 與 2026-12 搬到社群首頁，這一區已經沒有頁面）
   // utils（小工具，收斷網現場用得到的四頁加索引，理由見 CORE_PAGES_ZH 的同一段註解）
   "utils/",
   "utils/qrcode/",

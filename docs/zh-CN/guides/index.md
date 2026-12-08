@@ -41,4 +41,4 @@ icon: material/compass-outline
 - **有具体需求**：到[场景](../scenarios/index.md)找最接近自己的角色，看完整流程
 - **想看外部研究**：到[报告与指引中译](https://anoni.net/zh-cn/library/){target="_blank"}读完整的中译
 
-延伸到本地的法规与观测，可以接着看[在地脉络](../taiwan/index.md)。协议与密码学的原理（后量子密码、去中心化网站发布、零知识身份验证等）写给技术读者，收在社区首页的[技术文章](https://anoni.net/zh-cn/articles/){target="_blank"}。想加入社区协作，见[社区参与](https://anoni.net/zh-cn/join/){target="_blank"}。
+延伸到本地的法规，可以接着看社区首页的[个人隐私指引研究专题](https://anoni.net/zh-cn/join/privacy-guide/){target="_blank"}。协议与密码学的原理（后量子密码、去中心化网站发布、零知识身份验证等）写给技术读者，收在社区首页的[技术文章](https://anoni.net/zh-cn/articles/){target="_blank"}。想加入社区协作，见[社区参与](https://anoni.net/zh-cn/join/){target="_blank"}。

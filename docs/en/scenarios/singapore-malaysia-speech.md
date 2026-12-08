@@ -70,7 +70,7 @@ Start from [how to build a threat model](../basics/threat-model.md): name who yo
 
 - [What an ordinary person should actually do](./everyday-baseline.md) — the shared baseline underneath every scenario, which this page assumes you already have
 - [Posting on mainland Chinese platforms](./mainland-speech.md) — the same question under the mainland's real-name and filtering regime, which works differently from the speech-law model described here
-- [Regional observatory](../regional/index.md): what is actually reachable, and where, in the region.
+- [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"}: which networks in the region have measurements, on the community site.
 - [Activists and protest digital safety](./activist.md): when speech turns into coordinated organizing.
 - [LGBTQ+ across the Sinophone region](./lgbtq.md): the Singapore and Malaysia detail for LGBTQ-specific situations.
 - [Secure messaging compared](../tools/messaging-comparison.md): choosing a channel by what it ties to your identity.

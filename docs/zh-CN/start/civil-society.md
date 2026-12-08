@@ -62,8 +62,8 @@ offline_caution: true
 
 下面三篇以台湾脉络撰写，其他地区读者请对照自身处境评估。
 
-- [台湾个资法 2025 修法](../taiwan/pdpa-2025.md)：组织持有个人信息的义务有变动
-- [揭弊者保护法的技术观察](../taiwan/whistleblower-law.md)：内部员工愿意说话时，法律保护到哪里
+- [台湾个资法 2025 修法](https://anoni.net/zh-cn/join/privacy-guide/pdpa/){target="_blank"}：组织持有个人信息的义务有变动
+- [揭弊者保护法的技术观察](https://anoni.net/zh-cn/join/privacy-guide/whistleblower/){target="_blank"}：内部员工愿意说话时，法律保护到哪里
 - [治理章程](https://anoni.net/zh-cn/about/governance/){target="_blank"}：社区自己的决策方式与争议处理，需要写组织章程时可以参考
 
 ## 个人的基线也要顾

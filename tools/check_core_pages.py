@@ -62,17 +62,8 @@ TRACKS = (
 # 判斷過、刻意不收的頁面。加一行進來就要同時寫下理由，理由會印在報表上，下一個人
 # 才不必回頭重新判斷一次。
 EXCLUDED = {
-    "zh": {
-        "taiwan/whistleblower-law/": (
-            "整篇是揭弊者本人的行動準備清單，依判準排除。它放在法規資料夾，"
-            "按資料夾掃會漏掉"
-        ),
-    },
-    "en": {
-        "regional/taiwan-whistleblower-law/": (
-            "同 zh 版的 taiwan/whistleblower-law，揭弊者本人的行動準備清單"
-        ),
-    },
+    "zh": {},
+    "en": {},
 }
 
 

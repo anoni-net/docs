@@ -82,6 +82,7 @@ nav:
           - scenarios/index.md
           - scenarios/everyday-baseline.md
           - scenarios/journalist.md
+          - scenarios/whistleblower.md
           - scenarios/activist.md
           - scenarios/election-observer.md
           - scenarios/lgbtq.md
@@ -95,15 +96,6 @@ nav:
           - scenarios/travel-ai-briefing.md
           - scenarios/shutdown.md
           - scenarios/org-website-vulnerability.md
-  # taiwan/index.md 把法规那三篇分成「个资与身分」「金流」「制度与技术交界」，各自
-  # 只有一篇。侧边栏做成三个单页分组只会更难扫，所以合并成「法规与制度」一组。
-  - !ENV [NAV_TAIWAN, "在地脉络"]:
-      - taiwan/index.md
-      - "法规与制度":
-          - taiwan/pdpa-2025.md
-          - taiwan/digital-wallet-privacy.md
-          - taiwan/realname-data-market.md
-          - taiwan/whistleblower-law.md
   - !ENV [NAV_UTILS, "小工具"]:
       - utils/index.md
       # 十四支工具排成一列，手机的左侧抽屉要 732px 才装得下，390x844 刚好塞满、
@@ -350,6 +342,12 @@ plugins:
         # 2026-10-14 在地脈絡與社群區的三頁搬到社群首頁（toomore/anoni-net-ws#406）
         'taiwan/ooni-asn-coverage.md': 'https://anoni.net/zh-cn/projects/asn-coverage/asn-diversity/'
         'taiwan/ooni-checklist.md': 'https://anoni.net/zh-cn/join/ooni-test-list/'
+        # 2026-12 在地脈絡的法規分析搬到社群首頁，個人照著做的段落留在場景與緊急求救（toomore/anoni-net-ws#544）
+        'taiwan/index.md': 'https://anoni.net/zh-cn/join/privacy-guide/'
+        'taiwan/pdpa-2025.md': 'https://anoni.net/zh-cn/join/privacy-guide/pdpa/'
+        'taiwan/whistleblower-law.md': 'https://anoni.net/zh-cn/join/privacy-guide/whistleblower/'
+        'taiwan/realname-data-market.md': 'https://anoni.net/zh-cn/articles/realname-data-market/'
+        'taiwan/digital-wallet-privacy.md': 'https://anoni.net/zh-cn/articles/digital-wallet-privacy/'
         'community/setup-repo.md': 'https://anoni.net/zh-cn/join/dev-setup/'
         # 2026-10-13 取消進階層（#406）。端對端加密與常被誤認為匿名的網路移到概念層，
         # 另外三頁搬到社群首頁的技術文章，索引頁轉到指南。
@@ -497,7 +495,7 @@ plugins:
         # 「公告」分類的文章都搬到社群首頁之後，分類頁不再產生
         'blog/category/公告.md': 'https://anoni.net/zh-cn/updates/'
         'blog/2026/02/ooni-全新的匿名憑證系統.md': 'blog/index.md'
-        'regional.md': 'taiwan/index.md'
+        'regional.md': 'https://anoni.net/zh-cn/join/privacy-guide/'
         'regional/tor-relay-watcher.md': 'https://anoni.net/zh-cn/projects/pulse/'
         'report/interseclab-the-internet-coup.md': 'https://anoni.net/zh-cn/library/interseclab-network-coup/'
         'report/interseclab-the-internet-coup/index_3.md': 'https://anoni.net/zh-cn/library/interseclab-network-coup/'

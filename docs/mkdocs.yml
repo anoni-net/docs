@@ -82,6 +82,7 @@ nav:
           - scenarios/index.md
           - scenarios/everyday-baseline.md
           - scenarios/journalist.md
+          - scenarios/whistleblower.md
           - scenarios/activist.md
           - scenarios/election-observer.md
           - scenarios/lgbtq.md
@@ -95,15 +96,6 @@ nav:
           - scenarios/travel-ai-briefing.md
           - scenarios/shutdown.md
           - scenarios/org-website-vulnerability.md
-  # taiwan/index.md 把法規那三篇分成「個資與身分」「金流」「制度與技術交界」，各自
-  # 只有一篇。側邊欄做成三個單頁分組只會更難掃，所以合併成「法規與制度」一組。
-  - !ENV [NAV_TAIWAN, "在地脈絡"]:
-      - taiwan/index.md
-      - "法規與制度":
-          - taiwan/pdpa-2025.md
-          - taiwan/digital-wallet-privacy.md
-          - taiwan/realname-data-market.md
-          - taiwan/whistleblower-law.md
   - !ENV [NAV_UTILS, "小工具"]:
       - utils/index.md
       # 十四支工具排成一列，手機的左側抽屜要 732px 才裝得下，390x844 剛好塞滿、
@@ -362,6 +354,12 @@ plugins:
         # 2026-10-14 在地脈絡與社群區的三頁搬到社群首頁（toomore/anoni-net-ws#406）
         'taiwan/ooni-asn-coverage.md': 'https://anoni.net/projects/asn-coverage/asn-diversity/'
         'taiwan/ooni-checklist.md': 'https://anoni.net/join/ooni-test-list/'
+        # 2026-12 在地脈絡的法規分析搬到社群首頁，個人照著做的段落留在場景與緊急求救（toomore/anoni-net-ws#544）
+        'taiwan/index.md': 'https://anoni.net/join/privacy-guide/'
+        'taiwan/pdpa-2025.md': 'https://anoni.net/join/privacy-guide/pdpa/'
+        'taiwan/whistleblower-law.md': 'https://anoni.net/join/privacy-guide/whistleblower/'
+        'taiwan/realname-data-market.md': 'https://anoni.net/articles/realname-data-market/'
+        'taiwan/digital-wallet-privacy.md': 'https://anoni.net/articles/digital-wallet-privacy/'
         'community/setup-repo.md': 'https://anoni.net/join/dev-setup/'
         # 2026-10-13 取消進階層（#406）。端對端加密與常被誤認為匿名的網路移到概念層，
         # 另外三頁搬到社群首頁的技術文章，索引頁轉到指南。
@@ -543,7 +541,7 @@ plugins:
         # 「公告」分類的文章都搬到社群首頁之後，分類頁不再產生
         'blog/category/公告.md': 'https://anoni.net/updates/'
         'blog/2026/02/ooni-全新的匿名凭证系统.md': 'blog/index.md'
-        'regional.md': 'taiwan/index.md'
+        'regional.md': 'https://anoni.net/join/privacy-guide/'
         'regional/tor-relay-watcher.md': 'https://anoni.net/projects/pulse/'
   # 社群分享卡。版型在 layouts/anoni.yml，三個語系共用同一份，這裡只帶語系差異。
   # 配色、間距、圖層都寫在版型裡，不要在這裡覆蓋單一顏色，那會讓三個語系慢慢長歪。

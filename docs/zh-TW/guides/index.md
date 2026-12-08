@@ -41,4 +41,4 @@ icon: material/compass-outline
 - **有具體需求**：到[場景](../scenarios/index.md)找最接近自己的角色，看完整流程
 - **想看外部研究**：到[報告與指引中譯](https://anoni.net/library/){target="_blank"}讀完整的中譯
 
-延伸到在地的法規與觀測，可以接著看[在地脈絡](../taiwan/index.md)。協定與密碼學的原理（後量子密碼、去中心化網站發布、零知識身分驗證等）寫給技術讀者，收在社群首頁的[技術文章](https://anoni.net/articles/){target="_blank"}。想加入社群協作，見[社群參與](https://anoni.net/join/){target="_blank"}。
+延伸到在地的法規，可以接著看社群首頁的[個人隱私指引研究專題](https://anoni.net/join/privacy-guide/){target="_blank"}。協定與密碼學的原理（後量子密碼、去中心化網站發布、零知識身分驗證等）寫給技術讀者，收在社群首頁的[技術文章](https://anoni.net/articles/){target="_blank"}。想加入社群協作，見[社群參與](https://anoni.net/join/){target="_blank"}。

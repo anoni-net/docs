@@ -70,7 +70,6 @@ icon: material/comment-alert-outline
 
 - [一般人平常该做到什么](./everyday-baseline.md)：所有场景共同的基线，本页假设你已经做到
 - [在中国大陆的公开平台传播信息](./mainland-speech.md)：同一个问题在实名与过滤体系下的样子，运作方式与本页的言论法规模型不同
-- [在地脉络](../taiwan/index.md)：区域内哪些网站实际连得上，在哪里连不上
 - [社运行动者的数字准备](./activist.md)：言论变成有协调的组织行动时
 - [LGBTQ+ 与性少数的匿名社交](./lgbtq.md)：LGBTQ 处境下的新加坡与马来西亚细节
 - [匿名通讯工具比较](../tools/messaging-comparison.md)：依照通道绑定哪些身份信息来选择

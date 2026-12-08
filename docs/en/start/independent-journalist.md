@@ -63,7 +63,7 @@ See [device minimization and border crossings in Asia](../scenarios/asia-travel.
 ### The regional angle
 
 - [The regional angle that changes the advice](../scenarios/journalist.md#The-regional-angle-that-changes-the-advice): how the workflow shifts across the region
-- [Taiwan's whistleblower protection act](../regional/taiwan-whistleblower-law.md): a Taiwan-specific worked example of how far the law protects a source
+- [Taiwan's whistleblower protection act](https://anoni.net/en/join/privacy-guide/whistleblower/){target="_blank"}: a Taiwan-specific worked example of how far the law protects a source
 - [Posting on mainland Chinese platforms](../scenarios/mainland-speech.md): relevant when a source or collaborator is inside Mainland China
 
 ## Your own baseline still matters
