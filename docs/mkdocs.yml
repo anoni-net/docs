@@ -156,8 +156,8 @@ nav:
           - games/onion-routing.md
           - games/onion-rendezvous.md
           - games/tor-network.md
+  # 部落格 2026-12 起停止新增，移到「關於文件站」底下當封存（toomore/anoni-net-ws#544）。
   - !ENV [NAV_POST, "資訊更新"]:
-      - blog/index.md
       - !ENV [NAV_CHANGELOG, "軟體更新日誌"]:
           - changelog/index.md
           - changelog/tor.md
@@ -192,6 +192,9 @@ nav:
       - community/zh-hant-naming.md
       - community/become-anoni.md
       - community/visual-guide.md
+      # 包成一個子分組，blog 外掛產生的封存與分類頁才會收在這一組底下，不會散進「關於文件站」。
+      - "部落格封存":
+          - blog/index.md
   - "社群 anoni.net": https://anoni.net/
 theme:
   name: material
@@ -439,11 +442,30 @@ plugins:
         'blog/2025/07/tails-6-18-webtunnel.md': 'changelog/tails.md'
         'blog/2025/10/tails-7-1-released.md': 'changelog/tails.md'
         'blog/2026/03/tails-7-6.md': 'changelog/tails.md'
-        'blog/2025/08/tails-7-rc.md': 'blog/posts/tails-7-released.md'
+        'blog/2025/08/tails-7-rc.md': 'changelog/tails.md'
         'blog/2026/04/ooni-probe-desktop-beta-2026.md': 'changelog/ooni.md'
         'blog/2025/08/ooni-omg-2025.md': 'https://ooni.org/post/2025-omg/'
         'blog/2026/04/taiwan-vasp-draft-cabinet.md': 'taiwan/vasp-2026.md'
         'blog/2025/07/tor-tails-stronger-together.md': 'tools/what-is-tails.md'
+        # 2026-12 部落格停止新增，操作段落併進手冊、內容已有承接的文章收掉轉址（toomore/anoni-net-ws#544）
+        'blog/2026/09/2026-signal-login-numberless.md': 'tools/signal-guide.md'
+        'blog/2026/09/2026-tor-vpn-beta.md': 'tools/vpn-guide.md'
+        'blog/2026/04/2026-code-audit-for-tor-vpn-completed-by-cure53.md': 'tools/vpn-guide.md'
+        'blog/2025/09/tails-7-released.md': 'changelog/tails.md'
+        'blog/2025/10/tor-support-new-home.md': 'tools/what-is-tor.md'
+        'blog/2025/04/2025-ooni-explorer-thematic-censorship-pages.md': 'basics/network-censorship.md'
+        'blog/2026/07/2026-grapheneos-android-17.md': 'tools/grapheneos.md'
+        'blog/2026/08/2026-browser-side-utils.md': 'utils/index.md'
+        'blog/2026/09/2026-offline-first-docs.md': 'offline.md'
+        'blog/2026/06/travel-ai-briefing.md': 'scenarios/travel-ai-briefing.md'
+        'blog/2026/10/geedge-leak-one-year.md': 'https://anoni.net/articles/geedge-leak-one-year/'
+        'blog/2026/10/community-posts-moved.md': 'https://anoni.net/updates/'
+        'blog/2026/10/tech-articles-moved.md': 'https://anoni.net/articles/'
+        # 文章變少之後消失的分頁，接回部落格首頁
+        'blog/page/3.md': 'blog/index.md'
+        'blog/archive/2026/page/3.md': 'blog/index.md'
+        'blog/category/更新/page/2.md': 'blog/index.md'
+        'blog/category/翻譯文章/page/2.md': 'blog/index.md'
         'community/brand-assets.md': 'https://anoni.net/brand/'
         'activity/index.md': 'https://anoni.net/events/'
         'activity/gg2026.md': 'https://anoni.net/events/gg2026/'

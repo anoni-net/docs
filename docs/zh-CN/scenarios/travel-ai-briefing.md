@@ -203,7 +203,6 @@ CIVICUS Monitor 评级。是否有 foreign-agent／NGO 注册法、诽谤或冒�
 - [什么是 OONI](../tools/what-is-ooni.md)、[什么是 Tor](../tools/what-is-tor.md)、[Snowflake](../tools/tor-snowflake.md)、[通讯软件比较](../tools/messaging-comparison.md)
 - [AI 助手的 Tor 节点查询](https://anoni.net/zh-cn/projects/onionoo-mcp/){target="_blank"}：把上面【数字环境 2】那题交给 AI 自己查。接上这个网址，AI 助理就能用中文问出某地有几个 Tor 节点、带宽多少、落在哪些电信网络，数字来自 Tor Project 官方 Onionoo。
 - [一般人平常该做到什么](./everyday-baseline.md)：不分身分的共同基线，这一页假设你已经做到
-- [这页背后的想法（blog）](../blog/posts/travel-ai-briefing.md)：为什么把该问的问题打包成 prompt，带回去问你自己信任的 AI。
 
 ---
 

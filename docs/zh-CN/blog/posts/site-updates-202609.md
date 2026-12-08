@@ -29,7 +29,7 @@ description: "文档站更新回顾的第一篇，范围是上一次发布之后
 
 ## 前半段的离线阅读与 passkey
 
-9/02 到 9/08 的主线是离线阅读与 passkey，[把整个文档站与小工具存进设备](./2026-offline-first-docs.md)已经完整写过，包含 Service Worker 六个缓存怎么分工、站上的 passkey 为什么没有账号也没有服务器、加密为什么选用 age 这个工具。这里补上那一篇没有展开的几页。
+9/02 到 9/08 的主线是离线阅读与 passkey，[把整个文档站与小工具存进设备](https://anoni.net/zh-cn/articles/offline-first-docs/){target="_blank"}已经完整写过，包含 Service Worker 六个缓存怎么分工、站上的 passkey 为什么没有账号也没有服务器、加密为什么选用 age 这个工具。这里补上那一篇没有展开的几页。
 
 - [passkey 钥匙](../../utils/passkey.md)、[我的准备清单](../../utils/checklist.md)与[本机文件加密](../../utils/age.md)是同一把钥匙的三个落点。清单把行动建议整理成可勾选的项目，勾选状态加密存在你自己的设备上。
 - 机制与限制写在[什么是 passkey](../../tools/what-is-passkey.md)与[什么是 age](../../tools/what-is-age.md)两篇概念页，工具页不重复这一层。
@@ -93,8 +93,8 @@ description: "文档站更新回顾的第一篇，范围是上一次发布之后
 ## 近期的三篇文章
 
 - **[Anthropic 九月威胁报告里的台湾段落](./2026-anthropic-threat-report-taiwan.md)**：154 页报告中与台湾及中国政府相关部分的整理，每一段标出 PDF 页码，另有报告发布后的各界回应与一则已被否认的传闻。上面第五层那一节的材料来自这一篇。
-- **[把整个文档站与小工具存进设备](./2026-offline-first-docs.md)**：Global Gathering 2026 之后写的离线成果。
-- **[从零打造 Android 上的 Tor VPN，Beta 一年下来学到的事](./2026-tor-vpn-beta.md)**：官方回顾的翻译，含每个 app 各走一条独立 circuit 的隔离设计、出口选择在可用性测试里造成的误用，以及拥塞控制还没从 C 版 Tor 移植过来这件未完成的工作。文末另有台湾脉络下的三个提醒。
+- **[把整个文档站与小工具存进设备](https://anoni.net/zh-cn/articles/offline-first-docs/){target="_blank"}**：Global Gathering 2026 之后写的离线成果。
+- **[从零打造 Android 上的 Tor VPN，Beta 一年下来学到的事](https://blog.torproject.org/tor-vpn-beta/){target="_blank"}**：官方回顾的翻译，含每个 app 各走一条独立 circuit 的隔离设计、出口选择在可用性测试里造成的误用，以及拥塞控制还没从 C 版 Tor 移植过来这件未完成的工作。文末另有台湾脉络下的三个提醒。
 
 ## 旧版读者的补充事项
 
@@ -134,7 +134,7 @@ description: "文档站更新回顾的第一篇，范围是上一次发布之后
 
 ## 相关阅读
 
-- [把整个文档站与小工具存进设备](./2026-offline-first-docs.md)：离线阅读与 passkey 的完整说明
+- [把整个文档站与小工具存进设备](https://anoni.net/zh-cn/articles/offline-first-docs/){target="_blank"}：离线阅读与 passkey 的完整说明
 - [小工具](../../utils/index.md)：15 件工具的索引，含「工具怎么接起来」的九篇使用情境
 - [实验区](../../lab/index.md)：还在验证中的东西，以及怎么回报量测结果
 - [监控现在做得到什么](../../basics/surveillance-capability.md)：五层盘点与各层措施的对照表

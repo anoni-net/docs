@@ -190,7 +190,9 @@ Tor Project 自己也做了一个叫 Tor VPN 的 app。它以系统的 VPN 机�
 - 目前只有 Android。iOS 上没有 Tor VPN，要在 iPhone、iPad 用 Tor 改用 Tor 官方推荐的 [Onion Browser](https://onionbrowser.com/){target="_blank"}，可搭配 Guardian Project 的 Orbot 强化防漏[^ios-tor]。要在 Linux 桌面做类似的全流量 Tor 隔离，可看社区介绍的 [oniux 内核层级隔离工具](https://anoni.net/zh-cn/articles/oniux/){target="_blank"}。
 - 跟 Guardian Project 的 Orbot 功能高度重叠，差别在开发团队与底层引擎（Orbot 用较旧的 C 版 Tor，Tor VPN 用 Arti），官方目前没有明说哪个取代哪个[^torvpn-orbot]。
 
-安全性上，Tor Project 在 2025 年委托 Cure53 对 Tor VPN 的 Android 版与 Onionmasq 网络层做了源代码审计，2026 年 4 月公开报告，结论是核心路由稳固、没有根本性问题，待改善的是输入验证、DNS 处理、明文配置存储等项目。完整中文摘要见社区整理的 [Cure53 完成 Tor VPN 安全审计](../blog/posts/2026-code-audit-for-tor-vpn-completed-by-cure53.md)。
+连不上 Tor 网络时要处理的是网桥，出口位置解决的是另一件事。Tor Project 在开发期间的可用性测试里发现，想绕过封锁的用户会去调整出口位置，他们需要的功能是网桥，所以目前的版本要先把 app 连上 Tor 网络，之后才能选择出口[^torvpn-beta]。1.4.0 beta 起加入 WebTunnel 网桥，把 Tor 流量包进 HTTPS 连接，看起来像连往一般网站，审查方比较难检测与封锁[^torvpn-beta]。网桥的类型与选择见 [Tor Snowflake 网桥](./tor-snowflake.md)。要去有封锁的地区，出发前先装好、熟悉操作，在当地可能打不开下载页。Google Play 在中国大陆无法使用，可以改从 F-Droid 或官方下载页取得 APK。
+
+安全性上，Tor Project 在 2025 年委托 Cure53 对 Tor VPN 的 Android 版与 Onionmasq 网络层做了源代码审计，2026 年 4 月公开报告，结论是核心路由稳固、没有根本性问题，待改善的是输入验证、DNS 处理、明文配置存储等项目。公告与报告全文见 Tor Project 的 [Code audit for Tor VPN completed by Cure53](https://blog.torproject.org/code-audit-tor-vpn/){target="_blank"}。
 
 ## 各地区能不能用：先评估，不要落地才试
 
@@ -294,5 +296,6 @@ VPN 在某地能不能用没有全球通用答案，会随地区与时间变。�
 [^torvpn-about]: [About Tor VPN](https://support.torproject.org/tor-vpn/getting-started/about-tor-vpn/){target="_blank"} - Tor Project 官方支持文件（含 Beta 警语）
 [^torvpn-install]: [Download and Install - Tor VPN](https://support.torproject.org/tor-vpn/getting-started/download-and-install/){target="_blank"} - Tor Project 官方支持文件。BSD 3-Clause 授权见 [Tor VPN Beta on F-Droid](https://f-droid.org/en/packages/org.torproject.vpn/){target="_blank"} - F-Droid
 [^torvpn-intro]: [Tor VPN Threat Model](https://support.torproject.org/tor-vpn/security/threat-model/){target="_blank"} - Tor Project 官方支持文件（每个 app 独立 circuit 与信任模型）
+[^torvpn-beta]: [Tor VPN Beta: What we've learned building our own VPN for Android from scratch](https://blog.torproject.org/tor-vpn-beta/){target="_blank"} - Tor Project 官方博客（2026-09-09）
 [^torvpn-orbot]: [What's the difference between TorVPN and Orbot](https://forum.torproject.org/t/whats-the-difference-between-torvpn-and-orbot/21204){target="_blank"} - Tor Project 官方论坛（社区讨论）。Orbot 底层为 C-tor，见 [orbot-android](https://github.com/guardianproject/orbot-android){target="_blank"} - Guardian Project
 [^ios-tor]: iOS 官方推荐 Onion Browser 见 [Tor Project download page](https://www.torproject.org/download/){target="_blank"} - Tor Project。搭配 Orbot 强化防漏的建议见 [Onion Browser Review](https://www.privacyguides.org/articles/2024/09/18/onion-browser-review/){target="_blank"} - Privacy Guides

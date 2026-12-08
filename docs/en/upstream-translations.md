@@ -22,7 +22,7 @@ The reason is straightforward. Those posts were written in English by the projec
 Original writing rather than translation:
 
 - **Regional observation and analysis**: measurement work, regulatory tracking, and what we see from inside the Sinophone Asia-Pacific. The [Regional Observatory](./regional/index.md) collects it
-- **Community reporting**: what happened at an event, how a deployment went, what a piece of upstream work took. The [Updates](./blog/index.md) section has these
+- **Community reporting**: what happened at an event, how a deployment went, what a piece of upstream work took. These are on [anoni.net community updates](https://anoni.net/en/updates/){target="_blank"}
 - **Translated reports**: external research worth reading in full, indexed with links to the originals alongside our Chinese translations, in [Translated Reports and Guidance](https://anoni.net/en/library/){target="_blank"}
 
 ## If you read Chinese

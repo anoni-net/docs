@@ -261,4 +261,4 @@ Since 16.0a6 (May 2026) the alpha channel has been based on Firefox betas, rebas
 
     Tor Browser 15.0.14, 15.0.13, 16.0a6 (alpha), 15.0.12, 15.0.11, and earlier entries are currently available only in [traditional Chinese](https://anoni.net/docs/changelog/tor/){target="_blank"}. English versions will be added as the community translates them.
 
-    Past Tor-related translations also live in [Updates](../blog/index.md), including [Cure53 completes Tor VPN code audit](../blog/posts/2026-code-audit-for-tor-vpn-completed-by-cure53.md).
+    Past Tor-related translations also live in the [blog archive](../blog/index.md). The Cure53 audit of Tor VPN is summarized in [VPN: risks and how to choose](../tools/vpn-guide.md).

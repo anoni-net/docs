@@ -24,7 +24,8 @@ Where a page goes depends on who it is written for. Anything that assumes the re
 | [Guides](../guides/index.md) | Concepts, tools and scenarios, from basic to in-depth, plus translated research reports |
 | [Regional](../regional/index.md) | Network measurement and regulation in Taiwan |
 | [Utilities](../utils/index.md) | Tools that run in your browser and never upload your data |
-| [Updates](../blog/index.md) | Community news, translated articles and software changelogs |
+| [Software Changelog](../changelog/index.md) | Release updates for anonymity tools and common operating systems |
+| [Blog archive](../blog/index.md) | Translated articles and site updates published before December 2026, no longer added to |
 
 The region we cover is Mainland China, Hong Kong, Macau, Singapore, Malaysia, Taiwan, and the Chinese-speaking diaspora moving between them. Taiwan is the only place we can speak to first-hand. Everything else rests on public sources and contacts in those places, and pages say so where they rely on second-hand material.
 

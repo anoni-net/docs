@@ -41,7 +41,7 @@ changelog_digest:
 
 # :material-history: Software Changelog
 
-Release-by-release summaries of the anonymity tools our community follows, plus the operating systems people run them on. Routine point releases accumulate here as compact entries. Major events (security audits, architectural shifts, region-specific implications) get full posts in [Updates](../blog/index.md).
+Release-by-release summaries of the anonymity tools our community follows, plus the operating systems people run them on. Routine point releases accumulate here as compact entries. Major events (security audits, architectural shifts, region-specific implications) are covered in [anoni.net News](https://anoni.net/news/en/){target="_blank"}, and full posts written before December 2026 remain in the [blog archive](../blog/index.md).
 
 ## Recent updates
 

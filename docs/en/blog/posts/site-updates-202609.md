@@ -29,7 +29,7 @@ The scope is the docs site itself: what you can now do, which subjects we have o
 
 ## Offline reading and passkeys in the first half
 
-The main thread from 2 to 8 September was offline reading and passkeys, already covered in full in [Storing the whole docs site and its tools on a device](./2026-offline-first-docs.md), including how the six Service Worker caches divide the work, why the passkeys here need no account and no server, and why the age tool was chosen for encryption. What follows is only the pages that post did not open up.
+The main thread from 2 to 8 September was offline reading and passkeys, already covered in full in [Storing the whole docs site and its tools on a device](https://anoni.net/en/articles/offline-first-docs/){target="_blank"}, including how the six Service Worker caches divide the work, why the passkeys here need no account and no server, and why the age tool was chosen for encryption. What follows is only the pages that post did not open up.
 
 - [Passkey as your key](../../utils/passkey.md), [My preparation checklist](../../utils/checklist.md) and [Local file encryption](../../utils/age.md) are three landing points for one key. The checklist turns the site's recommendations into tickable items, with the tick state encrypted and stored on your own device.
 - [What is a passkey?](../../tools/what-is-passkey.md) and [What is age?](../../tools/what-is-age.md) explain the mechanisms and their limits, so the tool pages do not repeat that layer.
@@ -93,8 +93,8 @@ This tier is not limited to organisations running events. The page itself notes 
 ## Three articles from this period
 
 - **[Four cases in Anthropic's September 2026 threat report involve Taiwan](./2026-anthropic-threat-report-taiwan.md)**: a walk through the parts of the 154-page report that concern Taiwan and the Chinese government, with PDF page numbers on every passage, plus the responses that followed publication and one rumour that has since been denied. The material behind the fifth tier above comes from this piece.
-- **[Storing the whole docs site and its tools on a device](./2026-offline-first-docs.md)**: the offline work written up after Global Gathering 2026.
-- **[What Tor VPN Beta's first year looks like across seven Asia-Pacific regions](./2026-tor-vpn-beta.md)**: a translation of the official retrospective, covering the isolation design that gives each app its own circuit, the misuse that exit selection produced in usability testing, and congestion control as work still not ported over from C Tor, with regional notes added at the end.
+- **[Storing the whole docs site and its tools on a device](https://anoni.net/en/articles/offline-first-docs/){target="_blank"}**: the offline work written up after Global Gathering 2026.
+- **[What Tor VPN Beta's first year looks like across seven Asia-Pacific regions](https://blog.torproject.org/tor-vpn-beta/){target="_blank"}**: a translation of the official retrospective, covering the isolation design that gives each app its own circuit, the misuse that exit selection produced in usability testing, and congestion control as work still not ported over from C Tor, with regional notes added at the end.
 
 ## Follow-ups for readers of the old guidance
 
@@ -134,7 +134,7 @@ The cadence, scope and shape of this series are all still being worked out. If a
 
 ## Further reading
 
-- [Storing the whole docs site and its tools on a device](./2026-offline-first-docs.md): the full account of offline reading and passkeys
+- [Storing the whole docs site and its tools on a device](https://anoni.net/en/articles/offline-first-docs/){target="_blank"}: the full account of offline reading and passkeys
 - [Utilities](../../utils/index.md): the index of all 15 tools, including the nine worked examples
 - [Lab](../../lab/index.md): what is still being validated, and how to report measurements
 - [What surveillance can actually do](../../basics/surveillance-capability.md): the five tiers and the table of measures against them

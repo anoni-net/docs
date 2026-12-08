@@ -67,8 +67,6 @@ GrapheneOS still completed its port on 16 June 2026, the day Android 17 was rele
 
 The other pressure is attestation, where apps check in the background whether the phone is in a manufacturer-approved state. Google's Play Integrity treats unofficial systems as failing, which leads some banking and enterprise apps to refuse to run on GrapheneOS even though it is more secure than the stock system.
 
-The full timeline and analysis, covering both tightening steps, the Motorola partnership, and the Microsoft and EU developments, is in [GrapheneOS after Android 17](../blog/posts/2026-grapheneos-android-17.md).
-
 ## What this looks like in the Asia-Pacific
 
 - **Getting the hardware**: Pixel is sold officially in Taiwan through the Google Store and local carriers, and availability across the rest of the region varies considerably, with parallel imports still the route in several markets. Check the official [FAQ](https://grapheneos.org/faq){target="_blank"} that the model is supported before buying, and with a used device confirm the bootloader is not permanently locked, which carrier-contract phones commonly are and which cannot be undone
@@ -120,6 +118,5 @@ Hardening the mobile OS is one part of a whole. [Tor](./what-is-tor.md) at the c
 
 - [:material-message-lock-outline: Secure messaging compared](./messaging-comparison.md)
 - [:material-key-outline: Getting started with password managers](./password-manager.md)
-- [:material-newspaper-variant-outline: GrapheneOS after Android 17](../blog/posts/2026-grapheneos-android-17.md)
 
 </div>

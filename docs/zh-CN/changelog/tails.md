@@ -238,7 +238,7 @@ Tails 官方只区分紧急发布与排程发布，中间那一层是社区志�
 
 ## Tails 7.0
 
-> 2025-09-20 · [上游公告](https://tails.net/news/version_7.0/){target="_blank"} · [完整翻译文章](../blog/posts/tails-7-released.md)
+> 2025-09-20 · [上游公告](https://tails.net/news/version_7.0/){target="_blank"}
 
 - <span class="urg-tag urg-tag--routine">一般</span>首个以 Debian 13（Trixie）与 GNOME 48（Bengaluru）为基底的大版本，桌面与系统组件全面升级。上游没有提到这些漏洞有实际攻击案例。
 

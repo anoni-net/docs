@@ -31,6 +31,16 @@ Signal 的默认已经相当安全，本页整理装好之后还值得调整的�
 - **Signal PIN 码**：换手机时用来回复设置、个人资料与联系人，也是后面「注册锁定」要用的那一组
 - **谁可以通过电话号码找到我**：默认是「所有人」，有你号码的人都会在 Signal 上找到你。改成「没有人」的话，要另外设置 username，对方才能开始跟你对话
 
+### 不绑手机号的注册
+
+2026 年 9 月起，Signal 的 Android beta 版可以不绑手机号注册，改付一笔一次性的费用（说明页写 US$2.99），目前只能通过 Google Play 付款，正式版与 iOS 的时程还没有公布[^signal-login-forum][^signal-login-support]。Google Play 在中国大陆无法使用，境内的用户目前用不上这种注册方式。付款完成后会得到一组 Account ID 与一组密钥，两者取代手机号与 Signal PIN 码，遗失就无法恢复账号，要存进密码管理器并另外备份。付款记录在 Google 与 Signal 两端各留下什么，见 [端对端加密的保护范围](../basics/e2ee.md) 的〈Signal 的手机号与免手机号注册〉。
+
+要不要改用，看你要防的是哪一种追查：
+
+- **只想避免联系人或陌生人看到号码**：设置 username 就够了，iPhone 也可以设置。把「谁可以看到我的电话号码」与「谁可以通过电话号码找到我」都设成「没有人」，对外只给 username（见下方的〈username 与电话号码的显示〉）
+- **需要让账号对应不回本人**，例如记者的消息来源、跨境工作的倡议者：不绑手机号的注册让账号与本人之间少了手机号这条直接的线索，但付款日期仍跟着账号存在 Signal 的服务器上[^signal-login-server]，Google 那端也有付款的账号与时间，两边的时间比对仍可能缩小范围。付款尽量选 Google Play 礼品卡这类不经过银行的方式。beta 版可能还有错误，密钥又只有一份，重要的联系渠道等正式版推出再搬过去比较稳妥
+- **要防的是有人证明你用过 Signal**：不绑手机号的注册也无法处理，Google 的购买记录本身就是证据，用手机号注册同样会留下记录。这种情况要回到[威胁模型](../basics/threat-model.md)重新评估，其他工具的差异见 [匿名通讯工具比较](./messaging-comparison.md)
+
 ## 日常使用
 
 开新对话：在「聊天」分页点铅笔图标（Android 在右下角，iPhone 在右上角），选联系人或输入号码，也可以直接发起语音或视频通话。通话与消息一样是端对端加密，也可以创建「通话链接」分享给其他人加入[^ssd-signal]。
@@ -85,6 +95,16 @@ Signal 提供端对端加密的备份，打开时会得到一组恢复密钥，S
 - **设备上备份**：只有 Android 有，备份档存在手机上，只能还原到同一台 Android 手机
 
 备份是一个新的攻击目标。曾有钓鱼攻击专门骗取 Signal 用户的恢复密钥，不过攻击者光有密钥还不够，还要能接管账号，所以「注册锁定」是更重要的防线。只是担心换手机时带不走消息的话，用 Signal 内置的设备移转也可以，但限同一种系统之间（iPhone 到 iPhone、Android 到 Android）。开了备份之后，不想被备份的对话可以设成 24 小时以内自动销毁[^ssd-signal]。
+
+### 自动密钥验证
+
+2026 年 8 月起，Signal 可以自动核对一对一聊天对象的密钥，确认同一个标识符在整个 Signal 系统里对应到同一把密钥，省掉当面比对安全码的步骤。在联系人的个人资料页点「查看安全码」，再点「自动密钥验证」底下的「自动验证」，通过时会显示绿色对勾与「加密已验证」。设置里的说明是「如果启用此功能，Signal 会尝试自动验证一对一聊天加密」[^signal-akv]。功能要有对方的电话号码才能使用，只通过 username 联系的对象仍要核对安全码。
+
+绿色对勾只代表号码对应到的密钥没有被服务器偷换，代表不了对方是本人。有人拦截短信验证码、调包 SIM 卡，或取得对方解锁的手机，用同一个号码重新注册时，新的密钥照正常流程登记，对勾照样出现。真正的警讯是对话里的安全码变更通知，收到就停下来，换一条渠道确认过再继续谈敏感的事。
+
+群组聊天没有自动验证的入口。要确认群组成员的密钥，只能对每个人各做一次一对一验证，人数多的群组可以只逐一验证负责决策的少数几人，其他成员由信任的人当面介绍再拉进群组（分层的做法见 [社运行动者的数字准备](../scenarios/activist.md)）。
+
+已关联的设备也不在检查范围内。电脑版与 iPad 版跟手机共用同一把身份密钥，被骗扫了恶意的关联 QR code，攻击者的设备就会挂进你的账号、同步收到之后的消息，密钥没有改变，对勾也一直亮着。Google 的威胁情报团队在 2025 年 2 月记录过把关联用的 QR code 伪装成群组邀请的攻击[^gtig-signal]。定期打开「已关联设备」，确认清单上每一项都认得（见下方的〈高风险情况的设置〉）。
 
 ## 高风险情况的设置
 
@@ -167,6 +187,8 @@ Signal 常被用在社运、互助与工会的组织工作。大型群组如果�
 
 改写时把两篇的设置合并成一份清单，把原文以美国社区为例的群组管理情境改成通则，并连到文档站既有的手机号、安全码与 Signal Proxy 说明。菜单名称依 Signal 官方 Android 与 iOS 源代码里的简体中文界面字符串，Android 的无痕键盘没有在字符串文件里找到对应的设置名称，以原文描述为准。与原文不同之处由匿名网络社区 anoni.net 负责，不代表 EFF 的立场。
 
+〈不绑手机号的注册〉与〈自动密钥验证〉两节不出自 SSD，由社区依 Signal 的公告、说明页与源代码整理，出处见各节的脚注。
+
 菜单名称 2026 年 11 月核对。Signal 改版频繁，照着做却找不到选项，欢迎到社区的在线聊天室（[Matrix 公开 room](https://anoni.net/services/){target="_blank"}）告诉我们。
 
 ## 相关阅读
@@ -178,3 +200,8 @@ Signal 常被用在社运、互助与工会的组织工作。大型群组如果�
 
 [^ssd-signal]: [How to: Use Signal](https://ssd.eff.org/module/how-to-use-signal){target="_blank"} - EFF Surveillance Self-Defense，审阅日 2026-06-15。
 [^ssd-groups]: [Creating and Managing Signal Groups](https://ssd.eff.org/module/creating-and-managing-signal-groups){target="_blank"} - EFF Surveillance Self-Defense，审阅日 2026-04-24。
+[^signal-login-forum]: [Beta feedback for the upcoming Android 8.28 release](https://community.signalusers.org/t/beta-feedback-for-the-upcoming-android-8-28-release/76457){target="_blank"} - Signal Community Forum，2026-09-16 的公告与讨论串。
+[^signal-login-support]: [Phone Numberless Registration for Android](https://support.signal.org/hc/en-us/articles/11197884108826-Phone-Numberless-Registration-for-Android){target="_blank"} - Signal Support。
+[^signal-login-server]: 付款日期以凭证到期日的形式跟账号一起存进数据库，见 [LoginPurchaseManager.java](https://github.com/signalapp/Signal-Server/blob/main/service/src/main/java/org/whispersystems/textsecuregcm/subscriptions/LoginPurchaseManager.java){target="_blank"} 与 [Accounts.java](https://github.com/signalapp/Signal-Server/blob/main/service/src/main/java/org/whispersystems/textsecuregcm/storage/Accounts.java){target="_blank"} - signalapp/Signal-Server，2026-09 查证。
+[^signal-akv]: [Introducing Automatic Key Verification](https://signal.org/blog/automatic-key-verification/){target="_blank"} - Signal Blog，2026-08-11。设置里的说明文字见 [values-zh-rCN/strings.xml](https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values-zh-rCN/strings.xml){target="_blank"} 的 `preferences_automatic_key_verification_body` - Signal-Android，2026-08 查证。
+[^gtig-signal]: [Signals of Trouble: Multiple Russia-Aligned Threat Actors Actively Targeting Signal Messenger](https://cloud.google.com/blog/topics/threat-intelligence/russia-targeting-signal-messenger){target="_blank"} - Google Threat Intelligence Group，2025-02-20。

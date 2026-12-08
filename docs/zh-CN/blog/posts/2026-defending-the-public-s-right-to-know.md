@@ -104,7 +104,7 @@ OONI Probe 桌面版与移动版都能在家用网络、移动网络、公共 Wi
 
 ## 相关阅读
 
-- [发布：新 OONI Explorer 专题审查页面](./2025-ooni-explorer-thematic-censorship-pages.md)
+- [发布：新 OONI Explorer 专题审查页面](https://ooni.org/post/2025-ooni-explorer-thematic-censorship-pages/){target="_blank"}
 - [OONI Probe 匿名凭证系统的设计与实现](https://anoni.net/zh-cn/articles/ooni-anonymous-credentials/){target="_blank"}
 - [ASNs 自治网络观测数据分析](https://anoni.net/zh-cn/projects/asn-coverage/asn-diversity/){target="_blank"}
 - [OONI 网站检测清单](https://anoni.net/zh-cn/join/ooni-test-list/){target="_blank"}

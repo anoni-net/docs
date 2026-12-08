@@ -1,23 +1,20 @@
 ---
 name: translate-blog
-description: 把外部文章（Tor Project、OONI、EFF 等組織的部落格）翻成 anoni.net 文件站的 blog，產出 zh-TW、zh-CN 與 en。使用者要翻譯一篇外部文章，或 zh-TW 校稿完要接著做 zh-CN 與 en 時使用。
+description: 文件站的部落格 2026 年 12 月起不再新增，外部文章（Tor Project、OONI、EFF 等組織的部落格）不再翻成 blog。使用者要翻譯一篇外部文章時使用，說明改用的做法。
 ---
 
-# 翻譯外部文章到 blog
+# 翻譯外部文章到 blog（已停止）
 
-順序、front matter、內文結構與各語系的觀點段，寫在 `docs/zh-TW/community/i18n.md` 的「翻譯外部文章到 blog」一節，寫作規則照 `docs/zh-TW/community/contributor-handbook.md`。開始前兩份都要讀，這份只補 Claude Code 的操作方式。
+文件站的部落格 2026 年 12 月起不再新增文章，不要在 `docs/<lang>/blog/posts/` 新增檔案。現行做法寫在 `docs/zh-TW/community/i18n.md` 的「翻譯外部文章到 blog」一節，開始前先讀：
 
-## 停點
+- 對個人操作有影響的要點，改寫進對應的手冊頁（`docs/<lang>/tools/` 等），以註腳附原文出處，三語系一起改
+- 時效性的消息交給新聞導讀（`anoni-net/news`）
+- 值得全文翻譯的長篇報告與指引，照社群首頁（`anoni-net/www`）README 的「報告與指引中譯」收進 `/library/`
 
-流程有兩個校稿停點，到了就停下來，等使用者確認再往下：
-
-1. zh-TW 寫完：回報檔案路徑、拿不準的譯名，以及台灣脈絡觀點段的論點，請使用者校稿。
-2. zh-CN 與 en 寫完：回報兩個檔案，說明 en 改寫的角度，或者為什麼這篇不做 en。
-
-使用者校過的 zh-TW 是 zh-CN 的依據。校稿期間 zh-TW 又改了，zh-CN 以最新的 zh-TW 為準。
+使用者仍要求整篇翻成 blog 時，先說明部落格已停止新增，請使用者確認要改用上面哪一種做法。
 
 ## 開 PR 前
 
-- 執行 `python3 tools/docs_style_lint.py` 掃三個檔案，error 要清掉
+- 執行 `python3 tools/docs_style_lint.py` 掃改過的檔案，error 要清掉
 - 需要時叫用 `fact-checker` 核對數字與宣稱，`line-editor` 看語句
 - PR 描述照範本填。翻譯需求如果來自非公開的地方（私有 repo 的 issue、內部討論），PR 描述不要放它的連結
