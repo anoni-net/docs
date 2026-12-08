@@ -24,7 +24,7 @@
 
 ### `.claude/skills/translate-blog/`
 
-把外部文章翻成 blog 的操作停點。流程與格式寫在 `docs/zh-TW/community/i18n.md` 的「翻譯外部文章到 blog」，skill 只補兩個校稿停點與開 PR 前的檢查。
+部落格 2026 年 12 月起不再新增，skill 改成說明外部文章改用的做法（併進手冊頁、交給新聞導讀或收進社群首頁的 `/library/`），細節寫在 `docs/zh-TW/community/i18n.md` 的「翻譯外部文章到 blog」。
 
 ### 不進版控的部分
 

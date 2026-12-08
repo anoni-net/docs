@@ -65,11 +65,9 @@ If one of civil society, a newsroom, independent journalism, open-source develop
 
 </div>
 
-## :material-bullhorn-outline: Recent updates
+## :material-bullhorn-outline: Community news { #Recent-updates }
 
-<!-- latest-posts:5 -->
-
-More at [:material-bullhorn-outline: Updates](./blog/index.md).
+Announcements, events and site updates are posted in [Community updates](https://anoni.net/en/updates/){target="_blank"} on the community homepage. Older posts from this site's blog are kept in the [blog archive](./blog/index.md).
 
 ## :material-map-outline: Regional coverage { #What-we-observe }
 

@@ -29,7 +29,7 @@ description: "文件站更新回顧的第一篇，範圍是上一次發布之後
 
 ## 前半段的離線閱讀與 passkey
 
-9/02 到 9/08 的主線是離線閱讀與 passkey，[把整個文件站與小工具存進裝置](./2026-offline-first-docs.md)已經完整寫過，包含 Service Worker 六個快取怎麼分工、站上的 passkey 為什麼沒有帳號也沒有伺服器、加密為什麼選用 age 這個工具。這裡補上那一篇沒有展開的幾頁。
+9/02 到 9/08 的主線是離線閱讀與 passkey，[把整個文件站與小工具存進裝置](https://anoni.net/articles/offline-first-docs/){target="_blank"}已經完整寫過，包含 Service Worker 六個快取怎麼分工、站上的 passkey 為什麼沒有帳號也沒有伺服器、加密為什麼選用 age 這個工具。這裡補上那一篇沒有展開的幾頁。
 
 - [passkey 鑰匙](../../utils/passkey.md)、[我的準備清單](../../utils/checklist.md)與[本機檔案加密](../../utils/age.md)是同一把鑰匙的三個落點。清單把行動建議整理成可勾選的項目，勾選狀態加密存在你自己的裝置上。
 - 機制與限制寫在[什麼是 passkey](../../tools/what-is-passkey.md)與[什麼是 age](../../tools/what-is-age.md)兩篇概念頁，工具頁不重複這一層。
@@ -93,8 +93,8 @@ description: "文件站更新回顧的第一篇，範圍是上一次發布之後
 ## 近期的三篇文章
 
 - **[Anthropic 九月威脅報告裡的台灣段落](./2026-anthropic-threat-report-taiwan.md)**：154 頁報告中與台灣及中國政府相關部分的整理，每一段標出 PDF 頁碼，另有報告發布後的各界回應與一則已被否認的傳聞。上面第五層那一節的材料來自這一篇。
-- **[把整個文件站與小工具存進裝置](./2026-offline-first-docs.md)**：Global Gathering 2026 之後寫的離線成果。
-- **[從零打造 Android 上的 Tor VPN，Beta 一年下來學到的事](./2026-tor-vpn-beta.md)**：官方回顧的翻譯，含每個 app 各走一條獨立 circuit 的隔離設計、出口選擇在可用性測試裡造成的誤用，以及壅塞控制還沒從 C 版 Tor 移植過來這件未完成的工作。文末另有台灣脈絡下的三個提醒。
+- **[把整個文件站與小工具存進裝置](https://anoni.net/articles/offline-first-docs/){target="_blank"}**：Global Gathering 2026 之後寫的離線成果。
+- **[從零打造 Android 上的 Tor VPN，Beta 一年下來學到的事](https://blog.torproject.org/tor-vpn-beta/){target="_blank"}**：官方回顧的翻譯，含每個 app 各走一條獨立 circuit 的隔離設計、出口選擇在可用性測試裡造成的誤用，以及壅塞控制還沒從 C 版 Tor 移植過來這件未完成的工作。文末另有台灣脈絡下的三個提醒。
 
 ## 舊版讀者的補充事項
 
@@ -134,7 +134,7 @@ description: "文件站更新回顧的第一篇，範圍是上一次發布之後
 
 ## 相關閱讀
 
-- [把整個文件站與小工具存進裝置](./2026-offline-first-docs.md)：離線閱讀與 passkey 的完整說明
+- [把整個文件站與小工具存進裝置](https://anoni.net/articles/offline-first-docs/){target="_blank"}：離線閱讀與 passkey 的完整說明
 - [小工具](../../utils/index.md)：15 件工具的索引，含「工具怎麼接起來」的九篇使用情境
 - [實驗區](../../lab/index.md)：還在驗證中的東西，以及怎麼回報量測結果
 - [監控現在做得到什麼](../../basics/surveillance-capability.md)：五層盤點與各層措施的對照表

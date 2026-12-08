@@ -57,11 +57,9 @@ hide:
 
 </div>
 
-## :material-bullhorn-outline: 近期公告
+## :material-bullhorn-outline: 社区公告 { #近期公告 }
 
-<!-- latest-posts:5 -->
-
-更多请见 [:material-bullhorn-outline: 全部公告](./blog/index.md)。
+社区的公告、活动与文档站的更新消息都在社区首页的[社区动态](https://anoni.net/zh-cn/updates/){target="_blank"}，文档站博客的旧文章收在[博客存档](./blog/index.md)。
 
 ## :material-account-switch-outline: 换个处境看看
 

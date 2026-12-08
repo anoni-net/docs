@@ -69,8 +69,6 @@ GrapheneOS 目前只能运作于 Google 自家的 Pixel 上，但它要对付的
 
 另一条压力来自 attestation（装置认证，由 app 在背景检查你的手机是不是「原厂认可」的状态）。Google 的 Play Integrity 把非官方系统判为不合格，连带让部分银行、企业 app 拒绝在 GrapheneOS 上执行，即使它比原厂更安全。
 
-Google 收紧 AOSP、attestation 锁定非官方系统的完整时间轴与分析（两步收紧、Motorola 合作、Microsoft 与欧盟的动向），整理在 [Android 17 上线后的 GrapheneOS（blog）](../blog/posts/2026-grapheneos-android-17.md)。
-
 ## 实务补充与地区差异
 
 - **取得管道**：Pixel 在台湾有官方销售，Google 商店与中华电信、台湾大哥大、神脑、momo、PChome、虾皮等通路都买得到。中国大陆与港澳没有行货，多数人透过水货、海外代购或出国时自行购入。买之前先到官方 [FAQ](https://grapheneos.org/faq){target="_blank"} 确认那台是 GrapheneOS 支持的型号，二手机要特别确认 bootloader 没有被锁死（电信商绑约机常锁住 bootloader，一旦锁住就无法解锁刷机）。
@@ -123,6 +121,5 @@ GrapheneOS 的安装是在电脑上用官方 [Web Installer](https://grapheneos.
 
 - [:material-message-lock-outline: 匿名通讯工具比较](./messaging-comparison.md)
 - [:material-key-outline: 密码管理器入门](./password-manager.md)
-- [:material-newspaper-variant-outline: Android 17 上线后的 GrapheneOS](../blog/posts/2026-grapheneos-android-17.md)
 
 </div>

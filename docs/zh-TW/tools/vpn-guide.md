@@ -190,7 +190,9 @@ Tor Project 自己也做了一個叫 Tor VPN 的 app。它以系統的 VPN 機�
 - 目前只有 Android。iOS 上沒有 Tor VPN，要在 iPhone、iPad 用 Tor 改用 Tor 官方推薦的 [Onion Browser](https://onionbrowser.com/){target="_blank"}，可搭配 Guardian Project 的 Orbot 強化防漏[^ios-tor]。要在 Linux 桌面做類似的全流量 Tor 隔離，可看社群介紹的 [oniux 核心層級隔離工具](https://anoni.net/articles/oniux/){target="_blank"}。
 - 跟 Guardian Project 的 Orbot 功能高度重疊，差別在開發團隊與底層引擎（Orbot 用較舊的 C 版 Tor，Tor VPN 用 Arti），官方目前沒有明說哪個取代哪個[^torvpn-orbot]。
 
-安全性上，Tor Project 在 2025 年委託 Cure53 對 Tor VPN 的 Android 版與 Onionmasq 網路層做了原始碼稽核，2026 年 4 月公開報告，結論是核心路由穩固、沒有根本性問題，待改善的是輸入驗證、DNS 處理、明文設定存儲等項目。完整中文摘要見社群整理的 [Cure53 完成 Tor VPN 安全稽核](../blog/posts/2026-code-audit-for-tor-vpn-completed-by-cure53.md)。
+連不上 Tor 網路時要處理的是橋接，出口位置解決的是另一件事。Tor Project 在開發期間的可用性測試裡發現，想繞過封鎖的使用者會去調整出口位置，他們需要的功能是橋接，所以目前的版本要先把 app 連上 Tor 網路，之後才能選擇出口[^torvpn-beta]。1.4.0 beta 起加入 WebTunnel 橋接，把 Tor 流量包進 HTTPS 連線，看起來像連往一般網站，審查方比較難偵測與封鎖[^torvpn-beta]。橋接的類型與選擇見 [Tor Snowflake 橋接點](./tor-snowflake.md)。要去有封鎖的地區，出發前先裝好、熟悉操作，在當地可能連不上下載頁。
+
+安全性上，Tor Project 在 2025 年委託 Cure53 對 Tor VPN 的 Android 版與 Onionmasq 網路層做了原始碼稽核，2026 年 4 月公開報告，結論是核心路由穩固、沒有根本性問題，待改善的是輸入驗證、DNS 處理、明文設定存儲等項目。公告與報告全文見 Tor Project 的 [Code audit for Tor VPN completed by Cure53](https://blog.torproject.org/code-audit-tor-vpn/){target="_blank"}。
 
 ## 各地區能不能用：先評估，不要落地才試
 
@@ -302,6 +304,7 @@ VPN 在某地能不能用沒有全球通用答案，會隨地區與時間變。�
 [^torvpn-about]: [About Tor VPN](https://support.torproject.org/tor-vpn/getting-started/about-tor-vpn/){target="_blank"} - Tor Project 官方支援文件（含 Beta 警語）
 [^torvpn-install]: [Download and Install - Tor VPN](https://support.torproject.org/tor-vpn/getting-started/download-and-install/){target="_blank"} - Tor Project 官方支援文件。BSD 3-Clause 授權見 [Tor VPN Beta on F-Droid](https://f-droid.org/en/packages/org.torproject.vpn/){target="_blank"} - F-Droid
 [^torvpn-intro]: [Tor VPN Threat Model](https://support.torproject.org/tor-vpn/security/threat-model/){target="_blank"} - Tor Project 官方支援文件（每個 app 獨立 circuit 與信任模型）
+[^torvpn-beta]: [Tor VPN Beta: What we've learned building our own VPN for Android from scratch](https://blog.torproject.org/tor-vpn-beta/){target="_blank"} - Tor Project 官方部落格（2026-09-09）
 [^torvpn-orbot]: [What's the difference between TorVPN and Orbot](https://forum.torproject.org/t/whats-the-difference-between-torvpn-and-orbot/21204){target="_blank"} - Tor Project 官方論壇（社群討論）。Orbot 底層為 C-tor，見 [orbot-android](https://github.com/guardianproject/orbot-android){target="_blank"} - Guardian Project
 [^hk]: 香港封鎖案例與法律依據見 [Websites blocked in Hong Kong](https://hongkongfp.com/2024/10/12/internet-censorship-in-hong-kong/){target="_blank"} - Hong Kong Free Press。2026 年 3 月解密義務見 [Hong Kong introduces new requirement for national security suspects to hand over passwords](https://hongkongfp.com/2026/03/23/hong-kong-introduces-offence-requiring-national-security-suspects-to-hand-over-passwords/){target="_blank"} - HKFP。2024《維護國家安全條例》（基本法 23 條立法）見 [Hong Kong: New Security Law a Full-Scale Assault on Rights](https://www.hrw.org/news/2024/03/19/hong-kong-new-security-law-full-scale-assault-on-rights){target="_blank"} - Human Rights Watch。自由度評級見 [Hong Kong: Freedom in the World 2026](https://freedomhouse.org/country/hong-kong/freedom-world/2026){target="_blank"} - Freedom House（Freedom on the Net 未獨立評估香港，網路自由併入此報告）
 [^hk-decrypt]: [‘False, misleading’: Gov’t denies claims police can demand passwords on street under new national security rules](https://hongkongfp.com/2026/03/26/false-misleading-security-chief-denies-claims-police-can-demand-passwords-on-street-under-new-national-security-rules/){target="_blank"} - Hong Kong Free Press，2026 年 3 月 26 日。保安局局長鄧炳強表示，警方要求涉危害國家安全者交出手機密碼，須先取得法院手令並提出國家安全理由。署理律政司司長張國鈞補充，在罪行迫在眉睫且明顯、來不及聲請手令的極端例外情況下可不經手令。查證日 2026-09。

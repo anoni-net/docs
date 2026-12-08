@@ -102,7 +102,7 @@ OONI Probe 桌面版與行動版都能在家用網路、行動網路、公共 Wi
 
 ## 相關閱讀
 
-- [發佈：新 OONI Explorer 主題審查頁面](./2025-ooni-explorer-thematic-censorship-pages.md)
+- [發佈：新 OONI Explorer 主題審查頁面](https://ooni.org/post/2025-ooni-explorer-thematic-censorship-pages/){target="_blank"}
 - [OONI Probe 匿名憑證系統的設計與實作](https://anoni.net/articles/ooni-anonymous-credentials/){target="_blank"}
 - [ASN 自治網路觀測資料分析](https://anoni.net/projects/asn-coverage/asn-diversity/){target="_blank"}
 - [OONI 網站檢測清單](https://anoni.net/join/ooni-test-list/){target="_blank"}

@@ -296,15 +296,15 @@
 /blog/
 	#202609-文件站更新回顧
 	#Anthropic-九月威脅報告寫到台灣的四個段落從長老教會的人物檔案到電子戰模擬的十二個目標
-	#Geedge-外洩一年後的研究重點
-	#Signal-免門號註冊與付款紀錄
-	#從零打造-Android-上的-Tor-VPNBeta-一年下來學到的事
-	#把整個文件站與小工具存進裝置沒有網路的時候照樣可以開啟
-	#文件站新增八個小工具全部在讀者自己的瀏覽器裡執行
+	#FISA-702-條款到期美國無令狀蒐集境外通訊的授權2026-年-6-月暫時失效
+	#PayPal-關閉台灣境內交易Stripe-至今未開放EFF-新書-Transaction-Denied-整理十多年金融審查案例
+	#Snowflake-VolunteerTor-Project-推出手機志工橋接-App
+	#介紹-Signal-自動金鑰驗證
+	#從肯亞高院到台灣盲點OONI-開放資料如何進到法庭新聞室與公共紀錄
+	#撤回自己寫過的話近兩週更正了哪些內容
+	#測量網路審查挑戰趨勢與影響
 	#網路政變報告的全文重譯
 	#近期公告
-	#部落格技術文章的新位置
-	#部落格社群文章的新位置
 /blog/2025/01/project-relaunch-2025/ -> https://anoni.net/updates/2025/01/project-relaunch-2025/
 /blog/2025/01/專案重啟-2025/ -> https://anoni.net/updates/2025/01/project-relaunch-2025/
 /blog/2025/01/项目重启-2025/ -> https://anoni.net/updates/2025/01/project-relaunch-2025/
@@ -314,15 +314,7 @@
 /blog/2025/03/arti_1_4_1_released/ -> /changelog/arti/
 /blog/2025/03/rightscon25-tor-tails-ooni-after/ -> https://anoni.net/updates/2025/03/rightscon25-tor-tails-ooni-after/
 /blog/2025/03/updates-202503/ -> https://anoni.net/updates/2025/03/updates-202503/
-/blog/2025/04/2025-ooni-explorer-thematic-censorship-pages/
-	#感謝
-	#新的-OONI-Explorer-主題審查頁面
-	#新聞媒體的封鎖
-	#為什麼要有新的主題審查頁面
-	#發佈新-OONI-Explorer-主題審查頁面
-	#社群媒體和即時通訊應用程式的封鎖
-	#翻牆工具的可達性
-	#關於-OONI-Explorer
+/blog/2025/04/2025-ooni-explorer-thematic-censorship-pages/ -> /basics/network-censorship/
 /blog/2025/04/event-workshop-2025-preparing/ -> https://anoni.net/updates/2025/04/event-workshop-2025-preparing/
 /blog/2025/05/oniux-kernel-level-tor/ -> https://anoni.net/articles/oniux/
 /blog/2025/05/updates-202504/ -> https://anoni.net/updates/2025/05/updates-202504/
@@ -333,7 +325,7 @@
 /blog/2025/07/tor-tails-stronger-together/ -> /tools/what-is-tails/
 /blog/2025/07/updates-202506/ -> https://anoni.net/updates/2025/07/updates-202506/
 /blog/2025/08/ooni-omg-2025/ -> https://ooni.org/post/2025-omg/
-/blog/2025/08/tails-7-rc/ -> /blog/2025/09/tails-7-released/
+/blog/2025/08/tails-7-rc/ -> /changelog/tails/
 /blog/2025/08/tor-corruption-control/
 	#2025-的網路大赦與審查制度
 	#土庫曼的網路審查產業
@@ -341,19 +333,7 @@
 	#審查無國界請分享這個故事
 	#網路審查與對抗網際網路
 	#貪腐與控管土庫曼如何將網路審查變成一門生意
-/blog/2025/09/tails-7-released/
-	#GNOME-的變更
-	#Tails-70-發佈
-	#下載-Tails-70
-	#內建軟體
-	#升級您的-Tails-USB-並保留您的持久儲存空間
-	#問題修正
-	#更快的啟動速度
-	#為新-USB-隨身碟安裝-Tails-70
-	#硬體支援
-	#移除項目
-	#變更與更新
-	#追憶
+/blog/2025/09/tails-7-released/ -> /changelog/tails/
 /blog/2025/09/tor-military-to-privacy/
 	#Onions-洋蔥路由
 	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
@@ -367,12 +347,7 @@
 /blog/2025/10/internetfreedom-oct2025/ -> https://anoni.net/updates/2025/10/internetfreedom-oct2025/
 /blog/2025/10/report-the-internet-coup/ -> https://anoni.net/updates/2025/10/report-the-internet-coup/
 /blog/2025/10/tails-7-1-released/ -> /changelog/tails/
-/blog/2025/10/tor-support-new-home/
-	#Tor-使用者文件的新家
-	#分享你的意見回饋
-	#協助我們翻譯全新的支援入口網站
-	#所有使用者文件的一個家
-	#社群共同的努力
+/blog/2025/10/tor-support-new-home/ -> /tools/what-is-tor/
 /blog/2025/12/ntnu-nz/ -> https://anoni.net/updates/2025/12/ntnu-nz/
 /blog/2026/01/2025to2026/ -> https://anoni.net/updates/2026/01/2025to2026/
 /blog/2026/01/g0v-hackath71n/ -> https://anoni.net/updates/2026/01/g0v-hackath71n/
@@ -385,16 +360,7 @@
 /blog/2026/03/tpa-adr/ -> https://anoni.net/articles/tpa-adr/
 /blog/2026/03/updates-202603/ -> https://anoni.net/updates/2026/03/updates-202603/
 /blog/2026/04/2026-anoni-net-eth-taipei/ -> https://anoni.net/updates/2026/04/2026-anoni-net-eth-taipei/
-/blog/2026/04/2026-code-audit-for-tor-vpn-completed-by-cure53/
-	#Cure53-完成-Tor-VPN-安全稽核
-	#DNS-處理弱點
-	#加密與密碼學建議
-	#台灣脈絡下可關注的三個方向
-	#後續處理
-	#稽核發現
-	#稽核範圍
-	#行動安全問題
-	#輸入驗證不完整
+/blog/2026/04/2026-code-audit-for-tor-vpn-completed-by-cure53/ -> /tools/vpn-guide/
 /blog/2026/04/2026-coscup-anoni-track-cfp/ -> https://anoni.net/updates/2026/04/2026-coscup-anoni-track-cfp/
 /blog/2026/04/a-server-that-forgets-exploring-stateless-relays/ -> https://anoni.net/articles/stateless-relays/
 /blog/2026/04/ooni-probe-desktop-beta-2026/ -> /changelog/ooni/
@@ -440,8 +406,7 @@
 /blog/2026/05/report-madlink/ -> https://anoni.net/updates/2026/05/report-madlink/
 /blog/2026/06/2026-ooni-run-v2-usage-patterns/ -> https://anoni.net/articles/ooni-run-v2-usage-patterns/
 /blog/2026/06/keeping-the-doors-open/ -> https://anoni.net/articles/keeping-the-doors-open/
-/blog/2026/06/travel-ai-briefing/
-	#出國前數位安全把該問的問題帶回去問你自己的-AI
+/blog/2026/06/travel-ai-briefing/ -> /scenarios/travel-ai-briefing/
 /blog/2026/07/2026-coscup-anoni-track-staff/ -> https://anoni.net/updates/2026/07/2026-coscup-anoni-track-staff/
 /blog/2026/07/2026-defending-the-public-s-right-to-know/
 	#你可以做的事
@@ -454,15 +419,7 @@
 	#新聞工作者與媒體組織如何運用-OONI
 	#為共同的網際網路集體行動
 	#相關閱讀
-/blog/2026/07/2026-grapheneos-android-17/
-	#Android-17-上線後的-GrapheneOS誰決定手機上能執行什麼系統
-	#Google-兩步收緊開發移入內部分支Pixel-device-tree-移出-AOSP
-	#GrapheneOS-如期完成移植但開發成本持續升高
-	#Motorola-合作與-Pixel-的不確定未來
-	#另一種壓力attestation-將非官方系統判為不合格
-	#對台灣與正體中文使用者的意義
-	#誰決定手機上能執行什麼系統
-	#進一步了解-GrapheneOS
+/blog/2026/07/2026-grapheneos-android-17/ -> /tools/grapheneos/
 /blog/2026/07/2026-measuring-internet-censorship-challenges-trends-and-impact/
 	#加密化網路中越來越不透明的審查
 	#反詐騙阻擋與合理執法的界線
@@ -496,27 +453,7 @@
 /blog/2026/07/coscup-2026-community-track/ -> https://anoni.net/updates/2026/07/coscup-2026-community-track/
 /blog/2026/07/games-globe-open-data/ -> https://anoni.net/updates/2026/07/games-globe-open-data/
 /blog/2026/08/2026-anoni-net-global-gathering/ -> https://anoni.net/updates/2026/08/2026-anoni-net-global-gathering/
-/blog/2026/08/2026-browser-side-utils/
-	#QR-code-產生器
-	#QR-code-讀取器
-	#八個工具共同的四條規則
-	#密語與密碼產生器
-	#影片與-PDF-各有一個限制
-	#想一起做的話
-	#想知道自己的瀏覽器透露什麼
-	#接下來
-	#收到來路不明的東西時
-	#整份文件站可以存進裝置
-	#文件站新增八個小工具全部在讀者自己的瀏覽器裡執行
-	#檔案-metadata-清除器
-	#用-Tor-Browser-的話有一個衝突
-	#用了誰的程式
-	#網址清理器
-	#要交給別人的東西
-	#起點是照片的-metadata
-	#送出去之前先清一次
-	#開始之前先答三題
-	#隱形字元偵測
+/blog/2026/08/2026-browser-side-utils/ -> /utils/
 /blog/2026/08/2026-gg2026-printed-wrapper/ -> https://anoni.net/updates/2026/08/2026-gg2026-printed-wrapper/
 /blog/2026/08/brave-gpu-fingerprinting/ -> https://anoni.net/articles/brave-gpu-fingerprinting/
 /blog/2026/08/docs-corrections-202608/
@@ -633,36 +570,9 @@
 	#電子戰軟體的模擬場景被改成台灣的十二個目標
 	#非法蒸餾的定義
 	#非法蒸餾章節
-/blog/2026/09/2026-offline-first-docs/
-	#以下是技術的部分
-	#在-Global-Gathering-收到的回饋
-	#小工具不需要安裝有瀏覽器就可以使用
-	#把整個文件站與小工具存進裝置沒有網路的時候照樣可以開啟
-	#把網站加到主畫面它就變成一個-App
-	#登機前按一次整個站帶著走
-	#目前的狀態以及我們想聽什麼
-	#聯絡與回報
-	#逐頁閱讀的時候就在背景存下來
-	#過海關前按一次全部清掉
-/blog/2026/09/2026-signal-login-numberless/
-	#Signal-Login-的註冊流程
-	#Signal-之外的替代方案
-	#Signal-免門號註冊與付款紀錄
-	#Signal-帳號的刪除
-	#不同追查情境下的做法
-	#付款端留下的紀錄
-	#付款與帳號之間的零知識憑證
-	#相關閱讀
-	#還沒解決的問題
-	#門號在-Signal-帳號上的角色
-/blog/2026/09/2026-tor-vpn-beta/
-	#app-隔離的設計來自-Tor-Browser
-	#使用者集中在高度審查的地區
-	#出口選擇造成的誤用改變了設計
-	#台灣脈絡下值得關注的地方
-	#從零打造-Android-上的-Tor-VPNBeta-一年下來學到的事
-	#接下來的方向
-	#穩定性可重現建置與-F-Droid
+/blog/2026/09/2026-offline-first-docs/ -> /offline/
+/blog/2026/09/2026-signal-login-numberless/ -> /tools/signal-guide/
+/blog/2026/09/2026-tor-vpn-beta/ -> /tools/vpn-guide/
 /blog/2026/09/asian-diceware/ -> https://anoni.net/updates/2026/09/asian-diceware/
 /blog/2026/09/site-updates-202609/
 	#202609-文件站更新回顧
@@ -682,21 +592,8 @@
 	#設定抽屜
 	#近期的三篇文章
 /blog/2026/10/2026-anoni-net-news-launch/ -> https://anoni.net/updates/2026/10/2026-anoni-net-news-launch/
-/blog/2026/10/community-posts-moved/
-	#搬過去的文章
-	#舊網址與-RSS
-	#部落格社群文章的新位置
-/blog/2026/10/geedge-leak-one-year/
-	#Geedge-外洩一年後的研究重點
-	#審查與規避共用的開源軟體
-	#從供應鏈追到台灣
-	#從文件開始的調查
-	#更完整的分析
-	#相關閱讀
-	#程式碼與真實網路的比對
-	#翻牆工具Tor-與-VPN-受到的影響
-	#還沒有答案的問題
-	#量測看不到的封鎖
+/blog/2026/10/community-posts-moved/ -> https://anoni.net/updates/
+/blog/2026/10/geedge-leak-one-year/ -> https://anoni.net/articles/geedge-leak-one-year/
 /blog/2026/10/interseclab-coup-retranslation/
 	#Geedge-對-WebTunnel-的封鎖研究
 	#公司回覆信
@@ -707,158 +604,89 @@
 	#舊連結與回報
 	#補上與更正的內容
 	#讀過舊版的人可以回頭看的四個地方
-/blog/2026/10/tech-articles-moved/
-	#搬走與調整的內容
-	#舊網址
-	#部落格技術文章的新位置
+/blog/2026/10/tech-articles-moved/ -> https://anoni.net/articles/
 /blog/archive/2025/
 	#2025
-	#Tails-70-發佈
-	#Tor-使用者文件的新家
 	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
-	#發佈新-OONI-Explorer-主題審查頁面
 	#貪腐與控管土庫曼如何將網路審查變成一門生意
-	#追憶
 /blog/archive/2026/
 	#2026
 	#202609-文件站更新回顧
 	#Anthropic-九月威脅報告寫到台灣的四個段落從長老教會的人物檔案到電子戰模擬的十二個目標
-	#Geedge-外洩一年後的研究重點
-	#Signal-免門號註冊與付款紀錄
-	#從零打造-Android-上的-Tor-VPNBeta-一年下來學到的事
-	#把整個文件站與小工具存進裝置沒有網路的時候照樣可以開啟
-	#文件站新增八個小工具全部在讀者自己的瀏覽器裡執行
-	#網路政變報告的全文重譯
-	#部落格技術文章的新位置
-	#部落格社群文章的新位置
-/blog/archive/2026/page/2/
-	#2026
-	#Android-17-上線後的-GrapheneOS誰決定手機上能執行什麼系統
 	#FISA-702-條款到期美國無令狀蒐集境外通訊的授權2026-年-6-月暫時失效
 	#PayPal-關閉台灣境內交易Stripe-至今未開放EFF-新書-Transaction-Denied-整理十多年金融審查案例
 	#Snowflake-VolunteerTor-Project-推出手機志工橋接-App
-	#什麼是差分隱私
 	#介紹-Signal-自動金鑰驗證
-	#出國前數位安全把該問的問題帶回去問你自己的-AI
 	#從肯亞高院到台灣盲點OONI-開放資料如何進到法庭新聞室與公共紀錄
 	#撤回自己寫過的話近兩週更正了哪些內容
 	#測量網路審查挑戰趨勢與影響
-/blog/archive/2026/page/3/
+	#網路政變報告的全文重譯
+/blog/archive/2026/page/2/
 	#2026
-	#Cure53-完成-Tor-VPN-安全稽核
+	#什麼是差分隱私
+/blog/archive/2026/page/3/ -> /blog/
 /blog/category/ooni/
 	#OONI
 	#從肯亞高院到台灣盲點OONI-開放資料如何進到法庭新聞室與公共紀錄
 	#測量網路審查挑戰趨勢與影響
-	#發佈新-OONI-Explorer-主題審查頁面
 /blog/category/tails/
 	#Tails
-	#Tails-70-發佈
 	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
 	#貪腐與控管土庫曼如何將網路審查變成一門生意
-	#追憶
 /blog/category/tor/
-	#Cure53-完成-Tor-VPN-安全稽核
-	#Geedge-外洩一年後的研究重點
 	#Snowflake-VolunteerTor-Project-推出手機志工橋接-App
 	#Tor
-	#Tor-使用者文件的新家
 	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
 	#從肯亞高院到台灣盲點OONI-開放資料如何進到法庭新聞室與公共紀錄
-	#從零打造-Android-上的-Tor-VPNBeta-一年下來學到的事
 	#貪腐與控管土庫曼如何將網路審查變成一門生意
 /blog/category/公告/ -> https://anoni.net/updates/
 /blog/category/技術/
-	#Signal-免門號註冊與付款紀錄
 	#什麼是差分隱私
 	#介紹-Signal-自動金鑰驗證
 	#技術
-	#把整個文件站與小工具存進裝置沒有網路的時候照樣可以開啟
-	#文件站新增八個小工具全部在讀者自己的瀏覽器裡執行
-	#發佈新-OONI-Explorer-主題審查頁面
 /blog/category/更新/
 	#202609-文件站更新回顧
-	#Android-17-上線後的-GrapheneOS誰決定手機上能執行什麼系統
 	#Anthropic-九月威脅報告寫到台灣的四個段落從長老教會的人物檔案到電子戰模擬的十二個目標
 	#FISA-702-條款到期美國無令狀蒐集境外通訊的授權2026-年-6-月暫時失效
+	#PayPal-關閉台灣境內交易Stripe-至今未開放EFF-新書-Transaction-Denied-整理十多年金融審查案例
 	#Snowflake-VolunteerTor-Project-推出手機志工橋接-App
-	#從零打造-Android-上的-Tor-VPNBeta-一年下來學到的事
+	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
 	#撤回自己寫過的話近兩週更正了哪些內容
 	#更新
 	#網路政變報告的全文重譯
-	#部落格技術文章的新位置
-	#部落格社群文章的新位置
-/blog/category/更新/page/2/
-	#Cure53-完成-Tor-VPN-安全稽核
-	#PayPal-關閉台灣境內交易Stripe-至今未開放EFF-新書-Transaction-Denied-整理十多年金融審查案例
-	#Tails-70-發佈
-	#Tor-使用者文件的新家
-	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
-	#更新
 	#貪腐與控管土庫曼如何將網路審查變成一門生意
-	#追憶
+/blog/category/更新/page/2/ -> /blog/
 /blog/category/社群/
 	#202609-文件站更新回顧
-	#出國前數位安全把該問的問題帶回去問你自己的-AI
-	#把整個文件站與小工具存進裝置沒有網路的時候照樣可以開啟
 	#撤回自己寫過的話近兩週更正了哪些內容
-	#文件站新增八個小工具全部在讀者自己的瀏覽器裡執行
 	#社群
 /blog/category/翻譯文章/
-	#Cure53-完成-Tor-VPN-安全稽核
 	#FISA-702-條款到期美國無令狀蒐集境外通訊的授權2026-年-6-月暫時失效
 	#PayPal-關閉台灣境內交易Stripe-至今未開放EFF-新書-Transaction-Denied-整理十多年金融審查案例
 	#Snowflake-VolunteerTor-Project-推出手機志工橋接-App
-	#Tails-70-發佈
-	#Tor-使用者文件的新家
+	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
 	#介紹-Signal-自動金鑰驗證
 	#從肯亞高院到台灣盲點OONI-開放資料如何進到法庭新聞室與公共紀錄
-	#從零打造-Android-上的-Tor-VPNBeta-一年下來學到的事
 	#測量網路審查挑戰趨勢與影響
 	#翻譯文章
-	#追憶
-/blog/category/翻譯文章/page/2/
-	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
-	#發佈新-OONI-Explorer-主題審查頁面
-	#翻譯文章
 	#貪腐與控管土庫曼如何將網路審查變成一門生意
+/blog/category/翻譯文章/page/2/ -> /blog/
 /blog/category/觀察/
-	#Geedge-外洩一年後的研究重點
 	#測量網路審查挑戰趨勢與影響
 	#觀察
 /blog/category/隱私/
-	#Android-17-上線後的-GrapheneOS誰決定手機上能執行什麼系統
 	#Anthropic-九月威脅報告寫到台灣的四個段落從長老教會的人物檔案到電子戰模擬的十二個目標
 	#FISA-702-條款到期美國無令狀蒐集境外通訊的授權2026-年-6-月暫時失效
 	#PayPal-關閉台灣境內交易Stripe-至今未開放EFF-新書-Transaction-Denied-整理十多年金融審查案例
-	#Signal-免門號註冊與付款紀錄
 	#什麼是差分隱私
 	#介紹-Signal-自動金鑰驗證
-	#出國前數位安全把該問的問題帶回去問你自己的-AI
-	#把整個文件站與小工具存進裝置沒有網路的時候照樣可以開啟
-	#文件站新增八個小工具全部在讀者自己的瀏覽器裡執行
 	#隱私
 /blog/page/2/
-	#Android-17-上線後的-GrapheneOS誰決定手機上能執行什麼系統
-	#FISA-702-條款到期美國無令狀蒐集境外通訊的授權2026-年-6-月暫時失效
-	#PayPal-關閉台灣境內交易Stripe-至今未開放EFF-新書-Transaction-Denied-整理十多年金融審查案例
-	#Snowflake-VolunteerTor-Project-推出手機志工橋接-App
-	#什麼是差分隱私
-	#介紹-Signal-自動金鑰驗證
-	#出國前數位安全把該問的問題帶回去問你自己的-AI
-	#從肯亞高院到台灣盲點OONI-開放資料如何進到法庭新聞室與公共紀錄
-	#撤回自己寫過的話近兩週更正了哪些內容
-	#測量網路審查挑戰趨勢與影響
-	#近期公告
-/blog/page/3/
-	#Cure53-完成-Tor-VPN-安全稽核
-	#Tails-70-發佈
-	#Tor-使用者文件的新家
 	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
-	#發佈新-OONI-Explorer-主題審查頁面
+	#什麼是差分隱私
 	#貪腐與控管土庫曼如何將網路審查變成一門生意
-	#近期公告
-	#追憶
+	#部落格封存
+/blog/page/3/ -> /blog/
 /changelog/
 	#作業系統
 	#先看哪一頁
@@ -1162,14 +990,11 @@
 	#上游翻譯工作流從-Weblate-到-release
 	#下一步
 	#中文化與文件翻譯
-	#內文結構
 	#文件站三語同步流程
 	#校對時要抓的是翻漏
-	#檔案與-front-matter
 	#相關規則檔
 	#社群參與過的上游翻譯
 	#翻譯外部文章到-blog
-	#順序與校稿停點
 /community/onionoo-mcp/ -> https://anoni.net/projects/onionoo-mcp/
 /community/ooni-blocking-determination/ -> https://anoni.net/projects/asn-coverage/ooni-blocking-determination/
 /community/ooni-data-format/ -> https://anoni.net/projects/asn-coverage/ooni-data-format/
@@ -1488,16 +1313,17 @@
 	#Why-the-adversary-is-regional
 /en/blog/
 	#A-Full-Retranslation-of-The-Internet-Coup
-	#A-new-home-for-the-blogs-community-posts
+	#Defending-the-Publics-Right-to-Know-A-Sinophone-Asia-Pacific-Reading-of-OONI-in-Practice
 	#Docs-site-update-review-September-2026
-	#Eight-new-tools-on-the-docs-site-all-running-in-the-readers-own-browser
+	#Financial-Companies-as-Censors-A-Sinophone-Asia-Pacific-Reading-of-EFFs-Transaction-Denied
 	#Four-cases-in-Anthropics-September-2026-threat-report-involve-Taiwan-and-here-are-the-page-numbers
-	#New-Home-for-the-Blogs-Technical-Posts
+	#Measuring-Internet-Censorship-Challenges-Trends-and-Impact
 	#Recent-Updates
-	#Signal-Login-and-the-payment-trail-it-leaves
-	#Storing-the-whole-docs-site-and-its-tools-on-a-device-so-they-open-with-the-network-off
-	#What-Tor-VPN-Betas-first-year-looks-like-across-seven-Asia-Pacific-regions
-	#What-a-Year-of-Research-on-the-Geedge-Leak-Found
+	#Retracting-what-we-published-and-what-changed-on-the-docs-site-in-the-past-two-weeks
+	#Section-702-Has-Expired-A-Sinophone-Asia-Pacific-Read-on-Warrantless-US-Surveillance
+	#Snowflake-gets-a-dedicated-app-and-the-volunteer-pool-grew-29-in-a-month
+	#What-is-Differential-Privacy
+	#What-the-original-article-covers
 /en/blog/2025/01/project-relaunch-2025/ -> https://anoni.net/en/updates/2025/01/project-relaunch-2025/
 /en/blog/2025/01/專案重啟-2025/ -> https://anoni.net/en/updates/2025/01/project-relaunch-2025/
 /en/blog/2025/01/项目重启-2025/ -> https://anoni.net/en/updates/2025/01/project-relaunch-2025/
@@ -1507,7 +1333,7 @@
 /en/blog/2025/03/arti_1_4_1_released/ -> /en/changelog/arti/
 /en/blog/2025/03/rightscon25-tor-tails-ooni-after/ -> https://anoni.net/en/updates/2025/03/rightscon25-tor-tails-ooni-after/
 /en/blog/2025/03/updates-202503/ -> https://anoni.net/en/updates/2025/03/updates-202503/
-/en/blog/2025/04/2025-ooni-explorer-thematic-censorship-pages/ -> /en/blog/
+/en/blog/2025/04/2025-ooni-explorer-thematic-censorship-pages/ -> /en/basics/network-censorship/
 /en/blog/2025/04/event-workshop-2025-preparing/ -> https://anoni.net/en/updates/2025/04/event-workshop-2025-preparing/
 /en/blog/2025/05/oniux-kernel-level-tor/ -> https://anoni.net/en/articles/oniux/
 /en/blog/2025/05/updates-202504/ -> https://anoni.net/en/updates/2025/05/updates-202504/
@@ -1520,14 +1346,14 @@
 /en/blog/2025/08/ooni-omg-2025/ -> https://ooni.org/post/2025-omg/
 /en/blog/2025/08/tails-7-rc/ -> /en/changelog/tails/
 /en/blog/2025/08/tor-corruption-control/ -> /en/blog/
-/en/blog/2025/09/tails-7-released/ -> /en/blog/
+/en/blog/2025/09/tails-7-released/ -> /en/changelog/tails/
 /en/blog/2025/09/tor-military-to-privacy/ -> /en/blog/
 /en/blog/2025/09/tor-sambent-onionmasq/ -> https://anoni.net/en/articles/oniux/
 /en/blog/2025/09/updates-202508/ -> https://anoni.net/en/updates/2025/09/updates-202508/
 /en/blog/2025/10/internetfreedom-oct2025/ -> https://anoni.net/en/updates/2025/10/internetfreedom-oct2025/
 /en/blog/2025/10/report-the-internet-coup/ -> https://anoni.net/en/updates/2025/10/report-the-internet-coup/
 /en/blog/2025/10/tails-7-1-released/ -> /en/changelog/tails/
-/en/blog/2025/10/tor-support-new-home/ -> /en/blog/
+/en/blog/2025/10/tor-support-new-home/ -> /en/tools/what-is-tor/
 /en/blog/2025/12/ntnu-nz/ -> https://anoni.net/en/updates/2025/12/ntnu-nz/
 /en/blog/2026/01/2025to2026/ -> https://anoni.net/en/updates/2026/01/2025to2026/
 /en/blog/2026/01/g0v-hackath71n/ -> https://anoni.net/en/updates/2026/01/g0v-hackath71n/
@@ -1540,11 +1366,7 @@
 /en/blog/2026/03/tpa-adr/ -> https://anoni.net/en/articles/tpa-adr/
 /en/blog/2026/03/updates-202603/ -> https://anoni.net/en/updates/2026/03/updates-202603/
 /en/blog/2026/04/2026-anoni-net-eth-taipei/ -> https://anoni.net/en/updates/2026/04/2026-anoni-net-eth-taipei/
-/en/blog/2026/04/2026-code-audit-for-tor-vpn-completed-by-cure53/
-	#What-the-Tor-VPN-security-audit-means-for-Taiwans-privacy-community
-	#What-the-audit-found
-	#What-was-audited
-	#Why-this-matters-specifically-in-Taiwan
+/en/blog/2026/04/2026-code-audit-for-tor-vpn-completed-by-cure53/ -> /en/tools/vpn-guide/
 /en/blog/2026/04/2026-coscup-anoni-track-cfp/ -> https://anoni.net/en/updates/2026/04/2026-coscup-anoni-track-cfp/
 /en/blog/2026/04/a-server-that-forgets-exploring-stateless-relays/ -> https://anoni.net/en/articles/stateless-relays/
 /en/blog/2026/04/ooni-probe-desktop-beta-2026/ -> /en/changelog/ooni/
@@ -1574,8 +1396,7 @@
 /en/blog/2026/05/report-madlink/ -> https://anoni.net/en/updates/2026/05/report-madlink/
 /en/blog/2026/06/2026-ooni-run-v2-usage-patterns/ -> https://anoni.net/en/articles/ooni-run-v2-usage-patterns/
 /en/blog/2026/06/keeping-the-doors-open/ -> https://anoni.net/en/articles/keeping-the-doors-open/
-/en/blog/2026/06/travel-ai-briefing/
-	#Brief-yourself-before-you-travel--take-the-right-questions-to-your-own-AI
+/en/blog/2026/06/travel-ai-briefing/ -> /en/scenarios/travel-ai-briefing/
 /en/blog/2026/07/2026-coscup-anoni-track-staff/ -> https://anoni.net/en/updates/2026/07/2026-coscup-anoni-track-staff/
 /en/blog/2026/07/2026-defending-the-public-s-right-to-know/
 	#Defending-the-Publics-Right-to-Know-A-Sinophone-Asia-Pacific-Reading-of-OONI-in-Practice
@@ -1583,13 +1404,7 @@
 	#Sinophone-Asia-Pacific-the-same-workflow-divergent-local-conditions
 	#What-the-original-post-covers
 	#What-you-can-do
-/en/blog/2026/07/2026-grapheneos-android-17/
-	#Android-17-ships-the-real-GrapheneOS-story-is-who-decides-what-runs-on-your-phone
-	#Googles-two-step-squeeze
-	#GrapheneOSs-response-and-the-Pixel-question
-	#The-other-squeeze-attestation
-	#The-real-question
-	#Why-this-matters-especially-in-APAC
+/en/blog/2026/07/2026-grapheneos-android-17/ -> /en/tools/grapheneos/
 /en/blog/2026/07/2026-measuring-internet-censorship-challenges-trends-and-impact/
 	#Hong-Kong-Macau-Singapore-Malaysia-and-other-Simplified-Chinese-reading-regions
 	#Mainland-China-most-of-the-phenomena-described-in-the-original-have-been-the-long-term-baseline
@@ -1611,27 +1426,7 @@
 /en/blog/2026/07/coscup-2026-community-track/ -> https://anoni.net/en/updates/2026/07/coscup-2026-community-track/
 /en/blog/2026/07/games-globe-open-data/ -> https://anoni.net/en/updates/2026/07/games-globe-open-data/
 /en/blog/2026/08/2026-anoni-net-global-gathering/ -> https://anoni.net/en/updates/2026/08/2026-anoni-net-global-gathering/
-/en/blog/2026/08/2026-browser-side-utils/
-	#Before-you-send-something-out
-	#Eight-new-tools-on-the-docs-site-all-running-in-the-readers-own-browser
-	#File-metadata-stripper
-	#Four-rules-that-apply-to-all-eight
-	#Invisible-character-detector
-	#It-started-with-photo-metadata
-	#One-conflict-if-you-use-Tor-Browser
-	#One-limit-each-for-video-and-PDF
-	#Passphrase-and-password-generator
-	#QR-code-generator
-	#QR-code-reader
-	#Start-by-answering-three-questions
-	#The-whole-site-fits-on-a-device
-	#Things-you-hand-to-someone-else
-	#URL-cleaner
-	#What-comes-next
-	#What-your-browser-gives-away
-	#When-something-arrives-from-an-unknown-source
-	#Whose-code-is-in-here
-	#Working-on-this-with-us
+/en/blog/2026/08/2026-browser-side-utils/ -> /en/utils/
 /en/blog/2026/08/2026-gg2026-printed-wrapper/ -> https://anoni.net/en/updates/2026/08/2026-gg2026-printed-wrapper/
 /en/blog/2026/08/brave-gpu-fingerprinting/ -> https://anoni.net/en/articles/brave-gpu-fingerprinting/
 /en/blog/2026/08/docs-corrections-202608/
@@ -1708,37 +1503,9 @@
 	#What-to-act-on
 	#Where-the-leaked-credentials-come-from
 	#Zhipu-Xiaomi-SenseTime-and-MiniMax
-/en/blog/2026/09/2026-offline-first-docs/
-	#Adding-the-site-to-a-home-screen-turns-it-into-an-app
-	#Channels
-	#No-installation-which-matters-more-than-it-sounds
-	#One-button-before-a-border
-	#One-button-before-a-flight
-	#Pages-are-stored-as-you-read-them
-	#Storing-the-whole-docs-site-and-its-tools-on-a-device-so-they-open-with-the-network-off
-	#The-technical-half
-	#What-we-heard-at-Global-Gathering
-	#Where-this-stands-and-what-we-want-to-hear
-/en/blog/2026/09/2026-signal-login-numberless/
-	#Alternatives-to-Signal
-	#Deleting-a-Signal-account
-	#Further-reading
-	#How-Signal-Login-registration-works
-	#Open-problems
-	#Signal-Login-and-the-payment-trail-it-leaves
-	#The-record-on-the-payment-side
-	#The-zero-knowledge-credential-between-payment-and-account
-	#What-the-phone-number-does-on-a-Signal-account
-	#What-to-do-under-different-threat-models
-/en/blog/2026/09/2026-tor-vpn-beta/
-	#Blocking-and-regulation-region-by-region
-	#How-many-people-use-Tor-across-seven-regions
-	#What-OONI-measurements-add
-	#What-Tor-VPN-Betas-first-year-looks-like-across-seven-Asia-Pacific-regions
-	#What-the-Tor-Project-published
-	#What-this-means-for-Tor-VPN-Beta
-	#Which-measurements-we-discarded
-	#Why-we-do-not-cite-VPN-adoption-numbers
+/en/blog/2026/09/2026-offline-first-docs/ -> /en/offline/
+/en/blog/2026/09/2026-signal-login-numberless/ -> /en/tools/signal-guide/
+/en/blog/2026/09/2026-tor-vpn-beta/ -> /en/tools/vpn-guide/
 /en/blog/2026/09/asian-diceware/ -> https://anoni.net/en/updates/2026/09/asian-diceware/
 /en/blog/2026/09/site-updates-202609/
 	#A-new-tool-and-face-detection-in-screenshot-redaction
@@ -1758,77 +1525,43 @@
 	#Tor-on-a-phone-and-Emergency-Help
 	#Withdrawn-statements
 /en/blog/2026/10/2026-anoni-net-news-launch/ -> https://anoni.net/en/updates/2026/10/2026-anoni-net-news-launch/
-/en/blog/2026/10/community-posts-moved/
-	#A-new-home-for-the-blogs-community-posts
-	#Old-addresses-and-RSS
-	#What-moved
-/en/blog/2026/10/geedge-leak-one-year/
-	#Blocking-That-Measurement-Misses
-	#Comparing-the-Code-with-Real-Networks
-	#Effects-on-Circumvention-Tools-Tor-and-VPNs
-	#Open-Questions
-	#Open-Source-Shared-by-Censors-and-Circumventors
-	#Related-Reading
-	#Starting-from-the-Documents
-	#The-Full-Analysis
-	#Tracing-the-Supply-Chain-to-Taiwan
-	#What-a-Year-of-Research-on-the-Geedge-Leak-Found
+/en/blog/2026/10/community-posts-moved/ -> https://anoni.net/en/updates/
+/en/blog/2026/10/geedge-leak-one-year/ -> https://anoni.net/en/articles/geedge-leak-one-year/
 /en/blog/2026/10/interseclab-coup-retranslation/
 	#A-Full-Retranslation-of-The-Internet-Coup
 	#For-Readers-and-Partners
 	#Related-Reading
 	#What-the-First-Version-Got-Wrong
-/en/blog/2026/10/tech-articles-moved/
-	#New-Home-for-the-Blogs-Technical-Posts
-	#Old-Addresses
-	#What-Moved
+/en/blog/2026/10/tech-articles-moved/ -> https://anoni.net/en/articles/
 /en/blog/archive/2026/
 	#2026
 	#A-Full-Retranslation-of-The-Internet-Coup
-	#A-new-home-for-the-blogs-community-posts
-	#Docs-site-update-review-September-2026
-	#Eight-new-tools-on-the-docs-site-all-running-in-the-readers-own-browser
-	#Four-cases-in-Anthropics-September-2026-threat-report-involve-Taiwan-and-here-are-the-page-numbers
-	#New-Home-for-the-Blogs-Technical-Posts
-	#Signal-Login-and-the-payment-trail-it-leaves
-	#Storing-the-whole-docs-site-and-its-tools-on-a-device-so-they-open-with-the-network-off
-	#What-Tor-VPN-Betas-first-year-looks-like-across-seven-Asia-Pacific-regions
-	#What-a-Year-of-Research-on-the-Geedge-Leak-Found
-/en/blog/archive/2026/page/2/
-	#2026
-	#Android-17-ships-the-real-GrapheneOS-story-is-who-decides-what-runs-on-your-phone
-	#Brief-yourself-before-you-travel--take-the-right-questions-to-your-own-AI
 	#Defending-the-Publics-Right-to-Know-A-Sinophone-Asia-Pacific-Reading-of-OONI-in-Practice
+	#Docs-site-update-review-September-2026
 	#Financial-Companies-as-Censors-A-Sinophone-Asia-Pacific-Reading-of-EFFs-Transaction-Denied
+	#Four-cases-in-Anthropics-September-2026-threat-report-involve-Taiwan-and-here-are-the-page-numbers
 	#Measuring-Internet-Censorship-Challenges-Trends-and-Impact
 	#Retracting-what-we-published-and-what-changed-on-the-docs-site-in-the-past-two-weeks
 	#Section-702-Has-Expired-A-Sinophone-Asia-Pacific-Read-on-Warrantless-US-Surveillance
 	#Snowflake-gets-a-dedicated-app-and-the-volunteer-pool-grew-29-in-a-month
 	#What-is-Differential-Privacy
-	#What-the-Tor-VPN-security-audit-means-for-Taiwans-privacy-community
 	#What-the-original-article-covers
-	#Why-this-matters-especially-in-APAC
+/en/blog/archive/2026/page/2/ -> /en/blog/
 /en/blog/category/community/
-	#Brief-yourself-before-you-travel--take-the-right-questions-to-your-own-AI
 	#Community
 	#Docs-site-update-review-September-2026
-	#Eight-new-tools-on-the-docs-site-all-running-in-the-readers-own-browser
 	#Retracting-what-we-published-and-what-changed-on-the-docs-site-in-the-past-two-weeks
-	#Storing-the-whole-docs-site-and-its-tools-on-a-device-so-they-open-with-the-network-off
 /en/blog/category/event/ -> https://anoni.net/en/updates/
 /en/blog/category/events/ -> https://anoni.net/en/updates/
 /en/blog/category/news/
 	#A-Full-Retranslation-of-The-Internet-Coup
-	#A-new-home-for-the-blogs-community-posts
 	#Docs-site-update-review-September-2026
 	#Four-cases-in-Anthropics-September-2026-threat-report-involve-Taiwan-and-here-are-the-page-numbers
-	#New-Home-for-the-Blogs-Technical-Posts
 	#News
 	#Retracting-what-we-published-and-what-changed-on-the-docs-site-in-the-past-two-weeks
 /en/blog/category/observation/
 	#Measuring-Internet-Censorship-Challenges-Trends-and-Impact
 	#Observation
-	#What-a-Year-of-Research-on-the-Geedge-Leak-Found
 	#What-the-original-article-covers
 /en/blog/category/ooni/
 	#Defending-the-Publics-Right-to-Know-A-Sinophone-Asia-Pacific-Reading-of-OONI-in-Practice
@@ -1840,30 +1573,18 @@
 	#Financial-Companies-as-Censors-A-Sinophone-Asia-Pacific-Reading-of-EFFs-Transaction-Denied
 	#Perspective
 /en/blog/category/privacy/
-	#Android-17-ships-the-real-GrapheneOS-story-is-who-decides-what-runs-on-your-phone
-	#Brief-yourself-before-you-travel--take-the-right-questions-to-your-own-AI
-	#Eight-new-tools-on-the-docs-site-all-running-in-the-readers-own-browser
 	#Financial-Companies-as-Censors-A-Sinophone-Asia-Pacific-Reading-of-EFFs-Transaction-Denied
 	#Four-cases-in-Anthropics-September-2026-threat-report-involve-Taiwan-and-here-are-the-page-numbers
 	#Privacy
 	#Section-702-Has-Expired-A-Sinophone-Asia-Pacific-Read-on-Warrantless-US-Surveillance
-	#Signal-Login-and-the-payment-trail-it-leaves
-	#Storing-the-whole-docs-site-and-its-tools-on-a-device-so-they-open-with-the-network-off
 	#What-is-Differential-Privacy
-	#Why-this-matters-especially-in-APAC
 /en/blog/category/technology/
-	#Eight-new-tools-on-the-docs-site-all-running-in-the-readers-own-browser
-	#Signal-Login-and-the-payment-trail-it-leaves
-	#Storing-the-whole-docs-site-and-its-tools-on-a-device-so-they-open-with-the-network-off
 	#Technology
 	#What-is-Differential-Privacy
 /en/blog/category/tor/
 	#Defending-the-Publics-Right-to-Know-A-Sinophone-Asia-Pacific-Reading-of-OONI-in-Practice
 	#Snowflake-gets-a-dedicated-app-and-the-volunteer-pool-grew-29-in-a-month
 	#Tor
-	#What-Tor-VPN-Betas-first-year-looks-like-across-seven-Asia-Pacific-regions
-	#What-a-Year-of-Research-on-the-Geedge-Leak-Found
-	#What-the-Tor-VPN-security-audit-means-for-Taiwans-privacy-community
 /en/blog/category/translated-article/
 	#Defending-the-Publics-Right-to-Know-A-Sinophone-Asia-Pacific-Reading-of-OONI-in-Practice
 	#Financial-Companies-as-Censors-A-Sinophone-Asia-Pacific-Reading-of-EFFs-Transaction-Denied
@@ -1871,31 +1592,12 @@
 	#Section-702-Has-Expired-A-Sinophone-Asia-Pacific-Read-on-Warrantless-US-Surveillance
 	#Snowflake-gets-a-dedicated-app-and-the-volunteer-pool-grew-29-in-a-month
 	#Translated-Article
-	#What-Tor-VPN-Betas-first-year-looks-like-across-seven-Asia-Pacific-regions
-	#What-the-Tor-VPN-security-audit-means-for-Taiwans-privacy-community
 	#What-the-original-article-covers
 /en/blog/category/update/
-	#Android-17-ships-the-real-GrapheneOS-story-is-who-decides-what-runs-on-your-phone
 	#Section-702-Has-Expired-A-Sinophone-Asia-Pacific-Read-on-Warrantless-US-Surveillance
 	#Snowflake-gets-a-dedicated-app-and-the-volunteer-pool-grew-29-in-a-month
 	#Update
-	#What-Tor-VPN-Betas-first-year-looks-like-across-seven-Asia-Pacific-regions
-	#What-the-Tor-VPN-security-audit-means-for-Taiwans-privacy-community
-	#Why-this-matters-especially-in-APAC
-/en/blog/page/2/
-	#Android-17-ships-the-real-GrapheneOS-story-is-who-decides-what-runs-on-your-phone
-	#Brief-yourself-before-you-travel--take-the-right-questions-to-your-own-AI
-	#Defending-the-Publics-Right-to-Know-A-Sinophone-Asia-Pacific-Reading-of-OONI-in-Practice
-	#Financial-Companies-as-Censors-A-Sinophone-Asia-Pacific-Reading-of-EFFs-Transaction-Denied
-	#Measuring-Internet-Censorship-Challenges-Trends-and-Impact
-	#Recent-Updates
-	#Retracting-what-we-published-and-what-changed-on-the-docs-site-in-the-past-two-weeks
-	#Section-702-Has-Expired-A-Sinophone-Asia-Pacific-Read-on-Warrantless-US-Surveillance
-	#Snowflake-gets-a-dedicated-app-and-the-volunteer-pool-grew-29-in-a-month
-	#What-is-Differential-Privacy
-	#What-the-Tor-VPN-security-audit-means-for-Taiwans-privacy-community
-	#What-the-original-article-covers
-	#Why-this-matters-especially-in-APAC
+/en/blog/page/2/ -> /en/blog/
 /en/changelog/
 	#Anonymity-tools
 	#Browsers-and-messaging-apps
@@ -3062,6 +2764,7 @@
 	#At-a-glance
 	#Briar
 	#Matrix--Element
+	#Post-quantum-protection
 	#Secure-messaging-compared
 	#Session
 	#Signal
@@ -3110,6 +2813,7 @@
 	#Keep-the-device-clean
 	#Never-reuse-it
 	#Passkeys
+	#Quantum-computers-and-the-December-2026-news
 	#Regional-notes
 	#Related-concepts
 	#Sources
@@ -3162,8 +2866,10 @@
 	#What-the-site-can-still-see
 	#anoninet-feeds
 /en/tools/signal-guide/
+	#Automatic-key-verification
 	#Higher-risk-situations
 	#Recommended-settings
+	#Registering-without-a-phone-number
 	#Running-groups
 	#Setup-and-everyday-use
 	#Signal-settings-and-group-management
@@ -3307,6 +3013,7 @@
 	#How-it-differs-from-a-passphrase
 	#Limits
 	#Related-reading
+	#Signature-algorithms-and-how-this-site-uses-passkeys
 	#Use-one-the-data-key-travels-inside-the-passkey
 	#Use-two-PRF-derives-a-key-on-the-spot
 	#What-is-a-passkey
@@ -3442,6 +3149,7 @@
 	#Handing-things-out-at-a-workshop
 	#Large-files-still-need-a-USB-stick
 	#Long-strings-go-on-a-printed-QR-code
+	#Practising-with-files-before-sharing-them
 	#The-same-path-applies-well-beyond-workshops
 	#Twenty-people-one-afternoon
 /en/utils/checklist/
@@ -4588,6 +4296,7 @@
 	#匿名通訊工具比較
 	#在台灣與香港的補充
 	#常見問題
+	#後量子加密的進度
 	#為什麼要分開比較這些工具
 	#軸度速查表
 /tools/onionshare/
@@ -4635,6 +4344,7 @@
 	#硬體金鑰YubiKeySolo
 	#系統整合Apple-Passwords--iCloud-Keychain
 	#被要求交出密碼的情況
+	#量子電腦與-2026-年-12-月的新聞
 	#離線金庫KeePassXC與-GNOME-Secrets
 	#雲端同步Bitwarden
 /tools/phishing/
@@ -4694,6 +4404,7 @@
 /tools/signal-guide/
 	#Signal-的設定與群組管理
 	#username-與電話號碼的顯示
+	#不綁門號的註冊
 	#個人資料的檢查
 	#備份
 	#安裝與註冊
@@ -4706,6 +4417,7 @@
 	#權限與管理員
 	#相關閱讀
 	#群組的建立與管理
+	#自動金鑰驗證
 	#自動銷毀訊息
 	#註冊鎖
 	#通知與成員辨識
@@ -4871,6 +4583,7 @@
 	#用法二PRF-現場算出金鑰
 	#相關閱讀
 	#站上存了什麼
+	#簽章演算法與站上的用法
 	#跟密語差在哪
 	#限制
 /tools/what-is-tails/
@@ -4995,6 +4708,7 @@
 	#這條路徑不只用在內部文件
 /utils/case-workshop/
 	#二十個人一個下午
+	#分享檔案之前的練習
 	#大檔案改用隨身碟送
 	#工作坊現場要發東西給大家
 	#幾-KB-的檔案用螢幕跟鏡頭傳
@@ -5489,13 +5203,13 @@
 /zh-cn/blog/
 	#202609-文档站更新回顾
 	#Anthropic-九月威胁报告写到台湾的四个段落从长老教会的人物档案到电子战模拟的十二个目标
-	#Geedge-外泄一年后的研究重点
-	#Signal-免手机号注册与付款记录
-	#从零打造-Android-上的-Tor-VPNBeta-一年下来学到的事
-	#博客技术文章的新位置
-	#博客社区文章的新位置
-	#把整个文档站与小工具存进设备没有网络的时候照样可以打开
-	#文档站新增八个小工具全部在读者自己的浏览器里执行
+	#FISA-702-条款到期美国无令状收集境外通信的授权2026-年-6-月暂时失效
+	#PayPal-关闭台湾境内交易Stripe-至今未开放EFF-新书-Transaction-Denied-整理十多年金融审查案例
+	#Snowflake-VolunteerTor-Project-推出手机志愿者桥接-App
+	#介绍-Signal-自动密钥验证
+	#从肯尼亚高院到华语六地区OONI-开放数据如何进到法庭新闻室与公共纪录
+	#撤回自己写过的话近两周更正了哪些内容
+	#测量网络审查挑战趋势与影响
 	#网络政变报告的全文重译
 	#近期公告
 /zh-cn/blog/2025/01/project-relaunch-2025/ -> https://anoni.net/zh-cn/updates/2025/01/project-relaunch-2025/
@@ -5507,15 +5221,7 @@
 /zh-cn/blog/2025/03/arti_1_4_1_released/ -> /zh-cn/changelog/arti/
 /zh-cn/blog/2025/03/rightscon25-tor-tails-ooni-after/ -> https://anoni.net/zh-cn/updates/2025/03/rightscon25-tor-tails-ooni-after/
 /zh-cn/blog/2025/03/updates-202503/ -> https://anoni.net/zh-cn/updates/2025/03/updates-202503/
-/zh-cn/blog/2025/04/2025-ooni-explorer-thematic-censorship-pages/
-	#为什么要有新的专题审查页面
-	#关于-OONI-Explorer
-	#发布新-OONI-Explorer-专题审查页面
-	#感谢
-	#新的-OONI-Explorer-专题审查页面
-	#新闻媒体的封锁
-	#社交媒体和即时通讯应用程序的封锁
-	#翻墙工具的可达性
+/zh-cn/blog/2025/04/2025-ooni-explorer-thematic-censorship-pages/ -> /zh-cn/basics/network-censorship/
 /zh-cn/blog/2025/04/event-workshop-2025-preparing/ -> https://anoni.net/zh-cn/updates/2025/04/event-workshop-2025-preparing/
 /zh-cn/blog/2025/05/oniux-kernel-level-tor/ -> https://anoni.net/zh-cn/articles/oniux/
 /zh-cn/blog/2025/05/updates-202504/ -> https://anoni.net/zh-cn/updates/2025/05/updates-202504/
@@ -5526,7 +5232,7 @@
 /zh-cn/blog/2025/07/tor-tails-stronger-together/ -> /zh-cn/tools/what-is-tails/
 /zh-cn/blog/2025/07/updates-202506/ -> https://anoni.net/zh-cn/updates/2025/07/updates-202506/
 /zh-cn/blog/2025/08/ooni-omg-2025/ -> https://ooni.org/post/2025-omg/
-/zh-cn/blog/2025/08/tails-7-rc/ -> /zh-cn/blog/2025/09/tails-7-released/
+/zh-cn/blog/2025/08/tails-7-rc/ -> /zh-cn/changelog/tails/
 /zh-cn/blog/2025/08/tor-corruption-control/
 	#2025-的网络大赦与审查制度
 	#土库曼的网络审查产业
@@ -5534,19 +5240,7 @@
 	#审查无国界请分享这个故事
 	#网络审查与对抗互联网
 	#腐败与监管土库曼斯坦如何将网络审查变成一门生意
-/zh-cn/blog/2025/09/tails-7-released/
-	#GNOME-的变更
-	#Tails-70-发布
-	#下载-Tails-70
-	#为新-USB-闪存盘安装-Tails-70
-	#内建软件
-	#升级您的-Tails-USB-并保留您的持久存储空间
-	#变更与更新
-	#更快的启动速度
-	#硬件支持
-	#移除项目
-	#追忆
-	#问题修正
+/zh-cn/blog/2025/09/tails-7-released/ -> /zh-cn/changelog/tails/
 /zh-cn/blog/2025/09/tor-military-to-privacy/
 	#Onions-洋葱路由
 	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
@@ -5560,12 +5254,7 @@
 /zh-cn/blog/2025/10/internetfreedom-oct2025/ -> https://anoni.net/zh-cn/updates/2025/10/internetfreedom-oct2025/
 /zh-cn/blog/2025/10/report-the-internet-coup/ -> https://anoni.net/zh-cn/updates/2025/10/report-the-internet-coup/
 /zh-cn/blog/2025/10/tails-7-1-released/ -> /zh-cn/changelog/tails/
-/zh-cn/blog/2025/10/tor-support-new-home/
-	#Tor-用户文档的新家
-	#分享你的意见反馈
-	#帮助我们翻译全新的支持门户网站
-	#所有用户文档的一个家
-	#社区共同的努力
+/zh-cn/blog/2025/10/tor-support-new-home/ -> /zh-cn/tools/what-is-tor/
 /zh-cn/blog/2025/12/ntnu-nz/ -> https://anoni.net/zh-cn/updates/2025/12/ntnu-nz/
 /zh-cn/blog/2026/01/2025to2026/ -> https://anoni.net/zh-cn/updates/2026/01/2025to2026/
 /zh-cn/blog/2026/01/g0v-hackath71n/ -> https://anoni.net/zh-cn/updates/2026/01/g0v-hackath71n/
@@ -5578,16 +5267,7 @@
 /zh-cn/blog/2026/03/tpa-adr/ -> https://anoni.net/zh-cn/articles/tpa-adr/
 /zh-cn/blog/2026/03/updates-202603/ -> https://anoni.net/zh-cn/updates/2026/03/updates-202603/
 /zh-cn/blog/2026/04/2026-anoni-net-eth-taipei/ -> https://anoni.net/zh-cn/updates/2026/04/2026-anoni-net-eth-taipei/
-/zh-cn/blog/2026/04/2026-code-audit-for-tor-vpn-completed-by-cure53/
-	#Cure53-完成-Tor-VPN-安全审计
-	#DNS-处理弱点
-	#加密与密码学建议
-	#后续处理
-	#在中国使用-TorVPN-需要关注的三个方向
-	#审计发现
-	#审计范围
-	#移动安全问题
-	#输入验证不完整
+/zh-cn/blog/2026/04/2026-code-audit-for-tor-vpn-completed-by-cure53/ -> /zh-cn/tools/vpn-guide/
 /zh-cn/blog/2026/04/2026-coscup-anoni-track-cfp/ -> https://anoni.net/zh-cn/updates/2026/04/2026-coscup-anoni-track-cfp/
 /zh-cn/blog/2026/04/a-server-that-forgets-exploring-stateless-relays/ -> https://anoni.net/zh-cn/articles/stateless-relays/
 /zh-cn/blog/2026/04/ooni-probe-desktop-beta-2026/ -> /zh-cn/changelog/ooni/
@@ -5633,8 +5313,7 @@
 /zh-cn/blog/2026/05/report-madlink/ -> https://anoni.net/zh-cn/updates/2026/05/report-madlink/
 /zh-cn/blog/2026/06/2026-ooni-run-v2-usage-patterns/ -> https://anoni.net/zh-cn/articles/ooni-run-v2-usage-patterns/
 /zh-cn/blog/2026/06/keeping-the-doors-open/ -> https://anoni.net/zh-cn/articles/keeping-the-doors-open/
-/zh-cn/blog/2026/06/travel-ai-briefing/
-	#出国前数字安全把该问的问题带回去问你自己的-AI
+/zh-cn/blog/2026/06/travel-ai-briefing/ -> /zh-cn/scenarios/travel-ai-briefing/
 /zh-cn/blog/2026/07/2026-coscup-anoni-track-staff/ -> https://anoni.net/zh-cn/updates/2026/07/2026-coscup-anoni-track-staff/
 /zh-cn/blog/2026/07/2026-defending-the-public-s-right-to-know/
 	#为共同的互联网集体行动
@@ -5647,15 +5326,7 @@
 	#把家用网络移动网络接进这份公共纪录
 	#新闻工作者与媒体组织如何运用-OONI
 	#相关阅读
-/zh-cn/blog/2026/07/2026-grapheneos-android-17/
-	#Android-17-上线后的-GrapheneOS谁决定手机上能执行什么系统
-	#Google-两步收紧开发移入内部分支Pixel-device-tree-移出-AOSP
-	#GrapheneOS-如期完成移植但开发成本持续升高
-	#Motorola-合作与-Pixel-的不确定未来
-	#另一种压力attestation-将非官方系统判为不合格
-	#对华语区读者的意义
-	#谁决定手机上能执行什么系统
-	#进一步了解-GrapheneOS
+/zh-cn/blog/2026/07/2026-grapheneos-android-17/ -> /zh-cn/tools/grapheneos/
 /zh-cn/blog/2026/07/2026-measuring-internet-censorship-challenges-trends-and-impact/
 	#从测量到倡议
 	#使用-OONI-Probe-时的风险评估
@@ -5689,27 +5360,7 @@
 /zh-cn/blog/2026/07/coscup-2026-community-track/ -> https://anoni.net/zh-cn/updates/2026/07/coscup-2026-community-track/
 /zh-cn/blog/2026/07/games-globe-open-data/ -> https://anoni.net/zh-cn/updates/2026/07/games-globe-open-data/
 /zh-cn/blog/2026/08/2026-anoni-net-global-gathering/ -> https://anoni.net/zh-cn/updates/2026/08/2026-anoni-net-global-gathering/
-/zh-cn/blog/2026/08/2026-browser-side-utils/
-	#QR-code-生成器
-	#QR-code-读取器
-	#八个工具共同的四条规则
-	#密语与密码生成器
-	#开始之前先答三题
-	#想一起做的话
-	#想知道自己的浏览器透露什么
-	#接下来
-	#收到来路不明的东西时
-	#整份文档站可以存进设备
-	#文件-metadata-清除器
-	#文档站新增八个小工具全部在读者自己的浏览器里执行
-	#用-Tor-Browser-的话有一个冲突
-	#用了谁的程序
-	#网址清理器
-	#要交给别人的东西
-	#视频与-PDF-各有一个限制
-	#起点是照片的-metadata
-	#送出去之前先清一次
-	#隐形字符检测
+/zh-cn/blog/2026/08/2026-browser-side-utils/ -> /zh-cn/utils/
 /zh-cn/blog/2026/08/2026-gg2026-printed-wrapper/ -> https://anoni.net/zh-cn/updates/2026/08/2026-gg2026-printed-wrapper/
 /zh-cn/blog/2026/08/brave-gpu-fingerprinting/ -> https://anoni.net/zh-cn/articles/brave-gpu-fingerprinting/
 /zh-cn/blog/2026/08/docs-corrections-202608/
@@ -5826,36 +5477,9 @@
 	#阿里巴巴是规模最大的一次
 	#非法蒸馏的定义
 	#非法蒸馏章节
-/zh-cn/blog/2026/09/2026-offline-first-docs/
-	#以下是技术的部分
-	#在-Global-Gathering-收到的反馈
-	#小工具不需要安装有浏览器就可以使用
-	#把整个文档站与小工具存进设备没有网络的时候照样可以打开
-	#把网站加到主屏幕它就变成一个-App
-	#登机前按一次整个站带着走
-	#目前的状态以及我们想听什么
-	#联络与反馈
-	#过海关前按一次全部清掉
-	#逐页阅读的时候就在后台存下来
-/zh-cn/blog/2026/09/2026-signal-login-numberless/
-	#Signal-Login-的注册流程
-	#Signal-之外的替代方案
-	#Signal-免手机号注册与付款记录
-	#Signal-账号的删除
-	#不同追查情境下的做法
-	#付款与账号之间的零知识凭证
-	#付款端留下的记录
-	#手机号在-Signal-账号上的角色
-	#相关阅读
-	#还没解决的问题
-/zh-cn/blog/2026/09/2026-tor-vpn-beta/
-	#app-隔离的设计来自-Tor-Browser
-	#中国境内与海外华人视角
-	#从零打造-Android-上的-Tor-VPNBeta-一年下来学到的事
-	#出口选择造成的误用改变了设计
-	#接下来的方向
-	#用户集中在高度审查的地区
-	#稳定性可复现构建与-F-Droid
+/zh-cn/blog/2026/09/2026-offline-first-docs/ -> /zh-cn/offline/
+/zh-cn/blog/2026/09/2026-signal-login-numberless/ -> /zh-cn/tools/signal-guide/
+/zh-cn/blog/2026/09/2026-tor-vpn-beta/ -> /zh-cn/tools/vpn-guide/
 /zh-cn/blog/2026/09/asian-diceware/ -> https://anoni.net/zh-cn/updates/2026/09/asian-diceware/
 /zh-cn/blog/2026/09/site-updates-202609/
 	#202609-文档站更新回顾
@@ -5875,21 +5499,8 @@
 	#设置抽屉
 	#近期的三篇文章
 /zh-cn/blog/2026/10/2026-anoni-net-news-launch/ -> https://anoni.net/zh-cn/updates/2026/10/2026-anoni-net-news-launch/
-/zh-cn/blog/2026/10/community-posts-moved/
-	#博客社区文章的新位置
-	#搬过去的文章
-	#旧网址与-RSS
-/zh-cn/blog/2026/10/geedge-leak-one-year/
-	#Geedge-外泄一年后的研究重点
-	#从供应链追到台湾
-	#从文件开始的调查
-	#代码与真实网络的比对
-	#审查与规避共用的开源软件
-	#更完整的分析
-	#测量看不到的封锁
-	#相关阅读
-	#翻墙工具Tor-与-VPN-受到的影响
-	#还没有答案的问题
+/zh-cn/blog/2026/10/community-posts-moved/ -> https://anoni.net/zh-cn/updates/
+/zh-cn/blog/2026/10/geedge-leak-one-year/ -> https://anoni.net/zh-cn/articles/geedge-leak-one-year/
 /zh-cn/blog/2026/10/interseclab-coup-retranslation/
 	#Geedge-对-WebTunnel-的封锁研究
 	#公司回复信
@@ -5900,158 +5511,89 @@
 	#网络政变报告的全文重译
 	#补上与更正的内容
 	#读过旧版的人可以回头看的四个地方
-/zh-cn/blog/2026/10/tech-articles-moved/
-	#博客技术文章的新位置
-	#搬走与调整的内容
-	#旧网址
+/zh-cn/blog/2026/10/tech-articles-moved/ -> https://anoni.net/zh-cn/articles/
 /zh-cn/blog/archive/2025/
 	#2025
-	#Tails-70-发布
-	#Tor-用户文档的新家
 	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
-	#发布新-OONI-Explorer-专题审查页面
 	#腐败与监管土库曼斯坦如何将网络审查变成一门生意
-	#追忆
 /zh-cn/blog/archive/2026/
 	#2026
 	#202609-文档站更新回顾
 	#Anthropic-九月威胁报告写到台湾的四个段落从长老教会的人物档案到电子战模拟的十二个目标
-	#Geedge-外泄一年后的研究重点
-	#Signal-免手机号注册与付款记录
-	#从零打造-Android-上的-Tor-VPNBeta-一年下来学到的事
-	#博客技术文章的新位置
-	#博客社区文章的新位置
-	#把整个文档站与小工具存进设备没有网络的时候照样可以打开
-	#文档站新增八个小工具全部在读者自己的浏览器里执行
+	#FISA-702-条款到期美国无令状收集境外通信的授权2026-年-6-月暂时失效
+	#PayPal-关闭台湾境内交易Stripe-至今未开放EFF-新书-Transaction-Denied-整理十多年金融审查案例
+	#Snowflake-VolunteerTor-Project-推出手机志愿者桥接-App
+	#介绍-Signal-自动密钥验证
+	#从肯尼亚高院到华语六地区OONI-开放数据如何进到法庭新闻室与公共纪录
+	#撤回自己写过的话近两周更正了哪些内容
+	#测量网络审查挑战趋势与影响
 	#网络政变报告的全文重译
 /zh-cn/blog/archive/2026/page/2/
 	#2026
-	#Android-17-上线后的-GrapheneOS谁决定手机上能执行什么系统
-	#FISA-702-条款到期美国无令状收集境外通信的授权2026-年-6-月暂时失效
-	#PayPal-关闭台湾境内交易Stripe-至今未开放EFF-新书-Transaction-Denied-整理十多年金融审查案例
-	#Snowflake-VolunteerTor-Project-推出手机志愿者桥接-App
 	#什么是差分隐私
-	#介绍-Signal-自动密钥验证
-	#从肯尼亚高院到华语六地区OONI-开放数据如何进到法庭新闻室与公共纪录
-	#出国前数字安全把该问的问题带回去问你自己的-AI
-	#撤回自己写过的话近两周更正了哪些内容
-	#测量网络审查挑战趋势与影响
-/zh-cn/blog/archive/2026/page/3/
-	#2026
-	#Cure53-完成-Tor-VPN-安全审计
+/zh-cn/blog/archive/2026/page/3/ -> /zh-cn/blog/
 /zh-cn/blog/category/ooni/
 	#OONI
 	#从肯尼亚高院到华语六地区OONI-开放数据如何进到法庭新闻室与公共纪录
-	#发布新-OONI-Explorer-专题审查页面
 	#测量网络审查挑战趋势与影响
 /zh-cn/blog/category/tails/
 	#Tails
-	#Tails-70-发布
 	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
 	#腐败与监管土库曼斯坦如何将网络审查变成一门生意
-	#追忆
 /zh-cn/blog/category/tor/
-	#Cure53-完成-Tor-VPN-安全审计
-	#Geedge-外泄一年后的研究重点
 	#Snowflake-VolunteerTor-Project-推出手机志愿者桥接-App
 	#Tor
-	#Tor-用户文档的新家
 	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
 	#从肯尼亚高院到华语六地区OONI-开放数据如何进到法庭新闻室与公共纪录
-	#从零打造-Android-上的-Tor-VPNBeta-一年下来学到的事
 	#腐败与监管土库曼斯坦如何将网络审查变成一门生意
 /zh-cn/blog/category/公告/ -> https://anoni.net/zh-cn/updates/
 /zh-cn/blog/category/技术/
-	#Signal-免手机号注册与付款记录
 	#什么是差分隐私
 	#介绍-Signal-自动密钥验证
-	#发布新-OONI-Explorer-专题审查页面
 	#技术
-	#把整个文档站与小工具存进设备没有网络的时候照样可以打开
-	#文档站新增八个小工具全部在读者自己的浏览器里执行
 /zh-cn/blog/category/更新/
 	#202609-文档站更新回顾
-	#Android-17-上线后的-GrapheneOS谁决定手机上能执行什么系统
 	#Anthropic-九月威胁报告写到台湾的四个段落从长老教会的人物档案到电子战模拟的十二个目标
 	#FISA-702-条款到期美国无令状收集境外通信的授权2026-年-6-月暂时失效
+	#PayPal-关闭台湾境内交易Stripe-至今未开放EFF-新书-Transaction-Denied-整理十多年金融审查案例
 	#Snowflake-VolunteerTor-Project-推出手机志愿者桥接-App
-	#从零打造-Android-上的-Tor-VPNBeta-一年下来学到的事
-	#博客技术文章的新位置
-	#博客社区文章的新位置
+	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
 	#撤回自己写过的话近两周更正了哪些内容
 	#更新
 	#网络政变报告的全文重译
-/zh-cn/blog/category/更新/page/2/
-	#Cure53-完成-Tor-VPN-安全审计
-	#PayPal-关闭台湾境内交易Stripe-至今未开放EFF-新书-Transaction-Denied-整理十多年金融审查案例
-	#Tails-70-发布
-	#Tor-用户文档的新家
-	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
-	#更新
 	#腐败与监管土库曼斯坦如何将网络审查变成一门生意
-	#追忆
+/zh-cn/blog/category/更新/page/2/ -> /zh-cn/blog/
 /zh-cn/blog/category/社区/
 	#202609-文档站更新回顾
-	#出国前数字安全把该问的问题带回去问你自己的-AI
-	#把整个文档站与小工具存进设备没有网络的时候照样可以打开
 	#撤回自己写过的话近两周更正了哪些内容
-	#文档站新增八个小工具全部在读者自己的浏览器里执行
 	#社区
 /zh-cn/blog/category/翻译文章/
-	#Cure53-完成-Tor-VPN-安全审计
 	#FISA-702-条款到期美国无令状收集境外通信的授权2026-年-6-月暂时失效
 	#PayPal-关闭台湾境内交易Stripe-至今未开放EFF-新书-Transaction-Denied-整理十多年金融审查案例
 	#Snowflake-VolunteerTor-Project-推出手机志愿者桥接-App
-	#Tails-70-发布
-	#Tor-用户文档的新家
+	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
 	#介绍-Signal-自动密钥验证
 	#从肯尼亚高院到华语六地区OONI-开放数据如何进到法庭新闻室与公共纪录
-	#从零打造-Android-上的-Tor-VPNBeta-一年下来学到的事
 	#测量网络审查挑战趋势与影响
 	#翻译文章
-	#追忆
-/zh-cn/blog/category/翻译文章/page/2/
-	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
-	#发布新-OONI-Explorer-专题审查页面
-	#翻译文章
 	#腐败与监管土库曼斯坦如何将网络审查变成一门生意
+/zh-cn/blog/category/翻译文章/page/2/ -> /zh-cn/blog/
 /zh-cn/blog/category/观察/
-	#Geedge-外泄一年后的研究重点
 	#测量网络审查挑战趋势与影响
 	#观察
 /zh-cn/blog/category/隐私/
-	#Android-17-上线后的-GrapheneOS谁决定手机上能执行什么系统
 	#Anthropic-九月威胁报告写到台湾的四个段落从长老教会的人物档案到电子战模拟的十二个目标
 	#FISA-702-条款到期美国无令状收集境外通信的授权2026-年-6-月暂时失效
 	#PayPal-关闭台湾境内交易Stripe-至今未开放EFF-新书-Transaction-Denied-整理十多年金融审查案例
-	#Signal-免手机号注册与付款记录
 	#什么是差分隐私
 	#介绍-Signal-自动密钥验证
-	#出国前数字安全把该问的问题带回去问你自己的-AI
-	#把整个文档站与小工具存进设备没有网络的时候照样可以打开
-	#文档站新增八个小工具全部在读者自己的浏览器里执行
 	#隐私
 /zh-cn/blog/page/2/
-	#Android-17-上线后的-GrapheneOS谁决定手机上能执行什么系统
-	#FISA-702-条款到期美国无令状收集境外通信的授权2026-年-6-月暂时失效
-	#PayPal-关闭台湾境内交易Stripe-至今未开放EFF-新书-Transaction-Denied-整理十多年金融审查案例
-	#Snowflake-VolunteerTor-Project-推出手机志愿者桥接-App
-	#什么是差分隐私
-	#介绍-Signal-自动密钥验证
-	#从肯尼亚高院到华语六地区OONI-开放数据如何进到法庭新闻室与公共纪录
-	#出国前数字安全把该问的问题带回去问你自己的-AI
-	#撤回自己写过的话近两周更正了哪些内容
-	#测量网络审查挑战趋势与影响
-	#近期公告
-/zh-cn/blog/page/3/
-	#Cure53-完成-Tor-VPN-安全审计
-	#Tails-70-发布
-	#Tor-用户文档的新家
 	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
-	#发布新-OONI-Explorer-专题审查页面
+	#什么是差分隐私
+	#博客存档
 	#腐败与监管土库曼斯坦如何将网络审查变成一门生意
-	#近期公告
-	#追忆
+/zh-cn/blog/page/3/ -> /zh-cn/blog/
 /zh-cn/changelog/
 	#先看哪一页
 	#匿名工具
@@ -7346,6 +6888,7 @@
 	#为什么要分开比较这些工具
 	#五个比较轴
 	#匿名通讯工具比较
+	#后量子加密的进度
 	#在中国大陆与香港的补充
 	#常见问题
 	#微信
@@ -7397,6 +6940,7 @@
 	#离线密钥库KeePassXC与-GNOME-Secrets
 	#系统整合Apple-Passwords--iCloud-Keychain
 	#被要求交出密码的情况
+	#量子计算机与-2026-年-12-月的新闻
 /zh-cn/tools/phishing/
 	#假登录页
 	#可疑附件的打开方式
@@ -7454,6 +6998,7 @@
 /zh-cn/tools/signal-guide/
 	#Signal-的设置与群组管理
 	#username-与电话号码的显示
+	#不绑手机号的注册
 	#个人资料的检查
 	#备份
 	#安装与注册
@@ -7467,6 +7012,7 @@
 	#注册锁定
 	#相关阅读
 	#群组的创建与管理
+	#自动密钥验证
 	#通知与成员辨识
 	#通知显示的内容
 	#阅后即焚消息
@@ -7634,6 +7180,7 @@
 	#用法二PRF-现场算出密钥
 	#相关阅读
 	#站上存了什么
+	#签名算法与站上的用法
 	#跟密语差在哪
 	#限制
 /zh-cn/tools/what-is-tails/
@@ -7759,6 +7306,7 @@
 /zh-cn/utils/case-workshop/
 	#二十个人一个下午
 	#几-KB-的文件用屏幕跟镜头传
+	#分享文件之前的练习
 	#大文件改用-U-盘送
 	#工作坊现场要发东西给大家
 	#很长的字符串印成-QR-code

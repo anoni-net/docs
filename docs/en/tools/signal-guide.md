@@ -21,6 +21,16 @@ This page is adapted from two EFF Surveillance Self-Defense guides, [How to: Use
 
 Signal can match your contacts through private contact discovery, deleting the uploaded data after matching, or you can deny the permission and enter numbers manually. Registration needs a phone number, which is not shown on your profile unless someone already has it saved. Your profile name is required but can be made up. The Signal PIN restores your settings on a new phone and powers Registration Lock[^ssd-signal]. Before discussing anything sensitive, you can compare safety numbers: tap the contact's name > View Safety Number, scan the QR code in person or read the numbers, then Mark as Verified[^ssd-signal].
 
+### Registering without a phone number
+
+Since September 2026, Signal's Android beta lets you register without a phone number for a one-time fee (US$2.99 on the support page), paid for now only through Google Play. No date has been given for the stable release or for iOS[^signal-login-forum][^signal-login-support]. After paying you get an Account ID and a key, which replace the phone number and the Signal PIN. Lose them and the account cannot be recovered, so keep them in a password manager with a separate backup. What the payment leaves on Google's side and on Signal's is covered in [the scope of end-to-end encryption](../basics/e2ee.md).
+
+Whether to use it depends on what you are defending against:
+
+- **Keeping your number from contacts and strangers**: a username is enough, and it works on iPhone too. Set both "Who can see my number" and "Who can find me by number" to Nobody and give out only the username
+- **Keeping the account from leading back to you**, as a journalist's source or an activist working across borders might need: numberless registration removes the phone number as a direct link, but the payment date stays with the account on Signal's servers[^signal-login-server] and Google holds the paying account and the time of purchase, so matching the two by time can still narrow things down. Pay with something that bypasses banks, such as a Google Play gift card. The beta may still have bugs and the key exists in only one copy, so move important channels over once the stable release is out
+- **Hiding the fact that you use Signal at all**: numberless registration does not help, since the Google purchase record is itself the evidence, just as a phone-number registration is. Go back to your [threat model](../basics/threat-model.md) and see [secure messaging compared](./messaging-comparison.md) for other tools
+
 ## Recommended settings
 
 Paths start from your profile picture in the chat list. On iPhone, tap Settings first[^ssd-signal].
@@ -43,6 +53,16 @@ Paths start from your profile picture in the chat list. On iPhone, tap Settings 
 - **Disappearing messages** (Privacy, or per chat): messages are deleted from both devices after the chosen time, counting from when they are read. This helps if someone gets hold of a phone, but not against the other person taking screenshots. View-once photos and videos work the same way
 - **Notification content** (Notifications > Show): hide the name, the content, or both from the lock screen and from AI notification summaries
 - **Backups**: Secure Backups are end-to-end encrypted and stored by Signal. The free tier covers all text and the last 45 days of media, and the recovery key is yours alone. Android also offers on-device backups. Backups are a new target, and a phishing campaign has gone after recovery keys, which is one more reason to turn on Registration Lock. Device transfer moves messages between phones on the same platform without a backup
+
+### Automatic key verification
+
+Since August 2026, Signal can check a one-to-one contact's key automatically, confirming that the same identifier maps to the same key across the whole system so you do not have to compare safety numbers in person. Open the contact's profile, tap View Safety Number, and use the automatic verification button under Automatic Key Verification[^signal-akv]. It needs the contact's phone number, so contacts you reach only by username still need a safety-number check.
+
+The green check means the server has not swapped the key behind that number. It does not mean the person is who you think. If someone intercepts the SMS code, swaps the SIM, or gets hold of the contact's unlocked phone and re-registers the same number, the new key is logged the normal way and the check still appears. The real warning is the safety-number change notice in the chat: stop there and confirm through another channel before discussing anything sensitive.
+
+Group chats have no automatic verification. Checking members means a one-to-one verification with each of them, so in a large group verify the few people who make decisions and bring everyone else in through someone trusted who introduces them in person (see [activists and protest digital safety](../scenarios/activist.md)).
+
+Linked devices are outside the check as well. Signal Desktop and the iPad app share the phone's identity key, so if someone tricks you into scanning a malicious linking QR code, their device joins your account and receives your messages while the key, and the green check, stay the same. Google's Threat Intelligence Group documented attacks in February 2025 that disguised linking QR codes as group invitations[^gtig-signal]. Review Linked Devices from time to time and unlink anything you do not recognize.
 
 ## Higher-risk situations
 
@@ -82,7 +102,7 @@ For group design in organizing work, see [activists and protest digital safety](
 
 ## Sources and review
 
-Adapted from two guides in EFF's [Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"}, both licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){target="_blank"}: [How to: Use Signal](https://ssd.eff.org/module/how-to-use-signal){target="_blank"} (last reviewed 2026-06-15) and [Creating and Managing Signal Groups](https://ssd.eff.org/module/creating-and-managing-signal-groups){target="_blank"} (last reviewed 2026-04-24). We merged the settings into one list, generalized the US neighborhood example in the group guide, and linked our existing pages on phone numbers, safety numbers, and Signal Proxy. anoni.net is responsible for any differences from the original, and this page does not represent EFF's views.
+Adapted from two guides in EFF's [Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"}, both licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){target="_blank"}: [How to: Use Signal](https://ssd.eff.org/module/how-to-use-signal){target="_blank"} (last reviewed 2026-06-15) and [Creating and Managing Signal Groups](https://ssd.eff.org/module/creating-and-managing-signal-groups){target="_blank"} (last reviewed 2026-04-24). We merged the settings into one list, generalized the US neighborhood example in the group guide, and linked our existing pages on phone numbers, safety numbers, and Signal Proxy. anoni.net is responsible for any differences from the original, and this page does not represent EFF's views. The sections on registering without a phone number and on automatic key verification do not come from SSD. We wrote them from Signal's announcements, support pages and source code, cited in their footnotes.
 
 ## Where to go from here
 
@@ -92,3 +112,8 @@ Adapted from two guides in EFF's [Surveillance Self-Defense](https://ssd.eff.org
 
 [^ssd-signal]: [How to: Use Signal](https://ssd.eff.org/module/how-to-use-signal){target="_blank"} - EFF Surveillance Self-Defense, last reviewed 2026-06-15.
 [^ssd-groups]: [Creating and Managing Signal Groups](https://ssd.eff.org/module/creating-and-managing-signal-groups){target="_blank"} - EFF Surveillance Self-Defense, last reviewed 2026-04-24.
+[^signal-login-forum]: [Beta feedback for the upcoming Android 8.28 release](https://community.signalusers.org/t/beta-feedback-for-the-upcoming-android-8-28-release/76457){target="_blank"} - Signal Community Forum, announcement and thread from 2026-09-16.
+[^signal-login-support]: [Phone Numberless Registration for Android](https://support.signal.org/hc/en-us/articles/11197884108826-Phone-Numberless-Registration-for-Android){target="_blank"} - Signal Support.
+[^signal-login-server]: The payment date is stored with the account as the credential's expiry date. See [LoginPurchaseManager.java](https://github.com/signalapp/Signal-Server/blob/main/service/src/main/java/org/whispersystems/textsecuregcm/subscriptions/LoginPurchaseManager.java){target="_blank"} and [Accounts.java](https://github.com/signalapp/Signal-Server/blob/main/service/src/main/java/org/whispersystems/textsecuregcm/storage/Accounts.java){target="_blank"} - signalapp/Signal-Server, checked 2026-09.
+[^signal-akv]: [Introducing Automatic Key Verification](https://signal.org/blog/automatic-key-verification/){target="_blank"} - Signal Blog, 2026-08-11.
+[^gtig-signal]: [Signals of Trouble: Multiple Russia-Aligned Threat Actors Actively Targeting Signal Messenger](https://cloud.google.com/blog/topics/threat-intelligence/russia-targeting-signal-messenger){target="_blank"} - Google Threat Intelligence Group, 2025-02-20.
