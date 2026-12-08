@@ -53,11 +53,6 @@ icon: material/account-group-outline
 
     本地投开票所志愿者与跨境国际任务的准备差异、现场记录的 metadata，以及装置被扣押时的应对。
 
-- :material-hand-coin-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[倡议组织的匿名捐款管道](./nonprofit-anonymous-donation.md)**
-
-    ---
-
-    组织方与捐款人两边的合法匿名捐款流程，含公益劝募、政治献金、VASP 与税务的脉络。
 
 </div>
 

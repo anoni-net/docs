@@ -31,7 +31,7 @@ offline_caution: true
 
 公益劝募条例、政治献金法与洗钱防制在这里互相牵制，可行的空间比多数人想的窄。
 
-看 [倡议组织的匿名捐款渠道](../scenarios/nonprofit-anonymous-donation.md)，组织方与捐款人两种角色分开写。
+看 [倡议组织的匿名捐款渠道](https://anoni.net/zh-cn/join/payments-research/nonprofit-donation/){target="_blank"}，组织方与捐款人两种角色分开写。
 
 ## 二十分钟：先读这三篇
 
@@ -56,7 +56,7 @@ offline_caution: true
 
 - [上传机敏信息流程](https://anoni.net/zh-cn/join/upload-sensitive/){target="_blank"}：社区自己在用的那条通道，文件走自架的 Send，链接会自动失效
 - [文件 metadata 清除器](../utils/strip-metadata.md)：发布素材前在浏览器里清干净，文件不会送出去
-- [倡议组织的匿名捐款渠道](../scenarios/nonprofit-anonymous-donation.md)：完整流程与法规限制
+- [倡议组织的匿名捐款渠道](https://anoni.net/zh-cn/join/payments-research/nonprofit-donation/){target="_blank"}：完整流程与法规限制
 
 ### 台湾的法规
 

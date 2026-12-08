@@ -31,7 +31,7 @@ offline_caution: true
 
 公益勸募條例、政治獻金法與洗錢防制在這裡互相牽制，可行的空間比多數人想的窄。
 
-看 [倡議組織的匿名捐款管道](../scenarios/nonprofit-anonymous-donation.md)，組織方與捐款人兩種角色分開寫。
+看 [倡議組織的匿名捐款管道](https://anoni.net/join/payments-research/nonprofit-donation/){target="_blank"}，組織方與捐款人兩種角色分開寫。
 
 ## 二十分鐘：先讀這三篇
 
@@ -56,7 +56,7 @@ offline_caution: true
 
 - [上傳機敏資訊流程](https://anoni.net/join/upload-sensitive/){target="_blank"}：社群自己在用的那條通道，檔案走自架的 Send，連結會自動失效
 - [檔案 metadata 清除器](../utils/strip-metadata.md)：發布素材前在瀏覽器裡清乾淨，檔案不會送出去
-- [倡議組織的匿名捐款管道](../scenarios/nonprofit-anonymous-donation.md)：完整流程與法規限制
+- [倡議組織的匿名捐款管道](https://anoni.net/join/payments-research/nonprofit-donation/){target="_blank"}：完整流程與法規限制
 
 ### 台灣的法規
 

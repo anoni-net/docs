@@ -1,6 +1,6 @@
 ---
 title: 加密货币的隐私光谱
-description: 比特币、以太坊、Monero、Zcash 与稳定币的隐私差异，以及自管钱包与多重签署。
+description: 比特币、以太坊、Monero、Zcash 与稳定币的隐私差异，以及自管钱包的选择。
 icon: material/currency-btc
 ---
 
@@ -13,7 +13,6 @@ icon: material/currency-btc
 !!! tip "30 秒结论"
 
     - **个人匿名订阅**：Monero（钱包用 Cake Wallet）或 BTC 闪电网络（Phoenix）。
-    - **组织跨境收款**：USDC 或 BTC，搭配 2-of-3 multisig。
     - **紧急资金调度**：预付礼物卡 + 现金优先，技术门槛够才用 BTC。
 
     展开细节见下方各情境段。
@@ -58,11 +57,7 @@ icon: material/currency-btc
 
 ### 组织跨境收款
 
-威胁：捐款人匿名性、组织会计合规、跨境流动性。需求：可规模化、可稽核、合法揭露。
-
-- 主管道用比特币或 USDC（流动性与会计工具最成熟），搭配 multisig（2-of-3 起跳，至少一把在组织外的会计师或理事手上）。为什么用 multisig，看 [§multisig](#multisig)。
-- 愿意承担合规门槛的组织再加 Monero 或 Zcash 屏蔽池作为额外管道，明确标示「进阶匿名」。
-- 完整流程与税务见 [倡议组织的匿名捐款管道](../scenarios/nonprofit-anonymous-donation.md)。
+组织收款的管道选择、多重签署与税务，见社区首页的[倡议组织的匿名捐款管道](https://anoni.net/zh-cn/join/payments-research/nonprofit-donation/){target="_blank"}。
 
 ### 紧急资金调度（家暴幸存者准备离开）
 
@@ -88,13 +83,7 @@ icon: material/currency-btc
 
 CoinJoin 是比特币早期的隐私强化路线：多名用户把交易合并成一笔，外界无法分辨哪个输入对应哪个输出。代表性实现有 Wasabi Wallet、Samourai Wallet 的 Whirlpool 服务，以及在以太坊上的 Tornado Cash。
 
-!!! warning "法律风险：2024 年后的三件事"
-
-    - **Tornado Cash**：2022 年 8 月被美国 OFAC 列入 SDN 清单（首次制裁「智能合约地址」本身），2024 年 11 月第五巡回法院裁定制裁逾越授权，OFAC 于 2025 年 3 月除名。开发者刑事诉追另案进行，混币协调服务的法律风险仍未完全消除。
-    - **Samourai Wallet**：2024 年 4 月开发者被美国司法部起诉、服务关闭，2025 年 11 月两位共同创办人分别被判 5 年与 4 年有期徒刑。
-    - **Wasabi Wallet**：运营方 zkSNACKs 在 2024 年公告停止 CoinJoin 协调服务。
-
-对个人用户的判断重点：技术本身没有犯罪化，「协调服务」与「混币输出」在多数司法管辖会引发合规关切。详细案例分析见 [倡议组织的匿名捐款管道](../scenarios/nonprofit-anonymous-donation.md) 的 Tornado Cash 段落。社区目前的立场是把这条路线当作背景知识，不再做为主推工具。在香港，除了同样的合规关切，还要把国安监控扩大后的政治风险层级算进去，与敏感资金流沾边的行为可能引来额外关注。
+Tornado Cash 曾被美国 OFAC 制裁，Samourai Wallet 的共同创办人在 2025 年被判刑，Wasabi Wallet 也停止了 CoinJoin 协调服务。技术本身没有犯罪化，运营混币协调服务与处理混币输出则在多数司法管辖会引发合规关切，社区因此不再把这条路线列为推荐工具（执法案例的时序见社区首页的[倡议组织的匿名捐款管道](https://anoni.net/zh-cn/join/payments-research/nonprofit-donation/#混币服务的执法案例){target="_blank"}）。
 
 ## 稳定币：方便，但会被冻结
 
@@ -153,46 +142,13 @@ Zcash 的屏蔽交易（shielded transaction）走 zk-SNARKs 路线，链上看�
 
 硬件钱包（Ledger、Trezor、Coldcard、SeedSigner）是自管的进阶选项：私钥存在装置内，签署时不离开硬件。Ledger 在 2023 年的 Recover 服务争议引发信任问题后，部分用户转向开源的 Coldcard 或 SeedSigner。
 
-## multisig：把钥匙拆给多个人 {#multisig}
+## 多重签署（multisig） {#multisig}
 
-multisig 把单一私钥拆成多把钥匙，需要其中 N 把同意才能花费。常见配置是 2-of-3（三把钥匙、任两把可动用）、3-of-5（五把钥匙、任三把可动用）。
-
-multisig 对隐私与安全的价值：
-
-- **降低图谱可追溯度**：把单一钱包拆成多个 multisig 地址后，不同用途的资金分散在不同地址，图谱上难以还原成「同一个人」。
-- **降低单点失效**：单一钥匙遗失或被盗不等于资金消失。对组织尤其重要。
-- **权责分离**：组织内可以由不同角色持有不同钥匙，动用资金需要协作而非个人决定。
-
-各币种对 multisig 的支持度不同：
-
-- **比特币**：支持度最完整，Sparrow、Caravan、Specter 提供易用界面，社区成熟。
-- **以太坊**：透过智能合约实现（Safe，前 Gnosis Safe），是 Web3 组织钱包的事实标准。
-- **Monero**：协议层支持，钱包软件支持度与工具成熟度远低于 BTC、ETH。实务上组织用 Monero 做 multisig 的案例不多。
-- **Zcash**：屏蔽池目前不支持 multisig，透明池可用但失去隐私优势。
-
-multisig 的常见坑：
-
-- **密钥备份**：N 把钥匙都要有可靠的备份策略，否则 N-1 把遗失后资金永远锁死。
-- **社工攻击**：攻击者不必取得所有钥匙，只要说服 N 个钥匙持有人签署一笔恶意交易即可。
-- **协作摩擦**：每次动用资金都要 N 个人协调，日常小额支付用不上。
-
-组织端的具体实现建议见 [倡议组织的匿名捐款管道](../scenarios/nonprofit-anonymous-donation.md)。
+多重签署把单一私钥拆成多把钥匙，需要其中 N 把同意才能动用资金，主要用在组织的权责分离（各币种的支持度与常见问题见社区首页的[倡议组织的匿名捐款管道](https://anoni.net/zh-cn/join/payments-research/nonprofit-donation/#多重签署){target="_blank"}）。
 
 ## 法规与在地
 
-!!! info "在地脉络：anoni.net 来自台湾"
-
-    anoni.net 是来自台湾的社区，对台湾的法规演变特别关注。下方资讯供有兴趣的读者参考。
-
-    台湾 VASP 法 2026 施行后，本地交易所对隐私功能的支持会明显收紧：Monero 与 Zcash 屏蔽交易在本地对接的可能性降低，用户要更倚赖 DEX、P2P、原子交换等管道。稳定币发行进入专章管制，个人在自管钱包持有与移转自有资产，多数情况不落入「经营虚拟资产服务业」的定义。详见 [台湾 VASP 法 2026](../taiwan/vasp-2026.md)。
-
-    mixers 与 CoinJoin 的法律风险主要在美国司法管辖。具体到不同地区，「协助他人混币」、「运营混币协调服务」需谨慎评估。
-
-!!! info "地区脉络：香港 VATP 发牌制度（已生效）"
-
-    香港的阶段跟台湾不同。台湾的 VASP 法 2026 年 6 月 30 日三读通过，施行日待行政院指定。香港则自 2023 年 6 月起已实施 VATP（虚拟资产交易平台）发牌制度，法源是《打击洗钱及恐怖分子资金筹集条例》（AMLO），证监会（SFC）是发牌与监理机关。散户只能在持牌平台交易符合资格的代币，Monero、Zcash 这类隐私币因与 AML/KYC 要求冲突，实务上几乎无法在持牌平台上架。也就是说，香港的收紧已经运作数年，台湾则在等施行日[^hk]。
-
-社区长期立场是合法为前提、技术中立、把风险与选择同时揭露给用户。
+各地对隐私币的监理正在收紧，台湾 VASP 法施行后本地交易所对 Monero 与 Zcash 屏蔽交易的支持可能更少，香港的持牌平台实务上已经无法交易隐私币（法规与香港的对照见社区首页的[台湾 VASP 法 2026](https://anoni.net/zh-cn/join/payments-research/vasp/#隐私币的处境与香港的对照){target="_blank"}）。
 
 ## :material-chat-question: 一同了解
 
@@ -200,7 +156,7 @@ multisig 的常见坑：
 
 - [:material-cash-multiple: 为什么匿名支付重要](../basics/payments-anonymity.md)
 - [:material-shield-key-outline: 零知识身份验证与支付](https://anoni.net/zh-cn/articles/zk-identity-payments/){target="_blank"}
-- [:material-handshake-outline: 倡议组织的匿名捐款](../scenarios/nonprofit-anonymous-donation.md)
+- [:material-handshake-outline: 倡议组织的匿名捐款](https://anoni.net/zh-cn/join/payments-research/nonprofit-donation/){target="_blank"}
 
 </div>
 
@@ -209,8 +165,6 @@ multisig 的常见坑：
 <div class="grid cards" markdown>
 
 - [:material-folder-search-outline: 匿名支付研究专题](https://anoni.net/zh-cn/join/payments-research/){target="_blank"}
-- [:material-scale-balance: 台湾 VASP 法 2026](../taiwan/vasp-2026.md)
+- [:material-scale-balance: 台湾 VASP 法 2026](https://anoni.net/zh-cn/join/payments-research/vasp/){target="_blank"}
 
 </div>
-
-[^hk]: 香港 VATP 发牌制度自 2023 年 6 月生效见 [New Hong Kong Regulatory Requirements and Licensing Regime for Virtual Asset Trading Platforms](https://www.gibsondunn.com/wp-content/uploads/2023/06/new-hong-kong-regulatory-requirements-and-licensing-regime-for-virtual-asset-trading-platforms-finalised-as-legislation-takes-effect.pdf){target="_blank"} - Gibson Dunn、[持牌 VATP 名单](https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms){target="_blank"} - SFC。

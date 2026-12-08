@@ -31,7 +31,7 @@ See [sending us sensitive material](https://anoni.net/en/join/upload-sensitive/)
 
 Charitable-solicitation rules, political-donation law, and anti-money-laundering requirements constrain each other here, and the workable space is narrower than most people expect.
 
-See [anonymous donation channels for advocacy organizations](../scenarios/nonprofit-anonymous-donation.md), written separately for the organization and for the donor. The legal detail is Taiwan-specific; the structure of the problem is not.
+See [anonymous donation channels for advocacy organizations](https://anoni.net/en/join/payments-research/nonprofit-donation/){target="_blank"}, written separately for the organization and for the donor. The legal detail is Taiwan-specific; the structure of the problem is not.
 
 ## Three pages for your first twenty minutes
 
@@ -56,7 +56,7 @@ See [anonymous donation channels for advocacy organizations](../scenarios/nonpro
 
 - [Sending us sensitive material](https://anoni.net/en/join/upload-sensitive/){target="_blank"}: the channel the community uses itself, files go through a self-hosted Send instance and links expire on their own
 - [File metadata stripper](../utils/strip-metadata.md): clean files in the browser before publishing, nothing is uploaded
-- [Anonymous donation channels](../scenarios/nonprofit-anonymous-donation.md): the full workflow and its legal constraints
+- [Anonymous donation channels](https://anoni.net/en/join/payments-research/nonprofit-donation/){target="_blank"}: the full workflow and its legal constraints
 
 ### Regulation, as a worked example
 

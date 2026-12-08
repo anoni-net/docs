@@ -103,13 +103,13 @@ How a tool is used changes a lot with the situation it is used in. These guides 
 
     [:octicons-arrow-right-24: Crossing borders](./scenarios/asia-travel.md)
 
-- :material-hand-coin-outline:{ .lg .middle style="color: var(--cat-payments);" } **Anonymous donation channels**
+- :material-hand-coin-outline:{ .lg .middle style="color: var(--cat-payments);" } **Choosing a donation channel**
 
     ---
 
-    A donor who does not want to be traced, an organization that still has to issue receipts. Covers what fundraising and anti-money-laundering rules allow.
+    Supporting a sensitive cause without leaving a money trail: pick cash, a prepaid card, or a privacy coin by who you need to stay out of view of.
 
-    [:octicons-arrow-right-24: Anonymous donations](./scenarios/nonprofit-anonymous-donation.md)
+    [:octicons-arrow-right-24: Anonymous donations](./basics/payments-anonymity.md#Choosing-a-channel-when-you-donate)
 
 </div>
 
