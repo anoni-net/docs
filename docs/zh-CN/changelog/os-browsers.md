@@ -23,7 +23,7 @@ digest:
 
 # :material-shield-alert-outline: 操作系统与浏览器的已遭利用漏洞
 
-手机、电脑与浏览器每个月都有上百个安全修补，绝大多数跟着自动更新装上即可，逐版追踪对一般读者帮助不大。本页只收已经有人在利用的漏洞，也就是上游在公告里标注已被实际利用，或被美国 CISA 收入已知遭利用漏洞目录（KEV）的项目，每一条都是<span class="urg-tag urg-tag--now">立刻</span>，看到就当天更新。Windows 只收打得到桌面版的月份，只影响 SharePoint、Exchange 这类服务器产品的不收。新的条目永远在最上面。
+手机、电脑与浏览器每个月都有上百个安全修补，绝大多数跟着自动更新装上即可，逐版追踪对一般读者帮助不大。本页只收已经有人在利用的漏洞，也就是上游在公告里标注已被实际利用，或被美国 CISA 收入已知遭利用漏洞目录（KEV）的项目，每一条都是<span class="urg-tag urg-tag--now">立刻</span>，看到就当天更新。Windows 只收影响桌面版的月份，被利用的漏洞只在 SharePoint、Exchange 这类服务器产品，或在 Microsoft Defender 这种自动更新的组件上，那个月就不收。新的条目永远在最上面。
 
 读者要做的是打开自动更新，看到更新提示就尽快安装，装完重新启动。各设备的设置方式整理在[一般人平常该做到什么](../scenarios/everyday-baseline.md)。Tor Browser 的版本另外整理在 [Tor 更新日志](./tor.md)。
 

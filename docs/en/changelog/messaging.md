@@ -20,7 +20,7 @@ The two apps publish differently. WhatsApp's are issued by Meta as CVEs and coll
 - <span class="urg-tag urg-tag--now">Now</span>Upstream flags active exploitation, or CISA has added it to KEV.
 - <span class="urg-tag urg-tag--soon">Soon</span>A security advisory has been published, with no exploitation flagged upstream. Messaging app flaws often need no user interaction to trigger, so any advisory counts as Soon.
 
-Releases without a security advisory are not listed, so "Routine" never appears here. "Now" requires evidence, the same basis as the iOS and Windows pages.
+Releases without a security advisory are not listed, so "Routine" never appears here. "Now" requires evidence, the same basis as the [operating systems and browsers](os-browsers.md) page.
 
 ## July to December 2026 { #July-to-September-2026 }
 
