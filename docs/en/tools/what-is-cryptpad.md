@@ -156,7 +156,7 @@ Further reading: [The Scope of End-to-End Encryption](../basics/e2ee.md) explain
 
 ??? question "Does it work from Mainland China?"
 
-    Neither `cryptpad.anoni.net` nor `cryptpad.org` has hosting arrangements for Mainland China, so connections there may be unstable or blocked. Combining it with [Tor Browser](https://www.torproject.org/download/){target="_blank"} and [Snowflake bridges](./tor-snowflake.md), or working inside [Tails](./what-is-tails.md), is the usual approach. The content is end-to-end encrypted regardless of whether you arrive over Tor, a VPN, or directly. The only question is reachability.
+    Neither `cryptpad.anoni.net` nor `cryptpad.org` has hosting arrangements for Mainland China, so connections there may be unstable or blocked. Combining it with [Tor Browser](https://www.torproject.org/download/){target="_blank"} and [Snowflake bridges](./tor-browser-advanced.md#Bridges-for-where-Tor-is-blocked), or working inside [Tails](./what-is-tails.md), is the usual approach. The content is end-to-end encrypted regardless of whether you arrive over Tor, a VPN, or directly. The only question is reachability.
 
 ??? question "CryptPad or Etherpad?"
 

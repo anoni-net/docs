@@ -99,7 +99,7 @@ Tor Browser 默认启用 First Party Isolation，每个分页的 cookies、cache
 
 ## Onion 站点偏好
 
-许多媒体与服务提供 onion 对应版本（DuckDuckGo、ProPublica、Facebook、Reuters 都有）。网站透过 `.onion-Location` HTTP header 宣告自己的 onion 地址，Tor Browser 会在顶端跳出提示横幅，让你一键跳到 onion 版本。
+许多媒体与服务提供 onion 对应版本（DuckDuckGo、ProPublica、Facebook、Reuters 都有）。网站透过 `Onion-Location` HTTP header 宣告自己的 onion 地址，Tor Browser 会在顶端跳出提示横幅，让你一键跳到 onion 版本。
 
 可以到 `about:preferences#privacy` 开启「Always Prioritize .onion sites」，之后 Tor Browser 检测到对应的 onion 站点会自动跳转，省下手动切换。
 
@@ -112,11 +112,11 @@ Tor Browser 默认启用 First Party Isolation，每个分页的 cookies、cache
 <figure markdown="span">
     <a href="https://assets.anoni.net/docs/tb-onion-location.png" target="_blank">
         <img src="https://assets.anoni.net/docs/tb-onion-location.png"
-            alt="Tor Browser 对 .onion-Location 的提示与 onion 站点偏好设定"
-            title="Tor Browser 对 .onion-Location 的提示与 onion 站点偏好设定"
+            alt="Tor Browser 对 Onion-Location 的提示与 onion 站点偏好设定"
+            title="Tor Browser 对 Onion-Location 的提示与 onion 站点偏好设定"
             class="brand-frame">
     </a>
-    <figcaption>Tor Browser 对 .onion-Location 的提示与 onion 站点偏好设定（详见 <a href="https://support.torproject.org/zh-CN/onion-services/" target="_blank">Tor 官方说明：洋葱服务</a>）</figcaption>
+    <figcaption>Tor Browser 对 Onion-Location 的提示与 onion 站点偏好设定（详见 <a href="https://support.torproject.org/zh-CN/onion-services/" target="_blank">Tor 官方说明：洋葱服务</a>）</figcaption>
 </figure>
 
 ## 指纹抗性与视窗大小

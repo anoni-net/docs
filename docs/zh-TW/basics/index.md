@@ -11,7 +11,7 @@ icon: material/school-outline
 
 ## 文章一覽
 
-不確定從哪篇開始，建議先讀 [網路自由為什麼重要](./internet-freedom.md) 建立在地脈絡，再依關心的問題挑其餘十篇。
+不確定從哪篇開始，建議先讀 [網路自由為什麼重要](./internet-freedom.md) 建立在地脈絡，再依關心的問題挑其他篇。
 
 - [網路自由為什麼重要](./internet-freedom.md)：從匿名網路社群的視角看連線、個資、金流三個面向。
 - [匿名、隱私、假名、機密性的差別](./anonymity-vs-privacy.md)：四個常被混用的詞，先把界線畫清楚。
