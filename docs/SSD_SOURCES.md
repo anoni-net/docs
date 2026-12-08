@@ -111,7 +111,7 @@ SSD 每篇指南的頁首都有 `Last Reviewed`，跟下表「改寫依據」那
 | How to: Encrypt Your iPhone | 2025-02-25 | 落後一週 | 有，`basics/e2ee` 的「iCloud 的進階資料保護」（改寫）、`tools/device-encryption` |
 | How to: Encrypt Your Windows, Mac, or Linux Computer | 2025-02-06 | 有 | 有，`tools/device-encryption`（改寫） |
 | How to: Delete Your Computer's Data Securely | 2025-05-08 | 有 | 有，`tools/device-encryption`（改寫） |
-| How to: Enable Two-factor Authentication | 2024-03-11 | 有 | 一節，`scenarios/everyday-baseline`、`tools/what-is-passkey` |
+| How to: Enable Two-factor Authentication | 2024-03-11 | 有 | 一節，`scenarios/everyday-baseline`、`utils/passkey`（原 `tools/what-is-passkey`，2026-12 併入） |
 | How to: Avoid Phishing Attacks | 2024-06-21 | 有 | 有，`tools/phishing`（改寫） |
 | How to: Understand and Circumvent Network Censorship | 2024-02-01 | 有 | 有，`basics/network-censorship`（改寫） |
 

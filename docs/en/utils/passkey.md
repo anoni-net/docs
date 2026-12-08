@@ -1,6 +1,6 @@
 ---
 title: Passkey as your key
-description: Create a passkey for anoni.net, store it in your password manager or keychain, test an unlock, then generate a backup key. No account, no server, nothing stored on this site.
+description: Create a passkey for anoni.net as the key to your data, store it in your password manager or keychain, test an unlock, then generate a backup key. How the two uses work, how it differs from a passphrase, and its limits. No account, no server, nothing stored on this site.
 icon: material/fingerprint
 offline_assets:
   # typage 與相依的 noble、scure 由 import map 接到 vendor/age/，hooks/offline_index.py 只認
@@ -47,7 +47,9 @@ offline_assets:
 
 # :material-fingerprint: Passkey as your key
 
-Create a passkey for this site and store it in your password manager or keychain. Whenever this site needs to protect your data, it asks the passkey to unlock, and every time you approve with a fingerprint, your face or a PIN. No account, no server, no identifier ever leaves your device. The key is only as strong as the place that keeps it: anyone who knows your phone unlock code, or can open your password manager, can open it too. One passkey has two uses on this site, described separately below. What a passkey is, what mechanism each use relies on and where the limits are: see [What is a passkey?](../tools/what-is-passkey.md).
+A passkey is a credential kept on your device or in your password manager. When a site asks it to sign, you approve with a fingerprint, your face or a PIN, and it signs. Other sites use passkeys to log in (see [Passkeys](../tools/password-manager.md#Passkeys) in the password manager guide). This site has no login and no account; it uses the passkey as the key to your data.
+
+Create a passkey for this site here and store it in your password manager or keychain. Whenever this site needs to protect your data, it asks the passkey to unlock, and every time you approve. No server, and no identifier ever leaves your device. The key is only as strong as the place that keeps it: anyone who knows your phone unlock code, or can open your password manager, can open it too. One passkey has two uses on this site. What mechanism each relies on, how it differs from a passphrase and where the limits are, is covered in the sections after "How to use it".
 
 <script type="importmap">
 {
@@ -102,13 +104,15 @@ One passkey has two uses on this site. The mechanisms differ, and so do the envi
 
 ### The stash
 
-When the passkey is created, the site generates a data key and stores it inside the passkey, where it travels with it. Verify once on any device that has this passkey and the data key comes back; the site uses it to open the ciphertext kept on your device. [My preparation checklist](checklist.md), saved answers on the [threat model checklist](threat-model.md) and the address book inside local file encryption all live in this stash, sharing one ciphertext. The specification requires every storage method to return it, and we have verified it with Bitwarden on an iPhone and Chrome on a computer. The data key sits alongside the passkey in your password manager, so its security equals the manager's: anyone who knows your screen lock or master password, a shared vault, an export file, all reach it. Details on [What is a passkey?](../tools/what-is-passkey.md).
+When the passkey is created, the site generates a data key and stores it inside the passkey, where it travels with it (the specification calls this field the user handle, written `user.id`). Verify once on any device that has this passkey and the data key comes back; the site uses it to open the ciphertext kept on your device. [My preparation checklist](checklist.md), saved answers on the [threat model checklist](threat-model.md) and the address book inside local file encryption all live in this stash, sharing one ciphertext. The specification requires every storage method to return it, and we have verified it with Bitwarden on an iPhone and Chrome on a computer. The data key sits alongside the passkey in your password manager, so its security equals the manager's: anyone who knows your screen lock or master password, a shared vault, an export file, all reach it, and so does a breach of the provider combined with a weak master password. That is the same level as the screen lock on your device, enough for most people, and not enough against an adversary who can reach your device and may be able to make you unlock it. The threat model checklist offers no save option against such adversaries.
 
 Lose the passkey and the stash cannot be opened. For the checklist, tick again. Saved threat model answers and the address book go with it, so if you want a way back, keep a second copy with "Export" or "Send to another device" on the checklist page.
 
 ### File encryption
 
-[Local file encryption](age.md) asks the passkey to derive a key on the spot with PRF. The difference from the stash: the data key is a field inside the credential, visible to the password manager and possibly carried in exports, whereas the PRF secret only ever leaves the authenticator as a derived result, and neither the page nor any screen shows the secret itself. If the password manager itself is opened, neither use holds. The cost is that only some storage methods can do it, see the table below. By default the file is encrypted to the passkey and the backup key at the same time, so either one opens it. The backup half can be turned off, which leaves the passkey as the only way in; the encryption tool spells out that cost on screen.
+[Local file encryption](age.md) asks the passkey to derive a key on the spot with PRF. The WebAuthn PRF extension gives the passkey an extra secret that never leaves the authenticator. Each time the page asks and you approve, the authenticator returns a fixed 32-byte output for the input the page supplied, and the same passkey with the same input always yields the same output. This site uses that output to wrap the age file key (see [What is age?](../tools/what-is-age.md)). Without the passkey, no key can be derived and the file is just ciphertext. A "show it after verification" gate written into a page can be stepped around by anyone; this protection comes from the cryptography.
+
+The difference from the stash: the data key is a field inside the credential, visible to the password manager and possibly carried in exports, whereas the PRF secret only ever leaves the authenticator as a derived result, and neither the page nor any screen shows the secret itself. If the password manager itself is opened, neither use holds. The cost is that only some storage methods can do it, see the table below. By default the file is encrypted to the passkey and the backup key at the same time, so either one opens it. The backup half can be turned off, which leaves the passkey as the only way in; the encryption tool spells out that cost on screen.
 
 A few situations still call for passphrase mode:
 
@@ -118,6 +122,19 @@ A few situations still call for passphrase mode:
 - The device you need cannot derive the key, see the table below
 
 Both modes produce standard age files; only the recipient differs. Making one copy each way and keeping them apart is also fine.
+
+## Passkey and passphrase compared
+
+| | Passphrase | Passkey |
+|---|---|---|
+| What to remember | Six or more words | Nothing. A fingerprint or PIN |
+| Where the strength comes from | The passphrase itself, with scrypt slowing guesses | A random secret in the authenticator (file encryption) or a data key in the password manager (stash). Nothing to guess either way |
+| Across devices | The passphrase travels with you | Wherever the passkey has synced. For a device it did not sync to, the stash can enrol it and file encryption can take the backup secret key |
+| Where it can be opened | Any computer with the age command-line tool | Only on the anoni.net site, in a browser that supports it |
+| If lost | Forget it and the data is gone | Lose it and the data is gone. File encryption adds a backup key by default; for the stash, keep a second copy with export or send to another device |
+| Tor Browser | Works | Does not. WebAuthn is turned off entirely |
+
+Files in passphrase mode open anywhere. Files in passkey mode are tied to this domain and your devices.
 
 ## Where to store it
 
@@ -130,6 +147,8 @@ Other sites use a passkey to sign in, which only needs a signature proving it is
 | Bitwarden, 1Password, Dashlane | Yes | Yes | Browser extensions on a computer yes, the iPhone and iPad apps no, the Android app is untested |
 | Windows Hello | This computer only | Yes | Windows 11 from the February 2026 update |
 | USB security key | Travels with you | Not on this page | Not on this page; it needs a different storage method |
+
+The browser has to be recent enough too. PRF support as of March 2026: Safari 18, Chrome 132 and Firefox 139 on macOS 15 or later, iOS 18.4 or later, Chrome on Android with Google Password Manager, and Windows 11 only from the February 2026 update. Firefox on Android and Windows 10 do not support it. Only when both the browser and the place that keeps the passkey support it can the key be derived.
 
 This table lists only the combinations we have tested. A storage method not listed here, such as a desktop password manager like KeePassXC, works for the stash regardless; whether it can derive the key for file encryption is answered by "Test an unlock" in step 3 above.
 
@@ -157,11 +176,15 @@ A syncing passkey on your main devices, with the backup secret key in a password
 
 The passkey part is a symmetric key and is not threatened by quantum computers, so the strength of the whole file depends on the backup part. Older backup keys whose public key starts with `age1` are X25519. They still work for encrypting and decrypting, but files encrypted with one are only as strong as X25519. Generate a new post-quantum backup key above and use it instead. Older files still need the old backup secret key, so keep that one too.
 
+## Signature algorithms
+
+Passkey sign-ins mostly use the P-256 elliptic curve for signatures. In December 2026 a cryptographer suggested 256-bit elliptic curves may have been weakened, which the NSA has not confirmed. Neither of this site's uses relies on that signature to protect your data: the stash's data key is a field stored in the passkey and handed back unchanged, and PRF for file encryption is a symmetric secret inside the authenticator. For passkeys you use to sign in to other services, see [Quantum computers and the December 2026 news](../tools/password-manager.md#Quantum-computers-and-the-December-2026-news) in the password manager guide.
+
 ## Things to keep in mind
 
-- The passkey is bound to the `anoni.net` domain. Mirrors and onion addresses cannot use it, and Tor Browser turns WebAuthn off entirely.
+- The passkey is bound to the `anoni.net` domain (its WebAuthn RP ID), and browsers only allow it on that domain, so mirrors and onion addresses cannot use it. Tor Browser turns WebAuthn off entirely, with `security.webauth.webauthn` set to false in its default profile.
 - If the passkey is lost or the password manager account disappears, files encrypted with it open only with the backup key; lose that too and they are gone for good, and nobody can help. The stash is left with whatever copy you kept via export or send to another device.
-- This site stores nothing about the passkey and cannot tell whether you created one. This page is empty every time you open it, on purpose.
+- This site stores nothing about the passkey. Browsers do not let a page ask whether a passkey exists for a domain, and every such query shows a prompt, so the site cannot tell whether you created one. This page is empty every time you open it, on purpose, and every unlock needs your approval on the spot.
 - The first use needs a connection to fetch the code. After that it stays on the device.
 - To delete the passkey: on iPhone search for anoni.net under Settings, Passwords; on Android, Google Password Manager; in Bitwarden or 1Password, its own item; in any other password manager, search its items for anoni.net. "Clear the stash on this device" on the checklist page only deletes the ciphertext on that device; the passkey is deleted separately.
 - Password manager exports and shared vaults carry the passkey, and with it the stash data key. Keep track of where they go.

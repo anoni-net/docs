@@ -32,7 +32,7 @@ description: "文档站更新回顾的第一篇，范围是上一次发布之后
 9/02 到 9/08 的主线是离线阅读与 passkey，[把整个文档站与小工具存进设备](https://anoni.net/zh-cn/articles/offline-first-docs/){target="_blank"}已经完整写过，包含 Service Worker 六个缓存怎么分工、站上的 passkey 为什么没有账号也没有服务器、加密为什么选用 age 这个工具。这里补上那一篇没有展开的几页。
 
 - [passkey 钥匙](../../utils/passkey.md)、[我的准备清单](../../utils/checklist.md)与[本机文件加密](../../utils/age.md)是同一把钥匙的三个落点。清单把行动建议整理成可勾选的项目，勾选状态加密存在你自己的设备上。
-- 机制与限制写在[什么是 passkey](../../tools/what-is-passkey.md)与[什么是 age](../../tools/what-is-age.md)两篇概念页，工具页不重复这一层。
+- 机制与限制写在[什么是 passkey](../../utils/passkey.md)与[什么是 age](../../tools/what-is-age.md)两篇概念页，工具页不重复这一层。
 - [文件哈希比对](../../utils/hash.md)算出 SHA-256 跟对方给的那一串比对，确认实体递送或下载回来的文件跟原本那份一样，几 GB 的文件也算得动。
 - [在新加坡与马来西亚的网络发言](../../scenarios/singapore-malaysia-speech.md)补上正体与简体版，原本只有英文版。
 - [网络中断时的准备与应对](../../scenarios/shutdown.md)补齐中断当下的工作方式、单人判断、同住分工，以及恢复连线那一刻的位置泄漏。

@@ -71,7 +71,7 @@ icon: material/hook
 
 有些网站支持硬件密钥（例如 YubiKey）。登录时接上密钥、按一下按钮，浏览器会核对域名，在假网站上就不会送出正牌网站的凭证，即使密码已经被骗走，账号也不会被登录。passkey 同样绑定域名，网站有提供时建议改用[^ssd]。
 
-不是所有两步验证都挡得住钓鱼[^ssd]。短信与验证 App 的一次性密码可以被实时转发型的钓鱼网站转送到正牌网站，硬件密钥与 passkey 才有域名绑定。passkey 的原理见 [什么是 passkey](./what-is-passkey.md)。
+不是所有两步验证都挡得住钓鱼[^ssd]。短信与验证 App 的一次性密码可以被实时转发型的钓鱼网站转送到正牌网站，硬件密钥与 passkey 才有域名绑定。passkey 的原理见[密码管理器入门](./password-manager.md#Passkeys取代密码的新方案)的 Passkeys 一节。
 
 ### 要你提供密码或远程操作的消息
 
@@ -102,7 +102,6 @@ icon: material/hook
 
 - [一般人平常该做到什么](../scenarios/everyday-baseline.md)：密码管理器、两步验证与换管道确认，第一层大约一小时可以做完
 - [密码管理器入门](./password-manager.md)：工具的取舍，加上 TOTP、passkey 与硬件密钥
-- [什么是 passkey](./what-is-passkey.md)：passkey 为什么可以挡下假网站
 - [恶意软件的防范与处理](./malware.md)：开了可疑附件之后要注意的迹象
 
 [^ssd]: [How to: Avoid Phishing Attacks](https://ssd.eff.org/module/how-avoid-phishing-attacks){target="_blank"} - EFF Surveillance Self-Defense，审阅日 2024-06-21。

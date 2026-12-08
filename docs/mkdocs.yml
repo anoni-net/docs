@@ -72,7 +72,6 @@ nav:
               - tools/password-manager.md
               - tools/asian-diceware.md
               - tools/what-is-age.md
-              - tools/what-is-passkey.md
               - tools/email-alias.md
               - tools/rss.md
               - tools/crypto-privacy-spectrum.md
@@ -419,6 +418,8 @@ plugins:
         'changelog/arti.md': 'changelog/index.md'
         'changelog/tor-daemon.md': 'changelog/index.md'
         'changelog/ooni.md': 'changelog/index.md'
+        # 2026-12 什麼是 passkey 併進 passkey 鑰匙，兩頁有一段幾乎逐字相同（toomore/anoni-net-ws#544）
+        'tools/what-is-passkey.md': 'utils/passkey.md'
         'blog/2025/07/tails-6-18-webtunnel.md': 'changelog/tails.md'
         'blog/2025/10/tails-7-1-released.md': 'changelog/tails.md'
         'blog/2026/03/tails-7-6.md': 'changelog/tails.md'

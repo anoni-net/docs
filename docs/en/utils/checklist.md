@@ -53,7 +53,7 @@ offline_assets:
 
 [What an ordinary person should actually do](../scenarios/everyday-baseline.md) and [Device minimization and border crossings in Asia](../scenarios/asia-travel.md) list what to do, but nothing keeps track of how far you got. This page gathers those headings into one list. A tick is encrypted and stored on this device with your passkey as the key, and one fingerprint next time brings your progress back. Nothing reaches the site; it cannot even tell whether you have a list.
 
-No passkey yet? Create one on [Passkey as your key](passkey.md) first, or create one right here; both routes end the same way, and if unsure follow the steps on the key page. What a passkey is and where its limits are: [What is a passkey?](../tools/what-is-passkey.md).
+No passkey yet? Create one on [Passkey as your key](passkey.md) first, or create one right here; both routes end the same way, and if unsure follow the steps on the key page, which also explains what a passkey is and where its limits are.
 
 <script type="importmap">
 {

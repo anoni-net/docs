@@ -71,7 +71,7 @@ icon: material/hook
 
 有些網站支援硬體金鑰（例如 YubiKey）。登入時接上金鑰、按一下按鈕，瀏覽器會核對網域，在假網站上就不會送出正牌網站的憑證，即使密碼已經被騙走，帳號也不會被登入。passkey 同樣綁定網域，網站有提供時建議改用[^ssd]。
 
-不是所有兩步驟驗證都擋得住釣魚[^ssd]。簡訊與驗證 App 的一次性密碼可以被即時轉發型的釣魚網站轉送到正牌網站，硬體金鑰與 passkey 才有網域綁定。passkey 的原理見 [什麼是 passkey](./what-is-passkey.md)。
+不是所有兩步驟驗證都擋得住釣魚[^ssd]。簡訊與驗證 App 的一次性密碼可以被即時轉發型的釣魚網站轉送到正牌網站，硬體金鑰與 passkey 才有網域綁定。passkey 的原理見[密碼管理器入門](./password-manager.md#Passkeys取代密碼的新方案)的 Passkeys 一節。
 
 ### 要你提供密碼或遠端操作的訊息
 
@@ -102,7 +102,6 @@ icon: material/hook
 
 - [一般人平常該做到什麼](../scenarios/everyday-baseline.md)：密碼管理器、兩步驟驗證與換管道確認，第一層大約一小時可以做完
 - [密碼管理器入門](./password-manager.md)：工具的取捨，加上 TOTP、passkey 與硬體金鑰
-- [什麼是 passkey](./what-is-passkey.md)：passkey 為什麼可以擋下假網站
 - [惡意軟體的防範與處理](./malware.md)：開了可疑附件之後要注意的跡象
 
 [^ssd]: [How to: Avoid Phishing Attacks](https://ssd.eff.org/module/how-avoid-phishing-attacks){target="_blank"} - EFF Surveillance Self-Defense，審閱日 2024-06-21。

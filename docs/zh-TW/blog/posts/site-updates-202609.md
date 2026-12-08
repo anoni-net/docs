@@ -32,7 +32,7 @@ description: "文件站更新回顧的第一篇，範圍是上一次發布之後
 9/02 到 9/08 的主線是離線閱讀與 passkey，[把整個文件站與小工具存進裝置](https://anoni.net/articles/offline-first-docs/){target="_blank"}已經完整寫過，包含 Service Worker 六個快取怎麼分工、站上的 passkey 為什麼沒有帳號也沒有伺服器、加密為什麼選用 age 這個工具。這裡補上那一篇沒有展開的幾頁。
 
 - [passkey 鑰匙](../../utils/passkey.md)、[我的準備清單](../../utils/checklist.md)與[本機檔案加密](../../utils/age.md)是同一把鑰匙的三個落點。清單把行動建議整理成可勾選的項目，勾選狀態加密存在你自己的裝置上。
-- 機制與限制寫在[什麼是 passkey](../../tools/what-is-passkey.md)與[什麼是 age](../../tools/what-is-age.md)兩篇概念頁，工具頁不重複這一層。
+- 機制與限制寫在[什麼是 passkey](../../utils/passkey.md)與[什麼是 age](../../tools/what-is-age.md)兩篇概念頁，工具頁不重複這一層。
 - [檔案雜湊比對](../../utils/hash.md)算出 SHA-256 跟對方給的那一串比對，確認實體遞送或下載回來的檔案跟原本那份一樣，幾 GB 的檔案也算得動。
 - [在新加坡與馬來西亞的網路發言](../../scenarios/singapore-malaysia-speech.md)補上正體與簡體版，原本只有英文版。
 - [網路中斷時的準備與應對](../../scenarios/shutdown.md)補齊中斷當下的工作方式、單人判斷、同住分工，以及恢復連線那一刻的位置外流。
