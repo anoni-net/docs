@@ -19,6 +19,7 @@ search:
 ## 現在有什麼
 
 - [裝置之間直接傳檔](webrtc-transfer.md)，量 WebRTC 在沒有網際網路的現場能傳多快，對應 [issue #553](https://github.com/anoni-net/docs/issues/553){target="_blank"}
+- [加密暫存區](vault-lab.md)，用 passkey 解鎖的本機加密儲存。小工具共用的加密儲存來自這個實驗，新的做法先在這一頁試
 
 ## 怎麼回報
 

@@ -110,7 +110,7 @@ In August 2026 Signal added automatic key verification, in which the app and thi
 - [Post-quantum cryptography](https://anoni.net/en/articles/post-quantum/){target="_blank"}: the quantum threat to current encryption and the migration timeline
 - [Zero-knowledge identity and payments](https://anoni.net/en/articles/zk-identity-payments/){target="_blank"}: proving identity or payment without revealing anything else
 - [Journalists and source protection](../scenarios/journalist.md) and [activists and protest digital safety](../scenarios/activist.md): encrypted messaging in practice
-- [Localization and translation](../community/i18n.md): you are welcome to join the docs site's translation work
+- [Localization and translation](https://anoni.net/en/join/i18n/){target="_blank"}: you are welcome to join the docs site's translation work
 
 [^1]: [Introducing Signal Secure Backups](https://signal.org/blog/introducing-secure-backups/){target="_blank"}, Signal
 [^2]: [LINE Encryption Report](https://www.lycorp.co.jp/en/privacy-security/security/transparency/encryption-report/2025/){target="_blank"}, LY Corporation

@@ -113,6 +113,6 @@ If your computer is on for long stretches, the extension version is better than 
 - [:material-server-network: Tor Relay Setup Guide](https://anoni.net/en/join/setup-tor-relay/){target="_blank"}
 - [:material-school-outline: Running a Tor relay on campus](https://anoni.net/en/join/relay-on-campus/){target="_blank"}
 - [:material-server-network: Tor Project relay guide](https://community.torproject.org/relay/){target="_blank"}
-- [:material-translate-variant: Localization and doc translation](../community/i18n.md)
+- [:material-translate-variant: Localization and doc translation](https://anoni.net/en/join/i18n/){target="_blank"}
 
 </div>

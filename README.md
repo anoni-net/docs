@@ -141,11 +141,11 @@ workflow 執行完，clearnet 與 onion 兩份產物就上線。沒有自動把 
 我們歡迎任何形式的貢獻。第一次來，照下面四條路徑找到自己的起點：
 
 - **看到錯字或失效連結** → 開 [文件錯誤 Issue](https://github.com/anoni-net/docs/issues/new?template=bug.yml)，或小修直接送 PR。
-- **想翻譯一篇文章** → 開 [翻譯認領 Issue](https://github.com/anoni-net/docs/issues/new?template=translation.yml)，流程見[中文化與文件翻譯](https://anoni.net/docs/community/i18n/)。
+- **想翻譯一篇文章** → 開 [翻譯認領 Issue](https://github.com/anoni-net/docs/issues/new?template=translation.yml)，流程見[中文化與文件翻譯](https://anoni.net/join/i18n/)。
 - **想提新主題、補在地案例，或推薦來源** → 用[內容提案](https://github.com/anoni-net/docs/issues/new?template=content.yml)或[來源建議](https://github.com/anoni-net/docs/issues/new?template=source-suggestion.yml) Issue。
 - **想參與推廣、活動或維運** → 到 Matrix [社群 Public Space](https://matrix.to/#/#community:im.anoni.net) 打聲招呼。
 
-工具操作與安全情境類內容（tools、scenarios、advanced）由維護者技術審核才合併，其餘內容輕量審核。寫作風格的單一來源是社群首頁的[寫作風格規範](https://anoni.net/join/writing-style/)，檔名、PR 流程與翻譯規範見[貢獻者百科](https://anoni.net/docs/community/contributor-handbook/)，送 PR 前可先執行 `tools/docs_style_lint.py` 自檢。完整入門見[如何參與與認領主題](https://anoni.net/join/)。流程、分支與 CI、授權見 [CONTRIBUTING.md](./CONTRIBUTING.md)，互動規範見[行為準則](./CODE_OF_CONDUCT.md)。
+工具操作與安全情境類內容（tools、scenarios、advanced）由維護者技術審核才合併，其餘內容輕量審核。寫作風格的單一來源是社群首頁的[寫作風格規範](https://anoni.net/join/writing-style/)，檔名、PR 流程與翻譯規範見[貢獻者百科](https://anoni.net/join/contributor-handbook/)，送 PR 前可先執行 `tools/docs_style_lint.py` 自檢。完整入門見[如何參與與認領主題](https://anoni.net/join/)。流程、分支與 CI、授權見 [CONTRIBUTING.md](./CONTRIBUTING.md)，互動規範見[行為準則](./CODE_OF_CONDUCT.md)。
 
 **找人**：Matrix [Public Space](https://matrix.to/#/#community:im.anoni.net)（帳號申請來信 whisper@anoni.net）、[GitHub Discussions](https://github.com/anoni-net/docs/discussions)、加密共筆 [Cryptpad](https://cryptpad.anoni.net/)。
 
@@ -312,11 +312,11 @@ Pushing `docs` does not always trigger a build. The trigger paths are limited to
 We welcome contributions of all kinds. Pick your starting point:
 
 - **Typo or broken link** → open a [bug issue](https://github.com/anoni-net/docs/issues/new?template=bug.yml), or send a small PR directly.
-- **Translate an article** → open a [translation issue](https://github.com/anoni-net/docs/issues/new?template=translation.yml); see the [i18n workflow](https://anoni.net/docs/community/i18n/).
+- **Translate an article** → open a [translation issue](https://github.com/anoni-net/docs/issues/new?template=translation.yml); see the [i18n workflow](https://anoni.net/en/join/i18n/).
 - **Propose a topic, add a local case, or suggest a source** → use the [content](https://github.com/anoni-net/docs/issues/new?template=content.yml) or [source](https://github.com/anoni-net/docs/issues/new?template=source-suggestion.yml) issue forms.
 - **Help with outreach, events, or ops** → say hi in the Matrix [community Public Space](https://matrix.to/#/#community:im.anoni.net).
 
-Tool and operational-security content (tools, scenarios, advanced) is reviewed by maintainers before merge; everything else is lighter. The single source of truth for writing style is the [writing style](https://anoni.net/en/join/writing-style/) page on the community site, file naming and the PR process are in the [contributor handbook](https://anoni.net/docs/en/community/contributor-handbook/), and `tools/docs_style_lint.py` is available for a local self-check. See [CONTRIBUTING.md](./CONTRIBUTING.md) for workflow, branches, CI, and licensing, and the [Code of Conduct](./CODE_OF_CONDUCT.md). Reach us via Matrix Public Space (account requests: whisper@anoni.net), [GitHub Discussions](https://github.com/anoni-net/docs/discussions), or [Cryptpad](https://cryptpad.anoni.net/).
+Tool and operational-security content (tools, scenarios, advanced) is reviewed by maintainers before merge; everything else is lighter. The single source of truth for writing style is the [writing style](https://anoni.net/en/join/writing-style/) page on the community site, file naming and the PR process are in the [contributor handbook](https://anoni.net/en/join/contributor-handbook/), and `tools/docs_style_lint.py` is available for a local self-check. See [CONTRIBUTING.md](./CONTRIBUTING.md) for workflow, branches, CI, and licensing, and the [Code of Conduct](./CODE_OF_CONDUCT.md). Reach us via Matrix Public Space (account requests: whisper@anoni.net), [GitHub Discussions](https://github.com/anoni-net/docs/discussions), or [Cryptpad](https://cryptpad.anoni.net/).
 
 ## 📝 License
 

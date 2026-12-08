@@ -9,7 +9,8 @@ repo_name: 匿名網路社群文件
 copyright: "CC-BY 4.0 2023-2026 anoni.net Docs Project"
 nav:
   - index.md
-  # 依身分的起步路徑，順序跟 start/index.md 的五張卡一致，改一邊要改另一邊。
+  # 依身分的起步路徑，順序跟 start/index.md 的卡片一致，改一邊要改另一邊。開發者那張卡
+  # 2026-12 改連社群首頁的 /join/（toomore/anoni-net-ws#544），nav 只列其餘四頁。
   # 這一組頁面只做聚合，內容全部指向站上既有文章，本身不寫新知識。改文章路徑或
   # 改章節標題時記得回頭檢查，media.md 與 independent-journalist.md 連的是
   # scenarios/journalist.md 的中文錨點，標題一改連結就斷。
@@ -18,12 +19,10 @@ nav:
       - start/civil-society.md
       - start/media.md
       - start/independent-journalist.md
-      - start/developer.md
       - start/everyone.md
   - !ENV [NAV_GUIDES, "指南"]:
       - guides/index.md
       - help/index.md
-      - community/skill-level.md
       - !ENV [NAV_BASICS, "概念"]:
           - basics/index.md
           - basics/internet-freedom.md
@@ -173,16 +172,12 @@ nav:
   # 「讀懂觀測資料」四頁 2026-10-13 搬到社群首頁的 /projects/asn-coverage/ 底下（toomore/anoni-net-ws#406）。
   # 架設 Tor Relay、WebTunnel 橋接、.onion 服務與 pin IPFS 鏡像四頁 2026-10-13 搬到社群首頁的 /join/ 底下（#406）。
   # 三份校園範本同一天搬到 /join/relay-on-campus/ 底下，「架設與營運」整組拿掉，索引頁轉到 /join/。
+  # 貢獻者百科、翻譯規範、BECOME_ANONI 與正體中文的用語主張 2026-12 搬到社群首頁，視覺規範改成 repo 裡的 docs/VISUAL_GUIDE.md（toomore/anoni-net-ws#544）。
   # about/index.md 排第一，navigation.indexes 才會把它當成這一組的索引頁。
   - "關於文件站":
       - about/index.md
       - about/how-you-are-reading.md
       - offline.md
-      - community/contributor-handbook.md
-      - community/i18n.md
-      - community/zh-hant-naming.md
-      - community/become-anoni.md
-      - community/visual-guide.md
       # 包成一個子分組，blog 外掛產生的封存與分類頁才會收在這一組底下，不會散進「關於文件站」。
       - "部落格封存":
           - blog/index.md
@@ -485,6 +480,16 @@ plugins:
         'community/payments-research.md': 'https://anoni.net/join/payments-research/'
         'community/upload-sensitive.md': 'https://anoni.net/join/upload-sensitive/'
         'community/send-privacy.md': 'https://anoni.net/services/send/'
+        # 2026-12 寫給貢獻者的頁面搬到社群首頁，開發者入口併進 /join/，視覺規範改成 repo 裡的說明檔（toomore/anoni-net-ws#544）
+        'community/contributor-handbook.md': 'https://anoni.net/join/contributor-handbook/'
+        'community/i18n.md': 'https://anoni.net/join/i18n/'
+        'community/become-anoni.md': 'https://anoni.net/join/become-anoni/'
+        'community/skill-level.md': 'https://anoni.net/join/skill-level/'
+        'community/zh-hant-naming.md': 'https://anoni.net/about/zh-hant-naming/'
+        'start/developer.md': 'https://anoni.net/join/'
+        'community/visual-guide.md': 'https://github.com/anoni-net/docs/blob/main/docs/VISUAL_GUIDE.md'
+        'community/passkey-lab.md': 'utils/passkey.md'
+        'community/vault-lab.md': 'lab/vault-lab.md'
         # 部落格的社群文章搬到社群首頁的動態（anoni-net/www#42），正式站與 onion 由 nginx 回 301，這裡給 IPFS 鏡像用
         'blog/2025/07/move-to-anoni-net.md': 'https://anoni.net/updates/2025/07/move-to-anoni-net/'
         'blog/2026/03/updates-202603.md': 'https://anoni.net/updates/2026/03/updates-202603/'
@@ -535,10 +540,10 @@ plugins:
         'ooni-asns-coverage.md': 'https://anoni.net/projects/asn-coverage/asn-diversity/'
         'ooni-weblists.md': 'https://anoni.net/join/ooni-test-list/'
         'watcher-tor-relays.md': 'https://anoni.net/projects/pulse/'
-        'ooni-i18n.md': 'community/i18n.md'
+        'ooni-i18n.md': 'https://anoni.net/join/i18n/'
         'setup-repo.md': 'https://anoni.net/join/dev-setup/'
         'setup-tor-relay.md': 'https://anoni.net/join/setup-tor-relay/'
-        'setup-skill-level.md': 'community/skill-level.md'
+        'setup-skill-level.md': 'https://anoni.net/join/skill-level/'
         'about/community/index.md': 'https://anoni.net/join/'
         'about/community/participate.md': 'https://anoni.net/join/'
         'about/community/communication-tools.md': 'https://anoni.net/services/'

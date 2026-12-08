@@ -166,7 +166,7 @@ Tor Browser 的匿名性靠「全球用户长得一样」维持。几个基本�
 
 - [:material-snowflake: Tor Snowflake 网桥](./tor-snowflake.md)
 - [:material-server-network: Tor Relay 架设指南](https://anoni.net/zh-cn/join/setup-tor-relay/){target="_blank"}
-- [:material-translate-variant: 中文化与文件翻译](../community/i18n.md)
+- [:material-translate-variant: 中文化与文件翻译](https://anoni.net/zh-cn/join/i18n/){target="_blank"}
 
 </div>
 

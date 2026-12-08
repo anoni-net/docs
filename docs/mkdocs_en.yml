@@ -9,21 +9,21 @@ repo_name: anoni-net/docs
 copyright: "CC-BY 4.0 2023-2026 anoni.net Docs Project"
 nav:
   - index.md
-  # Role-based starting paths. Order matches the five cards in start/index.md; change
-  # both together. These pages only aggregate — every link points at an existing page
-  # and no new material lives here. media.md and independent-journalist.md link to
+  # Role-based starting paths. Order matches the cards in start/index.md; change
+  # both together. The developer card has linked to the community site's /join/ since
+  # 2026-12 (toomore/anoni-net-ws#544), so the nav lists the other four.
+  # These pages only aggregate — every link points at an existing page and no new
+  # material lives here. media.md and independent-journalist.md link to
   # section anchors in scenarios/journalist.md, so retitling a section breaks them.
   - !ENV [NAV_START, "Start"]:
       - start/index.md
       - start/civil-society.md
       - start/media.md
       - start/independent-journalist.md
-      - start/developer.md
       - start/everyone.md
   - !ENV [NAV_GUIDES, "Guides"]:
       - guides/index.md
       - help/index.md
-      - community/skill-level.md
       - !ENV [NAV_BASICS, "Concepts"]:
           - basics/index.md
           - basics/internet-freedom.md
@@ -183,16 +183,12 @@ nav:
   # on the community site on 2026-10-13 (#406). The three campus relay templates moved to
   # /join/relay-on-campus/ the same day, so the whole "Run a Node" group is gone and its
   # index page redirects to /join/.
+  # The contributor handbook, translation guide, BECOME_ANONI and the zh-Hant naming statement moved to the community site in 2026-12; the visual guide became docs/VISUAL_GUIDE.md in the repo (toomore/anoni-net-ws#544).
   # about/index.md comes first so navigation.indexes uses it as the section index.
   - "About the Docs":
       - about/index.md
       - about/how-you-are-reading.md
       - offline.md
-      - community/contributor-handbook.md
-      - community/i18n.md
-      - community/zh-hant-naming.md
-      - community/become-anoni.md
-      - community/visual-guide.md
       # Wrapped in its own group so the archive and category pages the blog plugin adds
       # stay inside it instead of spilling into "About the Docs".
       - "Blog archive":
@@ -430,6 +426,14 @@ plugins:
         'community/payments-research.md': 'https://anoni.net/en/join/payments-research/'
         'community/upload-sensitive.md': 'https://anoni.net/en/join/upload-sensitive/'
         'community/send-privacy.md': 'https://anoni.net/en/services/send/'
+        # 2026-12: contributor pages moved to the community site, the developer entry merged into /join/, the visual guide became a repo file (toomore/anoni-net-ws#544)
+        'community/contributor-handbook.md': 'https://anoni.net/en/join/contributor-handbook/'
+        'community/i18n.md': 'https://anoni.net/en/join/i18n/'
+        'community/become-anoni.md': 'https://anoni.net/en/join/become-anoni/'
+        'community/skill-level.md': 'https://anoni.net/en/join/skill-level/'
+        'community/zh-hant-naming.md': 'https://anoni.net/en/about/zh-hant-naming/'
+        'start/developer.md': 'https://anoni.net/en/join/'
+        'community/visual-guide.md': 'https://github.com/anoni-net/docs/blob/main/docs/VISUAL_GUIDE.md'
         # 部落格的社群文章搬到社群首頁的動態（anoni-net/www#42），正式站與 onion 由 nginx 回 301，這裡給 IPFS 鏡像用
         'blog/2025/07/move-to-anoni-net.md': 'https://anoni.net/en/updates/2025/07/move-to-anoni-net/'
         'blog/2026/03/updates-202603.md': 'https://anoni.net/en/updates/2026/03/updates-202603/'
@@ -476,10 +480,10 @@ plugins:
         'ooni-asns-coverage.md': 'https://anoni.net/en/projects/asn-coverage/asn-diversity/'
         'ooni-weblists.md': 'https://anoni.net/en/join/ooni-test-list/'
         'watcher-tor-relays.md': 'https://anoni.net/en/projects/pulse/'
-        'ooni-i18n.md': 'community/i18n.md'
+        'ooni-i18n.md': 'https://anoni.net/en/join/i18n/'
         'setup-repo.md': 'https://anoni.net/en/join/dev-setup/'
         'setup-tor-relay.md': 'https://anoni.net/en/join/setup-tor-relay/'
-        'setup-skill-level.md': 'community/skill-level.md'
+        'setup-skill-level.md': 'https://anoni.net/en/join/skill-level/'
         # GSC 404 補漏（2026-07-22 匯出）：C 分類頁→section index、E blog→blog index、F report/→reports
         'about/community.md': 'https://anoni.net/en/join/'
         'about/community/communication-tools.md': 'https://anoni.net/en/join/'

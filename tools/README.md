@@ -125,7 +125,7 @@ pre-commit autoupdate --repo https://github.com/anoni-net/docs --bleeding-edge
 
 ## 關閉特定檢查
 
-- 規則文件本身（`writing-style.md`、`contributor-handbook.md`、`docs-writing-style.md`）會引用被禁的句型當例子，預設略過。要連它們一起掃用 `--include-rule-docs`。
+- 規則文件本身（`writing-style.md`、`contributor-handbook.md`、`docs-writing-style.md`、`BECOME_ANONI.md` 與照錄它的 `become-anoni.md`）會引用被禁的句型當例子，預設略過。要連它們一起掃用 `--include-rule-docs`。
 - 任何頁面要展示違規範例時，用 inline 指令局部關閉：
 
     ```markdown

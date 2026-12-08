@@ -7,7 +7,7 @@ icon: material/sign-direction
 
 # :material-sign-direction: Start by role
 
-This site has over two hundred pages, and it is hard to tell on a first visit which ones apply to you. This section gives each role one starting path: three pages for a twenty-minute pass, roughly ten more for a week. The developer path splits by what you already have, so its shape differs from the other four.
+This site has over two hundred pages, and it is hard to tell on a first visit which ones apply to you. This section gives each role one starting path: three pages for a twenty-minute pass, roughly ten more for a week. The developer card leads to the community site's Take part page, which splits into four routes by what you already have.
 
 Every link points at a page that already exists here. Nothing on these five pages is new material.
 
@@ -51,7 +51,7 @@ Every link points at a page that already exists here. Nothing on these five page
 
     People who run servers, write code, work with data, or write documentation. Running nodes, measurement analysis, campus deployments, and documentation: four lines you can pick up.
 
-    [:octicons-arrow-right-24: Developer path](./developer.md)
+    [:octicons-arrow-right-24: Developer path](https://anoni.net/en/join/){target="_blank"}
 
 - :material-account-outline:{ .lg .middle style="color: var(--cat-privacy);" } **General readers**
 

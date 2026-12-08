@@ -31,7 +31,7 @@ The region we cover is Mainland China, Hong Kong, Macau, Singapore, Malaysia, Ta
 
 ## How pages are written and reviewed
 
-The writing style is set out on the community site's [writing style](https://anoni.net/en/join/writing-style/){target="_blank"} page, and file formats and the pull request flow in the [Contributor Handbook](../community/contributor-handbook.md). Every change goes through a pull request, a linter checks punctuation and phrasing when it is submitted, and a maintainer reviews it before merging.
+The writing style, file formats and the pull request flow are set out on the community site, in the [writing style](https://anoni.net/en/join/writing-style/){target="_blank"} page and the [Contributor Handbook](https://anoni.net/en/join/contributor-handbook/){target="_blank"}. Every change goes through a pull request, a linter checks punctuation and phrasing when it is submitted, and a maintainer reviews it before merging.
 
 Contributors may use any AI tool to help with writing or translation, and AI output goes through the same process as anything written by hand. Whoever opens the pull request has to check every number and quotation and open every source link, and is responsible for the content.
 
@@ -43,7 +43,7 @@ We don't publish step-by-step recipes that could be misused, we don't expose the
 - **Simplified Chinese** is synced from it, with vocabulary and political wording adapted for Simplified Chinese readers
 - **English** is a separate, curated edition rather than a page-by-page translation. Where EFF, the Tor Project, OONI or others have already covered a topic better in English, this edition links to them instead of rewriting it
 
-How translation is done and who does what is in [Localization and Translation](../community/i18n.md). The editions don't always go live together, and the Simplified Chinese and English pages follow as people have time.
+How translation is done and who does what is in [Localization and Translation](https://anoni.net/en/join/i18n/){target="_blank"}. The editions don't always go live together, and the Simplified Chinese and English pages follow as people have time.
 
 ## Corrections
 
@@ -63,8 +63,8 @@ A few pieces of outside data keep their original licenses. For example, the OONI
 
 ## Related reading
 
-- [Contributor Handbook](../community/contributor-handbook.md)
-- [Localization and Translation](../community/i18n.md)
-- [Docs Visual Guide](../community/visual-guide.md)
+- [Contributor Handbook](https://anoni.net/en/join/contributor-handbook/){target="_blank"}
+- [Localization and Translation](https://anoni.net/en/join/i18n/){target="_blank"}
+- [Docs Visual Guide](https://github.com/anoni-net/docs/blob/main/docs/VISUAL_GUIDE.md){target="_blank"} (a file in the GitHub repository, in Traditional Chinese)
 - [Brand Assets](https://anoni.net/en/brand/){target="_blank"}
 - [The anoni.net community](https://anoni.net/en/){target="_blank"}

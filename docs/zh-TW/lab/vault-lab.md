@@ -165,7 +165,7 @@ offline_assets:
 
 ## 它怎麼運作
 
-資料金鑰是 32 個隨機位元組，那正好也是一把 age 私鑰的長度，所以直接拿來加密，輸出是標準 age 檔。金鑰放在 passkey 的 `user.id` 裡，每次驗證時原樣回傳，任何 provider、任何裝置都一樣。[實驗頁](passkey-lab.md)量的就是這件事。
+資料金鑰是 32 個隨機位元組，那正好也是一把 age 私鑰的長度，所以直接拿來加密，輸出是標準 age 檔。金鑰放在 passkey 的 `user.id` 裡，每次驗證時原樣回傳，任何 provider、任何裝置都一樣，2026-09-05 用 iPhone 配 Bitwarden 實測過。
 
 密文存在這台裝置的 IndexedDB。解鎖之後金鑰只留在記憶體，分頁關掉就沒了。
 

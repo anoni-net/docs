@@ -223,7 +223,7 @@ Parts of this page are adapted from EFF [Surveillance Self-Defense](https://ssd.
 
 - [:material-shield-lock-outline: Personal privacy guide track](https://anoni.net/en/join/privacy-guide/){target="_blank"}
 - [:material-message-lock-outline: Secure messaging compared](./messaging-comparison.md)
-- [:material-translate-variant: Localization and translation](../community/i18n.md)
+- [:material-translate-variant: Localization and translation](https://anoni.net/en/join/i18n/){target="_blank"}
 
 </div>
 

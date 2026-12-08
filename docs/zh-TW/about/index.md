@@ -31,7 +31,7 @@ icon: material/book-information-variant
 
 ## 寫作與審稿
 
-寫作風格寫在社群首頁的[寫作風格規範](https://anoni.net/join/writing-style/){target="_blank"}，檔案格式與 PR 流程寫在[貢獻者百科](../community/contributor-handbook.md)。每一個修改都經過 PR，送出時先由 linter 檢查標點與句型，合併前經過維護者審閱。
+寫作風格與檔案格式、PR 流程分別寫在社群首頁的[寫作風格規範](https://anoni.net/join/writing-style/){target="_blank"}與[貢獻者百科](https://anoni.net/join/contributor-handbook/){target="_blank"}。每一個修改都經過 PR，送出時先由 linter 檢查標點與句型，合併前經過維護者審閱。
 
 社群不限制貢獻者使用哪一家的 AI 工具協助寫作與翻譯，AI 的產出跟人工撰寫走同一套流程。文章裡的數字、引文與來源連結，送出 PR 的人要實際點開核對，並為內容負責。
 
@@ -43,7 +43,7 @@ icon: material/book-information-variant
 - **簡體中文**從正體中文同步，詞彙與政治措辭調整成簡體中文讀者慣用的說法
 - **英文**是另外整理的版本，不逐頁對應。英文世界已經有人寫得更完整的主題，英文版直接連過去
 
-翻譯的做法與分工見[中文化與文件翻譯](../community/i18n.md)。三個語系不一定同時上線，簡體中文與英文依人力陸續補上。
+翻譯的做法與分工見[中文化與文件翻譯](https://anoni.net/join/i18n/){target="_blank"}。三個語系不一定同時上線，簡體中文與英文依人力陸續補上。
 
 ## 更正
 
@@ -63,8 +63,8 @@ icon: material/book-information-variant
 
 ## 相關閱讀
 
-- [貢獻者百科](../community/contributor-handbook.md)
-- [中文化與文件翻譯](../community/i18n.md)
-- [文件站的視覺規範](../community/visual-guide.md)
+- [貢獻者百科](https://anoni.net/join/contributor-handbook/){target="_blank"}
+- [中文化與文件翻譯](https://anoni.net/join/i18n/){target="_blank"}
+- [文件站的視覺規範](https://github.com/anoni-net/docs/blob/main/docs/VISUAL_GUIDE.md){target="_blank"}（GitHub 上的說明檔）
 - [品牌素材](https://anoni.net/brand/){target="_blank"}
 - [社群首頁 anoni.net](https://anoni.net/){target="_blank"}

@@ -97,7 +97,7 @@ Onion Browser 在 App Store 上架，开源，贡献者包含 Mike Tigas、Benja
 
 - [:material-snowflake: Tor Snowflake 网桥](./tor-snowflake.md)
 - [:material-server-network: Tor Relay 架设指南](https://anoni.net/zh-cn/join/setup-tor-relay/){target="_blank"}
-- [:material-translate-variant: 中文化与文件翻译](../community/i18n.md)
+- [:material-translate-variant: 中文化与文件翻译](https://anoni.net/zh-cn/join/i18n/){target="_blank"}
 
 </div>
 

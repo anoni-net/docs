@@ -7,7 +7,7 @@ icon: material/sign-direction
 
 # :material-sign-direction: 从你的身分开始
 
-站上累积了两百多页，第一次进来很难判断哪几篇跟自己有关。这一区依身分各给一条起步路径，二十分钟的版本先读三篇，一周的版本再补十篇上下。开发者那条依你手上有的资源分线，结构跟其他四条不一样。
+站上累积了两百多页，第一次进来很难判断哪几篇跟自己有关。这一区依身分各给一条起步路径，二十分钟的版本先读三篇，一周的版本再补十篇上下。开发者那张卡片连到社区首页的参与页，依手上的资源分成四条参与路线。
 
 每条路径都指向站上既有的文章，本身不写新的内容。想直接找某个风险的完整处理流程，到[场景](../scenarios/index.md)看，那里按处境分篇。
 
@@ -45,7 +45,7 @@ icon: material/sign-direction
 
     会架服务器、会写程序、会处理数据、会写文档的人。架设节点、观测数据分析、校园提案、文档与翻译，四条可以认领的线。
 
-    [:octicons-arrow-right-24: 开发者的参与路径](./developer.md)
+    [:octicons-arrow-right-24: 开发者的参与路径](https://anoni.net/zh-cn/join/){target="_blank"}
 
 - :material-account-outline:{ .lg .middle style="color: var(--cat-privacy);" } **一般大众**
 

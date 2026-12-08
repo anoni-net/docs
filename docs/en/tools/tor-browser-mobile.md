@@ -97,7 +97,7 @@ With the browser installed, the settings themselves are in [Tor Browser advanced
 
 - [:material-snowflake: Tor Snowflake bridges](./tor-snowflake.md)
 - [:material-server-network: Tor Relay Setup Guide](https://anoni.net/en/join/setup-tor-relay/){target="_blank"}
-- [:material-translate-variant: Translation and localisation](../community/i18n.md)
+- [:material-translate-variant: Translation and localisation](https://anoni.net/en/join/i18n/){target="_blank"}
 
 </div>
 

@@ -193,7 +193,7 @@ CryptPad 自 2026.5.0 起内建以下中文界面：
 <div class="grid cards" markdown>
 
 - [:material-account-group: 社区自建服务](https://anoni.net/zh-cn/services/){target="_blank"}
-- [:material-translate-variant: 中文化与文档翻译](../community/i18n.md)
+- [:material-translate-variant: 中文化与文档翻译](https://anoni.net/zh-cn/join/i18n/){target="_blank"}
 - [:material-file-document: CryptPad 2026.5.0 上线：正体中文（zh_Hant）正式收进内建语系](https://anoni.net/zh-cn/updates/2026/05/2026-cryptpad-zh-hant/){target="_blank"}
 
 </div>

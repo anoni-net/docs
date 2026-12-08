@@ -278,7 +278,7 @@ VPN 在某地能不能用没有全球通用答案，会随地区与时间变。�
 
 - [:material-shield-lock-outline: 个人隐私指引研究专题](https://anoni.net/zh-cn/join/privacy-guide/){target="_blank"}
 - [:material-server-network-outline: 社区自架服务](https://anoni.net/zh-cn/services/){target="_blank"}
-- [:material-translate-variant: 中文化与文件翻译](../community/i18n.md)
+- [:material-translate-variant: 中文化与文件翻译](https://anoni.net/zh-cn/join/i18n/){target="_blank"}
 
 </div>
 

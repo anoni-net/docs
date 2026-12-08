@@ -226,7 +226,7 @@ Proton 有非營利組織折扣，涵蓋 Mail、Drive、VPN、Pass 的商務版�
 
 - [:material-shield-lock-outline: 個人隱私指引研究專題](https://anoni.net/join/privacy-guide/){target="_blank"}
 - [:material-lifebuoy: 緊急求救](../help/index.md)
-- [:material-translate-variant: 中文化與文件翻譯](../community/i18n.md)
+- [:material-translate-variant: 中文化與文件翻譯](https://anoni.net/join/i18n/){target="_blank"}
 
 </div>
 
