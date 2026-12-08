@@ -54,7 +54,7 @@ Tor Project 的簽章驗證說明只涵蓋 Windows、macOS 與 Linux，沒有 An
 
 !!! warning "2026 年 8 月公開的 iOS IP 洩漏問題"
 
-    研究人員在 2026 年 8 月公開 WebKit 的三個行為（DNS 預先擷取、passkey 相關的驗證請求、WebTransport）會繞過瀏覽器設定的代理直接連線，讓網站取得真實的 IP 位址，Onion Browser 也受影響。Onion Browser 的 Silver 安全等級會開啟 WebKit 的封閉模式、關掉 WebTransport，但另外兩個問題的報導沒有說明可以靠設定避開[^webkit-leak]。EFF 建議在 Apple 修補之前，不要在 iOS 上用 Onion Browser 做高度敏感的瀏覽[^ssd-mobile]。截至 2026 年 11 月，我們沒有查到 Apple 修補的確認，iOS 的更新狀態見 [iOS 安全更新](../changelog/ios.md)。
+    研究人員在 2026 年 8 月公開 WebKit 的三個行為（DNS 預先擷取、passkey 相關的驗證請求、WebTransport）會繞過瀏覽器設定的代理直接連線，讓網站取得真實的 IP 位址，Onion Browser 也受影響。Onion Browser 的 Silver 安全等級會開啟 WebKit 的封閉模式、關掉 WebTransport，但另外兩個問題的報導沒有說明可以靠設定避開[^webkit-leak]。EFF 建議在 Apple 修補之前，不要在 iOS 上用 Onion Browser 做高度敏感的瀏覽[^ssd-mobile]。截至 2026 年 11 月，我們沒有查到 Apple 修補的確認，Apple 的修補狀態見[安全性更新發布頁](https://support.apple.com/en-us/100100){target="_blank"}，已遭利用的 iOS 漏洞整理在[作業系統與瀏覽器的已遭利用漏洞](../changelog/os-browsers.md)。
 
 
 Onion Browser 在 App Store 上架，開源，貢獻者包含 Mike Tigas、Benjamin Erhart 與 Guardian Project。它不是 Tor Project 的官方產品。

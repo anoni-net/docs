@@ -29,7 +29,7 @@ Tails 官方只区分紧急发布与排程发布，中间那一层是社区志�
 > 2026-11-24 · [上游公告](https://tails.net/news/version_7.18/){target="_blank"} · [7.17.1 已知漏洞公告](https://tails.net/security/known_security_vulnerabilities_in_7.17.1/){target="_blank"}
 
 - <span class="urg-tag urg-tag--soon">尽快</span>例行排程版本，带进 Tor Browser 的安全更新。Tails 另外发了一份 7.17.1 的已知漏洞公告，要求尽快升级。上游没有提到已被实际利用。
-- Tor Browser 升至 16.0.3，基础更新到 153.8.0esr，Mozilla 的 ESR 153.8 公告列了 85 个 CVE（见 [Tor 更新日志](./tor.md)）。Tor 客户端升至 0.4.9.17，那是主要影响中继的紧急发布，带两个 TROVE 编号（见 [tor daemon 更新日志](./tor-daemon.md)）。
+- Tor Browser 升至 16.0.3，基础更新到 153.8.0esr，Mozilla 的 ESR 153.8 公告列了 85 个 CVE（见 [Tor 更新日志](./tor.md)）。Tor 客户端升至 0.4.9.17，那是主要影响中继的紧急发布，带两个 TROVE 编号。
 - 修好 OnionShare 的聊天功能（issue 21833）。回报的内容是从 7.14 起，在 Tails 里开启聊天室、再用 Tor Browser 连进去就会出错。上游 11 月 23 日发布的 OnionShare 2.7.3 修了接收模式的问题，影响范围是 2.6.4 到 2.7.2（见 [OnionShare 更新日志](./onionshare.md)），不包含 Tails 内置、Debian 打包的 2.6.3。
 - 内核升到 6.12.118，涵盖 Debian 11 月 22 日的内核安全公告（DSA-6652-1）。构建记录写明 Debian 安全更新取自 11 月 24 日的快照，比对软件包清单后，Kerberos（DSA-6650-1）、WebKitGTK（DSA-6647-1）、GPGME（DSA-6646-1）与 LibreOffice（DSA-6635-1）都是修补后的版本。
 - 同一天发布的 Zstandard 压缩库公告（DSA-6657-1）没有赶上，7.18 装的仍是修补前的 libzstd。7.17.1 暂时移除的 uBlock Origin，7.18 的公告没有提到是否加回来。
@@ -44,7 +44,7 @@ Tails 官方只区分紧急发布与排程发布，中间那一层是社区志�
 - Tor Browser 的安全等级设在「标准」与「较安全」都受影响，「最安全」不受影响。漏洞植入的恶意设置会在重新启动 Tails 后清除，还没升级的人可以先把安全等级调到「最安全」。
 - 这一版的做法是暂时移除 uBlock Origin，Tails 写明会尽快加回来。uBlock Origin 的上游公告（GHSA-cmqw-9r2w-6wv2，评为 High）写明 11 月 1 日收到报告，问题出在网页可以把元素选取器（element picker）嵌进 iframe 并操控它，加入任意的受信任过滤规则。修补分三次进到 1.75.2、1.75.4 与 1.76.0。单独下载的 Tor Browser 没有内置 uBlock Origin，不受这一项影响。
 - 内核升到 6.12.117，涵盖 Debian 11 月 13 日的内核安全公告（DSA-6628-1），部分固件软件包也一并更新，改善显卡、Wi-Fi 等较新硬件的支持。
-- Tor Browser 维持 16.0.1，tor 维持 0.4.9.16，11 月 13 日的 tor 0.4.9.17 仍晚于这一版（见 [tor daemon 更新日志](./tor-daemon.md)）。
+- Tor Browser 维持 16.0.1，tor 维持 0.4.9.16，11 月 13 日的 tor 0.4.9.17 仍晚于这一版。
 - 可从 Tails 7.0 以后版本自动升级。全新安装会清除已有的 Persistent Storage。
 
 ## Tails 7.17
@@ -52,7 +52,7 @@ Tails 官方只区分紧急发布与排程发布，中间那一层是社区志�
 > 2026-11-11 · [上游公告](https://tails.net/news/version_7.17/){target="_blank"} · [7.16 已知漏洞公告](https://tails.net/security/known_security_vulnerabilities_in_7.16/){target="_blank"}
 
 - <span class="urg-tag urg-tag--soon">尽快</span>例行排程版本，带进 Tor Browser 的安全更新。Tails 另外发了一份 7.16 的已知漏洞公告，要求尽快升级。上游没有提到已被实际利用。
-- Tor Browser 升至 16.0.1，基础更新到 153.7.0esr，Mozilla 为这一版列了 81 个 CVE（见 [Tor 更新日志](./tor.md)）。Tor 客户端升至 0.4.9.16，那是只影响目录权威的紧急发布（见 [tor daemon 更新日志](./tor-daemon.md)）。
+- Tor Browser 升至 16.0.1，基础更新到 153.7.0esr，Mozilla 为这一版列了 81 个 CVE（见 [Tor 更新日志](./tor.md)）。Tor 客户端升至 0.4.9.16，那是只影响目录权威的紧急发布。
 - 内核升到 6.12.116，涵盖 Debian 11 月 2 日与 11 月 8 日的两份内核安全公告（DSA-6602-1、DSA-6616-1）。7.16 那一则提到没赶上的 ImageMagick（DSA-6593-1）这次也装了修补后的版本，连同 11 月 4 日的后续公告（DSA-6611-1）一起涵盖。
 - 已知漏洞公告一样没有列出清单。7.17 的构建记录写明 Debian 安全更新取自 11 月 10 日的快照，比对软件包清单，zlib（DSA-6613-1）、NSS（DSA-6599-1）、vim（DSA-6600-1 与 6600-2）与 apt（DSA-6607-1）都是修补后的版本。公告本身只列了 Tor Browser、tor 与内核三项。
 - 11 月 13 日的 tor 0.4.9.17 与同一天的内核公告（DSA-6628-1，6.12.117）都晚于这一版。
@@ -63,7 +63,7 @@ Tails 官方只区分紧急发布与排程发布，中间那一层是社区志�
 > 2026-10-30 · [上游公告](https://tails.net/news/version_7.16/){target="_blank"} · [7.15.1 已知漏洞公告](https://tails.net/security/known_security_vulnerabilities_in_7.15.1/){target="_blank"}
 
 - <span class="urg-tag urg-tag--soon">尽快</span>例行排程版本，带进 Tor Browser 与 tor 的安全更新。Tails 另外发了一份 7.15.1 的已知漏洞公告，要求尽快升级。上游没有提到已被实际利用。
-- Tor Browser 从 15.0.26 升至 16.0，基础换成 Firefox ESR 153，设置页也跟着 Firefox 的改版全面重整，细节见 [Tor 更新日志](./tor.md)。Tor 客户端升至 0.4.9.15，那是加强中继端拒绝服务防御的安全发布，整理在 [tor daemon 更新日志](./tor-daemon.md)。
+- Tor Browser 从 15.0.26 升至 16.0，基础换成 Firefox ESR 153，设置页也跟着 Firefox 的改版全面重整，细节见 [Tor 更新日志](./tor.md)。Tor 客户端升至 0.4.9.15，那是加强中继端拒绝服务防御的安全发布，逐条列在上游的 [ChangeLog](https://gitlab.torproject.org/tpo/core/tor/-/blob/main/ChangeLog){target="_blank"}。
 - 修好 Thunderbird 的 OpenPGP 功能（issue 21841）。
 - 已知漏洞公告一样没有列出清单，7.15.1 的软件包清单也已经从 Tails 网站撤下，这次无法逐份比对新纳入的 Debian 公告。7.16 的构建记录（build manifest）写明 Debian 安全更新取自 10 月 29 日的快照。10 月 23 日以后的公告里，HEIF 与 AVIF 图像的 libheif（DSA-6583-1）与压缩库 brotli（DSA-6582-1）装的都是修补后的版本，10 月 29 日 ImageMagick 库的公告（DSA-6593-1）没有赶上。
 - 内核维持 6.12.113，Debian 11 月 2 日的内核安全公告（DSA-6602-1）晚于这一版。11 月 4 日的 tor 0.4.9.16 与 11 月 10 日的 Tor Browser 16.0.1 也都在这一版之后。
@@ -78,7 +78,7 @@ Tails 官方只区分紧急发布与排程发布，中间那一层是社区志�
 - 攻击者握有遭盗用的中间证书，就能冒充任何网站，连接用了 HTTPS 也一样。公告写明出口节点、出口节点的网络运营商或政府都有能力这样做，onion 网站不受影响。
 - Tor Browser 以外的应用程序靠 Debian 的 ca-certificates 软件包判断证书是否可信，这一版也一并更新。对应的是 Debian 10 月 20 日的 DSA-6572-1，移除 emSign ECC Root CA - G3 与 Comodo AAA Services root 两张根证书，整个系统都不再信任 eMudhra 那一批证书。
 - 对照 7.15.1 的软件包清单，7.15 未纳入的几份 Debian 公告这次都已纳入。内核从 6.12.111 升到 6.12.113，涵盖 10 月 16 日的内核安全公告 DSA-6568-1，curl（DSA-6558-1）、JPEG XL（DSA-6564-1）与 expat（DSA-6566-1）也都是修补后的版本。公告本身没有提到这些软件包。
-- tor 维持 0.4.9.14，10 月 28 日的 0.4.9.15 晚于这一版（见 [tor daemon 更新日志](./tor-daemon.md)）。
+- tor 维持 0.4.9.14，10 月 28 日的 0.4.9.15 晚于这一版。
 - 可从 Tails 7.0 以后版本自动升级。全新安装会清除已有的 Persistent Storage。
 
 ## Tails 7.15
@@ -86,7 +86,7 @@ Tails 官方只区分紧急发布与排程发布，中间那一层是社区志�
 > 2026-10-13 · [上游公告](https://tails.net/news/version_7.15/){target="_blank"} · [7.14 已知漏洞公告](https://tails.net/security/known_security_vulnerabilities_in_7.14/){target="_blank"}
 
 - <span class="urg-tag urg-tag--soon">尽快</span>例行排程版本，带进 Tor Browser 与 tor 的安全更新。Tails 另外发了一份 7.14 的已知漏洞公告，要求尽快升级。上游没有提到已被实际利用。
-- Tor Browser 从 15.0.24 升至 15.0.25，从 Firefox 158 backport 安全修补，细节见 [Tor 更新日志](./tor.md)。Tor 客户端升至 0.4.9.14，那是一次带三个 TROVE 编号的安全释出，逐条整理在 [tor daemon 更新日志](./tor-daemon.md)。
+- Tor Browser 从 15.0.24 升至 15.0.25，从 Firefox 158 backport 安全修补，细节见 [Tor 更新日志](./tor.md)。Tor 客户端升至 0.4.9.14，那是一次带三个 TROVE 编号的安全释出，逐条列在上游的 [ChangeLog](https://gitlab.torproject.org/tpo/core/tor/-/blob/main/ChangeLog){target="_blank"}。
 - 已知漏洞公告同样没有列出清单。拿 7.15 的软件包清单对过 9 月 29 日之后的 Debian 安全公告，7.14 没赶上的四份都装进去了：OpenSSL（DSA-6531-1，13 个 CVE）、pcre2（DSA-6530-1）、WebKitGTK（DSA-6534-1，连同 10 月 2 日的回归修正）与 libpng（DSA-6537-1）。
 - 9 月 30 日之后新发的公告，装进去的有五份。打开文件就可能触发的是 LibreOffice（DSA-6543-1，6 个 CVE）、Ghostscript（DSA-6550-1）与 SVG 图像的 librsvg（DSA-6555-1），另外两份是 xz-utils（DSA-6549-1）与读写 NTFS 磁盘的 ntfs-3g（DSA-6557-1）。后者跟 Tails 的用法直接相关，插上一个来源不明的 Windows U 盘时，处理文件系统的正是它。
 - 内核维持 6.12.111，Debian 10 月 16 日的内核安全公告（DSA-6568-1）晚于这一版。curl（DSA-6558-1）、JPEG XL（DSA-6564-1）与 expat（DSA-6566-1）的公告也都在 10 月 14 日之后，7.15 装的仍是修补前的版本。
@@ -99,7 +99,7 @@ Tails 官方只区分紧急发布与排程发布，中间那一层是社区志�
 
 - <span class="urg-tag urg-tag--soon">尽快</span>例行排程版本，带进 Tor Browser 与 tor 的安全更新。Tails 另外发了一份 7.13 的已知漏洞公告，要求尽快升级。上游没有提到已被实际利用。
 - Tor Browser 从 15.0.23 升至 15.0.24，基底换成 140.17.0esr 并从 Firefox 157 backport 安全修补，发布文件也改用新的 GPG 子密钥签名，细节见 [Tor 更新日志](./tor.md)。
-- Tor 客户端升至 0.4.9.13，那是一次带十个 TROVE 编号的安全释出，其中一项让恶意的 onion 服务有机会打破 Tor Browser 的第一方隔离，逐条整理在 [tor daemon 更新日志](./tor-daemon.md)。
+- Tor 客户端升至 0.4.9.13，那是一次带十个 TROVE 编号的安全释出，其中一项让恶意的 onion 服务有机会打破 Tor Browser 的第一方隔离，逐条列在上游的 [ChangeLog](https://gitlab.torproject.org/tpo/core/tor/-/blob/main/ChangeLog){target="_blank"}。
 - 已知漏洞公告同样没有列出清单，只指向 Tor Browser 的发布说明与 7.13 之后的 Debian 安全公告。拿 7.14 的软件包清单对过 9 月 16 日之后发布的 Debian 公告，tor 之外装进去的有九份。xdg-dbus-proxy（DSA-6510-1）的消息过滤可以被绕过，恶意的 Flatpak 应用可能在沙箱外执行任意代码。Flatpak 本身（DSA-6524-1）另有 8 个 CVE，后果是拒绝服务或信息泄露。
 - 打开文件就可能触发的有四份：HEIF 与 AVIF 图像的 libheif（DSA-6523-1）、PostScript 与 PDF 的 Ghostscript（DSA-6516-1）、LibreOffice（DSA-6512-1）与 GIMP（DSA-6509-1），处理恶意文件时可能执行任意代码。rsync（DSA-6527-1）升到 3.5.0，一次修复了 33 个 CVE，整批的后果包含本地提权。另外两份是 BIND 的 DNS 工具（DSA-6505-1）与内核。
 - 内核从 6.12.107 升到 6.12.111，对应 Debian 9 月 29 日的内核安全公告 DSA-6528-1。
@@ -113,7 +113,7 @@ Tails 官方只区分紧急发布与排程发布，中间那一层是社区志�
 
 - <span class="urg-tag urg-tag--soon">尽快</span>例行排程版本，带进 Tor Browser 与 tor 的安全更新。Tails 另外发了一份 7.12 的已知漏洞公告，要求尽快升级。上游没有提到已被实际利用。
 - Tor Browser 从 15.0.21 升至 15.0.23，中间那一版 15.0.22 的变更一并带进来。15.0.23 修掉两个安全等级被绕过的问题，调到 Safer 的浏览器原本仍然执行得了 WebAssembly，另外从 Firefox 156 backport 安全修补，细节见 [Tor 更新日志](./tor.md)。
-- Tor 客户端升至 0.4.9.12，那是一次带七个 TROVE 编号的安全发布，逐条整理在 [tor daemon 更新日志](./tor-daemon.md)。
+- Tor 客户端升至 0.4.9.12，那是一次带七个 TROVE 编号的安全发布，逐条列在上游的 [ChangeLog](https://gitlab.torproject.org/tpo/core/tor/-/blob/main/ChangeLog){target="_blank"}。
 - 已知漏洞公告本身没有列出清单，只指向 Tor Browser 的发布说明与 7.12 之后的 Debian 安全公告。拿 7.13 的软件包清单对过 9 月 3 日之后发布的 Debian 公告，装进去的修补有四个。libevent（DSA-6493-1）有 8 个 CVE，DNS、RPC 与 bufferevent 有越界访问，evbuffer 有 use-after-free，可能被用来执行任意代码，tor 本身就链接这个库。
 - libde265（DSA-6486-1）的 H.265 解码器与 GStreamer（DSA-6489-1）的 Opus 解码器，处理恶意的视频或音频文件时可能执行任意代码。jbig2dec（DSA-6488-1）负责解码 PDF 里常见的 JBIG2 图像，输入检查不足会造成拒绝服务。
 - 内核是 6.12.107，对应 Debian 目前最新的内核安全公告 DSA-6477-1。7.12 当时用哪一版内核查不到，所以不算进 7.13 的变更。

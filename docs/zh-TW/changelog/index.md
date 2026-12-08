@@ -1,6 +1,6 @@
 ---
 title: 軟體更新日誌
-description: Tor、tor daemon、Tails、OONI、Arti、OnionShare、作業系統、瀏覽器與通訊軟體各版本更新的中文重點整理，從上游 changelog 翻譯而成，方便台灣與華語讀者快速掌握每次發布的關鍵變更與安全修補。
+description: Tor Browser、Tails、OnionShare 與通訊軟體各版本更新的中文重點整理，加上作業系統與瀏覽器已遭利用的漏洞，從上游公告翻譯而成，方便正體中文讀者掌握每次發布的關鍵變更與安全修補。
 icon: material/history
 changelog_digest:
   days: 45
@@ -33,10 +33,19 @@ changelog_digest:
       label: Android
     - id: tails
       label: Tails
+  # 這兩個篩選項在 2026-12 隨 tor daemon、Arti 與 OONI 三頁一起停掉。feed 網址已經有人訂閱，
+  # 仍然產出，內容換成一則停止更新的說明
+  retired_feeds:
     - id: relay
       label: 架設中繼或 onion 服務
+      date: 2026-12-08
+      title: 這份訂閱已停止更新
+      notice: 2026 年 12 月起，anoni.net 文件站的軟體更新日誌不再整理 tor daemon 與 Arti 的版本，這兩頁的讀者主要是架設中繼與 onion 服務的人，文件站改為專注在個人照著做的隱私操作。架設中繼或 onion 服務的人請直接追上游，tor daemon 看 https://gitlab.torproject.org/tpo/core/tor/-/blob/main/ChangeLog ，Arti 看 https://gitlab.torproject.org/tpo/core/arti/-/blob/main/CHANGELOG.md 。
     - id: ooni
       label: 審查觀測
+      date: 2026-12-08
+      title: 這份訂閱已停止更新
+      notice: 2026 年 12 月起，anoni.net 文件站的軟體更新日誌不再整理 OONI Probe 的版本，文件站改為專注在個人照著做的隱私操作。做審查觀測的人請直接追上游的 GitHub releases，跨平台應用看 https://github.com/ooni/probe-multiplatform/releases ，量測引擎與命令列工具看 https://github.com/ooni/probe-cli/releases 。
 ---
 
 # :material-history: 軟體更新日誌
@@ -63,29 +72,30 @@ Tor Browser 不分級，最上面固定列出目前的穩定版，對照瀏覽�
 
 ## 先看哪一頁
 
-多數人只需要三頁：[Tor 更新日誌](./tor.md)、[瀏覽器安全更新](./browsers.md)，加上自己裝置對應的那一頁（iPhone 看 iOS、Mac 看 macOS、Windows 電腦看 Windows、Android 手機看 Android）。其餘頁面是給有特定需求的人，例如自架中繼、被封鎖需要換傳輸、做審查觀測。
+多數人只需要兩頁：[Tor 更新日誌](./tor.md)與[作業系統與瀏覽器的已遭利用漏洞](./os-browsers.md)。用 Tails、OnionShare、WhatsApp 或 Signal 的人，再加上對應的那一頁。
 
-標「含急迫程度分級」的頁面用三色標籤回答「該多快處理」，各頁的判準基礎不完全相同，寫在該頁開頭。沒有標籤的頁面性質是進度或功能整理，讀者不需要為它們做更新決定。
+標「含急迫程度分級」的頁面用三色標籤回答「該多快處理」，各頁的判準基礎不完全相同，寫在該頁開頭。
+
+2026 年 12 月起，tor daemon、Arti、OONI、抗審查傳輸與 GrapheneOS 這幾頁不再整理。架設中繼或 onion 服務的人請直接追上游的 [tor ChangeLog](https://gitlab.torproject.org/tpo/core/tor/-/blob/main/ChangeLog){target="_blank"} 與 [Arti CHANGELOG](https://gitlab.torproject.org/tpo/core/arti/-/blob/main/CHANGELOG.md){target="_blank"}，做審查觀測的人看 OONI Probe 的 [GitHub releases](https://github.com/ooni/probe-multiplatform/releases){target="_blank"}。抗審查傳輸的更新跟著 Tor Browser 一起送到讀者手上，GrapheneOS 走自動更新，兩者都不需要另外追。
 
 ## 組織裡負責資安的人
 
-NGO、媒體、社群或小型團隊裡，常有一個人負責提醒大家更新。上游的公告散在十幾個地方，用語也各不相同，這一頁先整理成同一套分級，負責的人每個月花十幾分鐘就能轉成團隊聽得懂的提醒。
+NGO、媒體、社群或小型團隊裡，常有一個人負責提醒大家更新。上游的公告散在各家廠商與專案的網站，用語也各不相同，這一頁先整理成同一套分級，負責的人每個月花十幾分鐘就能轉成團隊聽得懂的提醒。
 
 第一步是盤點團隊實際在用的裝置與工具，在[最近的更新](#最近的更新)找到對應的篩選項，訂閱那幾份 :material-rss-box:{ .rss-icon } RSS，再加上「只訂閱立刻與儘快」。用閱讀器或團隊聊天室的訂閱機器人接收都可以，新條目一出現就會收到。盤點記下裝置種類與系統版本就夠了，不需要列出誰在用 Tor 或其他匿名工具，那份名單外流的風險比漏掉一次提醒更高。
 
-出現「立刻」時，當天就轉給受影響的人。訊息寫清楚影響哪些裝置與版本、要更新到哪一版、在哪裡檢查版本，並附上條目的連結（每一則的標題都有自己的網址）。直接附連結比轉述數字可靠，微軟與 Apple 的公告在發布後還會修訂，站上的條目會跟著更新。轉達前先看每一項後面寫的判準與對象，例如 tor daemon 的「立刻」只跟架設中繼與 onion 服務的人有關，轉給全團隊只會讓大家以為自己的電腦出了問題。
+出現「立刻」時，當天就轉給受影響的人。訊息寫清楚影響哪些裝置與版本、要更新到哪一版、在哪裡檢查版本，並附上條目的連結（每一則的標題都有自己的網址）。直接附連結比轉述數字可靠，微軟與 Apple 的公告在發布後還會修訂，站上的條目會跟著更新。轉達前先看每一項後面寫的判準與對象，例如 Tails 的「立刻」看的是官方的發布形式，不代表已有攻擊，也只跟用 Tails 的人有關。
 
 「儘快」與沒有標籤的更新可以集中在固定的時間提醒，例如每週的例會或每月的內部通訊。Tor Browser 的穩定版現在大約兩週一版，提醒大家看到更新提示就接受，會比逐版轉述內容實際。
 
-確認更新完成時，請成員對照自己的版本號，不必回報到集中的表格。檢查的位置寫在 [iOS 頁的「你的機器走哪一條線」](./ios.md#你的機器走哪一條線)、[macOS 頁的「三條維護線」](./macos.md#三條維護線)與 [Android 頁的「先查自己的裝置落後多少」](./android.md#先查自己的裝置落後多少)。已經拿不到安全更新的舊裝置在盤點時標出來，排進汰換計畫，之後的「立刻」更新都不會涵蓋它們。
+確認更新完成時，請成員對照自己的版本號，不必回報到集中的表格。檢查的位置寫在[作業系統與瀏覽器頁的「先查自己的版本」](./os-browsers.md#先查自己的版本)。已經拿不到安全更新的舊裝置在盤點時標出來，排進汰換計畫，之後的「立刻」更新都不會涵蓋它們。
 
 向主管或合作單位說明時，以每一則連回的上游公告當依據。這裡的內容是摘譯，數字以上游為準。
 
 ## 瀏覽器與通訊軟體
 
-每天都在處理陌生內容的兩類軟體，按月或按公告整理，只看有沒有已被利用的漏洞、要更新到哪一版。
+每天都在處理陌生內容的兩類軟體，只看有沒有已被利用的漏洞、要更新到哪一版。Chrome 與 Firefox 已遭利用的漏洞收在下方作業系統那一組的同一頁。
 
-- :material-web-check: [瀏覽器安全更新](./browsers.md)：Chrome 與 Firefox，含急迫程度分級 <!-- changelog-latest:browsers -->
 - :material-message-lock-outline: [通訊軟體安全更新](./messaging.md)：WhatsApp 與 Signal，含急迫程度分級 <!-- changelog-latest:messaging -->
 
 ## 匿名工具
@@ -93,19 +103,11 @@ NGO、媒體、社群或小型團隊裡，常有一個人負責提醒大家更�
 從上游 changelog 逐版摘譯，保留版本號與追蹤編號。
 
 - :simple-torbrowser: [Tor 更新日誌](./tor.md)：Tor Browser 的穩定版與 Alpha 通道 <!-- changelog-latest:tor -->
-- :material-server-network: [tor daemon 更新日誌](./tor-daemon.md)：c-tor 的安全釋出，給中繼與 onion 服務營運者（含急迫程度分級） <!-- changelog-latest:tor-daemon -->
-- :material-shield-key-outline: [抗審查傳輸更新日誌](./anti-censorship.md)：Snowflake、WebTunnel、obfs4，連不上 Tor 時要換的那幾種 <!-- changelog-latest:anti-censorship -->
-- :material-code-tags: [Arti 更新日誌](./arti.md)：Tor Project 的 Rust 實作，開發中，一般讀者目前用不到 <!-- changelog-latest:arti -->
-- :material-access-point-network: [OONI 更新日誌](./ooni.md)：OONI Probe 與量測引擎，做審查觀測的人才需要追 <!-- changelog-latest:ooni -->
 - :material-share-variant: [OnionShare 更新日誌](./onionshare.md)：OnionShare 檔案分享與匿名網站（含急迫程度分級） <!-- changelog-latest:onionshare -->
 
 ## 作業系統
 
-裝置本身就是攻擊面。作業系統這一組不逐條翻譯，改成回答「需不需要現在更新」。Android 與 GrapheneOS 兩頁是例外，前者拿不到上游明細、後者走自動更新，原因寫在各自頁面開頭。
+裝置本身就是攻擊面。Tails 逐版整理，iPhone、Mac、Windows、Android 與瀏覽器的修補多半跟著自動更新裝上即可，合成一頁，只收已經有人在利用的漏洞。
 
 - :material-usb-flash-drive-outline: [Tails 更新日誌](./tails.md)：Tails 作業系統（含急迫程度分級） <!-- changelog-latest:tails -->
-- :material-apple-ios: [iOS 安全更新](./ios.md)：iPhone 與 iPad，含急迫程度分級與舊機支援狀況 <!-- changelog-latest:ios -->
-- :material-apple: [macOS 安全更新](./macos.md)：Mac，含急迫程度分級與三條維護線的狀態 <!-- changelog-latest:macos -->
-- :material-microsoft-windows: [Windows 安全更新](./windows.md)：每月 Patch Tuesday，含急迫程度分級，先分清楚桌面還是伺服器 <!-- changelog-latest:windows -->
-- :material-cellphone-lock: [GrapheneOS 月度更新摘要](./grapheneos.md)：Pixel 上的強化 Android，按月聚合 <!-- changelog-latest:grapheneos -->
-- :material-android: [Android 安全修補等級](./android.md)：每月修補等級與 CVE 數，先查自己的裝置落後多少 <!-- changelog-latest:android -->
+- :material-shield-alert-outline: [作業系統與瀏覽器的已遭利用漏洞](./os-browsers.md)：iOS、macOS、Windows、Android 與 Chrome、Firefox，只收上游標注已被利用或進了 CISA 目錄的項目 <!-- changelog-latest:os-browsers -->

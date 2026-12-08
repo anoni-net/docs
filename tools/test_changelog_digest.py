@@ -267,6 +267,65 @@ check("清單後面每條線一行",
 browsers.tracks = []
 check("沒有分線時照舊只取整頁最新一則", [e.heading for e in cd.latest_each(browsers)], ["Chrome 2026 年 9 月"])
 
+# --- 每條線各自的裝置（作業系統與瀏覽器那一頁） ---
+
+osb = page("os-browsers", f"""
+## Chrome 2026 年 11 月
+
+> 2026-09-23 · x
+
+- {NOW}已被利用
+
+## Windows 2026 年 9 月
+
+> 2026-09-08 · x
+
+- {NOW}已被利用
+
+## iOS 26.7.1
+
+> 2026-09-01 · x
+
+- {NOW}已被利用
+""", devices=("iphone", "windows", "mac", "linux", "android"), name="作業系統與瀏覽器")
+osb.tracks, osb.track_devices = cd.parse_tracks(
+    [{"name": "iOS", "devices": ["iphone"]}, {"name": "Windows", "devices": ["windows"]},
+     {"name": "Chrome", "devices": ["windows", "mac", "linux", "android"]}, "Android"],
+    {"iphone", "windows", "mac", "linux", "android"}, "os-browsers.md")
+check("tracks 可以混寫線名與帶裝置的寫法", osb.tracks, ["iOS", "Windows", "Chrome", "Android"])
+check("沒寫裝置的線不進對照", "Android" in osb.track_devices, False)
+check("iPhone 的 feed 不收 Windows 的條目",
+      [e.heading for e in cd.feed_entries([osb], "iphone")], ["iOS 26.7.1"])
+check("Windows 的 feed 收 Windows 與 Chrome",
+      [e.heading for e in cd.feed_entries([osb], "windows")], ["Chrome 2026 年 11 月", "Windows 2026 年 9 月"])
+html_osb = cd.render_recent(cd.recent([osb], since), {"os-browsers": osb}, cfg, slug)
+check("清單項目的 data-cl 用線的裝置", 'data-cl="iphone"' in html_osb, True)
+check("選 Mac 時只有 Chrome 一則，Mac 不算空",
+      cd._count_by_filter(osb.entries, {"os-browsers": osb}).get("mac"), 1)
+
+# --- 停用的篩選項 ---
+
+retired_cfg = dict(cfg, retired_feeds=[{
+    "id": "relay-old", "label": "架設中繼", "date": dt.date(2026, 12, 8),
+    "title": "這份訂閱已停止更新", "notice": "2026-12 起停止更新，請改看上游的 ChangeLog。"}])
+check("停用的 id 合法時沒有問題", cd.check_retired(retired_cfg), None)
+check("停用的 id 不能跟篩選項重複",
+      cd.check_retired(dict(cfg, retired_feeds=[dict(retired_cfg["retired_feeds"][0], id="windows")])) is not None, True)
+check("停用的 id 不能是 urgent",
+      cd.check_retired(dict(cfg, retired_feeds=[dict(retired_cfg["retired_feeds"][0], id="urgent")])) is not None, True)
+check("停用的項目缺欄位要報",
+      cd.check_retired(dict(cfg, retired_feeds=[{"id": "x"}])) is not None, True)
+feeds_r = cd.build_feeds([windows], retired_cfg, "https://example.org/docs/changelog/",
+                         lambda stem: f"https://example.org/docs/changelog/{stem}/", "zh-TW",
+                         dt.datetime(2026, 12, 9, tzinfo=dt.timezone.utc), slug)
+check("停用的篩選項仍然產出 feed", "feed-relay-old.xml" in feeds_r, True)
+items_r = ET.fromstring(feeds_r["feed-relay-old.xml"]).findall("./channel/item")
+check("停用的 feed 只有一則說明", [i.findtext("title") for i in items_r], ["這份訂閱已停止更新"])
+check("說明的 guid 與日期寫死，重新建置不會變成新的一則",
+      (items_r[0].findtext("guid"), items_r[0].findtext("pubDate")),
+      ("anoni-changelog:retired:relay-old", "Tue, 08 Dec 2026 00:00:00 +0000"))
+check("停用的篩選項不出現在篩選選項裡", "cl-f-relay-old" in cd.render_filter(retired_cfg, today), False)
+
 
 if failures:
     print(f"{len(failures)} 項失敗：")

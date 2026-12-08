@@ -34,16 +34,9 @@ def kev(*rows):
 with tempfile.TemporaryDirectory() as tmp:
     docs = pathlib.Path(tmp)
     pages = {
-        ("zh-TW", "browsers"): "Chrome CVE-2026-85046 已被利用",
-        ("zh-CN", "browsers"): "Chrome CVE-2026-85046",
-        ("en", "browsers"): "Chrome",  # 英文版還沒補
-        ("zh-TW", "android"): "",
-        ("zh-TW", "grapheneos"): "CVE-2026-58704 也寫在 GrapheneOS 頁",
-        ("zh-CN", "grapheneos"): "CVE-2026-58704",
-        ("en", "grapheneos"): "CVE-2026-58704",
-        ("zh-TW", "windows"): "CVE-2026-81963",
-        ("zh-CN", "windows"): "CVE-2026-81963",
-        ("en", "windows"): "CVE-2026-81963",
+        ("zh-TW", "os-browsers"): "Chrome CVE-2026-85046 已被利用，Pixel CVE-2026-58704，Windows CVE-2026-81963",
+        ("zh-CN", "os-browsers"): "CVE-2026-85046 CVE-2026-58704 CVE-2026-81963",
+        ("en", "os-browsers"): "CVE-2026-58704 CVE-2026-81963",  # 英文版還沒補 Chrome 那一項
     }
     for (lang, stem), text in pages.items():
         path = docs / lang / "changelog" / f"{stem}.md"
@@ -66,8 +59,8 @@ with tempfile.TemporaryDirectory() as tmp:
     check("頁面沒寫的已被利用漏洞列為要補",
           [f.cve for f in missing], ["CVE-2026-33824", "CVE-2026-87491"])
     check("Windows 內建元件只寫元件名也對得到 Windows 頁",
-          [f.pages for f in missing if f.cve == "CVE-2026-33824"], [("windows",)])
-    check("寫在對應頁面其中之一就算有寫（Pixel 寫在 GrapheneOS 頁）",
+          [f.pages for f in missing if f.cve == "CVE-2026-33824"], [("os-browsers",)])
+    check("Pixel 的 KEV 條目對到作業系統與瀏覽器頁",
           any(f.cve == "CVE-2026-58704" for f in missing), False)
     check("zh-TW 有、其他語系沒有的列為翻譯落後，並寫出缺哪幾個語系",
           [(f.cve, f.missing_langs) for f in lagging], [("CVE-2026-85046", ("en",))])

@@ -97,7 +97,7 @@ icon: material/cellphone-cog
 
     做完的样子：软件更新的页面显示软件已是最新版本。
 
-自动更新挡不掉刚被发现、厂商还来不及修补的漏洞。每次更新修了什么、需不需要马上装，整理在 [iOS 安全更新](../changelog/ios.md) 与 [Android 安全补丁级别](../changelog/android.md)。
+自动更新挡不掉刚被发现、厂商还来不及修补的漏洞。已经有人在利用、需要马上装的更新，整理在[操作系统与浏览器的已遭利用漏洞](../changelog/os-browsers.md)。
 
 ### 2. 设备名称
 

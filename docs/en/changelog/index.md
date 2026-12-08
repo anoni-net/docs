@@ -1,6 +1,6 @@
 ---
 title: Software Changelog
-description: Concise English summaries of Tor, tor daemon, Tails, OONI, Arti, OnionShare, operating system, browser and messaging app releases translated from upstream changelogs, with Taiwan and China regional context where relevant.
+description: Concise English summaries of Tor Browser, Tails, OnionShare and messaging app releases, plus actively exploited flaws in operating systems and browsers, translated from upstream announcements.
 icon: material/history
 changelog_digest:
   days: 45
@@ -33,10 +33,19 @@ changelog_digest:
       label: Android
     - id: tails
       label: Tails
+  # These two filters were retired in 2026-12 along with the tor daemon, Arti and OONI pages.
+  # People already subscribe to the feeds, so they are still built, each holding one notice
+  retired_feeds:
     - id: relay
       label: Running relays or onion services
+      date: 2026-12-08
+      title: This feed is no longer updated
+      notice: "From December 2026 the anoni.net docs software changelog no longer covers tor daemon or Arti releases. Those pages were read mainly by people running relays and onion services, and the docs site now focuses on privacy steps individuals can follow themselves. If you run a relay or onion service, follow upstream directly: the tor daemon ChangeLog at https://gitlab.torproject.org/tpo/core/tor/-/blob/main/ChangeLog and the Arti CHANGELOG at https://gitlab.torproject.org/tpo/core/arti/-/blob/main/CHANGELOG.md."
     - id: ooni
       label: Censorship measurement
+      date: 2026-12-08
+      title: This feed is no longer updated
+      notice: "From December 2026 the anoni.net docs software changelog no longer covers OONI Probe releases, as the docs site now focuses on privacy steps individuals can follow themselves. If you do censorship measurement, follow the GitHub releases upstream: https://github.com/ooni/probe-multiplatform/releases for the cross-platform app and https://github.com/ooni/probe-cli/releases for the measurement engine and command-line tool."
 ---
 
 # :material-history: Software Changelog
@@ -63,31 +72,32 @@ Every entry from all pages in this period, newest first.
 
 ## Where to start
 
-Most people need three pages: the [Tor changelog](./tor.md), [browser security updates](./browsers.md), plus whichever one matches their device (iOS for iPhone, macOS for Mac, Windows for a PC, Android for an Android phone). The rest serve specific needs, such as running your own relay, switching transports when blocked, or doing censorship measurement.
+Most people need two pages: the [Tor changelog](./tor.md) and [actively exploited flaws in operating systems and browsers](./os-browsers.md). If you use Tails, OnionShare, WhatsApp or Signal, add the matching page.
 
-Pages marked "with urgency ratings" use three-colour tags to answer how fast to act. The basis for those ratings is not identical across pages and is explained at the top of each one. Pages without tags track progress or features, and ask no update decision of you.
+Pages marked "with urgency ratings" use three-colour tags to answer how fast to act. The basis for those ratings is not identical across pages and is explained at the top of each one.
+
+From December 2026 the tor daemon, Arti, OONI, anti-censorship transport and GrapheneOS pages are no longer kept. If you run a relay or onion service, follow the upstream [tor ChangeLog](https://gitlab.torproject.org/tpo/core/tor/-/blob/main/ChangeLog){target="_blank"} and [Arti CHANGELOG](https://gitlab.torproject.org/tpo/core/arti/-/blob/main/CHANGELOG.md){target="_blank"} directly; for censorship measurement, see the OONI Probe [GitHub releases](https://github.com/ooni/probe-multiplatform/releases){target="_blank"}. Anti-censorship transport updates reach you bundled with Tor Browser, and GrapheneOS updates itself, so neither needs separate tracking.
 
 Most of our release translations begin life in zh-TW and reach English on a rolling basis, so these English pages carry fewer entries than the Chinese versions. Every entry links back to the upstream announcement.
 
 ## Security contacts in organisations
 
-In NGOs, newsrooms, community groups and small teams, one person often ends up reminding everyone to update. Upstream announcements are scattered across a dozen places, each with its own vocabulary. This page puts them on one rating scale, so that person can turn them into reminders the team understands in a few minutes a month.
+In NGOs, newsrooms, community groups and small teams, one person often ends up reminding everyone to update. Upstream announcements are scattered across many vendor and project sites, each with its own vocabulary. This page puts them on one rating scale, so that person can turn them into reminders the team understands in a few minutes a month.
 
 Start by listing the devices and tools your team actually uses. Find the matching options under [Recent updates](#Recent-updates), subscribe to those :material-rss-box:{ .rss-icon } RSS feeds, and add "Subscribe to Now and Soon only". A feed reader or a subscription bot in your team chat will both work, and new entries arrive as soon as they are published. The inventory only needs device types and system versions. Do not record who uses Tor or other anonymity tools; a leak of that list does more harm than a missed reminder.
 
-When something is rated Now, pass it on to the people affected the same day. Say which devices and versions are affected, which version to update to and where to check the installed version, and include the link to the entry (every entry heading has its own URL). Linking beats restating numbers: Microsoft and Apple keep revising their advisories after release, and the entries here are updated to match. Before forwarding, check the basis and audience after each item. A Now on tor daemon, for example, only concerns people running relays and onion services, and sending it to the whole team will make everyone think their own computer has a problem.
+When something is rated Now, pass it on to the people affected the same day. Say which devices and versions are affected, which version to update to and where to check the installed version, and include the link to the entry (every entry heading has its own URL). Linking beats restating numbers: Microsoft and Apple keep revising their advisories after release, and the entries here are updated to match. Before forwarding, check the basis and audience after each item. A Now on Tails, for example, reflects how the project shipped the release rather than evidence of attacks, and only concerns people who use Tails.
 
 Soon ratings and untagged updates can wait for a regular slot, such as a weekly meeting or a monthly internal newsletter. Tor Browser stable now ships roughly every two weeks, so asking people to accept the update prompt whenever it appears works better than relaying each release.
 
-To confirm updates are done, ask members to check their own version numbers rather than report to a central spreadsheet. Where to look is covered in [Which release line is your device on](./ios.md#Which-release-line-is-your-device-on) for iOS, [Three maintenance lines](./macos.md#Three-maintenance-lines) for macOS and [First, check how far behind your device is](./android.md#First-check-how-far-behind-your-device-is) for Android. Flag devices that no longer receive security updates during the inventory and plan to replace them, as no future Now update will cover them.
+To confirm updates are done, ask members to check their own version numbers rather than report to a central spreadsheet. Where to look is covered in [Check your own version first](./os-browsers.md#Check-your-own-version-first) on the operating systems and browsers page. Flag devices that no longer receive security updates during the inventory and plan to replace them, as no future Now update will cover them.
 
 When briefing managers or partner organisations, cite the upstream announcement each entry links to. The content here is a summary, and upstream numbers take precedence.
 
 ## Browsers and messaging apps
 
-The two kinds of software that handle unfamiliar content all day, summarised by month or by advisory and focused on whether anything is being exploited and which version to update to.
+The two kinds of software that handle unfamiliar content all day, focused on whether anything is being exploited and which version to update to. Exploited flaws in Chrome and Firefox are on the same page as the operating systems below.
 
-- :material-web-check: [Browser security updates](./browsers.md) — Chrome and Firefox, with urgency ratings <!-- changelog-latest:browsers -->
 - :material-message-lock-outline: [Messaging app security updates](./messaging.md) — WhatsApp and Signal, with urgency ratings <!-- changelog-latest:messaging -->
 
 ## Anonymity tools
@@ -95,19 +105,11 @@ The two kinds of software that handle unfamiliar content all day, summarised by 
 Condensed release-by-release from upstream changelogs, keeping version numbers and issue references.
 
 - :simple-torbrowser: [Tor changelog](./tor.md) — Tor Browser stable and alpha channels <!-- changelog-latest:tor -->
-- :material-server-network: [tor daemon changelog](./tor-daemon.md) — c-tor security releases, for relay and onion service operators (with urgency ratings) <!-- changelog-latest:tor-daemon -->
-- :material-shield-key-outline: [anti-censorship transports changelog](./anti-censorship.md) — Snowflake, WebTunnel, obfs4: what to switch to when Tor is blocked <!-- changelog-latest:anti-censorship -->
-- :material-code-tags: [Arti changelog](./arti.md) — Tor Project's Rust implementation, still in development and not yet something general readers use <!-- changelog-latest:arti -->
-- :material-access-point-network: [OONI changelog](./ooni.md) — OONI Probe and the measurement engine, for people doing censorship measurement <!-- changelog-latest:ooni -->
 - :material-share-variant: [OnionShare changelog](./onionshare.md) — OnionShare file sharing and onion sites (with urgency ratings) <!-- changelog-latest:onionshare -->
 
 ## Operating systems
 
-Your device is part of the attack surface. This group skips the line-by-line translation and answers "do you need to update now" instead. Android and GrapheneOS are the exceptions: upstream detail is unavailable for the former and the latter updates automatically, as each page explains.
+Your device is part of the attack surface. Tails is summarised release by release. Fixes for iPhone, Mac, Windows, Android and the browsers mostly install fine through automatic updates, so they share one page that lists only flaws someone is already exploiting.
 
 - :material-usb-flash-drive-outline: [Tails changelog](./tails.md) — Tails operating system (with urgency ratings) <!-- changelog-latest:tails -->
-- :material-apple-ios: [iOS security updates](./ios.md) — iPhone and iPad, with urgency ratings and older-model support <!-- changelog-latest:ios -->
-- :material-apple: [macOS security updates](./macos.md) — Mac, with urgency ratings and the state of the three maintenance lines <!-- changelog-latest:macos -->
-- :material-microsoft-windows: [Windows security updates](./windows.md) — monthly Patch Tuesday with urgency ratings, sorted by desktop versus server impact <!-- changelog-latest:windows -->
-- :material-cellphone-lock: [GrapheneOS monthly summary](./grapheneos.md) — hardened Android on Pixel, aggregated by month <!-- changelog-latest:grapheneos -->
-- :material-android: [Android security patch levels](./android.md) — monthly patch levels and CVE counts, and how to check how far behind your device is <!-- changelog-latest:android -->
+- :material-shield-alert-outline: [Actively exploited flaws in operating systems and browsers](./os-browsers.md) — iOS, macOS, Windows, Android, Chrome and Firefox, listing only items the vendor flags as exploited or that are in the CISA catalog <!-- changelog-latest:os-browsers -->

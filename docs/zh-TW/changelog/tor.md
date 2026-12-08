@@ -22,21 +22,21 @@ Alpha 從 16.0a6（2026 年 5 月）起改以 Firefox beta 為基底，逐版小
 
 > 2026-11-24 · [上游公告](https://blog.torproject.org/new-release-tor-browser-1603/){target="_blank"}
 
-- <span class="chan-tag chan-tag--stable">穩定版</span>主要帶進 Firefox 的安全修補，桌面版與 Android 版都更新到這一版。基底換到 153.8.0esr（tor-browser#45494），Android 版的 GeckoView 同步，另外從 Firefox 161 backport 安全修補（tor-browser#45499）。Mozilla 11 月 24 日的 ESR 153.8 公告列了 85 個 CVE，High 54 個、Moderate 19 個、Low 12 個（見[瀏覽器安全更新](./browsers.md)）。Mozilla 沒有標注任何一項已被實際利用，Tor Project 的公告也沒有提到。
+- <span class="chan-tag chan-tag--stable">穩定版</span>主要帶進 Firefox 的安全修補，桌面版與 Android 版都更新到這一版。基底換到 153.8.0esr（tor-browser#45494），Android 版的 GeckoView 同步，另外從 Firefox 161 backport 安全修補（tor-browser#45499）。Mozilla 11 月 24 日的 ESR 153.8 公告列了 85 個 CVE，High 54 個、Moderate 19 個、Low 12 個。Mozilla 沒有標注任何一項已被實際利用，Tor Project 的公告也沒有提到。
 - 公告的變更清單另列了四項 Tor Browser 自己的修補，公告沒有說明影響範圍。兩項標了 (H1)，都跟網頁的背景執行緒（worker）有關。一項是 SharedWorker 載入時的重新導向沒有被追蹤（tor-browser#45429），另一項是從 `blob:` 上層頁面建立的巢狀 worker 有傳遞上的問題（tor-browser#45432）。另外兩項是防範 xray 包裝層以外的執行環境竄改（tor-browser#45472），以及 worker 在靜態匯入之前就要套用修補（tor-browser#45428）。
 - Windows 版另修一項，特定寫法的 Windows 路徑可以繞過防止網頁藉事件探測本機檔案的保護（tor-browser#45473）。
-- 內建的 tor 升到 11 月 13 日的 0.4.9.17，那是主要影響中繼的緊急釋出，用戶端這一側有 RESOLVED 資料元與串流隔離兩項修正（見 [tor daemon 更新日誌](./tor-daemon.md)）。NoScript 升至 13.6.39.1984，建置環境的 apt 套用安全更新（tor-browser-build#41910），Go 升到 1.26.11。
+- 內建的 tor 升到 11 月 13 日的 0.4.9.17，那是主要影響中繼的緊急釋出，用戶端這一側有 RESOLVED 資料元與串流隔離兩項修正。NoScript 升至 13.6.39.1984，建置環境的 apt 套用安全更新（tor-browser-build#41910），Go 升到 1.26.11。
 - 用 Android 版的人會從 16.0.2 升上來，桌面版從 16.0.1 升上來，兩邊在這一版重新同步。簽章子金鑰維持 `022DA248432D2A0E0F54E65E316C1FACD62D07D9`，已用 16.0.3 的 `sha256sums-signed-build.txt.asc` 核對。截至 11 月 25 日，Alpha 通道仍停在 10 月 15 日的 16.0a14。
 
 ## Tor Browser 16.0.1
 
 > 2026-11-10 · [上游公告](https://blog.torproject.org/new-release-tor-browser-1601/){target="_blank"}
 
-- <span class="chan-tag chan-tag--stable">穩定版</span>16.0 之後的第一個維護版，主要帶進 Firefox 的安全修補。桌面版的基底換到 153.7.0esr（tor-browser#45439），Android 版的 GeckoView 同步，另外從 Firefox 160 backport 安全修補（tor-browser#45442）。Mozilla 11 月 10 日的 ESR 153.7 公告列了 81 個 CVE，High 51 個、Moderate 21 個、Low 9 個（見[瀏覽器安全更新](./browsers.md)）。Mozilla 沒有標注任何一項已被實際利用，Tor Project 的公告也沒有提到。
+- <span class="chan-tag chan-tag--stable">穩定版</span>16.0 之後的第一個維護版，主要帶進 Firefox 的安全修補。桌面版的基底換到 153.7.0esr（tor-browser#45439），Android 版的 GeckoView 同步，另外從 Firefox 160 backport 安全修補（tor-browser#45442）。Mozilla 11 月 10 日的 ESR 153.7 公告列了 81 個 CVE，High 51 個、Moderate 21 個、Low 9 個。Mozilla 沒有標注任何一項已被實際利用，Tor Project 的公告也沒有提到。
 - Mozilla 在 11 月 24 日把其中一項（WebRender 的 use-after-free，CVE-2026-124906）從 High 調降為 Moderate，修訂後是 High 50 個、Moderate 22 個，總數不變。
-- 內建的 tor 升到 11 月 4 日的 0.4.9.16。那是只影響目錄權威的緊急釋出，處理 0.4.9.15 新規定的協定版本讓舊版用戶端直接結束執行的問題（細節見 [tor daemon 更新日誌](./tor-daemon.md)）。瀏覽器這一側多的是重新產生的備援目錄清單。
+- 內建的 tor 升到 11 月 4 日的 0.4.9.16。那是只影響目錄權威的緊急釋出，處理 0.4.9.15 新規定的協定版本讓舊版用戶端直接結束執行的問題。瀏覽器這一側多的是重新產生的備援目錄清單。
 - NoScript 升至 13.6.38.1984，zlib 升到 1.4。Android 的簽署流程改用新版的 apksigner（tor-browser-build#41814、tor-browser-build#41912），沒有介面與行為上的變更。
-- 內建的 lyrebird 也升到 0.10.0（tor-browser-build#41911），Snowflake 用戶端跟著換到 2.15.3，公告與變更清單都沒有列出這項升級（細節見[抗審查傳輸更新日誌](./anti-censorship.md)）。
+- 內建的 lyrebird 也升到 0.10.0（tor-browser-build#41911），Snowflake 用戶端跟著換到 2.15.3，公告與變更清單都沒有列出這項升級。
 - 發布檔的簽章子金鑰維持 `022DA248432D2A0E0F54E65E316C1FACD62D07D9`，已用 16.0.1 的 `sha256sums-signed-build.txt.asc` 核對。16.0 公告預告的新電路顯示要先在 Alpha 推出，截至 11 月 14 日 Alpha 通道仍停在 10 月 15 日的 16.0a14。
 - Android 版在同一天另發 [16.0.2](https://blog.torproject.org/new-release-tor-browser-1602/){target="_blank"}，只有 Android。16.0.1 的 Android 版內建的 tor 在建置時連結到動態的 zlib 函式庫，執行時會異常結束（tor-browser-build#41919），16.0.2 只修這一項，沒有其他變更。用 Android 版的人要確認版本是 16.0.2，桌面版維持 16.0.1。16.0.2 的簽章子金鑰同樣是上面那一把，已用 `sha256sums-signed-build.txt.asc` 核對。
 
@@ -44,7 +44,7 @@ Alpha 從 16.0a6（2026 年 5 月）起改以 Firefox beta 為基底，逐版小
 
 > 2026-10-29 · [上游公告](https://blog.torproject.org/new-release-tor-browser-160/){target="_blank"}
 
-- <span class="chan-tag chan-tag--stable">穩定版</span>新的大版本，也是第一個以 Firefox ESR 153 為基底的穩定版。桌面版換到 153.6.0esr，Android 版的 GeckoView 同步。ESR 153.6 在 10 月 27 日修了 145 個問題（見[瀏覽器安全更新](./browsers.md)），內建的 tor 也升到 10 月 28 日的安全釋出 0.4.9.15（見 [tor daemon 更新日誌](./tor-daemon.md)）。公告沒有提到已被實際利用的問題。
+- <span class="chan-tag chan-tag--stable">穩定版</span>新的大版本，也是第一個以 Firefox ESR 153 為基底的穩定版。桌面版換到 153.6.0esr，Android 版的 GeckoView 同步。ESR 153.6 在 10 月 27 日修了 145 個問題，內建的 tor 也升到 10 月 28 日的安全釋出 0.4.9.15。公告沒有提到已被實際利用的問題。
 - 換基底時 Tor Project 照例做了年度的 ESR 轉換稽核，檢查 Firefox 這一年的變更有沒有影響隱私與安全，處理了超過 270 張 Bugzilla 工單。結果之一是停用還沒稽核的 WebGPU（tor-browser#44763）、隱藏或關閉 AI 相關的設定與功能，並移除或關閉幾項可能被用來做瀏覽器指紋的功能。
 - 桌面版的設定頁跟著 Firefox 6 月的改版全面重整。原本的「一般」頁拆成外觀、下載、分頁與瀏覽、無障礙、語言幾頁，連線與安全等級兩頁用新元件重做。啟用後可能損害隱私或讓瀏覽器更容易被辨識的設定，有的被隱藏，有的加上明確的警告。既有的偏好設定都會保留，找不到的項目可以用設定頁頂端的搜尋。
 - 設定的隱私與安全底下新增一個選項，開啟後所有視窗標題一律顯示「Tor Browser」。電腦上的其他程式不需要特別權限就能讀取視窗標題，也就是你正在看的網頁標題。選項目前預設關閉，Tor Project 還沒評估完它對螢幕閱讀器等輔助工具的影響，歡迎試用並回報問題。要更完整地防範同一台電腦上的其他程式，公告建議改用 Tails。
@@ -59,7 +59,7 @@ Alpha 從 16.0a6（2026 年 5 月）起改以 Firefox beta 為基底，逐版小
 
 > 2026-10-21 · [上游公告](https://blog.torproject.org/new-release-tor-browser-15026/){target="_blank"}
 
-- <span class="chan-tag chan-tag--stable">穩定版</span>這一版只有一項變更，更新內建的 CA 中繼憑證清單與其他設定資料（tor-browser#45397），擋下 eMudhra 遭到盜用的中繼憑證。Firefox 158.0.1 修的是同一個問題（CVE-2026-113470，細節見[瀏覽器安全更新](./browsers.md)），上游沒有提到已被實際利用。
+- <span class="chan-tag chan-tag--stable">穩定版</span>這一版只有一項變更，更新內建的 CA 中繼憑證清單與其他設定資料（tor-browser#45397），擋下 eMudhra 遭到盜用的中繼憑證。Firefox 158.0.1 修的是同一個問題（CVE-2026-113470），上游沒有提到已被實際利用。
 - Firefox ESR 140 沒有對應的新版，這一項由 Tor Project 自己帶進來。工單把它標成高影響的安全問題，也評估過直接改發 16.0 穩定版。
 - 公告提醒，更新後第一次啟動時，更新過的憑證撤銷資料庫可能要幾分鐘才建好。
 - 其餘元件跟 15.0.25 相同，發布檔的簽章子金鑰仍是 `022DA248432D2A0E0F54E65E316C1FACD62D07D9`。
@@ -70,14 +70,14 @@ Alpha 從 16.0a6（2026 年 5 月）起改以 Firefox beta 為基底，逐版小
 
 - <span class="chan-tag chan-tag--alpha">Alpha</span>Alpha 通道僅供測試，一般使用者請繼續用穩定版（15.x）。
 - Firefox 基底 rebase 至 153.5.0esr（tor-browser#45380），並從 Firefox 158 backport 安全修補（tor-browser#45382），Android 版 GeckoView 同步。內建的 tor daemon 升到 0.4.9.14，NoScript 升至 13.6.36.90201984。
-- 內建的 lyrebird 升到 0.9.0（tor-browser-build#41896），在 Tor Browser 連線設定裡開了代理的人，Snowflake 會改走那個代理（細節見[抗審查傳輸更新日誌](./anti-censorship.md)）。Go 工具鏈升到 1.26.9。
+- 內建的 lyrebird 升到 0.9.0（tor-browser-build#41896），在 Tor Browser 連線設定裡開了代理的人，Snowflake 會改走那個代理。Go 工具鏈升到 1.26.9。
 - 這一版其餘的項目都在建置流程，沒有介面與行為上的變更。發布檔的簽章子金鑰維持 `022DA248432D2A0E0F54E65E316C1FACD62D07D9`。
 
 ## Tor Browser 15.0.25
 
 > 2026-10-12 · [上游公告](https://blog.torproject.org/new-release-tor-browser-15025/){target="_blank"}
 
-- <span class="chan-tag chan-tag--stable">穩定版</span>內建的 tor daemon 升到 0.4.9.14。那是 10 月 7 日的安全釋出，修了三個 TROVE 編號與一個讓中繼崩潰的 conflux 錯誤（細節見 [tor daemon 更新日誌](./tor-daemon.md)）。上游沒有提到已被實際利用。
+- <span class="chan-tag chan-tag--stable">穩定版</span>內建的 tor daemon 升到 0.4.9.14。那是 10 月 7 日的安全釋出，修了三個 TROVE 編號與一個讓中繼崩潰的 conflux 錯誤。上游沒有提到已被實際利用。
 - 從 Firefox 158 backport 安全修補（tor-browser#45382），Firefox 基底維持 140.17.0esr。Firefox ESR 140 在 9 月 29 日的 140.17 之後就沒有新版，Mozilla 10 月 13 日那一輪只發了 153.5 與 115.43，所以這一版的 Firefox 修補全部靠 Tor Project 自己 backport，要等 16.0 穩定版才會換到 153 的基底。
 - 內建的 OpenSSL 升至 3.5.9，Alpha 16.0a13 先帶進的那一批修補，穩定版到這一版才跟上。NoScript 升至 13.6.36.1984。
 - Windows 的簽章問題解決了。建置流程改用新的簽章憑證（tor-browser-build#41890），實測 15.0.25 的 Windows 安裝檔由 DigiCert 換發給 The Tor Project 的 EV 憑證簽署，有效期間從 2026 年 9 月 30 日到 2028 年 1 月 1 日。下載頁的 Windows 版本也從 15.0.20 跟上到 15.0.25，全新安裝不必再經過憑證過期的警告。
@@ -101,7 +101,7 @@ Alpha 從 16.0a6（2026 年 5 月）起改以 Firefox beta 為基底，逐版小
 
 > 2026-09-29 · [上游公告](https://blog.torproject.org/new-release-tor-browser-15024/){target="_blank"}
 
-- <span class="chan-tag chan-tag--stable">穩定版</span>內建的 tor daemon 升到 0.4.9.13。那是 9 月 23 日的安全釋出，一次修了十個 TROVE 編號，其中 TROVE-2026-053 讓惡意的 onion 服務或 HSDir 有機會打破第一方隔離（細節見 [tor daemon 更新日誌](./tor-daemon.md)）。用瀏覽器上 Tor 的人裝這一版就涵蓋了。
+- <span class="chan-tag chan-tag--stable">穩定版</span>內建的 tor daemon 升到 0.4.9.13。那是 9 月 23 日的安全釋出，一次修了十個 TROVE 編號，其中 TROVE-2026-053 讓惡意的 onion 服務或 HSDir 有機會打破第一方隔離。用瀏覽器上 Tor 的人裝這一版就涵蓋了。
 - Firefox 基底升至 140.17.0esr，並從 Firefox 157 backport 安全修補（tor-browser#45358、tor-browser#45366），Android 版 GeckoView 同步。NoScript 升至 13.6.35.1984。
 - NoScript 解析網站時改成把 onion 別名算進去（tor-browser#45368）。onion 別名是 Tor Browser 內建的 `.tor.onion` 好記名稱，目前收錄的是新聞網站的 SecureDrop 位址（形如 `*.securedrop.tor.onion`），對應到真正的 .onion 位址。另一項替內容修補補上 CharacterData 與 Range 插入的攔截點（tor-browser#45371）。
 - 發布檔從這一版起改用新的 GPG 子金鑰簽署（tor-browser-build#41847），子金鑰指紋是 `022DA248432D2A0E0F54E65E316C1FACD62D07D9`。用 gpg 自行驗證下載的人，本機舊的 keyring 裡沒有這把子金鑰，可能需要先更新 Tor Browser 開發者的公鑰（主金鑰 `EF6E286DDA85EA2A4BA7DE684E2C6E8793298290`）。
@@ -114,7 +114,7 @@ Alpha 從 16.0a6（2026 年 5 月）起改以 Firefox beta 為基底，逐版小
 
 - <span class="chan-tag chan-tag--alpha">Alpha</span>Alpha 通道僅供測試，一般使用者請繼續用穩定版（15.x）。
 - Firefox 基底 rebase 至 153.3.0esr（tor-browser#45304），Android 版 GeckoView 同步，並從 Firefox 156 backport 安全修補（tor-browser#45299），與穩定版 15.0.23 是同一批。
-- 內建的 tor daemon 更新到 0.4.9.12，NoScript 升至 13.6.33.90101984。隔天發布的 tor 0.4.9.13 還沒有包進來（內容見 [tor daemon 更新日誌](./tor-daemon.md)）。
+- 內建的 tor daemon 更新到 0.4.9.12，NoScript 升至 13.6.33.90101984。隔天發布的 tor 0.4.9.13 還沒有包進來。
 - 桌面版連到使用自簽憑證的 onion 服務時，改成顯示安全例外的警告與按鈕（tor-browser#42065）。WebXR 明確停用（tor-browser#45278），工具列的分享按鈕也關掉（tor-browser#45133）。
 - 建置設定加上 `--disable-proxy-direct-failover`（tor-browser#45336），拿掉 proxy 失效時改走直連的後備路徑。
 - Android 版移除「密碼」相關介面（tor-browser#44548），完全停用搜尋建議（tor-browser#45269），並修好 `about:config` 無法開啟的問題（tor-browser#45280）。
@@ -137,7 +137,7 @@ Alpha 從 16.0a6（2026 年 5 月）起改以 Firefox beta 為基底，逐版小
 > 2026-09-09 · [上游公告](https://blog.torproject.org/new-release-tor-browser-15022/){target="_blank"}
 
 - <span class="chan-tag chan-tag--stable">穩定版</span>整版只有一項變更，把內建的 tor daemon 更新到 0.4.9.12。那是一次帶七個 TROVE 編號的安全釋出，上游用的字是強烈建議盡快升級，看到更新提示就裝。
-- 0.4.9.12 修掉的問題有幾個從用戶端這一側就構成風險：惡意的目錄快取可以讓瀏覽器誤判某些中繼不可用，設了 `AutomapHostsOnResolve` 時有 use-after-free，共識差異檔原本沒有大小上限而可以被用來耗盡記憶體。逐條整理在 [tor daemon 更新日誌](./tor-daemon.md)。
+- 0.4.9.12 修掉的問題有幾個從用戶端這一側就構成風險：惡意的目錄快取可以讓瀏覽器誤判某些中繼不可用，設了 `AutomapHostsOnResolve` 時有 use-after-free，共識差異檔原本沒有大小上限而可以被用來耗盡記憶體。逐條列在上游的 [ChangeLog](https://gitlab.torproject.org/tpo/core/tor/-/blob/main/ChangeLog){target="_blank"}。
 - 上一則 15.0.21 引的上游追蹤項目寫那是 15.0 系列的最後一版，實際上 15.0.22 仍以 15.0.x 發出，帶的就是這個 tor 安全修補。
 
 ## Tor Browser 16.0a11（Alpha 測試通道）
