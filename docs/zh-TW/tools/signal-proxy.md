@@ -1,13 +1,13 @@
 ---
 title: Signal Proxy
-description: Signal 在伊朗、中國、俄羅斯這些地區被封鎖，proxy 讓當地使用者把連線繞回 Signal 伺服器。說明運作方式、使用者怎麼套用、營運者看得到什麼，以及在台灣架一台的門檻與風險。
+description: Signal 在伊朗、中國、俄羅斯這些地區被封鎖，proxy 讓當地使用者把連線繞回 Signal 伺服器。說明運作方式、使用者怎麼套用，以及營運者看得到什麼。
 icon: material/transit-connection-variant
 ---
 # :material-transit-connection-variant: Signal Proxy
 
 Signal Proxy 是一台架在沒有封鎖地區的轉接伺服器。被封鎖地區的使用者把它填進 Signal App，App 的連線先送到這台伺服器，再由它轉給 Signal 的正式伺服器。在當地網路上看起來，使用者只是連上一個普通的 HTTPS 網站。
 
-以下分兩個部分。前半給需要用 proxy 連線的人，後半給想架一台提供出來的人。
+這一頁寫給需要用 proxy 連線的人。想架一台提供給被封鎖地區的人，準備、步驟與風險評估寫在社群首頁的 [Signal Proxy 架設指南](https://anoni.net/join/setup-signal-proxy/){target="_blank"}。
 
 ## Signal 為什麼在有些地方連不上
 
@@ -66,7 +66,7 @@ https://signal.tube/#proxy.example.com
 
 !!! info "台灣讀者用不到，但可以提供"
 
-    台灣的網路環境沒有針對 Signal 的封鎖，本地使用不需要 proxy。這頁對台灣讀者的意義在後半段，架一台提供給被封鎖地區的人，跟 [Tor Snowflake](./tor-snowflake.md)、[WebTunnel 橋接](https://anoni.net/join/setup-tor-webtunnel/){target="_blank"} 是同一類的貢獻。
+    台灣的網路環境沒有針對 Signal 的封鎖，本地使用不需要 proxy。台灣讀者可以做的是架一台提供給被封鎖地區的人（見 [Signal Proxy 架設指南](https://anoni.net/join/setup-signal-proxy/){target="_blank"}），跟 [Tor Snowflake](./tor-snowflake.md)、[WebTunnel 橋接](https://anoni.net/join/setup-tor-webtunnel/){target="_blank"} 是同一類的貢獻。
 
 ## anoni.net 社群的 proxy
 
@@ -76,75 +76,13 @@ https://signal.tube/#proxy.example.com
 
 ## 自己架一台
 
-Signal 官方維護 [Signal-TLS-Proxy](https://github.com/signalapp/Signal-TLS-Proxy){target="_blank"}，用 Docker Compose 包好，架設門檻在抗審查基礎建設裡屬於偏低的一類。
-
-### 需要準備的東西
-
-- 一台 VPS，`80` 與 `443` 兩個連接埠都要能對外開放。
-- 一個網域或子網域，A record 指到這台 VPS 的 IP。
-- 主機上裝好 Docker。
-
-規格需求不高。Signal 在 2021 年的說明中提到，一台便宜的小型 VPS 就能負擔數百個同時連線的使用者。
-
-### 架設步驟
-
-```bash
-git clone https://github.com/signalapp/Signal-TLS-Proxy.git
-cd Signal-TLS-Proxy
-./init-certificate.sh
-docker compose up --detach
-```
-
-`init-certificate.sh` 會用 Let's Encrypt 取得 TLS 憑證，執行前要先確認 DNS 已經生效，否則憑證申請會失敗。執行完之後 proxy 就在運作了，分享連結是 `https://signal.tube/#<你的網域>`。
-
-### 維運紀律
-
-官方對這個 repo 有一份穩定性政策，Signal 服務端的相容性變更會盡量提前 30 天推上 repo。營運者要至少每 30 天檢查一次更新，超過太久沒更新，proxy 可能突然無法連上 Signal 服務。
-
-更新方式：
-
-```bash
-git pull
-docker compose down
-docker compose build
-docker compose up --detach
-```
-
-建議搭配一個外部監控，定期從 proxy 以外的網路確認 `443` 還通，服務中斷時才不會等到使用者回報。
-
-### 分發策略
-
-位址暴露得越廣，被封鎖得越快。實務上的做法是公開表明「我有一台 Signal proxy」，位址走私訊、加密郵件或小群組給出去。同一台伺服器如果服務對象太集中在一個地區，也會加速被當地審查系統盯上。
-
-社群層級的做法是多備幾台、分散在不同的網路供應商，一台被封就換下一台，這跟 Tor 橋接分發的邏輯相同。
-
-### 在台灣架的風險評估
-
-Signal Proxy 只把流量轉給 Signal 的伺服器，不是任意目的地的通用出口。從法律風險看，它跟 [Tor Exit Relay](https://anoni.net/join/setup-tor-relay/){target="_blank"} 差距很大，Exit 會有任意使用者的任意流量以你的 IP 出去，Signal Proxy 的目的地固定且單一，濫用空間小得多。
-
-就目前掌握的資訊，台灣沒有限制個人或組織提供這類轉接服務的規定，這段是社群的整理，不構成法律意見。實際要留意的是主機商的服務條款，以及頻寬用量是否超出方案限制。租用前可以先看主機商對 proxy 與 VPN 類服務的政策說明。
+Signal 官方維護 [Signal-TLS-Proxy](https://github.com/signalapp/Signal-TLS-Proxy){target="_blank"}，用 Docker Compose 包好。需要準備的東西、架設步驟、更新與分發，以及在台灣架設的風險評估，整理在社群首頁的 [Signal Proxy 架設指南](https://anoni.net/join/setup-signal-proxy/){target="_blank"}。
 
 ## 常見問題
 
 ??? question "跟 VPN 差在哪？"
 
     VPN 把整台裝置的流量都導過去，Signal Proxy 只服務 Signal 一個 App 的連線。範圍小帶來兩個好處，一是設定在 App 內完成，不影響其他網路使用，二是流量特徵單純，比 VPN 難被辨識。需要繞行的是整體網路存取而非單一 App 時，[VPN 的風險與選擇](./vpn-guide.md) 那篇比較適合。
-
-??? question "架一台要多少頻寬？"
-
-    文字訊息的流量很小，語音與視訊通話才是頻寬的主要來源。一般 VPS 方案附的流量額度通常足夠，服務量大到需要擔心時，會先在主機商的月流量帳單上看出來。
-
-??? question "proxy 營運者會被要求交出使用者資料嗎？"
-
-    伺服器上能留下的是連線 IP 與時間，訊息內容與通訊對象都在端對端加密內，技術上無法取得。降低風險的做法是不開額外的連線紀錄、不長期保存 log。
-
-??? question "我可以只給特定幾個人用嗎？"
-
-    可以。不公開位址、只私下給指定對象，是 Signal 官方建議的分發方式。小規模的私人 proxy 反而比公開清單上的位址活得久。
-
-??? question "跟 Tor Snowflake 比，哪個貢獻比較大？"
-
-    兩者服務的對象不同。Snowflake 幫的是連不上 Tor 網路的人，涵蓋整體網路瀏覽的匿名需求。Signal Proxy 只處理 Signal 的通訊需求，範圍窄但直接對應「聯絡不上家人朋友」這個具體處境。架設門檻上，Snowflake 開分頁就能運作，Signal Proxy 需要 VPS 與網域，跟 [WebTunnel 橋接](https://anoni.net/join/setup-tor-webtunnel/){target="_blank"} 接近。
 
 ## :material-chat-question: 一同瞭解
 
@@ -160,6 +98,7 @@ Signal Proxy 只把流量轉給 Signal 的伺服器，不是任意目的地的�
 
 <div class="grid cards" markdown>
 
+- [:material-transit-connection-variant: Signal Proxy 架設指南](https://anoni.net/join/setup-signal-proxy/){target="_blank"}
 - [:material-snowflake: Tor Snowflake 橋接點](./tor-snowflake.md)
 - [:material-tunnel-outline: Tor WebTunnel 橋接架設指南](https://anoni.net/join/setup-tor-webtunnel/){target="_blank"}
 - [:material-server-network: Tor Relay 架設指南](https://anoni.net/join/setup-tor-relay/){target="_blank"}
