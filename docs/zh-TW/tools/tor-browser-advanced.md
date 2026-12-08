@@ -130,7 +130,7 @@ Tor Browser 的匿名性靠「全球使用者長得一樣」維持。幾個基�
 
 ## 行動版
 
-Android 的官方版、iOS 的 Onion Browser、兩者跟桌面版的差距，以及 iOS 尚未修補的 IP 洩漏問題，整理在 [手機上的 Tor](./tor-browser-mobile.md)。
+Android 的官方版、iOS 的 Onion Browser、兩者跟桌面版的差距，以及 2026 年 8 月公開的 iOS IP 洩漏問題，整理在 [手機上的 Tor](./tor-browser-mobile.md)。
 
 ## 台灣常見錯誤排解
 

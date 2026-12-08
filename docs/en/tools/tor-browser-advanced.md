@@ -70,7 +70,7 @@ These come back to the same idea covered in [anonymity, privacy, pseudonymity, a
 
 ## Tor on a phone
 
-The official Android build, Onion Browser on iOS, how far each falls short of the desktop browser, and an iOS IP leak that is still unpatched are covered on [Tor on a phone](./tor-browser-mobile.md).
+The official Android build, Onion Browser on iOS, how far each falls short of the desktop browser, and the iOS IP leak disclosed in August 2026 are covered on [Tor on a phone](./tor-browser-mobile.md).
 
 ## Where to go from here
 

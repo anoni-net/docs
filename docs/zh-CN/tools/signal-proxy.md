@@ -76,7 +76,27 @@ https://signal.tube/#proxy.example.com
 
 ## 自己架一台
 
-Signal 官方维护 [Signal-TLS-Proxy](https://github.com/signalapp/Signal-TLS-Proxy){target="_blank"}，用 Docker Compose 包好。需要准备的东西、架设步骤、更新与分发，以及架设端的风险评估，整理在社区首页的 [Signal Proxy 架设指南](https://anoni.net/zh-cn/join/setup-signal-proxy/){target="_blank"}，给人在网络不受限地区的读者看。
+Signal 官方维护 [Signal-TLS-Proxy](https://github.com/signalapp/Signal-TLS-Proxy){target="_blank"}，用 Docker Compose 包好。架设的做法整理在社区首页的 [Signal Proxy 架设指南](https://anoni.net/zh-cn/join/setup-signal-proxy/){target="_blank"}，给人在网络不受限地区的读者看，下面各项对应到那一页的小节。
+
+### 需要准备的东西
+
+VPS、域名与 Docker 的条件，见[架设前的准备](https://anoni.net/zh-cn/join/setup-signal-proxy/#架设前的准备){target="_blank"}。
+
+### 架设步骤
+
+从 clone 到取得分享链接的指令，见[架设步骤](https://anoni.net/zh-cn/join/setup-signal-proxy/#架设步骤){target="_blank"}。
+
+### 运维纪律
+
+官方的稳定性政策与更新方式，见[更新与监控](https://anoni.net/zh-cn/join/setup-signal-proxy/#更新与监控){target="_blank"}。
+
+### 分发策略
+
+地址如何给出去才不会很快被封，见[地址的分发](https://anoni.net/zh-cn/join/setup-signal-proxy/#地址的分发){target="_blank"}。
+
+### 架设端的风险评估
+
+法律风险与主机商条款，见[架设端的风险评估](https://anoni.net/zh-cn/join/setup-signal-proxy/#架设端的风险评估){target="_blank"}。
 
 ## 常见问题
 

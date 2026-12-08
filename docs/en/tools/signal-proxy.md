@@ -72,7 +72,27 @@ A proxy's IP goes on a blacklist once censors find it, so it is worth holding tw
 
 ## Running one yourself
 
-Signal maintains [Signal-TLS-Proxy](https://github.com/signalapp/Signal-TLS-Proxy){target="_blank"}, packaged with Docker Compose. What you need, the setup steps, updates and distribution, and the risk of running one are covered in the [Signal Proxy setup guide](https://anoni.net/en/join/setup-signal-proxy/){target="_blank"} on the community site, written for readers whose own connectivity is open and unfiltered.
+Signal maintains [Signal-TLS-Proxy](https://github.com/signalapp/Signal-TLS-Proxy){target="_blank"}, packaged with Docker Compose. How to run one is covered in the [Signal Proxy setup guide](https://anoni.net/en/join/setup-signal-proxy/){target="_blank"} on the community site, written for readers whose own connectivity is open and unfiltered. Each item below points to the matching section there.
+
+### What you need
+
+The VPS, domain, and Docker requirements are under [What You Need](https://anoni.net/en/join/setup-signal-proxy/#What-You-Need){target="_blank"}.
+
+### Setup
+
+The commands from cloning the repository to getting a share link are under [Setup](https://anoni.net/en/join/setup-signal-proxy/#Setup){target="_blank"}.
+
+### Operational discipline
+
+Signal's stability policy and how to update are under [Updates and Monitoring](https://anoni.net/en/join/setup-signal-proxy/#Updates-and-Monitoring){target="_blank"}.
+
+### Distribution strategy
+
+Handing out the address without getting it blocked quickly is under [Distributing the Address](https://anoni.net/en/join/setup-signal-proxy/#Distributing-the-Address){target="_blank"}.
+
+### Assessing the risk of running one
+
+Legal exposure and hosting terms are under [Legal and Hosting Risk](https://anoni.net/en/join/setup-signal-proxy/#Legal-and-Hosting-Risk){target="_blank"}.
 
 ## Common questions
 

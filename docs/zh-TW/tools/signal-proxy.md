@@ -76,7 +76,27 @@ https://signal.tube/#proxy.example.com
 
 ## 自己架一台
 
-Signal 官方維護 [Signal-TLS-Proxy](https://github.com/signalapp/Signal-TLS-Proxy){target="_blank"}，用 Docker Compose 包好。需要準備的東西、架設步驟、更新與分發，以及在台灣架設的風險評估，整理在社群首頁的 [Signal Proxy 架設指南](https://anoni.net/join/setup-signal-proxy/){target="_blank"}。
+Signal 官方維護 [Signal-TLS-Proxy](https://github.com/signalapp/Signal-TLS-Proxy){target="_blank"}，用 Docker Compose 包好。架設的做法整理在社群首頁的 [Signal Proxy 架設指南](https://anoni.net/join/setup-signal-proxy/){target="_blank"}，下面各項對應到那一頁的小節。
+
+### 需要準備的東西
+
+VPS、網域與 Docker 的條件，見[架設前的準備](https://anoni.net/join/setup-signal-proxy/#架設前的準備){target="_blank"}。
+
+### 架設步驟
+
+從 clone 到取得分享連結的指令，見[架設步驟](https://anoni.net/join/setup-signal-proxy/#架設步驟){target="_blank"}。
+
+### 維運紀律
+
+官方的穩定性政策與更新方式，見[更新與監控](https://anoni.net/join/setup-signal-proxy/#更新與監控){target="_blank"}。
+
+### 分發策略
+
+位址如何給出去才不會很快被封，見[位址的分發](https://anoni.net/join/setup-signal-proxy/#位址的分發){target="_blank"}。
+
+### 在台灣架的風險評估
+
+法律風險與主機商條款，見[在台灣架設的風險評估](https://anoni.net/join/setup-signal-proxy/#在台灣架設的風險評估){target="_blank"}。
 
 ## 常見問題
 
