@@ -57,7 +57,7 @@ icon: material/account-multiple-outline
 - **獨立密碼管理器資料夾**：Bitwarden、1Password 都支援 collection 或 vault 分組，次要層帳號的密碼放獨立 vault，避免主帳號被入侵時連帶外洩
 - **獨立兩階段驗證**：Aegis（Android）、2FAS（跨平台）可以為不同帳號分組，但不要把次要層的 TOTP（會定時跳出 6 位數驗證碼的那種兩階段驗證）跟工作 email 綁在同一支手機的同一個 app 群組。挑 TOTP app 看三件事：開源、能自己匯出備份、經營者沒有換手。Authy 桌面版已於 2024 年停止維護，Raivo 在 2023 年 7 月被 Mobime 收購後，新的隱私政策納入廣告追蹤器與 log 收集[^raivo]，兩者都不建議新採用
 
-關於密碼管理工具的入門選擇，可參考 [密碼管理器入門](../tools/password-manager.md)。需要把層與層之間隔到作業系統等級時，[匿名作業系統比較](../tools/tails-vs-whonix-vs-qubes.md) 裡的 Qubes 用虛擬機做分艙，Tails 每次開機都是乾淨狀態。
+關於密碼管理工具的入門選擇，可參考 [密碼管理器入門](../tools/password-manager.md)。需要把層與層之間隔到作業系統等級時，[匿名作業系統比較](https://anoni.net/articles/tails-vs-whonix-vs-qubes/){target="_blank"} 裡的 Qubes 用虛擬機做分艙，Tails 每次開機都是乾淨狀態。
 
 ## 建立新身分時不要留下的串連點
 

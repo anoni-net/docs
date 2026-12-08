@@ -61,6 +61,9 @@
   const BUDGETS = ["low", "mid", "high"];
 
   const has = (list, id) => list.indexOf(id) >= 0;
+  // 社群首頁（anoni.net）的網址，zh-TW 不帶語系前綴
+  const WWW = "https://anoni.net/";
+  const WWW_PREFIX = { zh: "zh-cn/", en: "en/" };  // 簡體中文版的 <html lang> 是 zh
 
   function topPower(adversaries) {
     let top = 0;
@@ -194,7 +197,8 @@
     {
       id: "compare-os",
       kind: "read",
-      page: "../../tools/tails-vs-whonix-vs-qubes/",
+      // 2026-12 搬到社群首頁的技術文章，渲染時依語系補上 /zh-cn、/en（toomore/anoni-net-ws#544）
+      page: "https://anoni.net/articles/tails-vs-whonix-vs-qubes/",
       when: (s) => topPower(s.adversaries) >= 5 && s.budget === "high",
     },
     {
@@ -912,9 +916,14 @@
       const list = el("ul", "tm-reads");
       for (const read of result.reads) {
         const li = el("li");
-        // 這幾個連結都指向站內的頁面，渲染成可點的沒有問題
+        // 這幾個連結多半指向站內的頁面，社群首頁的頁面寫完整網址，依語系補上前綴、在新分頁開啟
         const link = el("a", null, t.reads[read.id]);
-        link.href = read.page;
+        if (read.page.startsWith(WWW)) {
+          link.href = WWW + (WWW_PREFIX[document.documentElement.lang] || "") + read.page.slice(WWW.length);
+          link.target = "_blank";
+        } else {
+          link.href = read.page;
+        }
         li.appendChild(link);
         list.appendChild(li);
       }

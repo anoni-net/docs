@@ -67,6 +67,6 @@ The reach of OONI's open data is uneven across the Sinophone region. Closing tha
 
 ## Related reading
 
-- [Internet Freedom](../../basics/internet-freedom.md): why the broader internet freedom frame matters for measurement infrastructure
+- [Internet Freedom](https://anoni.net/en/about/internet-freedom/){target="_blank"}: why the broader internet freedom frame matters for measurement infrastructure
 - [Tor relay lookup for AI assistants](https://anoni.net/en/projects/onionoo-mcp/){target="_blank"}: a related tool the anoni.net community runs for Tor network observation
 - [Financial Companies as Censors: A Sinophone Asia-Pacific Reading](./2026-financial-companies-as-censors.md): the same "global anchor + Sinophone Asia-Pacific reading" format applied to financial censorship

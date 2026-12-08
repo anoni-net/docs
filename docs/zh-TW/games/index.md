@@ -69,7 +69,7 @@ og:
 
 - 三跳路由與匿名原理：[什麼是 Tor](../tools/what-is-tor.md)
 - 中繼要分散在不同 ASN：[ASN 多樣性與台灣的觀測缺口](https://anoni.net/projects/asn-coverage/asn-diversity/){target="_blank"}
-- 封鎖時的橋接：[Tor Snowflake 橋接](../tools/tor-snowflake.md)
+- 封鎖時的橋接：[Tor Browser 的橋接設定](../tools/tor-browser-advanced.md#連線Connection-Assist-與橋接)
 
 ## 想一起做
 

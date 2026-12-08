@@ -105,7 +105,7 @@ In August 2026 Signal added automatic key verification, in which the app and thi
 - [Signal settings and group management](../tools/signal-guide.md): Registration Lock, usernames, disappearing messages, and running large groups
 - [Metadata, and why it matters](./metadata.md): the contact patterns encryption leaves exposed
 - [Device encryption and data erasure](../tools/device-encryption.md): full-disk encryption on computers and phones, and wiping a device before selling it
-- [What is an anonymity network?](../tools/what-is-anonymity-network.md): a separate layer that hides where a connection comes from
+- [What is an anonymity network?](https://anoni.net/en/about/anonymity-network/){target="_blank"}: a separate layer that hides where a connection comes from
 - [End-to-end encryption protocols](https://anoni.net/en/articles/e2ee-protocols/){target="_blank"}: the Double Ratchet, Sender Keys, MLS, and four protocols compared
 - [Post-quantum cryptography](https://anoni.net/en/articles/post-quantum/){target="_blank"}: the quantum threat to current encryption and the migration timeline
 - [Zero-knowledge identity and payments](https://anoni.net/en/articles/zk-identity-payments/){target="_blank"}: proving identity or payment without revealing anything else

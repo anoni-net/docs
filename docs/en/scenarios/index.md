@@ -9,7 +9,7 @@ icon: material/account-group-outline
 
 Tools are neither good nor bad in the abstract. Their value depends on whether they map to a specific situation, threat model, and set of people the writer cares about. The scenarios in this section are written for readers whose situations sit across, between, or in the shadow of Sinophone Asia-Pacific jurisdictions: diaspora, cross-border travelers, people with family in less open environments, and people moving across the region for work, study, or refuge.
 
-Scenarios connect the [conceptual frame](../basics/internet-freedom.md) to specific lived practice.
+Scenarios connect the [conceptual frame](https://anoni.net/en/about/internet-freedom/){target="_blank"} to specific lived practice.
 
 If none of them matches your situation, [what an ordinary person should actually do](./everyday-baseline.md) is the baseline the rest of this section builds on, and it lists what should make you escalate to a specific scenario.
 
@@ -140,11 +140,6 @@ Start from the shared baseline, then pick the pages that match your role and sit
 
     Four levels of outage, what to finish beforehand, and the risks in the moment connectivity returns.
 
-- :material-web-check:{ .lg .middle style="color: var(--cat-privacy);" } **[A critical vulnerability on your organisation's website](./org-website-vulnerability.md)**
-
-    ---
-
-    Who updates each layer, what to ask your host or contractor, and what to do before and after patching.
 
 </div>
 ## :material-help-circle-outline: How to suggest a scenario
@@ -154,6 +149,6 @@ If you work with a population whose situation isn't well covered by existing Eng
 ## Other paths
 
 - [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} on the community site for empirical observations
-- [Basics: networked freedom](../basics/internet-freedom.md) for the conceptual frame
+- [Basics: networked freedom](https://anoni.net/en/about/internet-freedom/){target="_blank"} for the conceptual frame
 - [About us](https://anoni.net/en/about/){target="_blank"} for the community behind the writing
 - For introductory privacy material outside our regional scope: [EFF Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"}, [Privacy Guides](https://www.privacyguides.org/){target="_blank"}

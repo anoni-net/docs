@@ -190,7 +190,7 @@ A few practical limits:
 - It's Android only. There is no Tor VPN on iOS; to use Tor on an iPhone or iPad, use the Tor-recommended [Onion Browser](https://onionbrowser.com/){target="_blank"}, optionally paired with Guardian Project's Orbot to harden against leaks[^ios-tor].
 - It overlaps heavily with Guardian Project's Orbot, differing in the development team and the underlying engine (Orbot uses the older C-based Tor implementation, Tor VPN uses Arti); the project hasn't said which replaces which[^torvpn-orbot].
 
-If Tor VPN cannot connect, the fix is a bridge, not a different exit location. In usability testing during development, the Tor Project found that people trying to get around censorship were changing the exit location when what they needed was a bridge, so the current design requires connecting to the Tor network before an exit can be selected[^torvpn-beta]. WebTunnel bridges arrived in the 1.4.0 beta; they wrap Tor traffic in an HTTPS connection so it resembles traffic to an ordinary website, which makes it harder to detect and block[^torvpn-beta]. Bridge types are explained in [Tor Snowflake bridges](./tor-snowflake.md). If you are heading somewhere that blocks Tor, install the app and learn it before you leave, since the download pages may be unreachable there. Google Play is unavailable in mainland China, where the F-Droid listing and the direct APK download are the ways to get it.
+If Tor VPN cannot connect, the fix is a bridge, not a different exit location. In usability testing during development, the Tor Project found that people trying to get around censorship were changing the exit location when what they needed was a bridge, so the current design requires connecting to the Tor network before an exit can be selected[^torvpn-beta]. WebTunnel bridges arrived in the 1.4.0 beta; they wrap Tor traffic in an HTTPS connection so it resembles traffic to an ordinary website, which makes it harder to detect and block[^torvpn-beta]. Bridge types are explained in [Tor Browser advanced settings](./tor-browser-advanced.md#Bridges-for-where-Tor-is-blocked). If you are heading somewhere that blocks Tor, install the app and learn it before you leave, since the download pages may be unreachable there. Google Play is unavailable in mainland China, where the F-Droid listing and the direct APK download are the ways to get it.
 
 On security, in 2025 the Tor Project commissioned Cure53 to do a source-code audit of Tor VPN's Android version and the Onionmasq network layer, with a public report in April 2026 concluding that the core routing is solid with no fundamental problems, the items to improve being input validation, DNS handling, and cleartext config storage. The announcement and the full report are in the Tor Project's [Code audit for Tor VPN completed by Cure53](https://blog.torproject.org/code-audit-tor-vpn/){target="_blank"}.
 
@@ -273,7 +273,7 @@ What actually matters is often what you left in your accounts and what you publi
 
 <div class="grid cards" markdown>
 
-- [:material-chat-question: Why networked freedom matters](../basics/internet-freedom.md)
+- [:material-chat-question: Why networked freedom matters](https://anoni.net/en/about/internet-freedom/){target="_blank"}
 - [:material-shield-airplane-outline: Pre-departure digital safety](../scenarios/travel-ai-briefing.md)
 - [:material-shield-check: Cure53's audit of Tor VPN](https://blog.torproject.org/code-audit-tor-vpn/){target="_blank"}
 

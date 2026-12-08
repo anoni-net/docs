@@ -49,7 +49,7 @@ The line between privacy and anonymity matters here. GrapheneOS is about privacy
 
 Connecting to a carrier's mobile network means identifying yourself to that carrier, and GrapheneOS cannot change that. The only way to avoid cell-tower-level location is airplane mode. Anonymity at the network layer, meaning not revealing your real IP address and not being bound to a browsing identity, still runs through [Tor](./what-is-tor.md). The project states plainly that its built-in DNS-over-TLS is not a substitute for Tor or a VPN.
 
-Read [the difference between anonymity and privacy](../basics/anonymity-vs-privacy.md) first to establish which protection you are after, then use [how to build a threat model](../basics/threat-model.md) to work out who you are defending against. On the desktop side, [Tails vs Whonix vs Qubes](./tails-vs-whonix-vs-qubes.md) covers whole-machine isolation. Mobile OS hardening and desktop anonymity operating systems address different layers and combine according to the threat model.
+Read [the difference between anonymity and privacy](../basics/anonymity-vs-privacy.md) first to establish which protection you are after, then use [how to build a threat model](../basics/threat-model.md) to work out who you are defending against. On the desktop side, [Tails vs Whonix vs Qubes](https://anoni.net/en/articles/tails-vs-whonix-vs-qubes/){target="_blank"} covers whole-machine isolation. Mobile OS hardening and desktop anonymity operating systems address different layers and combine according to the threat model.
 
 ## Why it is effectively Pixel-only
 
@@ -108,7 +108,7 @@ Hardening the mobile OS is one part of a whole. [Tor](./what-is-tor.md) at the c
 
 - [:material-chat-question: How to build a threat model](../basics/threat-model.md)
 - [:material-incognito: The difference between anonymity and privacy](../basics/anonymity-vs-privacy.md)
-- [:material-compare-horizontal: Tails vs Whonix vs Qubes](./tails-vs-whonix-vs-qubes.md)
+- [:material-compare-horizontal: Tails vs Whonix vs Qubes](https://anoni.net/en/articles/tails-vs-whonix-vs-qubes/){target="_blank"}
 
 </div>
 

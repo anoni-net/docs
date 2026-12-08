@@ -75,7 +75,7 @@ Tor on a phone suits quick lookups and everyday reading. Where your threat model
 
 ## Helping others reach Tor is a separate question
 
-Reading over Tor and helping censored users reach Tor are two different activities, and a phone can do the second. The browser-tab version of [Snowflake](./tor-snowflake.md) is a poor fit on a phone, where Android routinely cuts the WebRTC connection once the tab goes to the background. The Tor Project also publishes a standalone Snowflake Volunteer app that runs as a background service and can be limited to Wi-Fi or to while charging, which is how a phone contributes over the long run.
+Reading over Tor and helping censored users reach Tor are two different activities, and a phone can do the second. The browser-tab version of [Snowflake](https://anoni.net/en/join/tor-snowflake/){target="_blank"} is a poor fit on a phone, where Android routinely cuts the WebRTC connection once the tab goes to the background. The Tor Project also publishes a standalone Snowflake Volunteer app that runs as a background service and can be limited to Wi-Fi or to while charging, which is how a phone contributes over the long run.
 
 ## Where to go from here
 
@@ -95,7 +95,7 @@ With the browser installed, the settings themselves are in [Tor Browser advanced
 
 <div class="grid cards" markdown>
 
-- [:material-snowflake: Tor Snowflake bridges](./tor-snowflake.md)
+- [:material-snowflake: Tor Snowflake bridges](https://anoni.net/en/join/tor-snowflake/){target="_blank"}
 - [:material-server-network: Tor Relay Setup Guide](https://anoni.net/en/join/setup-tor-relay/){target="_blank"}
 - [:material-translate-variant: Translation and localisation](https://anoni.net/en/join/i18n/){target="_blank"}
 

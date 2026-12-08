@@ -51,7 +51,7 @@ GrapheneOS 的功能可以分成三组：缩减攻击面、减少对 Google 的�
 
 只要连上电信商的行动网络，你就必然要向电信商表明身分，GrapheneOS 无法改变这一点，唯一能避免基地台层级定位的方式是开飞航模式。要在网络层匿名（不泄漏真实 IP、不被绑定浏览身分），仍要靠 [Tor](./what-is-tor.md)。GrapheneOS 官方也把内建的 DNS-over-TLS 明提到成「不是 Tor 或 VPN 的替代品」。
 
-操作前先读 [匿名与隐私的差别](../basics/anonymity-vs-privacy.md)，确认你要的是哪一种保护，再用 [威胁模型如何建立](../basics/threat-model.md) 厘清自己在抗谁。桌面端的整机隔离方案见 [Tails、Whonix、Qubes 的差别](./tails-vs-whonix-vs-qubes.md)，行动端的 OS 强化跟桌面端的匿名作业系统处理的是不同层次的问题，依威胁模型搭配使用。
+操作前先读 [匿名与隐私的差别](../basics/anonymity-vs-privacy.md)，确认你要的是哪一种保护，再用 [威胁模型如何建立](../basics/threat-model.md) 厘清自己在抗谁。桌面端的整机隔离方案见 [Tails、Whonix、Qubes 的差别](https://anoni.net/zh-cn/articles/tails-vs-whonix-vs-qubes/){target="_blank"}，行动端的 OS 强化跟桌面端的匿名作业系统处理的是不同层次的问题，依威胁模型搭配使用。
 
 ## 为什么几乎只支持 Pixel
 
@@ -111,7 +111,7 @@ GrapheneOS 的安装是在电脑上用官方 [Web Installer](https://grapheneos.
 
 - [:material-chat-question: 威胁模型如何建立](../basics/threat-model.md)
 - [:material-incognito: 匿名与隐私的差别](../basics/anonymity-vs-privacy.md)
-- [:material-compare-horizontal: Tails、Whonix、Qubes 的差别](./tails-vs-whonix-vs-qubes.md)
+- [:material-compare-horizontal: Tails、Whonix、Qubes 的差别](https://anoni.net/zh-cn/articles/tails-vs-whonix-vs-qubes/){target="_blank"}
 
 </div>
 

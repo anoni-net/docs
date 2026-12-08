@@ -105,7 +105,7 @@ Tails、[Whonix](https://www.whonix.org/){target="_blank"}、[Qubes OS](https://
 - **Whonix**：两台虚拟机（一台闸道走 Tor、一台工作站），运作于你日常操作系统里。适合长期需要 Tor 环境又不想换主机。
 - **Qubes OS**：把整台电脑切成多个隔离的虚拟机，每个应用程序群组运作于自己的「qube」里。适合最高安全需求、愿意付学习成本的进阶使用者。
 
-完整的选择逻辑与适合谁见 [Tails、Whonix、Qubes 的差别](./tails-vs-whonix-vs-qubes.md)。
+完整的选择逻辑与适合谁见 [Tails、Whonix、Qubes 的差别](https://anoni.net/zh-cn/articles/tails-vs-whonix-vs-qubes/){target="_blank"}。
 
 ## 如何安装
 
@@ -184,7 +184,7 @@ Tails 内建一系列默认安全的开源工具：
 <div class="grid cards" markdown>
 
 - [:material-chat-question: 威胁模型如何建立](../basics/threat-model.md)
-- [:material-chat-question: Tails、Whonix、Qubes 的差别](./tails-vs-whonix-vs-qubes.md)
+- [:material-chat-question: Tails、Whonix、Qubes 的差别](https://anoni.net/zh-cn/articles/tails-vs-whonix-vs-qubes/){target="_blank"}
 - [:material-share-variant-outline: OnionShare](./onionshare.md)
 
 </div>

@@ -156,7 +156,7 @@ DoT 的第 853 埠很容易被擋掉。DoH 混在 HTTPS 裡比較難用埠號擋
 
 台灣讀者換掉 DNS 的常見動機是解析比較快，或者某些網域在電信商的 resolver 上連不到。第二個動機要看封鎖發生在哪一層，DNS 層的封鎖換 resolver 有用，IP 或 SNI 層的封鎖換誰回答你都連不上。
 
-換掉之前值得知道你會一併失去什麼，中華電信的色情守門員、數位發展部與 TWNIC 的打詐網域封鎖，都是在 DNS 這一層運作的，站上 [什麼是 OONI](./what-is-ooni.md) 對相關機制與它們在觀測資料裡的樣子有完整說明。換到境外 resolver 之後，上述封鎖會一起失效，換來的是查詢不被電信商看到，失去的是那些封鎖原本擋下的釣魚與詐騙網域。家裡有長輩或小孩的話，這個取捨要自己衡量，過濾型 resolver 是一個折衷。
+換掉之前值得知道你會一併失去什麼，中華電信的色情守門員、數位發展部與 TWNIC 的打詐網域封鎖，都是在 DNS 這一層運作的，社群首頁的 [什麼是 OONI](https://anoni.net/projects/asn-coverage/what-is-ooni/){target="_blank"} 對相關機制與它們在觀測資料裡的樣子有完整說明。換到境外 resolver 之後，上述封鎖會一起失效，換來的是查詢不被電信商看到，失去的是那些封鎖原本擋下的釣魚與詐騙網域。家裡有長輩或小孩的話，這個取捨要自己衡量，過濾型 resolver 是一個折衷。
 
 想留在臺灣境內的話，TWNIC 營運的 Quad101 是目前唯一的公共選項，位址 `101.101.101.101` 與 `101.102.103.104`，啟用 DNSSEC 驗證[^quad101]。用這頁的四項準則看它，有三件事應先了解。
 
@@ -224,7 +224,7 @@ DoT 的第 853 埠很容易被擋掉。DoH 混在 HTTPS 裡比較難用埠號擋
 
 <div class="grid cards" markdown>
 
-- [:material-access-point-network: 什麼是 OONI](./what-is-ooni.md)
+- [:material-access-point-network: 什麼是 OONI](https://anoni.net/projects/asn-coverage/what-is-ooni/){target="_blank"}
 - [:material-chart-bar: 台灣 ASN 涵蓋率](https://anoni.net/projects/asn-coverage/asn-diversity/){target="_blank"}
 - [:material-shield-account-outline: 個人隱私指引](https://anoni.net/join/privacy-guide/){target="_blank"}
 

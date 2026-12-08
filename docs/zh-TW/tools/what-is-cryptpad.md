@@ -184,7 +184,7 @@ CryptPad 自 2026.5.0 起內建以下中文介面：
 
 - [:material-chat-question: 端對端加密的保護範圍](../basics/e2ee.md)
 - [:material-chat-question: 威脅模型如何建立](../basics/threat-model.md)
-- [:material-chat-question: 什麼是匿名網路](./what-is-anonymity-network.md)
+- [:material-chat-question: 什麼是匿名網路](https://anoni.net/about/anonymity-network/){target="_blank"}
 
 </div>
 

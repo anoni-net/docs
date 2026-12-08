@@ -254,7 +254,7 @@ LINE 屬於「有部分加密的社交平台」，稱不上「加密通訊工具
 
 ??? question "P2P 訊息工具（Briar、SimpleX）會被防火牆擋嗎"
 
-    Briar 預設走 Tor，跟 Tor Browser 一樣會遇到 Tor 網路被封鎖的場景。在被封鎖的網路下需要橋接（[Tor Snowflake](./tor-snowflake.md)）。Bluetooth 與 Wi-Fi Direct 不受 ISP 層級封鎖影響，但有實體距離限制。SimpleX 的官方 server 是普通 HTTPS 端點，多數防火牆放行，但若遇到 DPI 等級的封鎖（如部分國家），可能要走 Tor 或自架 server。
+    Briar 預設走 Tor，跟 Tor Browser 一樣會遇到 Tor 網路被封鎖的場景。在被封鎖的網路下需要橋接（見 [Tor Browser 進階設定](./tor-browser-advanced.md#連線Connection-Assist-與橋接)）。Bluetooth 與 Wi-Fi Direct 不受 ISP 層級封鎖影響，但有實體距離限制。SimpleX 的官方 server 是普通 HTTPS 端點，多數防火牆放行，但若遇到 DPI 等級的封鎖（如部分國家），可能要走 Tor 或自架 server。
 
 ## :material-chat-question: 一同瞭解
 

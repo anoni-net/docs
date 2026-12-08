@@ -25,7 +25,6 @@ nav:
       - help/index.md
       - !ENV [NAV_BASICS, "概念"]:
           - basics/index.md
-          - basics/internet-freedom.md
           - basics/anonymity-vs-privacy.md
           - basics/threat-model.md
           - basics/metadata.md
@@ -39,26 +38,21 @@ nav:
           - basics/e2ee.md
           - basics/mistaken-for-anonymity.md
       # 子分组沿用 tools/index.md 的四层分法，侧边栏与索引页看到的是同一套结构。
-      # 改这里的分组时同步改那一页，不要各写各的。
+      # 改这里的分组时同步改那一页，不要各写各的。观测层的页面 2026-12 搬到社区首页，
+      # 索引页留一段连过去，侧边栏没有这一组。
       - !ENV [NAV_TOOLS, "工具"]:
           - tools/index.md
-          - tools/what-is-anonymity-network.md
           - "连线层：Tor 工具家族":
               - tools/what-is-tor.md
               - tools/tor-browser-advanced.md
               - tools/tor-browser-mobile.md
-              - tools/tor-snowflake.md
               - tools/signal-proxy.md
               - tools/onionshare.md
               - tools/vpn-guide.md
               - tools/encrypted-dns.md
           - "环境层：匿名作业系统":
               - tools/what-is-tails.md
-              - tools/tails-vs-whonix-vs-qubes.md
               - tools/grapheneos.md
-          - "观测层：审查的可验证记录":
-              - tools/what-is-ooni.md
-              - tools/ooni-run-v2.md
           - "日常隐私基本功":
               - tools/phone-privacy-settings.md
               - tools/social-media-settings.md
@@ -94,7 +88,6 @@ nav:
           - scenarios/travel-connectivity.md
           - scenarios/travel-ai-briefing.md
           - scenarios/shutdown.md
-          - scenarios/org-website-vulnerability.md
   - !ENV [NAV_UTILS, "小工具"]:
       - utils/index.md
       # 十四支工具排成一列，手机的左侧抽屉要 732px 才装得下，390x844 刚好塞满、
@@ -414,6 +407,7 @@ plugins:
         # 文章變少之後消失的分頁，接回部落格首頁
         'blog/page/3.md': 'blog/index.md'
         'blog/archive/2026/page/3.md': 'blog/index.md'
+        'blog/archive/2026/page/2.md': 'blog/index.md'
         'blog/category/更新/page/2.md': 'blog/index.md'
         'blog/category/翻译文章/page/2.md': 'blog/index.md'
         'community/brand-assets.md': 'https://anoni.net/zh-cn/brand/'
@@ -468,12 +462,12 @@ plugins:
         'blog/2025/03/rightscon25-tor-tails-ooni-after.md': 'https://anoni.net/zh-cn/updates/2025/03/rightscon25-tor-tails-ooni-after/'
         'blog/2026/08/tianjian-digital-privacy.md': 'https://anoni.net/zh-cn/updates/2026/08/tianjian-digital-privacy/'
         # 2026 扁平结构 → 7 分类改版（ceaf889）旧网址止血
-        'internet-freedom-matter.md': 'basics/internet-freedom.md'
-        'what-is-anonymous-network.md': 'tools/what-is-anonymity-network.md'
-        'what-is-ooni.md': 'tools/what-is-ooni.md'
+        'internet-freedom-matter.md': 'https://anoni.net/zh-cn/about/internet-freedom/'
+        'what-is-anonymous-network.md': 'https://anoni.net/zh-cn/about/anonymity-network/'
+        'what-is-ooni.md': 'https://anoni.net/zh-cn/projects/asn-coverage/what-is-ooni/'
         'what-is-tails.md': 'tools/what-is-tails.md'
         'what-is-tor.md': 'tools/what-is-tor.md'
-        'tor-snowflake.md': 'tools/tor-snowflake.md'
+        'tor-snowflake.md': 'https://anoni.net/zh-cn/join/tor-snowflake/'
         'ooni-asns-coverage.md': 'https://anoni.net/zh-cn/projects/asn-coverage/asn-diversity/'
         'ooni-weblists.md': 'https://anoni.net/zh-cn/join/ooni-test-list/'
         'watcher-tor-relays.md': 'https://anoni.net/zh-cn/projects/pulse/'
@@ -517,6 +511,15 @@ plugins:
         'reports/interseclab-network-coup/index_6.md': 'https://anoni.net/zh-cn/library/interseclab-network-coup/'
         'reports/interseclab-network-coup/index_7.md': 'https://anoni.net/zh-cn/library/interseclab-network-coup/'
         'reports/interseclab-network-coup/index_8.md': 'https://anoni.net/zh-cn/library/interseclab-network-coup/'
+        # 2026-12 寫給組織、志工與社群規劃的七頁搬到社群首頁（toomore/anoni-net-ws#544）
+        'tools/what-is-ooni.md': 'https://anoni.net/zh-cn/projects/asn-coverage/what-is-ooni/'
+        'tools/ooni-run-v2.md': 'https://anoni.net/zh-cn/projects/asn-coverage/ooni-run-v2/'
+        'tools/tor-snowflake.md': 'https://anoni.net/zh-cn/join/tor-snowflake/'
+        'tools/what-is-anonymity-network.md': 'https://anoni.net/zh-cn/about/anonymity-network/'
+        'tools/tails-vs-whonix-vs-qubes.md': 'https://anoni.net/zh-cn/articles/tails-vs-whonix-vs-qubes/'
+        'basics/internet-freedom.md': 'https://anoni.net/zh-cn/about/internet-freedom/'
+        'scenarios/org-website-vulnerability.md': 'https://anoni.net/zh-cn/join/org-website-vulnerability/'
+        'blog/2026/08/snowflake-volunteer-android-app.md': 'https://anoni.net/zh-cn/join/tor-snowflake/#snowflake-volunteer'
   # 社群分享卡，說明見 mkdocs.yml 的同一段
   - social:
       # 產卡片吃掉大半的建置時間，而 PR 上的網址合約檢查只看網址與錨點，卡片對它

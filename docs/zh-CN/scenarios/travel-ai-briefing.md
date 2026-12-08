@@ -200,7 +200,7 @@ CIVICUS Monitor 评级。是否有 foreign-agent／NGO 注册法、诽谤或冒�
 - [出差与研讨会的数字准备（东亚与东南亚）](./asia-travel.md)：十四地已预填好审查、VPN、SIM 与入境查机，只去东亚东南亚、或赶时间不想自行架设 prompt 时，直接查那篇更快。
 - [威胁模型](../basics/threat-model.md)：先想清楚对手是谁、能取得什么。
 - [用 AI 工作时怎么避免数据外泄](../tools/ai-privacy.md)：这页的两个提醒框在那边有完整版，包含消费版与企业版的分野、数据保留期限与该问供应商的问题。
-- [什么是 OONI](../tools/what-is-ooni.md)、[什么是 Tor](../tools/what-is-tor.md)、[Snowflake](../tools/tor-snowflake.md)、[通讯软件比较](../tools/messaging-comparison.md)
+- [什么是 OONI](https://anoni.net/zh-cn/projects/asn-coverage/what-is-ooni/){target="_blank"}、[什么是 Tor](../tools/what-is-tor.md)、[Tor 的网桥](../tools/tor-browser-advanced.md#连线Connection-Assist-与桥接)、[通讯软件比较](../tools/messaging-comparison.md)
 - [AI 助手的 Tor 节点查询](https://anoni.net/zh-cn/projects/onionoo-mcp/){target="_blank"}：把上面【数字环境 2】那题交给 AI 自己查。接上这个网址，AI 助理就能用中文问出某地有几个 Tor 节点、带宽多少、落在哪些电信网络，数字来自 Tor Project 官方 Onionoo。
 - [一般人平常该做到什么](./everyday-baseline.md)：不分身分的共同基线，这一页假设你已经做到
 

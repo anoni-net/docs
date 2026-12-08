@@ -50,7 +50,7 @@ See [anonymous donation channels for advocacy organizations](https://anoni.net/e
 
 ### The organization's website
 
-- [Checking and responding to a critical vulnerability on your organisation's website](../scenarios/org-website-vulnerability.md): which layer of the site is whose to update, what to ask your host or contractor, and the checks after patching
+- [Checking and responding to a critical vulnerability on your organisation's website](https://anoni.net/en/join/org-website-vulnerability/){target="_blank"}: which layer of the site is whose to update, what to ask your host or contractor, and the checks after patching
 
 ### Intake and donations
 

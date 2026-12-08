@@ -87,6 +87,6 @@ Before choosing a tool, ask what *this* task needs to protect, then decide the t
 - Read [Why Metadata Matters](https://ssd.eff.org/module/why-metadata-matters){target="_blank"} for why "confidential" is not the same as "anonymous."
 - To actually sustain a pseudonym, see [Maintaining multiple online identities](./multiple-identities.md), which deals with exactly the property that pseudonymity carries: actions under one name stay linkable to each other.
 - See the [Scenarios](../scenarios/index.md) section for how these four play out for specific people: [LGBTQ+ digital safety](../scenarios/lgbtq.md) is a worked example.
-- For how anoni.net frames all of this regionally, see [Why networked freedom matters](./internet-freedom.md).
+- For how anoni.net frames all of this regionally, see [Why networked freedom matters](https://anoni.net/en/about/internet-freedom/){target="_blank"}.
 
 [^1]: Mandatory SIM-card registration tied to identity is in force across much of the region — for example Thailand, Vietnam, Indonesia, Malaysia, and the Philippines (under the 2022 SIM Registration Act). See the GSMA overview of [mandatory SIM registration](https://www.gsma.com/public-policy/wp-content/uploads/2021/08/GSMA-Mandatory-Registration-of-Prepaid-SIM-Cards-2021.pdf){target="_blank"} for the regional picture.

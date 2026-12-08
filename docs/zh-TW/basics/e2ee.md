@@ -112,7 +112,7 @@ Signal 在 2026 年 8 月推出自動金鑰驗證，由 App 與第三方稽核�
 - [Signal 的設定與群組管理](../tools/signal-guide.md)：註冊鎖、username、自動銷毀訊息與大型群組的管理
 - [Metadata 是什麼，為什麼重要](./metadata.md)：訊息加密之後仍然暴露的通聯關係
 - [裝置加密與資料抹除](../tools/device-encryption.md)：電腦與手機的全碟加密，以及出售裝置前的清除
-- [什麼是匿名網路？](../tools/what-is-anonymity-network.md)：隱藏連線來源的另一層保護
+- [什麼是匿名網路？](https://anoni.net/about/anonymity-network/){target="_blank"}：隱藏連線來源的另一層保護
 - [端對端加密的協定機制](https://anoni.net/articles/e2ee-protocols/){target="_blank"}：Double Ratchet、Sender Keys、MLS 與四種協定的對照
 - [後量子密碼概觀](https://anoni.net/articles/post-quantum/){target="_blank"}：量子電腦對現有加密的威脅與轉換時程
 - [零知識身分驗證與支付](https://anoni.net/articles/zk-identity-payments/){target="_blank"}：證明身分或付款而不揭露其他資訊的密碼學方法

@@ -49,9 +49,9 @@ You are connected, and it is slow. Text messages get through, photos fail halfwa
 
 Other sites work normally, a handful of services will not connect.
 
-**How to tell:** other sites open over the same line. This is the only level you can confirm with measurement tools. Public measurement such as [OONI](../tools/what-is-ooni.md) (a tool anyone can run to test whether a site is being blocked where they are) shows whether it is only you, and whether others in the same area see it too.
+**How to tell:** other sites open over the same line. This is the only level you can confirm with measurement tools. Public measurement such as [OONI](../basics/network-censorship.md#Checking-whether-you-are-blocked) (a tool anyone can run to test whether a site is being blocked where they are) shows whether it is only you, and whether others in the same area see it too.
 
-**What you still have:** the channels that are not blocked, and circumvention tools. This page does not give a circumvention how-to, for reasons set out under "What this page does not do". To understand how these tools actually work, the site has [What Is Tor?](../tools/what-is-tor.md), [VPN: risks and how to choose](../tools/vpn-guide.md), and [Tor Snowflake](../tools/tor-snowflake.md), covering the mechanism and each one's failure conditions, not step-by-step instructions.
+**What you still have:** the channels that are not blocked, and circumvention tools. This page does not give a circumvention how-to, for reasons set out under "What this page does not do". To understand how these tools actually work, the site has [What Is Tor?](../tools/what-is-tor.md), [VPN: risks and how to choose](../tools/vpn-guide.md), and [the bridges section of Tor Browser advanced settings](../tools/tor-browser-advanced.md#Bridges-for-where-Tor-is-blocked), covering the mechanism and each one's failure conditions, not step-by-step instructions.
 
 **The common mistake:** one app fails to open, you conclude the whole line is down, and you start the preparations meant for a total outage. Open two or three different services first. It takes less than a minute.
 

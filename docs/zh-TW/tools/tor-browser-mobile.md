@@ -77,7 +77,7 @@ Onion Browser 在 App Store 上架，開源，貢獻者包含 Mike Tigas、Benja
 
 ## 用手機幫別人連上 Tor 是另一回事
 
-自己讀 Tor 跟幫審查地區的人連上 Tor 是兩件事，後者手機做得到。瀏覽器分頁版的 [Snowflake](./tor-snowflake.md) 在手機上效果有限，分頁進到背景之後 Android 經常直接中斷 WebRTC 連線。Tor Project 另外推出獨立的 Snowflake Volunteer App，用的是背景服務，可以設定只在 Wi-Fi 或只在充電時運作，那才是手機長期貢獻的做法。
+自己讀 Tor 跟幫審查地區的人連上 Tor 是兩件事，後者手機做得到。瀏覽器分頁版的 [Snowflake](https://anoni.net/join/tor-snowflake/){target="_blank"} 在手機上效果有限，分頁進到背景之後 Android 經常直接中斷 WebRTC 連線。Tor Project 另外推出獨立的 Snowflake Volunteer App，用的是背景服務，可以設定只在 Wi-Fi 或只在充電時運作，那才是手機長期貢獻的做法。
 
 ## 接下來
 
@@ -97,7 +97,7 @@ Onion Browser 在 App Store 上架，開源，貢獻者包含 Mike Tigas、Benja
 
 <div class="grid cards" markdown>
 
-- [:material-snowflake: Tor Snowflake 橋接點](./tor-snowflake.md)
+- [:material-snowflake: Tor Snowflake 橋接點](https://anoni.net/join/tor-snowflake/){target="_blank"}
 - [:material-server-network: Tor Relay 架設指南](https://anoni.net/join/setup-tor-relay/){target="_blank"}
 - [:material-translate-variant: 中文化與文件翻譯](https://anoni.net/join/i18n/){target="_blank"}
 

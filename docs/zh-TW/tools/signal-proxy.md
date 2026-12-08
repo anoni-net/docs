@@ -33,7 +33,7 @@ Signal 官方的做法叫做 TLS proxy，跟一般的 HTTP proxy 有明顯差別
 
 TLS proxy 對付的是「Signal 的伺服器位址被封」這一類手法。審查系統靠 DNS、IP 黑名單、SNI 過濾認出目的地時，把連線導向一台還沒被列管的伺服器就繞得過去。
 
-審查強度更高的環境要另外評估。中國的防火長城會做主動探測（active probing，主動連向可疑的伺服器測試它是不是 proxy），DPI 的辨識能力也比多數地區強，Signal Proxy 在這種環境不保證能用。當地使用者手邊需要有備援方案，可以看 [WebTunnel 橋接](https://anoni.net/join/setup-tor-webtunnel/){target="_blank"}、[Tor Snowflake](./tor-snowflake.md)，以及 [VPN 的風險與選擇](./vpn-guide.md) 裡的混淆協議一節。
+審查強度更高的環境要另外評估。中國的防火長城會做主動探測（active probing，主動連向可疑的伺服器測試它是不是 proxy），DPI 的辨識能力也比多數地區強，Signal Proxy 在這種環境不保證能用。當地使用者手邊需要有備援方案，可以看 [WebTunnel 橋接](https://anoni.net/join/setup-tor-webtunnel/){target="_blank"}、[Tor Browser 的橋接](./tor-browser-advanced.md#連線Connection-Assist-與橋接)，以及 [VPN 的風險與選擇](./vpn-guide.md) 裡的混淆協議一節。
 
 ## 使用者怎麼套用 proxy
 
@@ -66,7 +66,7 @@ https://signal.tube/#proxy.example.com
 
 !!! info "台灣讀者用不到，但可以提供"
 
-    台灣的網路環境沒有針對 Signal 的封鎖，本地使用不需要 proxy。台灣讀者可以做的是架一台提供給被封鎖地區的人（見 [Signal Proxy 架設指南](https://anoni.net/join/setup-signal-proxy/){target="_blank"}），跟 [Tor Snowflake](./tor-snowflake.md)、[WebTunnel 橋接](https://anoni.net/join/setup-tor-webtunnel/){target="_blank"} 是同一類的貢獻。
+    台灣的網路環境沒有針對 Signal 的封鎖，本地使用不需要 proxy。台灣讀者可以做的是架一台提供給被封鎖地區的人（見 [Signal Proxy 架設指南](https://anoni.net/join/setup-signal-proxy/){target="_blank"}），跟 [Tor Snowflake](https://anoni.net/join/tor-snowflake/){target="_blank"}、[WebTunnel 橋接](https://anoni.net/join/setup-tor-webtunnel/){target="_blank"} 是同一類的貢獻。
 
 ## anoni.net 社群的 proxy
 
@@ -109,7 +109,7 @@ VPS、網域與 Docker 的條件，見[架設前的準備](https://anoni.net/joi
 <div class="grid cards" markdown>
 
 - [:material-chat-question: 匿名通訊工具比較](./messaging-comparison.md)
-- [:material-chat-question: 網路自由為什麼重要](../basics/internet-freedom.md)
+- [:material-chat-question: 網路自由為什麼重要](https://anoni.net/about/internet-freedom/){target="_blank"}
 - [:material-chat-question: 端對端加密的保護範圍](../basics/e2ee.md)
 
 </div>
@@ -119,7 +119,7 @@ VPS、網域與 Docker 的條件，見[架設前的準備](https://anoni.net/joi
 <div class="grid cards" markdown>
 
 - [:material-transit-connection-variant: Signal Proxy 架設指南](https://anoni.net/join/setup-signal-proxy/){target="_blank"}
-- [:material-snowflake: Tor Snowflake 橋接點](./tor-snowflake.md)
+- [:material-snowflake: Tor Snowflake 橋接點](https://anoni.net/join/tor-snowflake/){target="_blank"}
 - [:material-tunnel-outline: Tor WebTunnel 橋接架設指南](https://anoni.net/join/setup-tor-webtunnel/){target="_blank"}
 - [:material-server-network: Tor Relay 架設指南](https://anoni.net/join/setup-tor-relay/){target="_blank"}
 

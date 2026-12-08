@@ -112,7 +112,7 @@ Signal 在 2026 年 8 月推出自动密钥验证，由 App 与第三方审计�
 - [Signal 的设置与群组管理](../tools/signal-guide.md)：注册锁定、username、阅后即焚与大型群组的管理
 - [Metadata 是什么，为什么重要](./metadata.md)：消息加密之后仍然暴露的通联关系
 - [设备加密与数据抹除](../tools/device-encryption.md)：电脑与手机的全盘加密，以及出售设备前的清除
-- [什么是匿名网络？](../tools/what-is-anonymity-network.md)：隐藏连接来源的另一层保护
+- [什么是匿名网络？](https://anoni.net/zh-cn/about/anonymity-network/){target="_blank"}：隐藏连接来源的另一层保护
 - [端对端加密的协议机制](https://anoni.net/zh-cn/articles/e2ee-protocols/){target="_blank"}：Double Ratchet、Sender Keys、MLS 与四种协议的对照
 - [后量子密码概观](https://anoni.net/zh-cn/articles/post-quantum/){target="_blank"}：量子计算机对现有加密的威胁与迁移时程
 - [零知识身份验证与支付](https://anoni.net/zh-cn/articles/zk-identity-payments/){target="_blank"}：证明身份或付款而不透露其他信息的密码学方法

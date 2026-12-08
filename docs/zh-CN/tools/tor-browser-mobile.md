@@ -44,7 +44,7 @@ Tor Project 的签名验证说明只涵盖 Windows、macOS 与 Linux，没有 An
 
 ## 第一次启动要处理的事
 
-打开 Tor Browser for Android 之后会先连线。连不上的话，通常是网络端挡掉了 Tor。App 里有 Connection Assist，也可以手动选网桥。哪一种网桥适合哪一种封锁，写在 [Tor Browser 进阶设置](./tor-browser-advanced.md#连线Connection-Assist-与网桥)。
+打开 Tor Browser for Android 之后会先连线。连不上的话，通常是网络端挡掉了 Tor。App 里有 Connection Assist，也可以手动选网桥。哪一种网桥适合哪一种封锁，写在 [Tor Browser 进阶设置](./tor-browser-advanced.md#连线Connection-Assist-与桥接)。
 
 安全等级预设是 **Standard**。要提高到 **Safer** 或 **Safest** 之前，先看 [安全等级的说明](./tor-browser-advanced.md#安全等级Security-Level)，等级愈高，愈多网站会显示不正常，值不值得取决于你在抗谁。
 
@@ -75,7 +75,7 @@ Onion Browser 在 App Store 上架，开源，贡献者包含 Mike Tigas、Benja
 
 ## 用手机帮别人连上 Tor 是另一回事
 
-自己读 Tor 跟帮审查地区的人连上 Tor 是两件事，后者手机做得到。浏览器标签页版的 [Snowflake](./tor-snowflake.md) 在手机上效果有限，标签页进到后台之后 Android 经常直接中断 WebRTC 连线。Tor Project 另外推出独立的 Snowflake Volunteer App，用的是后台服务，可以设置只在 Wi-Fi 或只在充电时运作，那才是手机长期贡献的做法。
+自己读 Tor 跟帮审查地区的人连上 Tor 是两件事，后者手机做得到。浏览器标签页版的 [Snowflake](https://anoni.net/zh-cn/join/tor-snowflake/){target="_blank"} 在手机上效果有限，标签页进到后台之后 Android 经常直接中断 WebRTC 连线。Tor Project 另外推出独立的 Snowflake Volunteer App，用的是后台服务，可以设置只在 Wi-Fi 或只在充电时运作，那才是手机长期贡献的做法。
 
 ## 接下来
 
@@ -95,7 +95,7 @@ Onion Browser 在 App Store 上架，开源，贡献者包含 Mike Tigas、Benja
 
 <div class="grid cards" markdown>
 
-- [:material-snowflake: Tor Snowflake 网桥](./tor-snowflake.md)
+- [:material-snowflake: Tor Snowflake 网桥](https://anoni.net/zh-cn/join/tor-snowflake/){target="_blank"}
 - [:material-server-network: Tor Relay 架设指南](https://anoni.net/zh-cn/join/setup-tor-relay/){target="_blank"}
 - [:material-translate-variant: 中文化与文件翻译](https://anoni.net/zh-cn/join/i18n/){target="_blank"}
 

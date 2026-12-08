@@ -64,7 +64,7 @@ Most people who lose anonymity on Tor don't lose it to a broken setting. They lo
 
 - **Logging into an account tied to your real name**: A personal Gmail, a real-name social account, a bank login: the instant you sign in, that session and everything around it attach to your identity. Logging in over Tor is fine when the account *is* a pseudonym you mean to use; the danger is mixing a real-name account into anonymous activity.
 - **Mixing identities in one session**: Acting as persona A and persona B without a New Identity in between lets cookies and state link them. Keep personas in separate, deliberately reset sessions.
-- **Downloading a document and opening it outside Tor**: A PDF or office file can fetch remote content when opened in a normal application, reaching out over your ordinary connection and revealing your real IP. If you must open downloaded documents, do it offline, or on a system built for it such as [Tails or Qubes](./tails-vs-whonix-vs-qubes.md). The Tor Project warns about this directly on the download screen.
+- **Downloading a document and opening it outside Tor**: A PDF or office file can fetch remote content when opened in a normal application, reaching out over your ordinary connection and revealing your real IP. If you must open downloaded documents, do it offline, or on a system built for it such as [Tails or Qubes](https://anoni.net/en/articles/tails-vs-whonix-vs-qubes/){target="_blank"}. The Tor Project warns about this directly on the download screen.
 
 These come back to the same idea covered in [anonymity, privacy, pseudonymity, and confidentiality](../basics/anonymity-vs-privacy.md): Tor protects the *who-talked-to-what* of a connection, and you give that away the moment your own actions reattach a name to it.
 
@@ -77,7 +77,7 @@ The official Android build, Onion Browser on iOS, how far each falls short of th
 - [Tor Browser manual](https://tb-manual.torproject.org/){target="_blank"} — the canonical, current step-by-step for every setting on this page, including exact bridge and security-level instructions.
 - [Tor Project Support](https://support.torproject.org/){target="_blank"} — searchable answers for connection errors, censorship circumvention, and managing identities.
 - [Threat modeling](../basics/threat-model.md) — decide which of these settings you actually need before changing anything.
-- [Tails vs Whonix vs Qubes](./tails-vs-whonix-vs-qubes.md) — when the browser alone isn't enough and you want the operating system to enforce isolation.
+- [Tails vs Whonix vs Qubes](https://anoni.net/en/articles/tails-vs-whonix-vs-qubes/){target="_blank"} — when the browser alone isn't enough and you want the operating system to enforce isolation.
 - [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} — the community site's view of which networks in the region have measurements, which informs whether you'll need bridges.
 
 [^1]: [Security Settings](https://support.torproject.org/security-settings/){target="_blank"} — Tor Project Support.

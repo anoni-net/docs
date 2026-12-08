@@ -33,7 +33,7 @@ Signal 官方的做法叫做 TLS proxy，跟一般的 HTTP proxy 有明显差别
 
 TLS proxy 对付的是「Signal 的服务器地址被封」这一类手法。审查系统靠 DNS、IP 黑名单、SNI 过滤认出目的地时，把连接导向一台还没被列管的服务器就绕得过去。
 
-审查强度更高的环境要另外评估。防火长城会做主动探测（active probing，主动连向可疑的服务器测试它是不是 proxy），DPI 的辨识能力也比多数地区强，Signal Proxy 在这种环境不保证能用。手边需要有备援方案，可以看 [WebTunnel 网桥](https://anoni.net/zh-cn/join/setup-tor-webtunnel/){target="_blank"}、[Tor Snowflake](./tor-snowflake.md)，以及 [VPN 的风险与选择](./vpn-guide.md) 里的混淆协议一节。
+审查强度更高的环境要另外评估。防火长城会做主动探测（active probing，主动连向可疑的服务器测试它是不是 proxy），DPI 的辨识能力也比多数地区强，Signal Proxy 在这种环境不保证能用。手边需要有备援方案，可以看 [WebTunnel 网桥](https://anoni.net/zh-cn/join/setup-tor-webtunnel/){target="_blank"}、[Tor Browser 的网桥](./tor-browser-advanced.md#连线Connection-Assist-与桥接)，以及 [VPN 的风险与选择](./vpn-guide.md) 里的混淆协议一节。
 
 !!! warning "境内使用者请先评估法律风险"
 
@@ -111,7 +111,7 @@ VPS、域名与 Docker 的条件，见[架设前的准备](https://anoni.net/zh-
 <div class="grid cards" markdown>
 
 - [:material-chat-question: 匿名通讯工具比较](./messaging-comparison.md)
-- [:material-chat-question: 网络自由为什么重要](../basics/internet-freedom.md)
+- [:material-chat-question: 网络自由为什么重要](https://anoni.net/zh-cn/about/internet-freedom/){target="_blank"}
 - [:material-chat-question: 端对端加密的保护范围](../basics/e2ee.md)
 
 </div>
@@ -121,7 +121,7 @@ VPS、域名与 Docker 的条件，见[架设前的准备](https://anoni.net/zh-
 <div class="grid cards" markdown>
 
 - [:material-transit-connection-variant: Signal Proxy 架设指南](https://anoni.net/zh-cn/join/setup-signal-proxy/){target="_blank"}
-- [:material-snowflake: Tor Snowflake 网桥](./tor-snowflake.md)
+- [:material-snowflake: Tor Snowflake 网桥](https://anoni.net/zh-cn/join/tor-snowflake/){target="_blank"}
 - [:material-tunnel-outline: Tor WebTunnel 网桥架设指南](https://anoni.net/zh-cn/join/setup-tor-webtunnel/){target="_blank"}
 - [:material-server-network: Tor Relay 架设指南](https://anoni.net/zh-cn/join/setup-tor-relay/){target="_blank"}
 

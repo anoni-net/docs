@@ -53,7 +53,7 @@ og:
 ## 延伸閱讀
 
 - 三跳路由與匿名原理：[什麼是 Tor](../tools/what-is-tor.md)
-- 封鎖時的橋接：[Tor Snowflake 橋接](../tools/tor-snowflake.md)
+- 封鎖時的橋接：[Tor Browser 的橋接設定](../tools/tor-browser-advanced.md#連線Connection-Assist-與橋接)
 - 其他兩件作品：[互動與呈現](index.md)
 
 <script type="application/ld+json">

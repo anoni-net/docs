@@ -225,10 +225,10 @@ Before running OONI Probe, run them in reverse: turn off every third-party resol
 
 <div class="grid cards" markdown>
 
-- [:material-access-point-network: What is OONI?](./what-is-ooni.md)
-- [:material-help-network: OONI Run v2 for regional measurement](./ooni-run-v2.md)
+- [:material-access-point-network: What is OONI?](https://anoni.net/en/projects/asn-coverage/what-is-ooni/){target="_blank"}
+- [:material-help-network: OONI Run v2 for regional measurement](https://anoni.net/en/projects/asn-coverage/ooni-run-v2/){target="_blank"}
 - [:material-chart-bar: Tor Relay Watch](https://anoni.net/en/projects/pulse/){target="_blank"}
-- [:material-snowflake: Tor Snowflake](./tor-snowflake.md)
+- [:material-snowflake: Tor Snowflake](https://anoni.net/en/join/tor-snowflake/){target="_blank"}
 
 </div>
 

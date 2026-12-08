@@ -138,11 +138,6 @@ icon: material/account-group-outline
 
     断网分四级的判断方式、中断前要完成的准备，以及恢复连线那一刻的风险。
 
-- :material-web-check:{ .lg .middle style="color: var(--cat-privacy);" } **[组织网站遇到重大漏洞时的确认与应对](./org-website-vulnerability.md)**
-
-    ---
-
-    网站各层由谁更新、要问主机商或外包商的问题，以及修补前后与发现异常时的做法。
 
 </div>
 ## 如何参与

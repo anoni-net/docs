@@ -25,7 +25,6 @@ nav:
       - help/index.md
       - !ENV [NAV_BASICS, "概念"]:
           - basics/index.md
-          - basics/internet-freedom.md
           - basics/anonymity-vs-privacy.md
           - basics/threat-model.md
           - basics/metadata.md
@@ -39,26 +38,21 @@ nav:
           - basics/e2ee.md
           - basics/mistaken-for-anonymity.md
       # 子分組沿用 tools/index.md 的四層分法，側邊欄與索引頁看到的是同一套結構。
-      # 改這裡的分組時同步改那一頁，不要各寫各的。
+      # 改這裡的分組時同步改那一頁，不要各寫各的。觀測層的頁面 2026-12 搬到社群首頁，
+      # 索引頁留一段連過去，側邊欄沒有這一組。
       - !ENV [NAV_TOOLS, "工具"]:
           - tools/index.md
-          - tools/what-is-anonymity-network.md
           - "連線層：Tor 工具家族":
               - tools/what-is-tor.md
               - tools/tor-browser-advanced.md
               - tools/tor-browser-mobile.md
-              - tools/tor-snowflake.md
               - tools/signal-proxy.md
               - tools/onionshare.md
               - tools/vpn-guide.md
               - tools/encrypted-dns.md
           - "環境層：匿名作業系統":
               - tools/what-is-tails.md
-              - tools/tails-vs-whonix-vs-qubes.md
               - tools/grapheneos.md
-          - "觀測層：審查的可驗證紀錄":
-              - tools/what-is-ooni.md
-              - tools/ooni-run-v2.md
           - "日常隱私基本功":
               - tools/phone-privacy-settings.md
               - tools/social-media-settings.md
@@ -94,7 +88,6 @@ nav:
           - scenarios/travel-connectivity.md
           - scenarios/travel-ai-briefing.md
           - scenarios/shutdown.md
-          - scenarios/org-website-vulnerability.md
   - !ENV [NAV_UTILS, "小工具"]:
       - utils/index.md
       # 十四支工具排成一列，手機的左側抽屜要 732px 才裝得下，390x844 剛好塞滿、
@@ -445,6 +438,7 @@ plugins:
         # 文章變少之後消失的分頁，接回部落格首頁
         'blog/page/3.md': 'blog/index.md'
         'blog/archive/2026/page/3.md': 'blog/index.md'
+        'blog/archive/2026/page/2.md': 'blog/index.md'
         'blog/category/更新/page/2.md': 'blog/index.md'
         'blog/category/翻譯文章/page/2.md': 'blog/index.md'
         'community/brand-assets.md': 'https://anoni.net/brand/'
@@ -512,14 +506,14 @@ plugins:
         'report/interseclab-the-internet-coup/index_7.md': 'https://anoni.net/library/interseclab-network-coup/chapter-7/'
         'report/interseclab-the-internet-coup/index_8.md': 'https://anoni.net/library/interseclab-network-coup/chapter-8/'
         # 2026 扁平結構 → 7 分類改版（ddad3ca）舊網址止血
-        'internet-freedom-matter.md': 'basics/internet-freedom.md'
+        'internet-freedom-matter.md': 'https://anoni.net/about/internet-freedom/'
         'intro/index.md': 'basics/index.md'
-        'intro/ooni-run-v2.md': 'tools/ooni-run-v2.md'
-        'what-is-anonymous-network.md': 'tools/what-is-anonymity-network.md'
-        'what-is-ooni.md': 'tools/what-is-ooni.md'
+        'intro/ooni-run-v2.md': 'https://anoni.net/projects/asn-coverage/ooni-run-v2/'
+        'what-is-anonymous-network.md': 'https://anoni.net/about/anonymity-network/'
+        'what-is-ooni.md': 'https://anoni.net/projects/asn-coverage/what-is-ooni/'
         'what-is-tails.md': 'tools/what-is-tails.md'
         'what-is-tor.md': 'tools/what-is-tor.md'
-        'tor-snowflake.md': 'tools/tor-snowflake.md'
+        'tor-snowflake.md': 'https://anoni.net/join/tor-snowflake/'
         'ooni-asns-coverage.md': 'https://anoni.net/projects/asn-coverage/asn-diversity/'
         'ooni-weblists.md': 'https://anoni.net/join/ooni-test-list/'
         'watcher-tor-relays.md': 'https://anoni.net/projects/pulse/'
@@ -544,6 +538,15 @@ plugins:
         'blog/2026/02/ooni-全新的匿名凭证系统.md': 'blog/index.md'
         'regional.md': 'https://anoni.net/join/privacy-guide/'
         'regional/tor-relay-watcher.md': 'https://anoni.net/projects/pulse/'
+        # 2026-12 寫給組織、志工與社群規劃的七頁搬到社群首頁（toomore/anoni-net-ws#544）
+        'tools/what-is-ooni.md': 'https://anoni.net/projects/asn-coverage/what-is-ooni/'
+        'tools/ooni-run-v2.md': 'https://anoni.net/projects/asn-coverage/ooni-run-v2/'
+        'tools/tor-snowflake.md': 'https://anoni.net/join/tor-snowflake/'
+        'tools/what-is-anonymity-network.md': 'https://anoni.net/about/anonymity-network/'
+        'tools/tails-vs-whonix-vs-qubes.md': 'https://anoni.net/articles/tails-vs-whonix-vs-qubes/'
+        'basics/internet-freedom.md': 'https://anoni.net/about/internet-freedom/'
+        'scenarios/org-website-vulnerability.md': 'https://anoni.net/join/org-website-vulnerability/'
+        'blog/2026/08/snowflake-volunteer-android-app.md': 'https://anoni.net/join/tor-snowflake/#snowflake-volunteer'
   # 社群分享卡。版型在 layouts/anoni.yml，三個語系共用同一份，這裡只帶語系差異。
   # 配色、間距、圖層都寫在版型裡，不要在這裡覆蓋單一顏色，那會讓三個語系慢慢長歪。
   #

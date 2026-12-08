@@ -179,7 +179,7 @@ Further reading: [The Scope of End-to-End Encryption](../basics/e2ee.md) explain
 <div class="grid cards" markdown>
 
 - [:material-chat-question: How to build a threat model](../basics/threat-model.md)
-- [:material-chat-question: What is an anonymity network](./what-is-anonymity-network.md)
+- [:material-chat-question: What is an anonymity network](https://anoni.net/en/about/anonymity-network/){target="_blank"}
 - [:material-chat-question: Secure messaging compared](./messaging-comparison.md)
 
 </div>

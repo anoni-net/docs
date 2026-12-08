@@ -94,15 +94,7 @@
 	#端對端加密
 	#端對端加密的保護範圍
 	#雙方共用金鑰的產生方式
-/basics/internet-freedom/
-	#你可以從哪裡開始
-	#個資與身分的自由
-	#區域脈絡為什麼這在台灣也值得關注
-	#我們如何理解網路自由
-	#我們關心的三個面向
-	#網路自由為什麼重要
-	#連線層的自由
-	#金流的自由
+/basics/internet-freedom/ -> https://anoni.net/about/internet-freedom/
 /basics/metadata/
 	#Metadata-從哪裡來
 	#Metadata-是什麼為什麼重要
@@ -300,7 +292,7 @@
 	#Anthropic-九月威脅報告寫到台灣的四個段落從長老教會的人物檔案到電子戰模擬的十二個目標
 	#FISA-702-條款到期美國無令狀蒐集境外通訊的授權2026-年-6-月暫時失效
 	#PayPal-關閉台灣境內交易Stripe-至今未開放EFF-新書-Transaction-Denied-整理十多年金融審查案例
-	#Snowflake-VolunteerTor-Project-推出手機志工橋接-App
+	#什麼是差分隱私
 	#介紹-Signal-自動金鑰驗證
 	#從肯亞高院到台灣盲點OONI-開放資料如何進到法庭新聞室與公共紀錄
 	#撤回自己寫過的話近兩週更正了哪些內容
@@ -513,14 +505,7 @@
 	#連結裝置是它看不到的地方
 	#金鑰透明度不是-Signal-首創
 	#金鑰透明度目前的實際樣貌
-/blog/2026/08/snowflake-volunteer-android-app/
-	#App-的功能
-	#Snowflake-VolunteerTor-Project-推出手機志工橋接-App
-	#上線後的成效
-	#如何安裝
-	#對台灣讀者來說多了一個選項
-	#為什麼需要一支獨立的-App
-	#相關閱讀
+/blog/2026/08/snowflake-volunteer-android-app/ -> https://anoni.net/join/tor-snowflake/#snowflake-volunteer
 /blog/2026/08/tianjian-digital-privacy/ -> https://anoni.net/updates/2026/08/tianjian-digital-privacy/
 /blog/2026/09/2026-anthropic-threat-report-taiwan/
 	#AI-供應鏈同時是目標戰利品與運算資源
@@ -617,15 +602,13 @@
 	#Anthropic-九月威脅報告寫到台灣的四個段落從長老教會的人物檔案到電子戰模擬的十二個目標
 	#FISA-702-條款到期美國無令狀蒐集境外通訊的授權2026-年-6-月暫時失效
 	#PayPal-關閉台灣境內交易Stripe-至今未開放EFF-新書-Transaction-Denied-整理十多年金融審查案例
-	#Snowflake-VolunteerTor-Project-推出手機志工橋接-App
+	#什麼是差分隱私
 	#介紹-Signal-自動金鑰驗證
 	#從肯亞高院到台灣盲點OONI-開放資料如何進到法庭新聞室與公共紀錄
 	#撤回自己寫過的話近兩週更正了哪些內容
 	#測量網路審查挑戰趨勢與影響
 	#網路政變報告的全文重譯
-/blog/archive/2026/page/2/
-	#2026
-	#什麼是差分隱私
+/blog/archive/2026/page/2/ -> /blog/
 /blog/archive/2026/page/3/ -> /blog/
 /blog/category/ooni/
 	#OONI
@@ -636,7 +619,6 @@
 	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
 	#貪腐與控管土庫曼如何將網路審查變成一門生意
 /blog/category/tor/
-	#Snowflake-VolunteerTor-Project-推出手機志工橋接-App
 	#Tor
 	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
 	#從肯亞高院到台灣盲點OONI-開放資料如何進到法庭新聞室與公共紀錄
@@ -651,7 +633,6 @@
 	#Anthropic-九月威脅報告寫到台灣的四個段落從長老教會的人物檔案到電子戰模擬的十二個目標
 	#FISA-702-條款到期美國無令狀蒐集境外通訊的授權2026-年-6-月暫時失效
 	#PayPal-關閉台灣境內交易Stripe-至今未開放EFF-新書-Transaction-Denied-整理十多年金融審查案例
-	#Snowflake-VolunteerTor-Project-推出手機志工橋接-App
 	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
 	#撤回自己寫過的話近兩週更正了哪些內容
 	#更新
@@ -665,7 +646,6 @@
 /blog/category/翻譯文章/
 	#FISA-702-條款到期美國無令狀蒐集境外通訊的授權2026-年-6-月暫時失效
 	#PayPal-關閉台灣境內交易Stripe-至今未開放EFF-新書-Transaction-Denied-整理十多年金融審查案例
-	#Snowflake-VolunteerTor-Project-推出手機志工橋接-App
 	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
 	#介紹-Signal-自動金鑰驗證
 	#從肯亞高院到台灣盲點OONI-開放資料如何進到法庭新聞室與公共紀錄
@@ -685,7 +665,6 @@
 	#隱私
 /blog/page/2/
 	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
-	#什麼是差分隱私
 	#貪腐與控管土庫曼如何將網路審查變成一門生意
 	#部落格封存
 /blog/page/3/ -> /blog/
@@ -941,13 +920,7 @@
 	#The-Scope-of-End-to-End-Encryption
 	#Transport-encryption
 	#what-this-looks-like-across-the-region
-/en/basics/internet-freedom/
-	#East-Asia
-	#How-we-think-about-it-three-layers
-	#Southeast-Asia
-	#What-we-measure-and-how
-	#Where-to-go-from-here
-	#Why-networked-freedom-matters
+/en/basics/internet-freedom/ -> https://anoni.net/en/about/internet-freedom/
 /en/basics/metadata/
 	#Metadata-and-why-it-matters
 	#The-regional-sharpener-real-name-SIM-registration
@@ -1100,7 +1073,6 @@
 	#Recent-Updates
 	#Retracting-what-we-published-and-what-changed-on-the-docs-site-in-the-past-two-weeks
 	#Section-702-Has-Expired-A-Sinophone-Asia-Pacific-Read-on-Warrantless-US-Surveillance
-	#Snowflake-gets-a-dedicated-app-and-the-volunteer-pool-grew-29-in-a-month
 	#What-is-Differential-Privacy
 	#What-the-original-article-covers
 /en/blog/2025/01/project-relaunch-2025/ -> https://anoni.net/en/updates/2025/01/project-relaunch-2025/
@@ -1224,13 +1196,7 @@
 	#Two-pages-had-drifted-from-their-own-current-state
 /en/blog/2026/08/ooni-mobile-throttle-drill-results/ -> https://anoni.net/en/articles/ooni-mobile-throttle-results/
 /en/blog/2026/08/ooni-mobile-throttle-drill/ -> https://anoni.net/en/updates/2026/08/ooni-mobile-throttle-drill/
-/en/blog/2026/08/snowflake-volunteer-android-app/
-	#Getting-the-app
-	#Related-reading
-	#Snowflake-gets-a-dedicated-app-and-the-volunteer-pool-grew-29-in-a-month
-	#The-number-that-matters-is-29-in-a-month
-	#Who-in-our-region-should-actually-install-this
-	#Why-a-dedicated-app
+/en/blog/2026/08/snowflake-volunteer-android-app/ -> https://anoni.net/en/join/tor-snowflake/#snowflake-volunteer
 /en/blog/2026/08/tianjian-digital-privacy/ -> https://anoni.net/en/updates/2026/08/tianjian-digital-privacy/
 /en/blog/2026/09/2026-anthropic-threat-report-taiwan/
 	#A-China-linked-espionage-operation-and-an-automated-exploit-foundry
@@ -1322,7 +1288,6 @@
 	#Measuring-Internet-Censorship-Challenges-Trends-and-Impact
 	#Retracting-what-we-published-and-what-changed-on-the-docs-site-in-the-past-two-weeks
 	#Section-702-Has-Expired-A-Sinophone-Asia-Pacific-Read-on-Warrantless-US-Surveillance
-	#Snowflake-gets-a-dedicated-app-and-the-volunteer-pool-grew-29-in-a-month
 	#What-is-Differential-Privacy
 	#What-the-original-article-covers
 /en/blog/archive/2026/page/2/ -> /en/blog/
@@ -1362,19 +1327,16 @@
 	#What-is-Differential-Privacy
 /en/blog/category/tor/
 	#Defending-the-Publics-Right-to-Know-A-Sinophone-Asia-Pacific-Reading-of-OONI-in-Practice
-	#Snowflake-gets-a-dedicated-app-and-the-volunteer-pool-grew-29-in-a-month
 	#Tor
 /en/blog/category/translated-article/
 	#Defending-the-Publics-Right-to-Know-A-Sinophone-Asia-Pacific-Reading-of-OONI-in-Practice
 	#Financial-Companies-as-Censors-A-Sinophone-Asia-Pacific-Reading-of-EFFs-Transaction-Denied
 	#Measuring-Internet-Censorship-Challenges-Trends-and-Impact
 	#Section-702-Has-Expired-A-Sinophone-Asia-Pacific-Read-on-Warrantless-US-Surveillance
-	#Snowflake-gets-a-dedicated-app-and-the-volunteer-pool-grew-29-in-a-month
 	#Translated-Article
 	#What-the-original-article-covers
 /en/blog/category/update/
 	#Section-702-Has-Expired-A-Sinophone-Asia-Pacific-Read-on-Warrantless-US-Surveillance
-	#Snowflake-gets-a-dedicated-app-and-the-volunteer-pool-grew-29-in-a-month
 	#Update
 /en/blog/page/2/ -> /en/blog/
 /en/changelog/
@@ -1621,7 +1583,7 @@
 	#Whether-the-money-comes-back
 	#You-suspect-a-file-exists-with-no-approach-to-point-to
 	#account-compromise
-/en/internet-freedom-matter/ -> /en/basics/internet-freedom/
+/en/internet-freedom-matter/ -> https://anoni.net/en/about/internet-freedom/
 /en/intro/ -> /en/basics/
 /en/lab/
 	#Lab
@@ -1846,20 +1808,7 @@
 	#Where-to-go-from-here
 	#Work-already-being-carried
 /en/scenarios/nonprofit-anonymous-donation/ -> https://anoni.net/en/join/payments-research/nonprofit-donation/
-/en/scenarios/org-website-vulnerability/
-	#Checking-and-responding-to-a-critical-vulnerability-on-your-organisations-website
-	#Checks-after-patching
-	#How-this-differs-by-situation
-	#Options-when-patching-is-not-yet-possible
-	#Preparing-ahead
-	#Questions-for-your-host-or-contractor
-	#Reading-version-numbers
-	#Related-reading
-	#Scope-of-this-page
-	#Taiwan-in-context
-	#When-something-looks-wrong
-	#Where-the-site-lives-and-who-is-responsible-for-each-layer
-	#Where-to-get-help
+/en/scenarios/org-website-vulnerability/ -> https://anoni.net/en/join/org-website-vulnerability/
 /en/scenarios/parents-youth/
 	#A-family-security-plan
 	#Getting-help-in-Taiwan
@@ -2048,6 +1997,7 @@
 /en/tools/
 	#Comparisons-and-hardening
 	#Contribute-and-measure-regionally
+	#How-the-tool-families-fit-together
 	#Start-here
 	#Tools
 	#Where-to-go-from-here
@@ -2220,13 +2170,7 @@
 	#Share-Files
 	#Where-to-go-next
 	#Why-use-it
-/en/tools/ooni-run-v2/
-	#How-our-community-uses-it
-	#Learn-alongside
-	#OONI-Run-v2-for-regional-measurement
-	#Running-a-list-from-the-command-line
-	#What-it-is-for-regionally
-	#What-you-should-know
+/en/tools/ooni-run-v2/ -> https://anoni.net/en/projects/asn-coverage/ooni-run-v2/
 /en/tools/password-manager/
 	#1Password-sells-the-integrated-experience
 	#Apple-Passwords-and-iCloud-Keychain-ship-with-the-system
@@ -2336,13 +2280,7 @@
 	#Social-media-privacy-settings
 	#Sources-and-review
 	#Where-to-go-from-here
-/en/tools/tails-vs-whonix-vs-qubes/
-	#A-note-on-Apple-Silicon
-	#Tails-vs-Whonix-vs-Qubes
-	#The-trade-offs-that-actually-decide-it
-	#Three-philosophies-not-three-tiers
-	#Where-to-go-from-here
-	#Which-one-fits-which-threat
+/en/tools/tails-vs-whonix-vs-qubes/ -> https://anoni.net/en/articles/tails-vs-whonix-vs-qubes/
 /en/tools/tor-browser-advanced/
 	#Bridges-for-where-Tor-is-blocked
 	#Fingerprinting-why-you-should-look-like-everyone-else
@@ -2364,15 +2302,7 @@
 	#When-to-move-to-a-computer
 	#Where-to-go-from-here
 	#iOS-means-Onion-Browser
-/en/tools/tor-snowflake/
-	#FAQ
-	#Learn-alongside
-	#Projects-you-can-join-next
-	#Start-a-browser-tab-bridge
-	#The-browser-extension-suits-an-always-on-machine
-	#Tor-Snowflake-bridge
-	#What-you-should-know-first
-	#Why-run-Snowflake
+/en/tools/tor-snowflake/ -> https://anoni.net/en/join/tor-snowflake/
 /en/tools/vpn-guide/
 	#Can-you-use-a-VPN-there-Assess-first-dont-wait-until-you-land
 	#Comparison-at-a-glance
@@ -2403,20 +2333,7 @@
 	#What-is-age
 	#What-the-format-looks-like
 	#Why-the-tool-on-this-site-chose-age
-/en/tools/what-is-anonymity-network/
-	#Anonymity-privacy-and-circumvention-are-three-different-things
-	#Civil-society-groups
-	#How-the-tool-families-divide-the-work
-	#How-this-connects-to-networked-freedom
-	#Independent-journalists
-	#News-organizations
-	#Open-source-communities
-	#Related-concepts
-	#Tracks-you-can-join
-	#What-Is-an-Anonymity-Network
-	#What-the-community-is-building-out-in-2026
-	#What-this-looks-like-across-the-Sinophone-Asia-Pacific
-	#stakeholders-why
+/en/tools/what-is-anonymity-network/ -> https://anoni.net/en/about/anonymity-network/
 /en/tools/what-is-cryptpad/
 	#Common-questions
 	#Compared-with-other-collaboration-tools
@@ -2429,17 +2346,7 @@
 	#What-zero-knowledge-means-here
 	#When-to-use-it-and-when-not-to
 	#Where-to-go-next
-/en/tools/what-is-ooni/
-	#Blocking-is-not-always-censorship-and-the-data-does-not-pretend-to-know
-	#Common-questions
-	#How-it-works
-	#OONI-Explorer
-	#Reading-the-measurement-data
-	#Related-concepts
-	#What-Is-OONI
-	#What-OONI-is-good-for-and-what-it-is-not
-	#What-the-OONI-project-does
-	#Where-to-go-next
+/en/tools/what-is-ooni/ -> https://anoni.net/en/projects/asn-coverage/what-is-ooni/
 /en/tools/what-is-passkey/ -> /en/utils/passkey/
 /en/tools/what-is-tails/
 	#Common-questions
@@ -2466,7 +2373,7 @@
 	#What-Is-Tor
 	#What-Tor-is-good-for-and-what-it-is-not
 	#What-this-looks-like-across-the-region
-/en/tor-snowflake/ -> /en/tools/tor-snowflake/
+/en/tor-snowflake/ -> https://anoni.net/en/join/tor-snowflake/
 /en/upstream-translations/
 	#If-you-read-Chinese
 	#Upstream-Posts-We-Translate
@@ -2768,8 +2675,8 @@
 	#What-this-page-does
 	#Works-offline
 /en/watcher-tor-relays/ -> https://anoni.net/en/projects/pulse/
-/en/what-is-anonymous-network/ -> /en/tools/what-is-anonymity-network/
-/en/what-is-ooni/ -> /en/tools/what-is-ooni/
+/en/what-is-anonymous-network/ -> https://anoni.net/en/about/anonymity-network/
+/en/what-is-ooni/ -> https://anoni.net/en/projects/asn-coverage/what-is-ooni/
 /en/what-is-tails/ -> /en/tools/what-is-tails/
 /en/what-is-tor/ -> /en/tools/what-is-tor/
 /event-workshop-2025-prepare/ -> https://anoni.net/events/workshop-2025-prepare/
@@ -2864,9 +2771,9 @@
 	#趁有網路時把文件站裝成離線-App
 	#跟蹤騷擾與線上騷擾
 	#錢已經匯給詐騙
-/internet-freedom-matter/ -> /basics/internet-freedom/
+/internet-freedom-matter/ -> https://anoni.net/about/internet-freedom/
 /intro/ -> /basics/
-/intro/ooni-run-v2/ -> /tools/ooni-run-v2/
+/intro/ooni-run-v2/ -> https://anoni.net/projects/asn-coverage/ooni-run-v2/
 /lab/
 	#實驗區
 	#怎麼回報
@@ -3186,20 +3093,7 @@
 	#連坐
 	#風險落在哪些層次
 /scenarios/nonprofit-anonymous-donation/ -> https://anoni.net/join/payments-research/nonprofit-donation/
-/scenarios/org-website-vulnerability/
-	#不同處境的差異
-	#修補後的檢查
-	#台灣的脈絡
-	#平時的準備
-	#暫時無法修補時的選項
-	#本頁的範圍
-	#求助管道
-	#版本號的判讀
-	#發現異常時
-	#相關閱讀
-	#組織網站遇到重大漏洞時的確認與應對
-	#給主機商或外包商的問題
-	#網站放在哪裡誰負責哪一層
+/scenarios/org-website-vulnerability/ -> https://anoni.net/join/org-website-vulnerability/
 /scenarios/parents-youth/
 	#App遊戲與影音平台
 	#孩子的準備程度
@@ -3600,18 +3494,7 @@
 	#接下來
 	#為什麼用-OnionShare
 	#跟其他工具的取捨
-/tools/ooni-run-v2/
-	#OONI-Run-v2-操作說明
-	#OONI-Run-v2-適合誰
-	#anoninet-如何使用
-	#一同瞭解
-	#下一步可參與的專案
-	#你應該知道的事
-	#使用連結
-	#常見問題
-	#建立和分享連結
-	#操作說明
-	#觀察資料
+/tools/ooni-run-v2/ -> https://anoni.net/projects/asn-coverage/ooni-run-v2/
 /tools/password-manager/
 	#Passkeys取代密碼的新方案
 	#TOTP兩步驟驗證與密碼管理器的關係
@@ -3750,20 +3633,7 @@
 	#通訊錄與您可能認識的人
 	#隱藏封鎖與已讀
 	#非好友的訊息與群組邀請
-/tools/tails-vs-whonix-vs-qubes/
-	#Qubes-OS
-	#Tails
-	#TailsWhonixQubes-的差別
-	#Whonix
-	#一同瞭解
-	#三套要解決的問題不一樣
-	#下一步可參與的專案
-	#五個比較軸
-	#在台灣的補充
-	#對應角色做選擇
-	#常見問題
-	#接下來
-	#軸度速查表
+/tools/tails-vs-whonix-vs-qubes/ -> https://anoni.net/articles/tails-vs-whonix-vs-qubes/
 /tools/tor-browser-advanced/
 	#Onion-站點偏好
 	#Tor-Browser-進階設定
@@ -3789,15 +3659,7 @@
 	#接下來
 	#用手機幫別人連上-Tor-是另一回事
 	#第一次啟動要處理的事
-/tools/tor-snowflake/
-	#Tor-Snowflake-橋接點
-	#一同瞭解
-	#下一步可參與的專案
-	#你應該知道的事
-	#啟動瀏覽器版橋接點
-	#常見問題
-	#為什麼要開-Snowflake
-	#進階用瀏覽器擴充套件
+/tools/tor-snowflake/ -> https://anoni.net/join/tor-snowflake/
 /tools/vpn-guide/
 	#IVPN
 	#Mullvad
@@ -3828,19 +3690,7 @@
 	#為什麼站上的工具選-age
 	#相關閱讀
 	#跟-PGP-差在哪
-/tools/what-is-anonymity-network/
-	#2026社群正在補齊的三塊
-	#stakeholders-why
-	#一同瞭解
-	#下一步可參與的專案
-	#什麼是匿名網路
-	#公民團體
-	#匿名隱私規避審查三件事
-	#工具家族如何分工
-	#新聞媒體
-	#獨立記者
-	#與網路自由的關係
-	#開源科技社群
+/tools/what-is-anonymity-network/ -> https://anoni.net/about/anonymity-network/
 /tools/what-is-cryptpad/
 	#CryptPad-vs-其他協作工具
 	#Zero-knowledge-是什麼意思
@@ -3853,16 +3703,7 @@
 	#在地化與多語系
 	#如何開始使用
 	#常見問題
-/tools/what-is-ooni/
-	#OONI-Explorer-觀測資料
-	#OONI-計畫主要推動事項
-	#OONI-適合做什麼不適合做什麼
-	#一同瞭解
-	#下一步可參與的專案
-	#什麼是-OONI
-	#如何運作
-	#常見問題
-	#想讀懂測量資料
+/tools/what-is-ooni/ -> https://anoni.net/projects/asn-coverage/what-is-ooni/
 /tools/what-is-passkey/ -> /utils/passkey/
 /tools/what-is-tails/
 	#Tails-的三個設計選擇
@@ -3888,7 +3729,7 @@
 	#使用-Tor-Browser-的注意事項
 	#常見問題
 	#接下來
-/tor-snowflake/ -> /tools/tor-snowflake/
+/tor-snowflake/ -> https://anoni.net/join/tor-snowflake/
 /utils/
 	#Gears-檔案工作台
 	#密碼與加密
@@ -4191,8 +4032,8 @@
 	#為什麼不自己寫
 	#為什麼臉部偵測用-pico-而不是-TensorFlowjs
 /watcher-tor-relays/ -> https://anoni.net/projects/pulse/
-/what-is-anonymous-network/ -> /tools/what-is-anonymity-network/
-/what-is-ooni/ -> /tools/what-is-ooni/
+/what-is-anonymous-network/ -> https://anoni.net/about/anonymity-network/
+/what-is-ooni/ -> https://anoni.net/projects/asn-coverage/what-is-ooni/
 /what-is-tails/ -> /tools/what-is-tails/
 /what-is-tor/ -> /tools/what-is-tor/
 /zh-cn/
@@ -4284,12 +4125,7 @@
 	#相关阅读
 	#端对端加密
 	#端对端加密的保护范围
-/zh-cn/basics/internet-freedom/
-	#下一步可参与的项目
-	#东亚
-	#东南亚
-	#网络自由为什么重要
-	#观测与匿名连线
+/zh-cn/basics/internet-freedom/ -> https://anoni.net/zh-cn/about/internet-freedom/
 /zh-cn/basics/metadata/
 	#Metadata-从哪里来
 	#Metadata-是什么为什么重要
@@ -4487,7 +4323,7 @@
 	#Anthropic-九月威胁报告写到台湾的四个段落从长老教会的人物档案到电子战模拟的十二个目标
 	#FISA-702-条款到期美国无令状收集境外通信的授权2026-年-6-月暂时失效
 	#PayPal-关闭台湾境内交易Stripe-至今未开放EFF-新书-Transaction-Denied-整理十多年金融审查案例
-	#Snowflake-VolunteerTor-Project-推出手机志愿者桥接-App
+	#什么是差分隐私
 	#介绍-Signal-自动密钥验证
 	#从肯尼亚高院到华语六地区OONI-开放数据如何进到法庭新闻室与公共纪录
 	#撤回自己写过的话近两周更正了哪些内容
@@ -4700,14 +4536,7 @@
 	#要验证别人需先有对方的电话号码
 	#设备离开你的视线之后
 	#账号背后换了人密钥不会变
-/zh-cn/blog/2026/08/snowflake-volunteer-android-app/
-	#App-的功能
-	#Snowflake-VolunteerTor-Project-推出手机志愿者桥接-App
-	#上线后的成效
-	#为什么需要一支独立的-App
-	#什么情况下适合用这支-App
-	#如何安装
-	#相关阅读
+/zh-cn/blog/2026/08/snowflake-volunteer-android-app/ -> https://anoni.net/zh-cn/join/tor-snowflake/#snowflake-volunteer
 /zh-cn/blog/2026/08/tianjian-digital-privacy/ -> https://anoni.net/zh-cn/updates/2026/08/tianjian-digital-privacy/
 /zh-cn/blog/2026/09/2026-anthropic-threat-report-taiwan/
 	#AI-供应链同时是目标战利品与算力资源
@@ -4804,15 +4633,13 @@
 	#Anthropic-九月威胁报告写到台湾的四个段落从长老教会的人物档案到电子战模拟的十二个目标
 	#FISA-702-条款到期美国无令状收集境外通信的授权2026-年-6-月暂时失效
 	#PayPal-关闭台湾境内交易Stripe-至今未开放EFF-新书-Transaction-Denied-整理十多年金融审查案例
-	#Snowflake-VolunteerTor-Project-推出手机志愿者桥接-App
+	#什么是差分隐私
 	#介绍-Signal-自动密钥验证
 	#从肯尼亚高院到华语六地区OONI-开放数据如何进到法庭新闻室与公共纪录
 	#撤回自己写过的话近两周更正了哪些内容
 	#测量网络审查挑战趋势与影响
 	#网络政变报告的全文重译
-/zh-cn/blog/archive/2026/page/2/
-	#2026
-	#什么是差分隐私
+/zh-cn/blog/archive/2026/page/2/ -> /zh-cn/blog/
 /zh-cn/blog/archive/2026/page/3/ -> /zh-cn/blog/
 /zh-cn/blog/category/ooni/
 	#OONI
@@ -4823,7 +4650,6 @@
 	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
 	#腐败与监管土库曼斯坦如何将网络审查变成一门生意
 /zh-cn/blog/category/tor/
-	#Snowflake-VolunteerTor-Project-推出手机志愿者桥接-App
 	#Tor
 	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
 	#从肯尼亚高院到华语六地区OONI-开放数据如何进到法庭新闻室与公共纪录
@@ -4838,7 +4664,6 @@
 	#Anthropic-九月威胁报告写到台湾的四个段落从长老教会的人物档案到电子战模拟的十二个目标
 	#FISA-702-条款到期美国无令状收集境外通信的授权2026-年-6-月暂时失效
 	#PayPal-关闭台湾境内交易Stripe-至今未开放EFF-新书-Transaction-Denied-整理十多年金融审查案例
-	#Snowflake-VolunteerTor-Project-推出手机志愿者桥接-App
 	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
 	#撤回自己写过的话近两周更正了哪些内容
 	#更新
@@ -4852,7 +4677,6 @@
 /zh-cn/blog/category/翻译文章/
 	#FISA-702-条款到期美国无令状收集境外通信的授权2026-年-6-月暂时失效
 	#PayPal-关闭台湾境内交易Stripe-至今未开放EFF-新书-Transaction-Denied-整理十多年金融审查案例
-	#Snowflake-VolunteerTor-Project-推出手机志愿者桥接-App
 	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
 	#介绍-Signal-自动密钥验证
 	#从肯尼亚高院到华语六地区OONI-开放数据如何进到法庭新闻室与公共纪录
@@ -4872,7 +4696,6 @@
 	#隐私
 /zh-cn/blog/page/2/
 	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
-	#什么是差分隐私
 	#博客存档
 	#腐败与监管土库曼斯坦如何将网络审查变成一门生意
 /zh-cn/blog/page/3/ -> /zh-cn/blog/
@@ -5115,7 +4938,7 @@
 	#趁有网络时把文档站装成离线-App
 	#跟踪骚扰与线上骚扰
 	#钱已经汇给诈骗
-/zh-cn/internet-freedom-matter/ -> /zh-cn/basics/internet-freedom/
+/zh-cn/internet-freedom-matter/ -> https://anoni.net/zh-cn/about/internet-freedom/
 /zh-cn/lab/
 	#实验区
 	#怎么回报
@@ -5426,20 +5249,7 @@
 	#连坐
 	#风险落在哪些层次
 /zh-cn/scenarios/nonprofit-anonymous-donation/ -> https://anoni.net/zh-cn/join/payments-research/nonprofit-donation/
-/zh-cn/scenarios/org-website-vulnerability/
-	#不同处境的差异
-	#修补后的检查
-	#发现异常时
-	#台湾的脉络
-	#平时的准备
-	#暂时无法修补时的选项
-	#本页的范围
-	#求助渠道
-	#版本号的判读
-	#相关阅读
-	#组织网站遇到重大漏洞时的确认与应对
-	#给主机商或外包商的问题
-	#网站放在哪里谁负责哪一层
+/zh-cn/scenarios/org-website-vulnerability/ -> https://anoni.net/zh-cn/join/org-website-vulnerability/
 /zh-cn/scenarios/parents-youth/
 	#App游戏与影音平台
 	#几分钟内完成的设置
@@ -5842,18 +5652,7 @@
 	#如何安装
 	#常见问题
 	#跟其他工具的取舍
-/zh-cn/tools/ooni-run-v2/
-	#OONI-Run-v2-操作说明
-	#OONI-Run-v2-适合谁
-	#anoninet-如何使用
-	#一同了解
-	#下一步可参与的项目
-	#你应该知道的事
-	#使用链接
-	#常见问题
-	#建立和分享链接
-	#操作说明
-	#观察数据
+/zh-cn/tools/ooni-run-v2/ -> https://anoni.net/zh-cn/projects/asn-coverage/ooni-run-v2/
 /zh-cn/tools/password-manager/
 	#Passkeys取代密码的新方案
 	#TOTP两步验证与密码管理器的关系
@@ -5998,19 +5797,7 @@
 	#通讯录与您可能认识的人
 	#隐藏封锁与已读
 	#非好友的消息与群组邀请
-/zh-cn/tools/tails-vs-whonix-vs-qubes/
-	#Qubes-OS
-	#Tails
-	#TailsWhonixQubes-的差别
-	#Whonix
-	#一同了解
-	#三套要解决的问题不一样
-	#下一步可参与的项目
-	#五个比较轴
-	#对应角色做选择
-	#常见问题
-	#接下来
-	#轴度速查表
+/zh-cn/tools/tails-vs-whonix-vs-qubes/ -> https://anoni.net/zh-cn/articles/tails-vs-whonix-vs-qubes/
 /zh-cn/tools/tor-browser-advanced/
 	#Onion-站点偏好
 	#Tor-Browser-进阶设定
@@ -6035,13 +5822,7 @@
 	#接下来
 	#用手机帮别人连上-Tor-是另一回事
 	#第一次启动要处理的事
-/zh-cn/tools/tor-snowflake/
-	#Snowflake-如何运作
-	#Tor-Snowflake-桥接点建立网页版
-	#什么是-Snowflake
-	#启动-Snowflake-桥接点
-	#常见问题
-	#我可以使用浏览器扩展来绕过审查吗
+/zh-cn/tools/tor-snowflake/ -> https://anoni.net/zh-cn/join/tor-snowflake/
 /zh-cn/tools/vpn-guide/
 	#IVPN
 	#Mullvad
@@ -6072,19 +5853,7 @@
 	#注意
 	#相关阅读
 	#跟-PGP-差在哪
-/zh-cn/tools/what-is-anonymity-network/
-	#2026社区正在补齐的三块
-	#stakeholders-why
-	#一同了解
-	#下一步可参与的项目
-	#与网络自由的关系
-	#什么是匿名网络
-	#公民团体
-	#匿名隐私规避审查三件事
-	#工具家族如何分工
-	#开源科技社区
-	#新闻媒体
-	#独立记者
+/zh-cn/tools/what-is-anonymity-network/ -> https://anoni.net/zh-cn/about/anonymity-network/
 /zh-cn/tools/what-is-cryptpad/
 	#CryptPad-vs-其他协作工具
 	#Zero-knowledge-是什么意思
@@ -6097,17 +5866,7 @@
 	#如何开始使用
 	#常见问题
 	#本地化与多语系
-/zh-cn/tools/what-is-ooni/
-	#OONI-Explorer-观测数据
-	#OONI-计划主要推动事项
-	#OONI-适合做什么不适合做什么
-	#一同了解
-	#下一步可参与的项目
-	#什么是-OONI
-	#如何安装-OONI-Probe-观测程序
-	#如何运作
-	#常见问题
-	#想读懂测量数据
+/zh-cn/tools/what-is-ooni/ -> https://anoni.net/zh-cn/projects/asn-coverage/what-is-ooni/
 /zh-cn/tools/what-is-passkey/ -> /zh-cn/utils/passkey/
 /zh-cn/tools/what-is-tails/
 	#Tails-的三个设计选择
@@ -6133,7 +5892,7 @@
 	#使用-Tor-Browser-的注意事项
 	#常见问题
 	#接下来
-/zh-cn/tor-snowflake/ -> /zh-cn/tools/tor-snowflake/
+/zh-cn/tor-snowflake/ -> https://anoni.net/zh-cn/join/tor-snowflake/
 /zh-cn/utils/
 	#Gears-文件工作台
 	#发出去之前
@@ -6430,7 +6189,7 @@
 	#跟威胁模型那篇文章的关系
 	#这份清单是活的
 /zh-cn/watcher-tor-relays/ -> https://anoni.net/zh-cn/projects/pulse/
-/zh-cn/what-is-anonymous-network/ -> /zh-cn/tools/what-is-anonymity-network/
-/zh-cn/what-is-ooni/ -> /zh-cn/tools/what-is-ooni/
+/zh-cn/what-is-anonymous-network/ -> https://anoni.net/zh-cn/about/anonymity-network/
+/zh-cn/what-is-ooni/ -> https://anoni.net/zh-cn/projects/asn-coverage/what-is-ooni/
 /zh-cn/what-is-tails/ -> /zh-cn/tools/what-is-tails/
 /zh-cn/what-is-tor/ -> /zh-cn/tools/what-is-tor/

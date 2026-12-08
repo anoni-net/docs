@@ -64,7 +64,7 @@ icon: material/account-outline
 
 - [什么是 Tor](../tools/what-is-tor.md)：多数人听过名字，用途与限制值得看清楚
 - [互动与呈现](../games/index.md)：三件以 Tor 为题的作品，走一遍三跳洋葱路由的解谜、连线在会合点相遇的动态呈现、全球中继的地球仪
-- [帮忙做一次网络观测](../tools/ooni-run-v2.md)：手机安装 OONI Probe 并加入社区的检测清单，让它在背景执行，就会持续回报台湾各家电信连不连得上
+- [帮忙做一次网络观测](https://anoni.net/zh-cn/projects/asn-coverage/ooni-run-v2/){target="_blank"}：手机安装 OONI Probe 并加入社区的检测清单，让它在背景执行，就会持续回报台湾各家电信连不连得上
 
 ## 带得走的东西
 

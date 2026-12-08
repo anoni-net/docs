@@ -33,7 +33,7 @@ End-to-end encryption is untouched throughout. Messages are encrypted on your de
 
 A TLS proxy answers the "Signal's server addresses are blocked" family of censorship. When censors identify destinations through DNS, IP blacklists, or SNI filtering, pointing the connection at a host that isn't on any list yet is enough to get around it.
 
-Stronger censorship needs a separate assessment. China's Great Firewall performs active probing — connecting to suspicious hosts to test whether they are proxies — and its DPI is more capable than most. A Signal Proxy is not guaranteed to work there, and users in that situation need fallbacks: see [WebTunnel bridges](https://anoni.net/en/join/setup-tor-webtunnel/){target="_blank"}, [Tor Snowflake](./tor-snowflake.md), and the obfuscation-protocol section of [VPN: risks and how to choose](./vpn-guide.md).
+Stronger censorship needs a separate assessment. China's Great Firewall performs active probing — connecting to suspicious hosts to test whether they are proxies — and its DPI is more capable than most. A Signal Proxy is not guaranteed to work there, and users in that situation need fallbacks: see [WebTunnel bridges](https://anoni.net/en/join/setup-tor-webtunnel/){target="_blank"}, [bridges in Tor Browser](./tor-browser-advanced.md#Bridges-for-where-Tor-is-blocked), and the obfuscation-protocol section of [VPN: risks and how to choose](./vpn-guide.md).
 
 ## How users apply a proxy
 
@@ -105,7 +105,7 @@ Legal exposure and hosting terms are under [Legal and Hosting Risk](https://anon
 <div class="grid cards" markdown>
 
 - [:material-chat-question: Secure messaging compared](./messaging-comparison.md)
-- [:material-chat-question: Why networked freedom matters](../basics/internet-freedom.md)
+- [:material-chat-question: Why networked freedom matters](https://anoni.net/en/about/internet-freedom/){target="_blank"}
 - [:material-chat-question: The scope of end-to-end encryption](../basics/e2ee.md)
 
 </div>
@@ -115,7 +115,7 @@ Legal exposure and hosting terms are under [Legal and Hosting Risk](https://anon
 <div class="grid cards" markdown>
 
 - [:material-transit-connection-variant: Signal Proxy Setup Guide](https://anoni.net/en/join/setup-signal-proxy/){target="_blank"}
-- [:material-snowflake: Tor Snowflake bridge](./tor-snowflake.md)
+- [:material-snowflake: Tor Snowflake bridge](https://anoni.net/en/join/tor-snowflake/){target="_blank"}
 - [:material-tunnel-outline: Tor WebTunnel Bridge Setup Guide](https://anoni.net/en/join/setup-tor-webtunnel/){target="_blank"}
 - [:material-server-network: Tor Relay Setup Guide](https://anoni.net/en/join/setup-tor-relay/){target="_blank"}
 

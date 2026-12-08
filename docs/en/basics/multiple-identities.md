@@ -57,7 +57,7 @@ Each layer should at minimum have its own:
 - **Password-manager vault**: Bitwarden and 1Password support collections and separate vaults. Put each layer in its own, so a breach of the main account doesn't take the rest with it. For background, see [Privacy Guides — password managers](https://www.privacyguides.org/en/passwords/){target="_blank"}.
 - **Two-factor authentication**: Aegis (Android) and 2FAS (cross-platform) can group accounts. Don't put a secondary layer's TOTP secrets in the same group as your work email on the same handset. Judge a TOTP app on three things: open source, exportable backups, and stable ownership. Twilio retired Authy's desktop client in 2024, and Raivo was acquired by Mobime in July 2023, after which the privacy policy took on advertising trackers and log collection[^raivo]; neither is a good pick for new adopters.
 
-When the separation needs to reach the operating system, [Tails vs Whonix vs Qubes](../tools/tails-vs-whonix-vs-qubes.md) covers Qubes' VM compartmentalization and Tails' amnesic model, and which threat each one fits.
+When the separation needs to reach the operating system, [Tails vs Whonix vs Qubes](https://anoni.net/en/articles/tails-vs-whonix-vs-qubes/){target="_blank"} covers Qubes' VM compartmentalization and Tails' amnesic model, and which threat each one fits.
 
 ## Links you leave while setting up a new identity
 

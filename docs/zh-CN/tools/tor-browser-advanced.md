@@ -147,7 +147,7 @@ Android 的官方版、iOS 的 Onion Browser、两者跟桌面版的差距，以
 
 - [:material-chat-question: 什么是 Tor](./what-is-tor.md)
 - [:material-chat-question: 威胁模型如何建立](../basics/threat-model.md)
-- [:material-chat-question: 什么是匿名网络](./what-is-anonymity-network.md)
+- [:material-chat-question: 什么是匿名网络](https://anoni.net/zh-cn/about/anonymity-network/){target="_blank"}
 
 </div>
 
@@ -155,7 +155,7 @@ Android 的官方版、iOS 的 Onion Browser、两者跟桌面版的差距，以
 
 <div class="grid cards" markdown>
 
-- [:material-snowflake: Tor Snowflake 网桥](./tor-snowflake.md)
+- [:material-snowflake: Tor Snowflake 网桥](https://anoni.net/zh-cn/join/tor-snowflake/){target="_blank"}
 - [:material-server-network: Tor Relay 架设指南](https://anoni.net/zh-cn/join/setup-tor-relay/){target="_blank"}
 - [:material-translate-variant: 中文化与文件翻译](https://anoni.net/zh-cn/join/i18n/){target="_blank"}
 

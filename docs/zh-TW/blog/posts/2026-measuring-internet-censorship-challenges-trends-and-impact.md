@@ -112,8 +112,8 @@ OONI 資料是一份等待被探索的[豐富資料集](https://ooni.org/data){t
 
 ## 延伸閱讀
 
-- [什麼是 OONI？](../../tools/what-is-ooni.md)
+- [什麼是 OONI？](https://anoni.net/projects/asn-coverage/what-is-ooni/){target="_blank"}
 - [OONI 網站檢測清單](https://anoni.net/join/ooni-test-list/){target="_blank"}
 - [Tor 中繼節點觀測](https://anoni.net/projects/pulse/){target="_blank"}
 - [ASN 觀測資料分析](https://anoni.net/projects/asn-coverage/asn-diversity/){target="_blank"}
-- [OONI Run v2 操作說明](../../tools/ooni-run-v2.md)
+- [OONI Run v2 操作說明](https://anoni.net/projects/asn-coverage/ooni-run-v2/){target="_blank"}

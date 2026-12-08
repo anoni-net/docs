@@ -72,7 +72,7 @@ const ZH_TW = {
   teachL4: '審查者把已知的 Tor 中繼位址整批封鎖，你連第一跳都連不上。橋接（Bridge）是沒有公開在名單上的入口，像 Snowflake、obfs4、WebTunnel，把流量偽裝成一般連線，先帶你進 Tor 網路，之後的中繼與出口照常運作。',
   learnMoreTor: '延伸閱讀：什麼是 Tor',
   learnMoreAsn: '延伸閱讀：台灣 ASN 觀測涵蓋',
-  learnMoreSnowflake: '延伸閱讀：Tor Snowflake 橋接',
+  learnMoreSnowflake: '延伸閱讀：Tor Browser 的橋接設定',
 
   allClearTitle: '全部通關',
   allClearLink: '回互動與呈現看其他作品',
@@ -86,12 +86,12 @@ const ZH_TW = {
   sepBar: '｜',
   // 遊戲只有一份，永遠跑在 /docs/games/onion-routing/play/，所以 ../../../ 是 /docs/。
   // en 站沒有 what-is-tor，ASN 的說明 2026-10 搬到社群首頁，改指向英文站真的有、主題也對得上的頁。
-  // tor-snowflake 原本也沒有，PR #153 合併時 main 上已經補上英文版，所以接回真正對題的那篇。
+  // 第 4 關是封鎖時走橋接，延伸閱讀連到 Tor Browser 進階設定的橋接一節。Snowflake 志工頁 2026-12 搬到社群首頁。
   // 總覽頁是靜態 mkdocs 頁，掛 ?lang= 沒有作用，要直接連到各語系自己那份。
   docOverview: '../../',
   docTor: '../../../tools/what-is-tor/',
   docAsn: 'https://anoni.net/projects/asn-coverage/asn-diversity/',
-  docSnowflake: '../../../tools/tor-snowflake/',
+  docSnowflake: '../../../tools/tor-browser-advanced/#連線Connection-Assist-與橋接',
 
   // 面板底部的返回列，整段連同連結一起換語言。網址與上面的 doc* 重複，但這裡要的是
   // 一段可以直接寫進 innerHTML 的完整片語，拆開組裝反而更難讀。改連結時兩邊都要動。
@@ -168,7 +168,7 @@ const EN = {
   teachL4: 'The censor blocked every known Tor relay address at once, so you could not even reach the first hop. A bridge is an entry point that is not on any public list. Snowflake, obfs4 and WebTunnel disguise the traffic as an ordinary connection to get you into the Tor network, after which the middle and exit relays work as usual.',
   learnMoreTor: 'Further reading: anonymity vs privacy',
   learnMoreAsn: 'Further reading: watching the relay network',
-  learnMoreSnowflake: 'Further reading: Tor Snowflake bridges',
+  learnMoreSnowflake: 'Further reading: bridges in Tor Browser',
 
   allClearTitle: 'All levels cleared',
   allClearLink: 'Back to Interactive for the other works',
@@ -183,7 +183,7 @@ const EN = {
   docOverview: '../../../en/games/',
   docTor: '../../../en/basics/anonymity-vs-privacy/',
   docAsn: 'https://anoni.net/en/projects/pulse/',
-  docSnowflake: '../../../en/tools/tor-snowflake/',
+  docSnowflake: '../../../en/tools/tor-browser-advanced/#Bridges-for-where-Tor-is-blocked',
 
   // 英文站沒有 what-is-tor 與 ASN 涵蓋那兩頁，所以延伸閱讀改指實際存在的英文頁。
   backlink: '← <a href="../../../en/games/">Interactive</a>　Further reading: <a href="../../../en/basics/anonymity-vs-privacy/">Anonymity vs privacy</a>, <a href="https://anoni.net/en/projects/pulse/">Tor Relay Watch</a>',
@@ -259,7 +259,7 @@ const ZH_CN = {
   teachL4: '审查者把已知的 Tor 中继地址整批封锁，你连第一跳都连不上。网桥（Bridge）是没有公开在名单上的入口，像 Snowflake、obfs4、WebTunnel，把流量伪装成一般连线，先带你进 Tor 网络，之后的中继与出口照常运作。',
   learnMoreTor: '延伸阅读：什么是 Tor',
   learnMoreAsn: '延伸阅读：台湾 ASN 观测覆盖',
-  learnMoreSnowflake: '延伸阅读：Tor Snowflake 网桥',
+  learnMoreSnowflake: '延伸阅读：Tor Browser 的网桥设定',
 
   allClearTitle: '全部通关',
   allClearLink: '回互动与呈现看其他作品',
@@ -274,7 +274,7 @@ const ZH_CN = {
   docOverview: '../../../zh-cn/games/',
   docTor: '../../../zh-cn/tools/what-is-tor/',
   docAsn: 'https://anoni.net/zh-cn/projects/asn-coverage/asn-diversity/',
-  docSnowflake: '../../../zh-cn/tools/tor-snowflake/',
+  docSnowflake: '../../../zh-cn/tools/tor-browser-advanced/#连线Connection-Assist-与桥接',
 
   backlink: '← <a href="../../../zh-cn/games/">互动与呈现</a>　延伸阅读 <a href="../../../zh-cn/tools/what-is-tor/">什么是 Tor</a>、<a href="https://anoni.net/zh-cn/projects/asn-coverage/asn-diversity/">ASNs 自治网络观测数据分析</a>',
 };

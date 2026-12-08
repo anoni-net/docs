@@ -26,7 +26,6 @@ nav:
       - help/index.md
       - !ENV [NAV_BASICS, "Concepts"]:
           - basics/index.md
-          - basics/internet-freedom.md
           - basics/anonymity-vs-privacy.md
           - basics/metadata.md
           - basics/threat-model.md
@@ -45,10 +44,8 @@ nav:
       - !ENV [NAV_TOOLS, "Tools"]:
           - tools/index.md
           - "Start here":
-              - tools/what-is-anonymity-network.md
               - tools/what-is-tor.md
               - tools/what-is-tails.md
-              - tools/what-is-ooni.md
               - tools/what-is-cryptpad.md
               - tools/onionshare.md
               - tools/grapheneos.md
@@ -68,15 +65,12 @@ nav:
               - tools/rss.md
               - tools/ai-privacy.md
               - tools/crypto-privacy-spectrum.md
-              - tools/tails-vs-whonix-vs-qubes.md
               - tools/tor-browser-advanced.md
               - tools/tor-browser-mobile.md
               - tools/vpn-guide.md
               - tools/encrypted-dns.md
           - "Contribute and measure":
-              - tools/tor-snowflake.md
               - tools/signal-proxy.md
-              - tools/ooni-run-v2.md
       - !ENV [NAV_SCENARIOS, "Scenarios"]:
           - scenarios/index.md
           - scenarios/everyday-baseline.md
@@ -94,7 +88,6 @@ nav:
           - scenarios/travel-connectivity.md
           - scenarios/travel-ai-briefing.md
           - scenarios/shutdown.md
-          - scenarios/org-website-vulnerability.md
   - !ENV [NAV_UTILS, "Utilities"]:
       - utils/index.md
       # Fourteen utilities in one flat list need 732px in the mobile drawer. That
@@ -449,13 +442,13 @@ plugins:
         # 2026 flat → categorised restructure (3aa2a65). Pages whose English content
         # still exists point at the article; only genuinely dropped pages fall back
         # to the nearest live section index.
-        'internet-freedom-matter.md': 'basics/internet-freedom.md'
+        'internet-freedom-matter.md': 'https://anoni.net/en/about/internet-freedom/'
         'intro/index.md': 'basics/index.md'
         'what-is-tails.md': 'tools/what-is-tails.md'
         'what-is-tor.md': 'tools/what-is-tor.md'
-        'what-is-anonymous-network.md': 'tools/what-is-anonymity-network.md'
-        'tor-snowflake.md': 'tools/tor-snowflake.md'
-        'what-is-ooni.md': 'tools/what-is-ooni.md'
+        'what-is-anonymous-network.md': 'https://anoni.net/en/about/anonymity-network/'
+        'tor-snowflake.md': 'https://anoni.net/en/join/tor-snowflake/'
+        'what-is-ooni.md': 'https://anoni.net/en/projects/asn-coverage/what-is-ooni/'
         'ooni-asns-coverage.md': 'https://anoni.net/en/projects/asn-coverage/asn-diversity/'
         'ooni-weblists.md': 'https://anoni.net/en/join/ooni-test-list/'
         'watcher-tor-relays.md': 'https://anoni.net/en/projects/pulse/'
@@ -549,6 +542,15 @@ plugins:
         'taiwan/tor-relay-watcher.md': 'https://anoni.net/en/projects/pulse/'
         'taiwan/vasp-2026.md': 'https://anoni.net/en/join/payments-research/vasp/'
         'taiwan/whistleblower-law.md': 'https://anoni.net/en/join/privacy-guide/whistleblower/'
+        # 2026-12 寫給組織、志工與社群規劃的七頁搬到社群首頁（toomore/anoni-net-ws#544）
+        'tools/what-is-ooni.md': 'https://anoni.net/en/projects/asn-coverage/what-is-ooni/'
+        'tools/ooni-run-v2.md': 'https://anoni.net/en/projects/asn-coverage/ooni-run-v2/'
+        'tools/tor-snowflake.md': 'https://anoni.net/en/join/tor-snowflake/'
+        'tools/what-is-anonymity-network.md': 'https://anoni.net/en/about/anonymity-network/'
+        'tools/tails-vs-whonix-vs-qubes.md': 'https://anoni.net/en/articles/tails-vs-whonix-vs-qubes/'
+        'basics/internet-freedom.md': 'https://anoni.net/en/about/internet-freedom/'
+        'scenarios/org-website-vulnerability.md': 'https://anoni.net/en/join/org-website-vulnerability/'
+        'blog/2026/08/snowflake-volunteer-android-app.md': 'https://anoni.net/en/join/tor-snowflake/#snowflake-volunteer'
   # 社群分享卡，說明見 mkdocs.yml 的同一段。
   # site_name 是版面用的短站名：en 的 site_name 是一整句副標，直接放進卡片會被
   # 截成半句，og 與 twitter 標籤照樣用完整的 site_name。

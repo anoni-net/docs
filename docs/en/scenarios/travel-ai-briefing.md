@@ -211,7 +211,7 @@ After running the items above, copy the key contacts from section 4 (emergency c
 - [Using AI at work without leaking data](../tools/ai-privacy.md) — the fuller version of the caution above: tier differences, retention periods, and what to ask a provider
 - [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} — how completely OONI measurements cover each network in the region, on the community site.
 - [Tor relay lookup for AI assistants](https://anoni.net/en/projects/onionoo-mcp/){target="_blank"} — hand "Digital 2" above to the AI directly. Connect this URL and your assistant can answer how many Tor relays a country has, how much bandwidth, and which networks host them, with numbers straight from Tor Project's Onionoo.
-- [Basics: networked freedom](../basics/internet-freedom.md) — the conceptual frame behind these scenarios.
+- [Basics: networked freedom](https://anoni.net/en/about/internet-freedom/){target="_blank"} — the conceptual frame behind these scenarios.
 
 ---
 
