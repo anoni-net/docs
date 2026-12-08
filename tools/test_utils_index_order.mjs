@@ -94,7 +94,10 @@ function cardGroups(lang) {
     const card = line.match(/^-\s+:[a-z0-9-]+:\s+\*\*\[[^\]]+\]\(([a-z0-9-]+)\.md\)\*\*/);
     if (card && current) current.slugs.push(card[1]);
   }
-  return groups;
+  // case-* 情境頁只從索引頁的卡片進入，不放 nav（toomore/anoni-net-ws#544），不列入比對
+  return groups
+    .map((g) => ({ ...g, slugs: g.slugs.filter((s) => !s.startsWith('case-')) }))
+    .filter((g) => g.slugs.length);
 }
 
 function cardOrder(lang) {
