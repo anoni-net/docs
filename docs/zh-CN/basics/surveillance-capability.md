@@ -180,7 +180,7 @@ iPhone 的锁定模式与 Android 的进阶保护模式会关掉一批常被利�
 
 ### 边界在哪
 
-Anthropic 掌握的只有经过自家模型的那一侧，其他模型上的同类活动不在涵盖范围内。案例的归因与信心等级由 Anthropic 自行判定，其中数项在报告里标为低信心或中等信心。逐段的页码对照与报告本身的限制，见 [Anthropic 九月威胁报告写到台湾的四个段落](../blog/posts/2026-anthropic-threat-report-taiwan.md)。
+Anthropic 掌握的只有经过自家模型的那一侧，其他模型上的同类活动不在涵盖范围内。案例的归因与信心等级由 Anthropic 自行判定，其中数项在报告里标为低信心或中等信心。逐段的页码对照与报告本身的限制，见 [Anthropic 九月威胁报告写到台湾的四个段落](https://anoni.net/zh-cn/articles/anthropic-threat-report-taiwan/){target="_blank"}。
 
 ### 一般人做得到的一件事
 
@@ -226,7 +226,7 @@ Anthropic 掌握的只有经过自家模型的那一侧，其他模型上的同�
 - [Metadata 是什么，为什么重要](./metadata.md)：为什么通联记录常常比内容更有价值
 - [手机的位置追踪与监控手法](./phone-surveillance.md)：从手机本身看基站、伪基站、Wi-Fi 与 App 的追踪
 - [常被误认为匿名的网络](mistaken-for-anonymity.md)：换工具不等于减少观察者
-- [Anthropic 九月威胁报告写到台湾的四个段落](../blog/posts/2026-anthropic-threat-report-taiwan.md)：本页四层之外的一种作业，材料全来自公开来源的情报建档，人力成本已降到单一操作者可维持
+- [Anthropic 九月威胁报告写到台湾的四个段落](https://anoni.net/zh-cn/articles/anthropic-threat-report-taiwan/){target="_blank"}：本页四层之外的一种作业，材料全来自公开来源的情报建档，人力成本已降到单一操作者可维持
 
 [^anthropic2026]: [Detecting and countering misuse of AI: September 2026](https://www.anthropic.com/threat-intelligence-report-september-2026){target="_blank"} - Anthropic，2026 年 9 月 10 日，全文 154 页，记录 2025 年 12 月至 2026 年 8 月之间检测并中止的滥用案例。本节的页码对应该报告的 PDF 全文。归因与信心等级由 Anthropic 自行判定。查证日期 2026-09。
 

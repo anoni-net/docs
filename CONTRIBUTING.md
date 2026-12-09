@@ -6,7 +6,7 @@
 
 | 目錄 | 說明 | 新手最常動到 |
 |------|------|----------------|
-| [`docs/`](docs/) | 多語系文件站（MkDocs Material） | `docs/zh-TW/`、`zh-CN/`、`en/` 下的 Markdown，部落格在 `blog/posts/` |
+| [`docs/`](docs/) | 多語系文件站（MkDocs Material） | `docs/zh-TW/`、`zh-CN/`、`en/` 下的 Markdown |
 | [`tools/`](tools/) | 共用腳本與 CI 檢查：編輯標準掃描、前端測試、資料產生、部署 | `docs_style_lint.py`，細節見 [`tools/README.md`](tools/README.md) |
 
 詳細開發指令見 [AGENTS.md](./AGENTS.md)。用 AI 工具協助貢獻時，入口檔與角色分工見貢獻者百科的「AI 協作」一節。

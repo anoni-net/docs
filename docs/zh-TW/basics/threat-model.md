@@ -124,7 +124,7 @@ icon: material/shield-search
 - 與流亡社群或跨國倡議網路的協作。這類連結是已記錄的監控作業長期鎖定的對象
 - 本人或核心夥伴的家人是否仍住在中國大陸或香港。施力點落在境內的家人身上時，人在海外不構成保護
 
-三項的依據見 [Anthropic 九月威脅報告寫到台灣的四個段落](../blog/posts/2026-anthropic-threat-report-taiwan.md)，逐段標了報告頁碼。這一層的能力邊界見 [監控現在做得到什麼](./surveillance-capability.md) 的公開來源的情報建檔一節。
+三項的依據見 [Anthropic 九月威脅報告寫到台灣的四個段落](https://anoni.net/articles/anthropic-threat-report-taiwan/){target="_blank"}，逐段標了報告頁碼。這一層的能力邊界見 [監控現在做得到什麼](./surveillance-capability.md) 的公開來源的情報建檔一節。
 
 ## 威脅模型不是「設定一次就完成」
 

@@ -29,7 +29,7 @@ From a threat-model standpoint, **any plan that treats payment as the last mile 
 
 ## Money is also used as a censorship tool
 
-Beyond being seen, a receiving channel can be cut off unilaterally by a financial intermediary; PayPal, Venmo, and Stripe have all frozen accounts tied to the nature of someone's speech or their geographic risk (the cases are gathered under [money as a censorship tool](https://anoni.net/en/join/payments-research/#Money-as-a-censorship-tool){target="_blank"} on the community site and in [when financial companies act as censors](../blog/posts/2026-financial-companies-as-censors.md)).
+Beyond being seen, a receiving channel can be cut off unilaterally by a financial intermediary; PayPal, Venmo, and Stripe have all frozen accounts tied to the nature of someone's speech or their geographic risk (the cases are gathered under [money as a censorship tool](https://anoni.net/en/join/payments-research/#Money-as-a-censorship-tool){target="_blank"} on the community site and in [when financial companies act as censors](https://anoni.net/en/articles/financial-censorship/){target="_blank"}).
 
 ## Cash is the most mature anonymous payment
 

@@ -302,7 +302,7 @@ icon: material/newspaper-variant-outline
 
 前面几节处理的是保护消息来源。这一节处理另一种情况，记者本人被当成情报目标。
 
-2026 年 9 月 Anthropic 的滥用检测报告记录了两种与记者直接相关的手法。一是侧写与反制档案，报告第 78 页写，一个与阿联酋相关的行动对 18 名欧洲议会议员与知名记者做了彻底的研究与侧写，并对批评过阿联酋在苏丹作为的联合国特别报告员汇整反制档案。二是账号被复制，第 70 页写，一个与伊朗反对运动相关的行动指派共用的 AI 代理复制一名真实运动者的 Telegram 账号，用波斯语与他的联络人即时对话，报告写就他们所知，那些联络人并不知道自己在跟一个 AI 辅助的账号说话。逐段的页码对照见 [Anthropic 九月威胁报告写到台湾的四个段落](../blog/posts/2026-anthropic-threat-report-taiwan.md)。
+2026 年 9 月 Anthropic 的滥用检测报告记录了两种与记者直接相关的手法。一是侧写与反制档案，报告第 78 页写，一个与阿联酋相关的行动对 18 名欧洲议会议员与知名记者做了彻底的研究与侧写，并对批评过阿联酋在苏丹作为的联合国特别报告员汇整反制档案。二是账号被复制，第 70 页写，一个与伊朗反对运动相关的行动指派共用的 AI 代理复制一名真实运动者的 Telegram 账号，用波斯语与他的联络人即时对话，报告写就他们所知，那些联络人并不知道自己在跟一个 AI 辅助的账号说话。逐段的页码对照见 [Anthropic 九月威胁报告写到台湾的四个段落](https://anoni.net/zh-cn/articles/anthropic-threat-report-taiwan/){target="_blank"}。
 
 经常与国际人权机制往来、也常接受采访的人，手法的重叠度最高。
 
@@ -426,4 +426,4 @@ fixer、翻译、司机、帮忙介绍受访者的朋友，法律风险不比受
 - [匿名通讯工具比较](../tools/messaging-comparison.md)：Signal、SimpleX、Briar 在不同场景的取舍
 - [出差与研讨会的数字准备](./asia-travel.md)：前往中国大陆或东南亚采访前的逐地审查、SIM 实名与入境查机现况
 - [社区自架服务](https://anoni.net/zh-cn/services/){target="_blank"}：anoni.net 提供给公益用途的协作工具入口
-- [Anthropic 九月威胁报告写到台湾的四个段落](../blog/posts/2026-anthropic-threat-report-taiwan.md)：监控章节把台湾的政治人物与媒体列成监控类目，另有一个案例以维吾尔流亡记者为压制对象，每一段都标了报告页码
+- [Anthropic 九月威胁报告写到台湾的四个段落](https://anoni.net/zh-cn/articles/anthropic-threat-report-taiwan/){target="_blank"}：监控章节把台湾的政治人物与媒体列成监控类目，另有一个案例以维吾尔流亡记者为压制对象，每一段都标了报告页码

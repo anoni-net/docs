@@ -108,8 +108,6 @@ Ubuntu 的 `sh` 是 dash，一進去就中止在 `Illegal option -o pipefail`。
 - **Theme**: Material for MkDocs
 - **外掛**:
   - `git-revision-date-localized`: 顯示文件修改時間
-  - `blog`: 部落格功能
-  - `rss`: RSS feed
   - `charts`: Vega-Lite 圖表支援（用於數據視覺化）
   - `social`: Open Graph 社群分享卡。版型是 `docs/layouts/anoni.yml`，三個語系共用一份，
     語系差異（字型、卡片上的站名）寫在各自的 `mkdocs*.yml`。`cards_layout_dir` 相對於

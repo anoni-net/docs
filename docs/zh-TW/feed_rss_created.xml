@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>anoni.net Docs</title>
+<link>https://anoni.net/docs/</link>
+<description>文件站部落格已停止更新</description>
+<language>zh-TW</language>
+<lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+<item>
+<title>文件站部落格已停止更新</title>
+<link>https://anoni.net/articles/</link>
+<guid isPermaLink="false">anoni-net-docs-blog-retired-2026-12</guid>
+<pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+<description>文件站的部落格在 2026 年 12 月下架，翻譯與分析文章搬到社群首頁的技術文章，社群公告與文件站更新見社群動態。訂閱社群動態請改用 https://anoni.net/updates/feed.xml ，軟體更新日誌請訂閱 https://anoni.net/docs/changelog/feed.xml 。</description>
+</item>
+</channel>
+</rss>

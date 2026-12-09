@@ -16,7 +16,7 @@
 ## 自我檢查 / Self-check
 
 - [ ] 檔名全小寫、用連字號分隔，slug 以英文為主。 / Lowercase, hyphenated filenames; English slug.
-- [ ] front matter 齊全（title、description；blog 另含 date、slug、categories、authors）。 / Front matter complete.
+- [ ] front matter 齊全（title、description）。 / Front matter complete.
 - [ ] 內部連結用相對路徑，沒有寫成 `/docs/zh-TW/...` 絕對路徑。 / Relative internal links, not absolute.
 - [ ] 標點符合社群規範：沒有用 `——`、`；`、全形「／」，避免「不是...而是...」這類寫法。 / Punctuation follows the style guide.
 - [ ] 連續「」引號之間有加「、」。 / Use 、 between adjacent quotes.

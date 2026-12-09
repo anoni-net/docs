@@ -287,18 +287,7 @@
 	#第三題你願意付出多少成本
 	#第二題要防誰他們有什麼能力
 	#記者保護消息來源
-/blog/
-	#202609-文件站更新回顧
-	#Anthropic-九月威脅報告寫到台灣的四個段落從長老教會的人物檔案到電子戰模擬的十二個目標
-	#FISA-702-條款到期美國無令狀蒐集境外通訊的授權2026-年-6-月暫時失效
-	#PayPal-關閉台灣境內交易Stripe-至今未開放EFF-新書-Transaction-Denied-整理十多年金融審查案例
-	#什麼是差分隱私
-	#介紹-Signal-自動金鑰驗證
-	#從肯亞高院到台灣盲點OONI-開放資料如何進到法庭新聞室與公共紀錄
-	#撤回自己寫過的話近兩週更正了哪些內容
-	#測量網路審查挑戰趨勢與影響
-	#網路政變報告的全文重譯
-	#近期公告
+/blog/ -> https://anoni.net/articles/
 /blog/2025/01/project-relaunch-2025/ -> https://anoni.net/updates/2025/01/project-relaunch-2025/
 /blog/2025/01/專案重啟-2025/ -> https://anoni.net/updates/2025/01/project-relaunch-2025/
 /blog/2025/01/项目重启-2025/ -> https://anoni.net/updates/2025/01/project-relaunch-2025/
@@ -320,22 +309,9 @@
 /blog/2025/07/updates-202506/ -> https://anoni.net/updates/2025/07/updates-202506/
 /blog/2025/08/ooni-omg-2025/ -> https://ooni.org/post/2025-omg/
 /blog/2025/08/tails-7-rc/ -> /changelog/tails/
-/blog/2025/08/tor-corruption-control/
-	#2025-的網路大赦與審查制度
-	#土庫曼的網路審查產業
-	#土庫曼背景
-	#審查無國界請分享這個故事
-	#網路審查與對抗網際網路
-	#貪腐與控管土庫曼如何將網路審查變成一門生意
+/blog/2025/08/tor-corruption-control/ -> https://anoni.net/articles/turkmenistan-censorship/
 /blog/2025/09/tails-7-released/ -> /changelog/tails/
-/blog/2025/09/tor-military-to-privacy/
-	#Onions-洋蔥路由
-	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
-	#作者簡介
-	#加密戰爭
-	#安全爭奪戰
-	#密碼龐克駭客與美國軍方
-	#間諜潛艇與秘密
+/blog/2025/09/tor-military-to-privacy/ -> https://anoni.net/articles/tor-history/
 /blog/2025/09/tor-sambent-onionmasq/ -> https://anoni.net/articles/oniux/
 /blog/2025/09/updates-202508/ -> https://anoni.net/updates/2025/09/updates-202508/
 /blog/2025/10/internetfreedom-oct2025/ -> https://anoni.net/updates/2025/10/internetfreedom-oct2025/
@@ -346,7 +322,7 @@
 /blog/2026/01/2025to2026/ -> https://anoni.net/updates/2026/01/2025to2026/
 /blog/2026/01/g0v-hackath71n/ -> https://anoni.net/updates/2026/01/g0v-hackath71n/
 /blog/2026/02/2026-discord-matrix-statement/ -> https://anoni.net/updates/2026/02/2026-discord-matrix-statement/
-/blog/2026/02/ooni-全新的匿名凭证系统/ -> /blog/
+/blog/2026/02/ooni-全新的匿名凭证系统/ -> https://anoni.net/articles/
 /blog/2026/02/ooni-全新的匿名憑證系統/ -> https://anoni.net/articles/ooni-anonymous-credentials/
 /blog/2026/03/arti-2-2-0-released-http-connect-rpc-and-relay-development/ -> /changelog/
 /blog/2026/03/arti_2_1_0_released/ -> /changelog/
@@ -359,42 +335,10 @@
 /blog/2026/04/a-server-that-forgets-exploring-stateless-relays/ -> https://anoni.net/articles/stateless-relays/
 /blog/2026/04/ooni-probe-desktop-beta-2026/ -> /changelog/
 /blog/2026/04/taiwan-vasp-draft-cabinet/ -> https://anoni.net/join/payments-research/vasp/
-/blog/2026/04/what-is-differential-privacy/
-	#AOL-搜尋記錄外洩事件
-	#Apple
-	#ChromeMapsGoogle-Fi
-	#DPrioMozilla-Prio
-	#Google-RAPPOR
-	#OpenDP
-	#Strava-熱力圖事件
-	#k-匿名k-Anonymity
-	#什麼是差分隱私
-	#公民社會
-	#即時隨機回應Instantaneous-Randomized-Response
-	#台灣觀點
-	#問題所在
-	#差分隱私之前的歷史
-	#差分隱私的未來
-	#差分隱私的誕生
-	#布隆過濾器Bloom-Filters
-	#延伸閱讀
-	#政府統計與開放資料
-	#本機差分隱私Local-Differential-Privacy
-	#永久性隨機回應Permanent-Randomized-Response
-	#法規與產業
-	#線上參考資源
-	#美國人口普查
-	#起因Impetus
-	#隨機回應法Randomized-Response
+/blog/2026/04/what-is-differential-privacy/ -> https://anoni.net/articles/differential-privacy/
 /blog/2026/05/2026-campus-tor-relay-template-kit/ -> https://anoni.net/updates/2026/05/2026-campus-tor-relay-template-kit/
 /blog/2026/05/2026-cryptpad-zh-hant/ -> https://anoni.net/updates/2026/05/2026-cryptpad-zh-hant/
-/blog/2026/05/2026-financial-companies-as-censors/
-	#PayPal-關閉台灣境內交易Stripe-至今未開放EFF-新書-Transaction-Denied-整理十多年金融審查案例
-	#Reitman-整理過去十多年的金融審查案例
-	#回到台灣PayPal-關閉境內交易Stripe-從未開放都是金融中介的單方面決定
-	#從帳號封鎖到平台內容政策2025-2026-的新案例鏈
-	#接下來社群想推進什麼
-	#相關閱讀
+/blog/2026/05/2026-financial-companies-as-censors/ -> https://anoni.net/articles/financial-censorship/
 /blog/2026/05/2026-onionoo-mcp-public/ -> https://anoni.net/updates/2026/05/2026-onionoo-mcp-public/
 /blog/2026/05/iran-blackout-webtunnel/ -> https://anoni.net/updates/2026/05/iran-blackout-webtunnel/
 /blog/2026/05/report-madlink/ -> https://anoni.net/updates/2026/05/report-madlink/
@@ -402,272 +346,52 @@
 /blog/2026/06/keeping-the-doors-open/ -> https://anoni.net/articles/keeping-the-doors-open/
 /blog/2026/06/travel-ai-briefing/ -> /scenarios/travel-ai-briefing/
 /blog/2026/07/2026-coscup-anoni-track-staff/ -> https://anoni.net/updates/2026/07/2026-coscup-anoni-track-staff/
-/blog/2026/07/2026-defending-the-public-s-right-to-know/
-	#你可以做的事
-	#台灣的-OONI-觀測覆蓋還有盲點
-	#在地脈絡台灣如何接上這個工作流程
-	#守護公共紀錄
-	#從肯亞訴訟看台灣的倡議切入點
-	#從肯亞高院到台灣盲點OONI-開放資料如何進到法庭新聞室與公共紀錄
-	#把家用網路行動網路接進這份公共紀錄
-	#新聞工作者與媒體組織如何運用-OONI
-	#為共同的網際網路集體行動
-	#相關閱讀
+/blog/2026/07/2026-defending-the-public-s-right-to-know/ -> https://anoni.net/articles/ooni-public-right-to-know/
 /blog/2026/07/2026-grapheneos-android-17/ -> /tools/grapheneos/
-/blog/2026/07/2026-measuring-internet-censorship-challenges-trends-and-impact/
-	#加密化網路中越來越不透明的審查
-	#反詐騙阻擋與合理執法的界線
-	#台灣觀點
-	#國家內網與允許清單做法的興起
-	#在台灣推廣-OONI-Probe-與測量貢獻者社群
-	#審查與隱私技術的拉鋸
-	#對照-OONI-Probe-在台灣的觀測資料
-	#延伸閱讀
-	#從測量到倡議
-	#流量限速與服務劣化
-	#浮現中的網路審查趨勢
-	#測量網路審查挑戰趨勢與影響
-	#測量網路審查的挑戰
-	#短期控制的針對性間歇性封鎖
-	#系統性壓制的長期封鎖
-	#網路審查的全球化與常態化
+/blog/2026/07/2026-measuring-internet-censorship-challenges-trends-and-impact/ -> https://anoni.net/articles/measuring-internet-censorship/
 /blog/2026/07/2026-ooni-faulty-measurements/ -> https://anoni.net/articles/ooni-faulty-measurements/
-/blog/2026/07/2026-victory-702-has-expired/
-	#2026-年-6-月發生什麼
-	#FISA-702-條款到期美國無令狀蒐集境外通訊的授權2026-年-6-月暫時失效
-	#Section-702-是什麼
-	#你仍然是合法蒐集對象
-	#回到台灣你本來就是境外監控的合法對象
-	#後門搜尋backdoor-searches為什麼是爭議核心
-	#為什麼-EFF-把暫時失效也當成勝利
-	#相關閱讀
-	#真正的防線是端對端加密
-	#誰的風險更高社群能一起做什麼
-	#跟史諾登事件的關聯
+/blog/2026/07/2026-victory-702-has-expired/ -> https://anoni.net/articles/fisa-702-expired/
 /blog/2026/07/coscup-2026-community-track/ -> https://anoni.net/updates/2026/07/coscup-2026-community-track/
 /blog/2026/07/games-globe-open-data/ -> https://anoni.net/updates/2026/07/games-globe-open-data/
 /blog/2026/08/2026-anoni-net-global-gathering/ -> https://anoni.net/updates/2026/08/2026-anoni-net-global-gathering/
 /blog/2026/08/2026-browser-side-utils/ -> /utils/
 /blog/2026/08/2026-gg2026-printed-wrapper/ -> https://anoni.net/updates/2026/08/2026-gg2026-printed-wrapper/
 /blog/2026/08/brave-gpu-fingerprinting/ -> https://anoni.net/articles/brave-gpu-fingerprinting/
-/blog/2026/08/docs-corrections-202608/
-	#互動作品總覽頁的七處更正
-	#你沒有辦法自己驗證的那部分
-	#兩位社群夥伴的貢獻
-	#兩頁的敘述已經對不上現況
-	#出差與研討會那頁撤回了三處敘述
-	#台灣的封鎖判定改用全量資料重算
-	#寫作規範多了六條自動檢查
-	#推薦過的-2FA-app-已經易主
-	#撤回自己寫過的話近兩週更正了哪些內容
-	#照著舊版做過準備要補的五件事
-	#相關閱讀
-	#窄螢幕的白邊查到了語言切換選單
-	#英文讀者點進來多半沒讀到文章
+/blog/2026/08/docs-corrections-202608/ -> https://anoni.net/updates/2026/08/docs-corrections-202608/
 /blog/2026/08/ooni-mobile-throttle-drill-results/ -> https://anoni.net/articles/ooni-mobile-throttle-results/
 /blog/2026/08/ooni-mobile-throttle-drill/ -> https://anoni.net/updates/2026/08/ooni-mobile-throttle-drill/
-/blog/2026/08/signal-automatic-key-verification/
-	#Signal-沒有對這則報導表態
-	#中間人-Mallory-攻擊
-	#介紹-Signal-自動金鑰驗證
-	#你的-App-自己檢查驗證聯絡人要手動
-	#使用帳本
-	#公開金鑰與私密金鑰入門
-	#匿名查詢的保護是雙向的
-	#只作用在一對一群組沒有自動驗證的入口
-	#只想知道結論的話
-	#可驗證性到你的手機就斷了
-	#回到-Signal-本身
-	#在台灣與周邊的脈絡
-	#對方就在你身邊時
-	#帳號背後換了人金鑰不會變
-	#常見問題
-	#延伸閱讀
-	#引入索引本
-	#後續補充2026-08-13
-	#後續補充2026-09-09
-	#法院劃出的界線落在連結裝置做不到的地方
-	#為什麼識別碼要先過一層可驗證隨機函數
-	#用比喻設計一套金鑰透明度系統
-	#監測
-	#稽核的獨立性建立在跨組織不在跨法律管轄
-	#稽核者本身也是一種信任
-	#竄改終究會被發現但不會當場被擋下
-	#第三方稽核者
-	#結語
-	#綠色勾號保證什麼不保證什麼
-	#綠色勾號會被讀成什麼空白又會被讀成什麼
-	#編輯註解
-	#職員本身呢
-	#裝置離開你的視線之後
-	#要驗證別人需先有對方的電話號碼
-	#連結裝置已經是刑事偵查的常態工具
-	#連結裝置是它看不到的地方
-	#金鑰透明度不是-Signal-首創
-	#金鑰透明度目前的實際樣貌
+/blog/2026/08/signal-automatic-key-verification/ -> /tools/signal-guide/
 /blog/2026/08/snowflake-volunteer-android-app/ -> https://anoni.net/join/tor-snowflake/#snowflake-volunteer
 /blog/2026/08/tianjian-digital-privacy/ -> https://anoni.net/updates/2026/08/tianjian-digital-privacy/
-/blog/2026/09/2026-anthropic-threat-report-taiwan/
-	#AI-供應鏈同時是目標戰利品與運算資源
-	#Anthropic-九月威脅報告寫到台灣的四個段落從長老教會的人物檔案到電子戰模擬的十二個目標
-	#Anthropic-的防制作法
-	#LiteLLM-與評測沙盒
-	#一個中國關聯的間諜行動與自動化漏洞工廠
-	#一則已被否認的傳聞
-	#中國官方的否認
-	#五條工作線
-	#作業鏈
-	#使用者資料被帶進來的部分
-	#假冒-AI-服務供應商的網站
-	#具體的蒐集項目
-	#冒用真實組織身分的門面-NGO
-	#台灣基督長老教會被編進一份宗教事務情報作業
-	#台灣這邊的反應
-	#商業監控廠商滲透私人群組
-	#報告其他章節的範圍
-	#報告列出的重點
-	#報告列出的重點_1
-	#報告列出的重點_2
-	#報告發布之後的各界回應
-	#報告的基本結構
-	#安全機制在這批案例中的表現
-	#影響力行動與商業監控裡與倡議工作者相關的段落
-	#憑證是從哪裡外洩的
-	#抽取推理軌跡的手法
-	#智譜小米商湯與-MiniMax
-	#月之暗面把-Kimi-使用者的請求轉給-Claude
-	#未授權實驗室如何取得-Claude
-	#本文涵蓋的段落與頁碼
-	#歸因訊號
-	#深度求索採用同一套手法
-	#監控章節的三項趨勢
-	#監控類目表
-	#相關閱讀
-	#維穩監控與跨國鎮壓
-	#網路作戰章節裡與開發者直接相關的段落
-	#美國政府的公告排在報告之前
-	#被點名的實驗室多半沒有實質回應
-	#複製真實運動者的帳號
-	#讀完之後可以處理的幾件事
-	#跨案例的共同手法
-	#輿情簡報把台灣政治人物與媒體列成監控類目
-	#這份報告的限制
-	#針對敘利亞維吾爾人的監控與招募
-	#阿里巴巴是規模最大的一次
-	#電子戰軟體的模擬場景被改成台灣的十二個目標
-	#非法蒸餾的定義
-	#非法蒸餾章節
+/blog/2026/09/2026-anthropic-threat-report-taiwan/ -> https://anoni.net/articles/anthropic-threat-report-taiwan/
 /blog/2026/09/2026-offline-first-docs/ -> /offline/
 /blog/2026/09/2026-signal-login-numberless/ -> /tools/signal-guide/
 /blog/2026/09/2026-tor-vpn-beta/ -> /tools/vpn-guide/
 /blog/2026/09/asian-diceware/ -> https://anoni.net/updates/2026/09/asian-diceware/
-/blog/2026/09/site-updates-202609/
-	#202609-文件站更新回顧
-	#九篇使用情境
-	#前半段的離線閱讀與-passkey
-	#在地脈絡的三頁新內容
-	#實驗區與-WebRTC-傳檔量測
-	#已作廢的敘述
-	#手機上的-Tor-與緊急求救
-	#接下來
-	#新工具與截圖遮蔽的人臉偵測
-	#監控能力的第五層
-	#相關閱讀
-	#示意圖地球儀導覽與網址合約
-	#系列的範圍與節奏
-	#舊版讀者的補充事項
-	#設定抽屜
-	#近期的三篇文章
+/blog/2026/09/site-updates-202609/ -> https://anoni.net/updates/2026/09/site-updates-202609/
 /blog/2026/10/2026-anoni-net-news-launch/ -> https://anoni.net/updates/2026/10/2026-anoni-net-news-launch/
 /blog/2026/10/community-posts-moved/ -> https://anoni.net/updates/
 /blog/2026/10/geedge-leak-one-year/ -> https://anoni.net/articles/geedge-leak-one-year/
-/blog/2026/10/interseclab-coup-retranslation/
-	#Geedge-對-WebTunnel-的封鎖研究
-	#公司回覆信
-	#各國資料的存取與分享
-	#沒有加密的連線
-	#相關閱讀
-	#網路政變報告的全文重譯
-	#舊連結與回報
-	#補上與更正的內容
-	#讀過舊版的人可以回頭看的四個地方
+/blog/2026/10/interseclab-coup-retranslation/ -> https://anoni.net/library/interseclab-network-coup/
 /blog/2026/10/tech-articles-moved/ -> https://anoni.net/articles/
-/blog/archive/2025/
-	#2025
-	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
-	#貪腐與控管土庫曼如何將網路審查變成一門生意
-/blog/archive/2026/
-	#2026
-	#202609-文件站更新回顧
-	#Anthropic-九月威脅報告寫到台灣的四個段落從長老教會的人物檔案到電子戰模擬的十二個目標
-	#FISA-702-條款到期美國無令狀蒐集境外通訊的授權2026-年-6-月暫時失效
-	#PayPal-關閉台灣境內交易Stripe-至今未開放EFF-新書-Transaction-Denied-整理十多年金融審查案例
-	#什麼是差分隱私
-	#介紹-Signal-自動金鑰驗證
-	#從肯亞高院到台灣盲點OONI-開放資料如何進到法庭新聞室與公共紀錄
-	#撤回自己寫過的話近兩週更正了哪些內容
-	#測量網路審查挑戰趨勢與影響
-	#網路政變報告的全文重譯
-/blog/archive/2026/page/2/ -> /blog/
-/blog/archive/2026/page/3/ -> /blog/
-/blog/category/ooni/
-	#OONI
-	#從肯亞高院到台灣盲點OONI-開放資料如何進到法庭新聞室與公共紀錄
-	#測量網路審查挑戰趨勢與影響
-/blog/category/tails/
-	#Tails
-	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
-	#貪腐與控管土庫曼如何將網路審查變成一門生意
-/blog/category/tor/
-	#Tor
-	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
-	#從肯亞高院到台灣盲點OONI-開放資料如何進到法庭新聞室與公共紀錄
-	#貪腐與控管土庫曼如何將網路審查變成一門生意
+/blog/archive/2025/ -> https://anoni.net/articles/
+/blog/archive/2026/ -> https://anoni.net/articles/
+/blog/archive/2026/page/2/ -> https://anoni.net/articles/
+/blog/archive/2026/page/3/ -> https://anoni.net/articles/
+/blog/category/ooni/ -> https://anoni.net/articles/
+/blog/category/tails/ -> https://anoni.net/articles/
+/blog/category/tor/ -> https://anoni.net/articles/
 /blog/category/公告/ -> https://anoni.net/updates/
-/blog/category/技術/
-	#什麼是差分隱私
-	#介紹-Signal-自動金鑰驗證
-	#技術
-/blog/category/更新/
-	#202609-文件站更新回顧
-	#Anthropic-九月威脅報告寫到台灣的四個段落從長老教會的人物檔案到電子戰模擬的十二個目標
-	#FISA-702-條款到期美國無令狀蒐集境外通訊的授權2026-年-6-月暫時失效
-	#PayPal-關閉台灣境內交易Stripe-至今未開放EFF-新書-Transaction-Denied-整理十多年金融審查案例
-	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
-	#撤回自己寫過的話近兩週更正了哪些內容
-	#更新
-	#網路政變報告的全文重譯
-	#貪腐與控管土庫曼如何將網路審查變成一門生意
-/blog/category/更新/page/2/ -> /blog/
-/blog/category/社群/
-	#202609-文件站更新回顧
-	#撤回自己寫過的話近兩週更正了哪些內容
-	#社群
-/blog/category/翻譯文章/
-	#FISA-702-條款到期美國無令狀蒐集境外通訊的授權2026-年-6-月暫時失效
-	#PayPal-關閉台灣境內交易Stripe-至今未開放EFF-新書-Transaction-Denied-整理十多年金融審查案例
-	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
-	#介紹-Signal-自動金鑰驗證
-	#從肯亞高院到台灣盲點OONI-開放資料如何進到法庭新聞室與公共紀錄
-	#測量網路審查挑戰趨勢與影響
-	#翻譯文章
-	#貪腐與控管土庫曼如何將網路審查變成一門生意
-/blog/category/翻譯文章/page/2/ -> /blog/
-/blog/category/觀察/
-	#測量網路審查挑戰趨勢與影響
-	#觀察
-/blog/category/隱私/
-	#Anthropic-九月威脅報告寫到台灣的四個段落從長老教會的人物檔案到電子戰模擬的十二個目標
-	#FISA-702-條款到期美國無令狀蒐集境外通訊的授權2026-年-6-月暫時失效
-	#PayPal-關閉台灣境內交易Stripe-至今未開放EFF-新書-Transaction-Denied-整理十多年金融審查案例
-	#什麼是差分隱私
-	#介紹-Signal-自動金鑰驗證
-	#隱私
-/blog/page/2/
-	#Tor-的秘密歷史如何從軍事專案到維繫隱私的救命繩索
-	#貪腐與控管土庫曼如何將網路審查變成一門生意
-	#部落格封存
-/blog/page/3/ -> /blog/
+/blog/category/技術/ -> https://anoni.net/articles/
+/blog/category/更新/ -> https://anoni.net/updates/
+/blog/category/更新/page/2/ -> https://anoni.net/articles/
+/blog/category/社群/ -> https://anoni.net/updates/
+/blog/category/翻譯文章/ -> https://anoni.net/articles/
+/blog/category/翻譯文章/page/2/ -> https://anoni.net/articles/
+/blog/category/觀察/ -> https://anoni.net/articles/
+/blog/category/隱私/ -> https://anoni.net/articles/
+/blog/page/2/ -> https://anoni.net/articles/
+/blog/page/3/ -> https://anoni.net/articles/
 /changelog/
 	#作業系統
 	#先看哪一頁
@@ -1063,18 +787,7 @@
 	#Threat-modeling
 	#Where-to-go-from-here
 	#Why-the-adversary-is-regional
-/en/blog/
-	#A-Full-Retranslation-of-The-Internet-Coup
-	#Defending-the-Publics-Right-to-Know-A-Sinophone-Asia-Pacific-Reading-of-OONI-in-Practice
-	#Docs-site-update-review-September-2026
-	#Financial-Companies-as-Censors-A-Sinophone-Asia-Pacific-Reading-of-EFFs-Transaction-Denied
-	#Four-cases-in-Anthropics-September-2026-threat-report-involve-Taiwan-and-here-are-the-page-numbers
-	#Measuring-Internet-Censorship-Challenges-Trends-and-Impact
-	#Recent-Updates
-	#Retracting-what-we-published-and-what-changed-on-the-docs-site-in-the-past-two-weeks
-	#Section-702-Has-Expired-A-Sinophone-Asia-Pacific-Read-on-Warrantless-US-Surveillance
-	#What-is-Differential-Privacy
-	#What-the-original-article-covers
+/en/blog/ -> https://anoni.net/en/articles/
 /en/blog/2025/01/project-relaunch-2025/ -> https://anoni.net/en/updates/2025/01/project-relaunch-2025/
 /en/blog/2025/01/專案重啟-2025/ -> https://anoni.net/en/updates/2025/01/project-relaunch-2025/
 /en/blog/2025/01/项目重启-2025/ -> https://anoni.net/en/updates/2025/01/project-relaunch-2025/
@@ -1096,9 +809,9 @@
 /en/blog/2025/07/updates-202506/ -> https://anoni.net/en/updates/2025/07/updates-202506/
 /en/blog/2025/08/ooni-omg-2025/ -> https://ooni.org/post/2025-omg/
 /en/blog/2025/08/tails-7-rc/ -> /en/changelog/tails/
-/en/blog/2025/08/tor-corruption-control/ -> /en/blog/
+/en/blog/2025/08/tor-corruption-control/ -> https://anoni.net/en/articles/turkmenistan-censorship/
 /en/blog/2025/09/tails-7-released/ -> /en/changelog/tails/
-/en/blog/2025/09/tor-military-to-privacy/ -> /en/blog/
+/en/blog/2025/09/tor-military-to-privacy/ -> https://anoni.net/en/articles/tor-history/
 /en/blog/2025/09/tor-sambent-onionmasq/ -> https://anoni.net/en/articles/oniux/
 /en/blog/2025/09/updates-202508/ -> https://anoni.net/en/updates/2025/09/updates-202508/
 /en/blog/2025/10/internetfreedom-oct2025/ -> https://anoni.net/en/updates/2025/10/internetfreedom-oct2025/
@@ -1122,26 +835,10 @@
 /en/blog/2026/04/a-server-that-forgets-exploring-stateless-relays/ -> https://anoni.net/en/articles/stateless-relays/
 /en/blog/2026/04/ooni-probe-desktop-beta-2026/ -> /en/changelog/
 /en/blog/2026/04/taiwan-vasp-draft-cabinet/ -> https://anoni.net/en/join/payments-research/vasp/
-/en/blog/2026/04/what-is-differential-privacy/
-	#Civil-Society-and-Health-Data
-	#Further-Reading
-	#Government-Statistics-and-Open-Data
-	#Online-Resources-from-Taiwan
-	#Perspective-for-Chinese-Speaking-Regions
-	#Regulation-and-Industry
-	#Summary-of-the-Original-Article
-	#Taiwan-Perspective
-	#What-is-Differential-Privacy
+/en/blog/2026/04/what-is-differential-privacy/ -> https://anoni.net/en/articles/differential-privacy/
 /en/blog/2026/05/2026-campus-tor-relay-template-kit/ -> https://anoni.net/en/updates/2026/05/2026-campus-tor-relay-template-kit/
 /en/blog/2026/05/2026-cryptpad-zh-hant/ -> https://anoni.net/en/updates/2026/05/2026-cryptpad-zh-hant/
-/en/blog/2026/05/2026-financial-companies-as-censors/
-	#Financial-Companies-as-Censors-A-Sinophone-Asia-Pacific-Reading-of-EFFs-Transaction-Denied
-	#From-account-blocks-to-platform-content-policy-a-new-chain-of-cases-in-2025-2026
-	#Related-reading
-	#Sinophone-Asia-Pacific-the-same-mechanisms-with-regionally-specific-outcomes
-	#Taiwan-as-case-study-PayPals-domestic-shutdown-Stripes-continued-closure
-	#What-Reitman-compiles-a-decade-plus-of-financial-censorship-cases
-	#What-the-community-wants-to-advance-next
+/en/blog/2026/05/2026-financial-companies-as-censors/ -> https://anoni.net/en/articles/financial-censorship/
 /en/blog/2026/05/2026-onionoo-mcp-public/ -> https://anoni.net/en/updates/2026/05/2026-onionoo-mcp-public/
 /en/blog/2026/05/iran-blackout-webtunnel/ -> https://anoni.net/en/updates/2026/05/iran-blackout-webtunnel/
 /en/blog/2026/05/report-madlink/ -> https://anoni.net/en/updates/2026/05/report-madlink/
@@ -1149,196 +846,48 @@
 /en/blog/2026/06/keeping-the-doors-open/ -> https://anoni.net/en/articles/keeping-the-doors-open/
 /en/blog/2026/06/travel-ai-briefing/ -> /en/scenarios/travel-ai-briefing/
 /en/blog/2026/07/2026-coscup-anoni-track-staff/ -> https://anoni.net/en/updates/2026/07/2026-coscup-anoni-track-staff/
-/en/blog/2026/07/2026-defending-the-public-s-right-to-know/
-	#Defending-the-Publics-Right-to-Know-A-Sinophone-Asia-Pacific-Reading-of-OONI-in-Practice
-	#Related-reading
-	#Sinophone-Asia-Pacific-the-same-workflow-divergent-local-conditions
-	#What-the-original-post-covers
-	#What-you-can-do
+/en/blog/2026/07/2026-defending-the-public-s-right-to-know/ -> https://anoni.net/en/articles/ooni-public-right-to-know/
 /en/blog/2026/07/2026-grapheneos-android-17/ -> /en/tools/grapheneos/
-/en/blog/2026/07/2026-measuring-internet-censorship-challenges-trends-and-impact/
-	#Hong-Kong-Macau-Singapore-Malaysia-and-other-Simplified-Chinese-reading-regions
-	#Mainland-China-most-of-the-phenomena-described-in-the-original-have-been-the-long-term-baseline
-	#Measuring-Internet-Censorship-Challenges-Trends-and-Impact
-	#Regional-Context-Chinese-reading-Audiences
-	#Taiwan-a-high-freedom-baseline-that-still-needs-continuous-measurement
-	#What-the-original-article-covers
-	#Why-we-are-republishing-this-for-Chinese-reading-audiences
+/en/blog/2026/07/2026-measuring-internet-censorship-challenges-trends-and-impact/ -> https://anoni.net/en/articles/measuring-internet-censorship/
 /en/blog/2026/07/2026-ooni-faulty-measurements/ -> https://anoni.net/en/articles/ooni-faulty-measurements/
-/en/blog/2026/07/2026-victory-702-has-expired/
-	#Backdoor-searches-the-core-of-the-fight
-	#Related-reading
-	#Section-702-Has-Expired-A-Sinophone-Asia-Pacific-Read-on-Warrantless-US-Surveillance
-	#Seen-from-outside-the-US
-	#The-Snowden-connection
-	#What-Section-702-is
-	#What-happened-in-June-2026
-	#Why-EFF-still-calls-it-a-victory
+/en/blog/2026/07/2026-victory-702-has-expired/ -> https://anoni.net/en/articles/fisa-702-expired/
 /en/blog/2026/07/coscup-2026-community-track/ -> https://anoni.net/en/updates/2026/07/coscup-2026-community-track/
 /en/blog/2026/07/games-globe-open-data/ -> https://anoni.net/en/updates/2026/07/games-globe-open-data/
 /en/blog/2026/08/2026-anoni-net-global-gathering/ -> https://anoni.net/en/updates/2026/08/2026-anoni-net-global-gathering/
 /en/blog/2026/08/2026-browser-side-utils/ -> /en/utils/
 /en/blog/2026/08/2026-gg2026-printed-wrapper/ -> https://anoni.net/en/updates/2026/08/2026-gg2026-printed-wrapper/
 /en/blog/2026/08/brave-gpu-fingerprinting/ -> https://anoni.net/en/articles/brave-gpu-fingerprinting/
-/en/blog/2026/08/docs-corrections-202608/
-	#A-2FA-app-we-recommended-had-changed-owners
-	#A-white-strip-on-narrow-screens-traced-back-to-the-language-switcher
-	#If-you-followed-the-old-guidance
-	#Most-English-readers-never-reached-an-article
-	#Related-reading
-	#Retracting-what-we-published-and-what-changed-on-the-docs-site-in-the-past-two-weeks
-	#Seven-corrections-on-the-Interactive-overview-page
-	#Six-new-automated-checks-on-the-writing-standards
-	#Taiwans-blocking-determination-recomputed-over-the-full-dataset
-	#Thanks-to-two-community-contributors
-	#The-part-you-cannot-check-for-yourself
-	#Three-claims-withdrawn-from-the-Asia-travel-guidance
-	#Two-pages-had-drifted-from-their-own-current-state
+/en/blog/2026/08/docs-corrections-202608/ -> https://anoni.net/en/updates/2026/08/docs-corrections-202608/
 /en/blog/2026/08/ooni-mobile-throttle-drill-results/ -> https://anoni.net/en/articles/ooni-mobile-throttle-results/
 /en/blog/2026/08/ooni-mobile-throttle-drill/ -> https://anoni.net/en/updates/2026/08/ooni-mobile-throttle-drill/
 /en/blog/2026/08/snowflake-volunteer-android-app/ -> https://anoni.net/en/join/tor-snowflake/#snowflake-volunteer
 /en/blog/2026/08/tianjian-digital-privacy/ -> https://anoni.net/en/updates/2026/08/tianjian-digital-privacy/
-/en/blog/2026/09/2026-anthropic-threat-report-taiwan/
-	#A-China-linked-espionage-operation-and-an-automated-exploit-foundry
-	#A-claim-the-company-has-denied
-	#A-commercial-surveillance-vendor-infiltrating-private-groups
-	#A-front-NGO-wearing-a-real-organisations-identity
-	#Alibaba-ran-the-largest-campaign
-	#An-electronic-warfare-simulation-switched-to-twelve-targets-in-Taiwan
-	#Attribution-signals
-	#Chinas-official-denial
-	#Cloning-a-real-activists-account
-	#DeepSeek-used-the-same-approach
-	#Five-workstreams
-	#Four-cases-in-Anthropics-September-2026-threat-report-involve-Taiwan-and-here-are-the-page-numbers
-	#Further-reading
-	#How-Anthropic-is-responding
-	#How-the-report-is-organised
-	#How-the-safeguards-performed
-	#How-unauthorised-labs-reach-Claude
-	#In-Taiwan
-	#Influence-operations-and-commercial-surveillance-for-advocacy-workers
-	#Key-findings-in-the-report
-	#Key-findings-in-the-report_1
-	#Key-findings-in-the-report_2
-	#Limits-of-the-report
-	#LiteLLM-and-evaluation-sandboxes
-	#Moonshot-served-Claude-instead-of-Kimi
-	#Responses-since-publication
-	#Sections-covered-here-with-page-numbers
-	#Specific-collection-items
-	#Stability-maintenance-surveillance-and-transnational-repression
-	#Surveillance-and-recruitment-targeting-Uyghurs-in-Syria
-	#Taiwanese-political-figures-and-media-listed-as-monitoring-categories
-	#Techniques-for-extracting-reasoning-traces
-	#Techniques-shared-across-the-cases
-	#The-AI-supply-chain-as-target-loot-and-attack-compute
-	#The-Presbyterian-Church-in-Taiwan-ran-as-a-workstream-in-a-religious-affairs-intelligence-desk
-	#The-US-government-advisory-came-first
-	#The-cyber-operations-chapter-for-developers
-	#The-illicit-distillation-chapter
-	#The-monitoring-category-table
-	#The-named-labs-have-mostly-stayed-silent
-	#The-operation-chain
-	#The-user-data-carried-along-with-it
-	#Three-trends-in-the-surveillance-chapter
-	#Websites-masquerading-as-AI-service-providers
-	#What-illicit-distillation-is
-	#What-the-rest-of-the-report-covers
-	#What-to-act-on
-	#Where-the-leaked-credentials-come-from
-	#Zhipu-Xiaomi-SenseTime-and-MiniMax
+/en/blog/2026/09/2026-anthropic-threat-report-taiwan/ -> https://anoni.net/en/articles/anthropic-threat-report-taiwan/
 /en/blog/2026/09/2026-offline-first-docs/ -> /en/offline/
 /en/blog/2026/09/2026-signal-login-numberless/ -> /en/tools/signal-guide/
 /en/blog/2026/09/2026-tor-vpn-beta/ -> /en/tools/vpn-guide/
 /en/blog/2026/09/asian-diceware/ -> https://anoni.net/en/updates/2026/09/asian-diceware/
-/en/blog/2026/09/site-updates-202609/
-	#A-new-tool-and-face-detection-in-screenshot-redaction
-	#Diagrams-the-globe-tour-and-the-URL-contract
-	#Docs-site-update-review-September-2026
-	#Follow-ups-for-readers-of-the-old-guidance
-	#Further-reading
-	#Next-steps
-	#Nine-worked-examples
-	#Offline-reading-and-passkeys-in-the-first-half
-	#Scope-and-cadence
-	#The-Lab-and-the-WebRTC-transfer-measurement
-	#The-fifth-surveillance-tier
-	#The-settings-drawer
-	#Three-articles-from-this-period
-	#Three-new-regional-pages
-	#Tor-on-a-phone-and-Emergency-Help
-	#Withdrawn-statements
+/en/blog/2026/09/site-updates-202609/ -> https://anoni.net/en/updates/2026/09/site-updates-202609/
 /en/blog/2026/10/2026-anoni-net-news-launch/ -> https://anoni.net/en/updates/2026/10/2026-anoni-net-news-launch/
 /en/blog/2026/10/community-posts-moved/ -> https://anoni.net/en/updates/
 /en/blog/2026/10/geedge-leak-one-year/ -> https://anoni.net/en/articles/geedge-leak-one-year/
-/en/blog/2026/10/interseclab-coup-retranslation/
-	#A-Full-Retranslation-of-The-Internet-Coup
-	#For-Readers-and-Partners
-	#Related-Reading
-	#What-the-First-Version-Got-Wrong
+/en/blog/2026/10/interseclab-coup-retranslation/ -> https://anoni.net/en/library/interseclab-network-coup/
 /en/blog/2026/10/tech-articles-moved/ -> https://anoni.net/en/articles/
-/en/blog/archive/2026/
-	#2026
-	#A-Full-Retranslation-of-The-Internet-Coup
-	#Defending-the-Publics-Right-to-Know-A-Sinophone-Asia-Pacific-Reading-of-OONI-in-Practice
-	#Docs-site-update-review-September-2026
-	#Financial-Companies-as-Censors-A-Sinophone-Asia-Pacific-Reading-of-EFFs-Transaction-Denied
-	#Four-cases-in-Anthropics-September-2026-threat-report-involve-Taiwan-and-here-are-the-page-numbers
-	#Measuring-Internet-Censorship-Challenges-Trends-and-Impact
-	#Retracting-what-we-published-and-what-changed-on-the-docs-site-in-the-past-two-weeks
-	#Section-702-Has-Expired-A-Sinophone-Asia-Pacific-Read-on-Warrantless-US-Surveillance
-	#What-is-Differential-Privacy
-	#What-the-original-article-covers
-/en/blog/archive/2026/page/2/ -> /en/blog/
-/en/blog/category/community/
-	#Community
-	#Docs-site-update-review-September-2026
-	#Retracting-what-we-published-and-what-changed-on-the-docs-site-in-the-past-two-weeks
+/en/blog/archive/2026/ -> https://anoni.net/en/articles/
+/en/blog/archive/2026/page/2/ -> https://anoni.net/en/articles/
+/en/blog/category/community/ -> https://anoni.net/en/updates/
 /en/blog/category/event/ -> https://anoni.net/en/updates/
 /en/blog/category/events/ -> https://anoni.net/en/updates/
-/en/blog/category/news/
-	#A-Full-Retranslation-of-The-Internet-Coup
-	#Docs-site-update-review-September-2026
-	#Four-cases-in-Anthropics-September-2026-threat-report-involve-Taiwan-and-here-are-the-page-numbers
-	#News
-	#Retracting-what-we-published-and-what-changed-on-the-docs-site-in-the-past-two-weeks
-/en/blog/category/observation/
-	#Measuring-Internet-Censorship-Challenges-Trends-and-Impact
-	#Observation
-	#What-the-original-article-covers
-/en/blog/category/ooni/
-	#Defending-the-Publics-Right-to-Know-A-Sinophone-Asia-Pacific-Reading-of-OONI-in-Practice
-	#Measuring-Internet-Censorship-Challenges-Trends-and-Impact
-	#OONI
-	#What-the-original-article-covers
-/en/blog/category/perspective/
-	#Defending-the-Publics-Right-to-Know-A-Sinophone-Asia-Pacific-Reading-of-OONI-in-Practice
-	#Financial-Companies-as-Censors-A-Sinophone-Asia-Pacific-Reading-of-EFFs-Transaction-Denied
-	#Perspective
-/en/blog/category/privacy/
-	#Financial-Companies-as-Censors-A-Sinophone-Asia-Pacific-Reading-of-EFFs-Transaction-Denied
-	#Four-cases-in-Anthropics-September-2026-threat-report-involve-Taiwan-and-here-are-the-page-numbers
-	#Privacy
-	#Section-702-Has-Expired-A-Sinophone-Asia-Pacific-Read-on-Warrantless-US-Surveillance
-	#What-is-Differential-Privacy
-/en/blog/category/technology/
-	#Technology
-	#What-is-Differential-Privacy
-/en/blog/category/tor/
-	#Defending-the-Publics-Right-to-Know-A-Sinophone-Asia-Pacific-Reading-of-OONI-in-Practice
-	#Tor
-/en/blog/category/translated-article/
-	#Defending-the-Publics-Right-to-Know-A-Sinophone-Asia-Pacific-Reading-of-OONI-in-Practice
-	#Financial-Companies-as-Censors-A-Sinophone-Asia-Pacific-Reading-of-EFFs-Transaction-Denied
-	#Measuring-Internet-Censorship-Challenges-Trends-and-Impact
-	#Section-702-Has-Expired-A-Sinophone-Asia-Pacific-Read-on-Warrantless-US-Surveillance
-	#Translated-Article
-	#What-the-original-article-covers
-/en/blog/category/update/
-	#Section-702-Has-Expired-A-Sinophone-Asia-Pacific-Read-on-Warrantless-US-Surveillance
-	#Update
-/en/blog/page/2/ -> /en/blog/
+/en/blog/category/news/ -> https://anoni.net/en/updates/
+/en/blog/category/observation/ -> https://anoni.net/en/articles/
+/en/blog/category/ooni/ -> https://anoni.net/en/articles/
+/en/blog/category/perspective/ -> https://anoni.net/en/articles/
+/en/blog/category/privacy/ -> https://anoni.net/en/articles/
+/en/blog/category/technology/ -> https://anoni.net/en/articles/
+/en/blog/category/tor/ -> https://anoni.net/en/articles/
+/en/blog/category/translated-article/ -> https://anoni.net/en/articles/
+/en/blog/category/update/ -> https://anoni.net/en/updates/
+/en/blog/page/2/ -> https://anoni.net/en/articles/
 /en/changelog/
 	#Anonymity-tools
 	#Browsers-and-messaging-apps
@@ -4318,18 +3867,7 @@
 	#第三题你愿意付出多少成本
 	#第二题要防谁他们有什么能力
 	#记者保护消息来源
-/zh-cn/blog/
-	#202609-文档站更新回顾
-	#Anthropic-九月威胁报告写到台湾的四个段落从长老教会的人物档案到电子战模拟的十二个目标
-	#FISA-702-条款到期美国无令状收集境外通信的授权2026-年-6-月暂时失效
-	#PayPal-关闭台湾境内交易Stripe-至今未开放EFF-新书-Transaction-Denied-整理十多年金融审查案例
-	#什么是差分隐私
-	#介绍-Signal-自动密钥验证
-	#从肯尼亚高院到华语六地区OONI-开放数据如何进到法庭新闻室与公共纪录
-	#撤回自己写过的话近两周更正了哪些内容
-	#测量网络审查挑战趋势与影响
-	#网络政变报告的全文重译
-	#近期公告
+/zh-cn/blog/ -> https://anoni.net/zh-cn/articles/
 /zh-cn/blog/2025/01/project-relaunch-2025/ -> https://anoni.net/zh-cn/updates/2025/01/project-relaunch-2025/
 /zh-cn/blog/2025/01/專案重啟-2025/ -> https://anoni.net/zh-cn/updates/2025/01/project-relaunch-2025/
 /zh-cn/blog/2025/01/项目重启-2025/ -> https://anoni.net/zh-cn/updates/2025/01/project-relaunch-2025/
@@ -4351,22 +3889,9 @@
 /zh-cn/blog/2025/07/updates-202506/ -> https://anoni.net/zh-cn/updates/2025/07/updates-202506/
 /zh-cn/blog/2025/08/ooni-omg-2025/ -> https://ooni.org/post/2025-omg/
 /zh-cn/blog/2025/08/tails-7-rc/ -> /zh-cn/changelog/tails/
-/zh-cn/blog/2025/08/tor-corruption-control/
-	#2025-的网络大赦与审查制度
-	#土库曼的网络审查产业
-	#土库曼背景
-	#审查无国界请分享这个故事
-	#网络审查与对抗互联网
-	#腐败与监管土库曼斯坦如何将网络审查变成一门生意
+/zh-cn/blog/2025/08/tor-corruption-control/ -> https://anoni.net/zh-cn/articles/turkmenistan-censorship/
 /zh-cn/blog/2025/09/tails-7-released/ -> /zh-cn/changelog/tails/
-/zh-cn/blog/2025/09/tor-military-to-privacy/
-	#Onions-洋葱路由
-	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
-	#作者简介
-	#加密战争
-	#安全争夺战
-	#密码朋克黑客与美国军方
-	#间谍潜艇与秘密
+/zh-cn/blog/2025/09/tor-military-to-privacy/ -> https://anoni.net/zh-cn/articles/tor-history/
 /zh-cn/blog/2025/09/tor-sambent-onionmasq/ -> https://anoni.net/zh-cn/articles/oniux/
 /zh-cn/blog/2025/09/updates-202508/ -> https://anoni.net/zh-cn/updates/2025/09/updates-202508/
 /zh-cn/blog/2025/10/internetfreedom-oct2025/ -> https://anoni.net/zh-cn/updates/2025/10/internetfreedom-oct2025/
@@ -4378,7 +3903,7 @@
 /zh-cn/blog/2026/01/g0v-hackath71n/ -> https://anoni.net/zh-cn/updates/2026/01/g0v-hackath71n/
 /zh-cn/blog/2026/02/2026-discord-matrix-statement/ -> https://anoni.net/zh-cn/updates/2026/02/2026-discord-matrix-statement/
 /zh-cn/blog/2026/02/ooni-全新的匿名凭证系统/ -> https://anoni.net/zh-cn/articles/ooni-anonymous-credentials/
-/zh-cn/blog/2026/02/ooni-全新的匿名憑證系統/ -> /zh-cn/blog/
+/zh-cn/blog/2026/02/ooni-全新的匿名憑證系統/ -> https://anoni.net/zh-cn/articles/
 /zh-cn/blog/2026/03/arti-2-2-0-released-http-connect-rpc-and-relay-development/ -> /zh-cn/changelog/
 /zh-cn/blog/2026/03/arti_2_1_0_released/ -> /zh-cn/changelog/
 /zh-cn/blog/2026/03/tails-7-6/ -> /zh-cn/changelog/tails/
@@ -4390,42 +3915,9 @@
 /zh-cn/blog/2026/04/a-server-that-forgets-exploring-stateless-relays/ -> https://anoni.net/zh-cn/articles/stateless-relays/
 /zh-cn/blog/2026/04/ooni-probe-desktop-beta-2026/ -> /zh-cn/changelog/
 /zh-cn/blog/2026/04/taiwan-vasp-draft-cabinet/ -> https://anoni.net/zh-cn/join/payments-research/vasp/
-/zh-cn/blog/2026/04/what-is-differential-privacy/
-	#AOL-搜索记录泄露事件
-	#Apple
-	#ChromeMapsGoogle-Fi
-	#DPrioMozilla-Prio
-	#Google-RAPPOR
-	#OpenDP
-	#Strava-热力图事件
-	#k-匿名k-Anonymity
-	#中国地区与简体中文地区观点
-	#什么是差分隐私
-	#即时随机响应Instantaneous-Randomized-Response
-	#差分隐私之前的历史
-	#差分隐私的未来
-	#差分隐私的诞生
-	#布隆过滤器Bloom-Filters
-	#延伸阅读
-	#延伸阅读_1
-	#政府数据与个人信息保护
-	#本地差分隐私Local-Differential-Privacy
-	#永久性随机响应Permanent-Randomized-Response
-	#研究与公民数据
-	#科技企业与本地差分隐私
-	#美国人口普查
-	#起因Impetus
-	#问题所在
-	#随机响应法Randomized-Response
+/zh-cn/blog/2026/04/what-is-differential-privacy/ -> https://anoni.net/zh-cn/articles/differential-privacy/
 /zh-cn/blog/2026/05/2026-cryptpad-zh-hant/ -> https://anoni.net/zh-cn/updates/2026/05/2026-cryptpad-zh-hant/
-/zh-cn/blog/2026/05/2026-financial-companies-as-censors/
-	#PayPal-关闭台湾境内交易Stripe-至今未开放EFF-新书-Transaction-Denied-整理十多年金融审查案例
-	#Reitman-整理过去十多年的金融审查案例
-	#从账号封锁到平台内容政策2025-2026-的新案例链
-	#华语六地区都有同样故事中国大陆香港澳门新加坡马来西亚
-	#回到台湾PayPal-关闭境内交易Stripe-从未开放都是金融中介的单方面决定
-	#接下来社群想推进什么
-	#相关阅读
+/zh-cn/blog/2026/05/2026-financial-companies-as-censors/ -> https://anoni.net/zh-cn/articles/financial-censorship/
 /zh-cn/blog/2026/05/2026-onionoo-mcp-public/ -> https://anoni.net/zh-cn/updates/2026/05/2026-onionoo-mcp-public/
 /zh-cn/blog/2026/05/iran-blackout-webtunnel/ -> https://anoni.net/zh-cn/updates/2026/05/iran-blackout-webtunnel/
 /zh-cn/blog/2026/05/report-madlink/ -> https://anoni.net/zh-cn/updates/2026/05/report-madlink/
@@ -4433,272 +3925,52 @@
 /zh-cn/blog/2026/06/keeping-the-doors-open/ -> https://anoni.net/zh-cn/articles/keeping-the-doors-open/
 /zh-cn/blog/2026/06/travel-ai-briefing/ -> /zh-cn/scenarios/travel-ai-briefing/
 /zh-cn/blog/2026/07/2026-coscup-anoni-track-staff/ -> https://anoni.net/zh-cn/updates/2026/07/2026-coscup-anoni-track-staff/
-/zh-cn/blog/2026/07/2026-defending-the-public-s-right-to-know/
-	#为共同的互联网集体行动
-	#从肯尼亚诉讼看华语六地区的倡议切入点
-	#从肯尼亚高院到华语六地区OONI-开放数据如何进到法庭新闻室与公共纪录
-	#你可以做的事
-	#华语六地区的-OONI-观测覆盖现况
-	#在地脉络华语六地区如何接上这个工作流程
-	#守护公共纪录
-	#把家用网络移动网络接进这份公共纪录
-	#新闻工作者与媒体组织如何运用-OONI
-	#相关阅读
+/zh-cn/blog/2026/07/2026-defending-the-public-s-right-to-know/ -> https://anoni.net/zh-cn/articles/ooni-public-right-to-know/
 /zh-cn/blog/2026/07/2026-grapheneos-android-17/ -> /zh-cn/tools/grapheneos/
-/zh-cn/blog/2026/07/2026-measuring-internet-censorship-challenges-trends-and-impact/
-	#从测量到倡议
-	#使用-OONI-Probe-时的风险评估
-	#加密化网络中越来越不透明的审查
-	#国家内网与允许清单做法的兴起
-	#审查与隐私技术的拉锯
-	#延伸阅读
-	#文章描述的多数现象在中国大陆是长期常态
-	#流量限速与服务劣化
-	#测量网络审查挑战趋势与影响
-	#测量网络审查的挑战
-	#浮现中的网络审查趋势
-	#港澳新马等地区的网络层介入呈现不同形态
-	#短期控制的针对性间歇性封锁
-	#简体中文使用者地区的观察
-	#系统性压制的长期封锁
-	#网络审查的全球化与常态化
+/zh-cn/blog/2026/07/2026-measuring-internet-censorship-challenges-trends-and-impact/ -> https://anoni.net/zh-cn/articles/measuring-internet-censorship/
 /zh-cn/blog/2026/07/2026-ooni-faulty-measurements/ -> https://anoni.net/zh-cn/articles/ooni-faulty-measurements/
-/zh-cn/blog/2026/07/2026-victory-702-has-expired/
-	#2026-年-6-月发生什么
-	#FISA-702-条款到期美国无令状收集境外通信的授权2026-年-6-月暂时失效
-	#Section-702-是什么
-	#为什么-EFF-把暂时失效也当成胜利
-	#你仍然是合法收集对象
-	#后门搜索backdoor-searches为什么是争议核心
-	#回到华语地区你本来就是境外监控的合法对象
-	#相关阅读
-	#真正的防线是端对端加密
-	#谁的风险更高社群能一起做什么
-	#跟斯诺登事件的关联
+/zh-cn/blog/2026/07/2026-victory-702-has-expired/ -> https://anoni.net/zh-cn/articles/fisa-702-expired/
 /zh-cn/blog/2026/07/coscup-2026-community-track/ -> https://anoni.net/zh-cn/updates/2026/07/coscup-2026-community-track/
 /zh-cn/blog/2026/07/games-globe-open-data/ -> https://anoni.net/zh-cn/updates/2026/07/games-globe-open-data/
 /zh-cn/blog/2026/08/2026-anoni-net-global-gathering/ -> https://anoni.net/zh-cn/updates/2026/08/2026-anoni-net-global-gathering/
 /zh-cn/blog/2026/08/2026-browser-side-utils/ -> /zh-cn/utils/
 /zh-cn/blog/2026/08/2026-gg2026-printed-wrapper/ -> https://anoni.net/zh-cn/updates/2026/08/2026-gg2026-printed-wrapper/
 /zh-cn/blog/2026/08/brave-gpu-fingerprinting/ -> https://anoni.net/zh-cn/articles/brave-gpu-fingerprinting/
-/zh-cn/blog/2026/08/docs-corrections-202608/
-	#两位社群伙伴的贡献
-	#两页的叙述已经对不上现况
-	#互动作品总览页的七处更正
-	#你没有办法自己验证的那部分
-	#写作规范多了六条自动检查
-	#出差与研讨会那页撤回了三处叙述
-	#台湾的封锁判定改用全量数据重算
-	#推荐过的-2FA-app-已经易主
-	#撤回自己写过的话近两周更正了哪些内容
-	#照着旧版做过准备要补的五件事
-	#相关阅读
-	#窄屏幕的白边查到了语言切换菜单
-	#英文读者点进来多半没读到文章
+/zh-cn/blog/2026/08/docs-corrections-202608/ -> https://anoni.net/zh-cn/updates/2026/08/docs-corrections-202608/
 /zh-cn/blog/2026/08/ooni-mobile-throttle-drill-results/ -> https://anoni.net/zh-cn/articles/ooni-mobile-throttle-results/
 /zh-cn/blog/2026/08/ooni-mobile-throttle-drill/ -> https://anoni.net/zh-cn/updates/2026/08/ooni-mobile-throttle-drill/
-/zh-cn/blog/2026/08/signal-automatic-key-verification/
-	#Signal-没有对这则报导表态
-	#中间人-Mallory-攻击
-	#为什么标识符要先过一层可验证随机函数
-	#介绍-Signal-自动密钥验证
-	#你的-App-自己检查验证联系人要手动
-	#使用账本
-	#公钥与私钥入门
-	#关联设备已经是刑事侦查的常态工具
-	#关联设备是它看不到的地方
-	#匿名查询的保护是双向的
-	#只作用在一对一群组没有自动验证的入口
-	#只想知道结论的话
-	#可验证性到你的手机就断了
-	#后续补充2026-08-13
-	#后续补充2026-09-09
-	#回到-Signal-本身
-	#在台湾与周边的脉络
-	#审计方本身也是一种信任
-	#审计的独立性建立在跨组织不在跨法律管辖
-	#密钥透明度不是-Signal-首创
-	#密钥透明度目前的实际样貌
-	#对方就在你身边时
-	#常见问题
-	#延伸阅读
-	#引入索引本
-	#法院划出的界线落在关联设备做不到的地方
-	#用比喻设计一套密钥透明度系统
-	#监测
-	#第三方审计方
-	#篡改终究会被发现但不会当场被挡下
-	#结语
-	#绿色对勾会被读成什么空白又会被读成什么
-	#绿色对勾保证什么不保证什么
-	#编辑注解
-	#职员本身呢
-	#要验证别人需先有对方的电话号码
-	#设备离开你的视线之后
-	#账号背后换了人密钥不会变
+/zh-cn/blog/2026/08/signal-automatic-key-verification/ -> /zh-cn/tools/signal-guide/
 /zh-cn/blog/2026/08/snowflake-volunteer-android-app/ -> https://anoni.net/zh-cn/join/tor-snowflake/#snowflake-volunteer
 /zh-cn/blog/2026/08/tianjian-digital-privacy/ -> https://anoni.net/zh-cn/updates/2026/08/tianjian-digital-privacy/
-/zh-cn/blog/2026/09/2026-anthropic-threat-report-taiwan/
-	#AI-供应链同时是目标战利品与算力资源
-	#Anthropic-九月威胁报告写到台湾的四个段落从长老教会的人物档案到电子战模拟的十二个目标
-	#Anthropic-的防制做法
-	#LiteLLM-与评测沙盒
-	#一个中国关联的间谍行动与自动化漏洞工厂
-	#一则已被否认的传闻
-	#中国官方的否认
-	#五条工作线
-	#作业链
-	#假冒-AI-服务供应商的网站
-	#具体的收集项目
-	#冒用真实组织身份的门面-NGO
-	#凭证是从哪里外泄的
-	#台湾基督长老教会被编进一份宗教事务情报作业
-	#台湾那边的反应
-	#商业监控厂商渗透私人群组
-	#复制真实运动者的账号
-	#安全机制在这批案例中的表现
-	#归因信号
-	#影响力行动与商业监控里与倡议工作者相关的段落
-	#报告其他章节的范围
-	#报告列出的重点
-	#报告列出的重点_1
-	#报告列出的重点_2
-	#报告发布之后的各界回应
-	#报告的基本结构
-	#抽取推理轨迹的手法
-	#智谱小米商汤与-MiniMax
-	#月之暗面把-Kimi-用户的请求转给-Claude
-	#未授权实验室如何取得-Claude
-	#本文涵盖的段落与页码
-	#深度求索采用同一套手法
-	#用户数据被带进来的部分
-	#电子战软件的模拟场景被改成台湾的十二个目标
-	#监控章节的三项趋势
-	#监控类目表
-	#相关阅读
-	#维稳监控与跨国镇压
-	#网络行动章节里与开发者直接相关的段落
-	#美国政府的公告排在报告之前
-	#舆情简报把台湾政治人物与媒体列成监控类目
-	#被点名的实验室多半没有实质回应
-	#读完之后可以处理的几件事
-	#跨案例的共同手法
-	#这份报告的局限
-	#针对叙利亚维吾尔人的监控与招募
-	#阿里巴巴是规模最大的一次
-	#非法蒸馏的定义
-	#非法蒸馏章节
+/zh-cn/blog/2026/09/2026-anthropic-threat-report-taiwan/ -> https://anoni.net/zh-cn/articles/anthropic-threat-report-taiwan/
 /zh-cn/blog/2026/09/2026-offline-first-docs/ -> /zh-cn/offline/
 /zh-cn/blog/2026/09/2026-signal-login-numberless/ -> /zh-cn/tools/signal-guide/
 /zh-cn/blog/2026/09/2026-tor-vpn-beta/ -> /zh-cn/tools/vpn-guide/
 /zh-cn/blog/2026/09/asian-diceware/ -> https://anoni.net/zh-cn/updates/2026/09/asian-diceware/
-/zh-cn/blog/2026/09/site-updates-202609/
-	#202609-文档站更新回顾
-	#九篇使用情境
-	#前半段的离线阅读与-passkey
-	#在地脉络的三页新内容
-	#实验区与-WebRTC-传文件量测
-	#已作废的叙述
-	#手机上的-Tor-与紧急求救
-	#接下来
-	#新工具与截图遮蔽的人脸检测
-	#旧版读者的补充事项
-	#监控能力的第五层
-	#相关阅读
-	#示意图地球仪导览与网址合约
-	#系列的范围与节奏
-	#设置抽屉
-	#近期的三篇文章
+/zh-cn/blog/2026/09/site-updates-202609/ -> https://anoni.net/zh-cn/updates/2026/09/site-updates-202609/
 /zh-cn/blog/2026/10/2026-anoni-net-news-launch/ -> https://anoni.net/zh-cn/updates/2026/10/2026-anoni-net-news-launch/
 /zh-cn/blog/2026/10/community-posts-moved/ -> https://anoni.net/zh-cn/updates/
 /zh-cn/blog/2026/10/geedge-leak-one-year/ -> https://anoni.net/zh-cn/articles/geedge-leak-one-year/
-/zh-cn/blog/2026/10/interseclab-coup-retranslation/
-	#Geedge-对-WebTunnel-的封锁研究
-	#公司回复信
-	#各国数据的访问与分享
-	#旧链接与反馈
-	#没有加密的连接
-	#相关阅读
-	#网络政变报告的全文重译
-	#补上与更正的内容
-	#读过旧版的人可以回头看的四个地方
+/zh-cn/blog/2026/10/interseclab-coup-retranslation/ -> https://anoni.net/zh-cn/library/interseclab-network-coup/
 /zh-cn/blog/2026/10/tech-articles-moved/ -> https://anoni.net/zh-cn/articles/
-/zh-cn/blog/archive/2025/
-	#2025
-	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
-	#腐败与监管土库曼斯坦如何将网络审查变成一门生意
-/zh-cn/blog/archive/2026/
-	#2026
-	#202609-文档站更新回顾
-	#Anthropic-九月威胁报告写到台湾的四个段落从长老教会的人物档案到电子战模拟的十二个目标
-	#FISA-702-条款到期美国无令状收集境外通信的授权2026-年-6-月暂时失效
-	#PayPal-关闭台湾境内交易Stripe-至今未开放EFF-新书-Transaction-Denied-整理十多年金融审查案例
-	#什么是差分隐私
-	#介绍-Signal-自动密钥验证
-	#从肯尼亚高院到华语六地区OONI-开放数据如何进到法庭新闻室与公共纪录
-	#撤回自己写过的话近两周更正了哪些内容
-	#测量网络审查挑战趋势与影响
-	#网络政变报告的全文重译
-/zh-cn/blog/archive/2026/page/2/ -> /zh-cn/blog/
-/zh-cn/blog/archive/2026/page/3/ -> /zh-cn/blog/
-/zh-cn/blog/category/ooni/
-	#OONI
-	#从肯尼亚高院到华语六地区OONI-开放数据如何进到法庭新闻室与公共纪录
-	#测量网络审查挑战趋势与影响
-/zh-cn/blog/category/tails/
-	#Tails
-	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
-	#腐败与监管土库曼斯坦如何将网络审查变成一门生意
-/zh-cn/blog/category/tor/
-	#Tor
-	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
-	#从肯尼亚高院到华语六地区OONI-开放数据如何进到法庭新闻室与公共纪录
-	#腐败与监管土库曼斯坦如何将网络审查变成一门生意
+/zh-cn/blog/archive/2025/ -> https://anoni.net/zh-cn/articles/
+/zh-cn/blog/archive/2026/ -> https://anoni.net/zh-cn/articles/
+/zh-cn/blog/archive/2026/page/2/ -> https://anoni.net/zh-cn/articles/
+/zh-cn/blog/archive/2026/page/3/ -> https://anoni.net/zh-cn/articles/
+/zh-cn/blog/category/ooni/ -> https://anoni.net/zh-cn/articles/
+/zh-cn/blog/category/tails/ -> https://anoni.net/zh-cn/articles/
+/zh-cn/blog/category/tor/ -> https://anoni.net/zh-cn/articles/
 /zh-cn/blog/category/公告/ -> https://anoni.net/zh-cn/updates/
-/zh-cn/blog/category/技术/
-	#什么是差分隐私
-	#介绍-Signal-自动密钥验证
-	#技术
-/zh-cn/blog/category/更新/
-	#202609-文档站更新回顾
-	#Anthropic-九月威胁报告写到台湾的四个段落从长老教会的人物档案到电子战模拟的十二个目标
-	#FISA-702-条款到期美国无令状收集境外通信的授权2026-年-6-月暂时失效
-	#PayPal-关闭台湾境内交易Stripe-至今未开放EFF-新书-Transaction-Denied-整理十多年金融审查案例
-	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
-	#撤回自己写过的话近两周更正了哪些内容
-	#更新
-	#网络政变报告的全文重译
-	#腐败与监管土库曼斯坦如何将网络审查变成一门生意
-/zh-cn/blog/category/更新/page/2/ -> /zh-cn/blog/
-/zh-cn/blog/category/社区/
-	#202609-文档站更新回顾
-	#撤回自己写过的话近两周更正了哪些内容
-	#社区
-/zh-cn/blog/category/翻译文章/
-	#FISA-702-条款到期美国无令状收集境外通信的授权2026-年-6-月暂时失效
-	#PayPal-关闭台湾境内交易Stripe-至今未开放EFF-新书-Transaction-Denied-整理十多年金融审查案例
-	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
-	#介绍-Signal-自动密钥验证
-	#从肯尼亚高院到华语六地区OONI-开放数据如何进到法庭新闻室与公共纪录
-	#测量网络审查挑战趋势与影响
-	#翻译文章
-	#腐败与监管土库曼斯坦如何将网络审查变成一门生意
-/zh-cn/blog/category/翻译文章/page/2/ -> /zh-cn/blog/
-/zh-cn/blog/category/观察/
-	#测量网络审查挑战趋势与影响
-	#观察
-/zh-cn/blog/category/隐私/
-	#Anthropic-九月威胁报告写到台湾的四个段落从长老教会的人物档案到电子战模拟的十二个目标
-	#FISA-702-条款到期美国无令状收集境外通信的授权2026-年-6-月暂时失效
-	#PayPal-关闭台湾境内交易Stripe-至今未开放EFF-新书-Transaction-Denied-整理十多年金融审查案例
-	#什么是差分隐私
-	#介绍-Signal-自动密钥验证
-	#隐私
-/zh-cn/blog/page/2/
-	#Tor-的秘密历史如何从军事项目变成维系隐私的生命线
-	#博客存档
-	#腐败与监管土库曼斯坦如何将网络审查变成一门生意
-/zh-cn/blog/page/3/ -> /zh-cn/blog/
+/zh-cn/blog/category/技术/ -> https://anoni.net/zh-cn/articles/
+/zh-cn/blog/category/更新/ -> https://anoni.net/zh-cn/updates/
+/zh-cn/blog/category/更新/page/2/ -> https://anoni.net/zh-cn/articles/
+/zh-cn/blog/category/社区/ -> https://anoni.net/zh-cn/updates/
+/zh-cn/blog/category/翻译文章/ -> https://anoni.net/zh-cn/articles/
+/zh-cn/blog/category/翻译文章/page/2/ -> https://anoni.net/zh-cn/articles/
+/zh-cn/blog/category/观察/ -> https://anoni.net/zh-cn/articles/
+/zh-cn/blog/category/隐私/ -> https://anoni.net/zh-cn/articles/
+/zh-cn/blog/page/2/ -> https://anoni.net/zh-cn/articles/
+/zh-cn/blog/page/3/ -> https://anoni.net/zh-cn/articles/
 /zh-cn/changelog/
 	#先看哪一页
 	#匿名工具

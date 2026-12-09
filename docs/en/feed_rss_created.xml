@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>anoni.net Docs</title>
+<link>https://anoni.net/docs/en/</link>
+<description>The Docs blog has been retired</description>
+<language>en</language>
+<lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+<item>
+<title>The Docs blog has been retired</title>
+<link>https://anoni.net/en/articles/</link>
+<guid isPermaLink="false">anoni-net-docs-blog-retired-2026-12</guid>
+<pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+<description>The Docs blog was taken down in December 2026. Translations and analysis moved to Articles on the community homepage, and announcements and site updates are in Community updates. Subscribe to https://anoni.net/en/updates/feed.xml for community updates and https://anoni.net/docs/en/changelog/feed.xml for software release notes.</description>
+</item>
+</channel>
+</rss>

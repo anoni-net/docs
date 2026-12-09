@@ -122,8 +122,8 @@ nav:
       # 排在 utils 那一串後面，index 頁的卡片順序不含它（那一串由
       # tools/test_utils_index_order.mjs 盯著，只認 utils/*.md）。
       - !ENV [NAV_GAMES, "Interactive"]: games/index.md
-  # The blog stopped taking new posts in 2026-12 and moved under "About the Docs" as an
-  # archive (toomore/anoni-net-ws#544).
+  # The blog stopped taking new posts in 2026-12 and was taken down the same month; its posts
+  # moved to the community homepage (toomore/anoni-net-ws#544).
   - !ENV [NAV_POST, "Updates"]:
       # With the blog moved out, changelog/index.md leads the group as its index page,
       # so the nav shows its icon like the other sections
@@ -153,10 +153,6 @@ nav:
       - about/index.md
       - about/how-you-are-reading.md
       - offline.md
-      # Wrapped in its own group so the archive and category pages the blog plugin adds
-      # stay inside it instead of spilling into "About the Docs".
-      - "Blog archive":
-          - blog/index.md
   - "Community anoni.net": https://anoni.net/en/
 theme:
   name: material
@@ -315,7 +311,6 @@ extra_css:
 extra_javascript:
   - js/vega-vega-lite-vega-embed-ondemand.js
 hooks:
-  - hooks/latest_posts.py
   - hooks/changelog_digest.py
   # 要排在 offline_index 前面，那支記的頁面大小與資產才是換成 <use> 之後的樣子
   - hooks/nav_icon_sprite.py
@@ -327,6 +322,30 @@ plugins:
         - en
   - redirects:
       redirect_maps:
+        # 2026-12 部落格整區下架（toomore/anoni-net-ws#544）：翻譯與分析搬到社群首頁的技術文章，
+        # 文件站更新回顧搬到社群動態，網路政變的重譯說明併進報告導讀頁，Signal 自動金鑰驗證併進 signal-guide。
+        # 列表、分類與封存頁一律接到技術文章，社群與更新類的分類接到社群動態。
+        'blog/index.md': 'https://anoni.net/en/articles/'
+        'blog/2026/04/what-is-differential-privacy.md': 'https://anoni.net/en/articles/differential-privacy/'
+        'blog/2026/05/2026-financial-companies-as-censors.md': 'https://anoni.net/en/articles/financial-censorship/'
+        'blog/2026/07/2026-defending-the-public-s-right-to-know.md': 'https://anoni.net/en/articles/ooni-public-right-to-know/'
+        'blog/2026/07/2026-measuring-internet-censorship-challenges-trends-and-impact.md': 'https://anoni.net/en/articles/measuring-internet-censorship/'
+        'blog/2026/07/2026-victory-702-has-expired.md': 'https://anoni.net/en/articles/fisa-702-expired/'
+        'blog/2026/08/docs-corrections-202608.md': 'https://anoni.net/en/updates/2026/08/docs-corrections-202608/'
+        'blog/2026/09/2026-anthropic-threat-report-taiwan.md': 'https://anoni.net/en/articles/anthropic-threat-report-taiwan/'
+        'blog/2026/09/site-updates-202609.md': 'https://anoni.net/en/updates/2026/09/site-updates-202609/'
+        'blog/2026/10/interseclab-coup-retranslation.md': 'https://anoni.net/en/library/interseclab-network-coup/'
+        'blog/archive/2026.md': 'https://anoni.net/en/articles/'
+        'blog/category/community.md': 'https://anoni.net/en/updates/'
+        'blog/category/news.md': 'https://anoni.net/en/updates/'
+        'blog/category/observation.md': 'https://anoni.net/en/articles/'
+        'blog/category/ooni.md': 'https://anoni.net/en/articles/'
+        'blog/category/perspective.md': 'https://anoni.net/en/articles/'
+        'blog/category/privacy.md': 'https://anoni.net/en/articles/'
+        'blog/category/technology.md': 'https://anoni.net/en/articles/'
+        'blog/category/tor.md': 'https://anoni.net/en/articles/'
+        'blog/category/translated-article.md': 'https://anoni.net/en/articles/'
+        'blog/category/update.md': 'https://anoni.net/en/updates/'
         # Moved to the anoni.net top level in 2026-10 (toomore/anoni-net-ws#397). nginx on m6
         # answers these with a 301 first, see tools/nginx-docs-moved.conf in anoni-net/www.
         # These pages are the fallback for hosts without that nginx, such as the IPFS mirror.
@@ -504,14 +523,14 @@ plugins:
         'blog/2026/10/geedge-leak-one-year.md': 'https://anoni.net/en/articles/geedge-leak-one-year/'
         'blog/2026/10/community-posts-moved.md': 'https://anoni.net/en/updates/'
         'blog/2026/10/tech-articles-moved.md': 'https://anoni.net/en/articles/'
-        # 文章變少之後消失的分頁，接回部落格首頁
-        'blog/page/2.md': 'blog/index.md'
-        'blog/archive/2026/page/2.md': 'blog/index.md'
+        # 文章變少之後消失的分頁，部落格下架後接到社群首頁的技術文章
+        'blog/page/2.md': 'https://anoni.net/en/articles/'
+        'blog/archive/2026/page/2.md': 'https://anoni.net/en/articles/'
         'blog/2025/08/ooni-omg-2025.md': 'https://ooni.org/post/2025-omg/'
         'blog/2025/08/tails-7-rc.md': 'changelog/tails.md'
-        'blog/2025/08/tor-corruption-control.md': 'blog/index.md'
+        'blog/2025/08/tor-corruption-control.md': 'https://anoni.net/en/articles/turkmenistan-censorship/'
         'blog/2025/09/tails-7-released.md': 'changelog/tails.md'
-        'blog/2025/09/tor-military-to-privacy.md': 'blog/index.md'
+        'blog/2025/09/tor-military-to-privacy.md': 'https://anoni.net/en/articles/tor-history/'
         'blog/2025/09/tor-sambent-onionmasq.md': 'https://anoni.net/en/articles/oniux/'
         'blog/2025/10/tails-7-1-released.md': 'changelog/tails.md'
         'blog/2025/10/tor-support-new-home.md': 'tools/what-is-tor.md'
@@ -584,23 +603,6 @@ plugins:
       locale: en
       enable_creation_date: true
       enable_parallel_processing: true
-  - blog:
-      post_url_date_format: yyyy/MM
-      post_url_format: "{date}/{slug}"
-      archive: true
-      categories: true
-      categories_name: !ENV [CATE_NAME, "Categories"]
-  - rss:
-      image: https://anoni.net/docs/assets/images/logo-tonal.png
-      match_path: blog/posts/.*
-      date_from_meta:
-        as_creation: date
-        as_update: git
-      categories:
-        - categories
-        - tages
-      pretty_print: false
-      abstract_chars_count: -1
   - charts:
       vega_theme_light: powerbi
       vega_theme_dark: carbong100

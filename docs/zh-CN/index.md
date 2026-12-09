@@ -51,7 +51,7 @@ hide:
 
 ## :material-bullhorn-outline: 社区公告 { #近期公告 }
 
-社区的公告、活动与文档站的更新消息都在社区首页的[社区动态](https://anoni.net/zh-cn/updates/){target="_blank"}，文档站博客的旧文章收在[博客存档](./blog/index.md)。
+社区的公告、活动与文档站的更新消息都在社区首页的[社区动态](https://anoni.net/zh-cn/updates/){target="_blank"}，文档站博客过去的翻译与文章收在社区首页的[技术文章](https://anoni.net/zh-cn/articles/){target="_blank"}。
 
 ## :material-account-switch-outline: 换个处境看看
 

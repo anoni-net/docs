@@ -120,7 +120,7 @@ nav:
       # 排在 utils 那一串後面，index 頁的卡片順序不含它（那一串由
       # tools/test_utils_index_order.mjs 盯著，只認 utils/*.md）。
       - !ENV [NAV_GAMES, "互動與呈現"]: games/index.md
-  # 部落格 2026-12 起停止新增，移到「關於文件站」底下當封存（toomore/anoni-net-ws#544）。
+  # 部落格 2026-12 起停止新增，同月整區下架，文章搬到社群首頁（toomore/anoni-net-ws#544）。
   - !ENV [NAV_POST, "資訊更新"]:
       # 部落格移走之後這一組只剩更新日誌，changelog/index.md 直接當索引頁，導覽才帶得出圖示
       - changelog/index.md
@@ -143,9 +143,6 @@ nav:
       - about/index.md
       - about/how-you-are-reading.md
       - offline.md
-      # 包成一個子分組，blog 外掛產生的封存與分類頁才會收在這一組底下，不會散進「關於文件站」。
-      - "部落格封存":
-          - blog/index.md
   - "社群 anoni.net": https://anoni.net/
 theme:
   name: material
@@ -300,7 +297,6 @@ extra_css:
 extra_javascript:
   - js/vega-vega-lite-vega-embed-ondemand.js
 hooks:
-  - hooks/latest_posts.py
   - hooks/changelog_digest.py
   # 要排在 offline_index 前面，那支記的頁面大小與資產才是換成 <use> 之後的樣子
   - hooks/nav_icon_sprite.py
@@ -319,6 +315,34 @@ plugins:
         - en
   - redirects:
       redirect_maps:
+        # 2026-12 部落格整區下架（toomore/anoni-net-ws#544）：翻譯與分析搬到社群首頁的技術文章，
+        # 文件站更新回顧搬到社群動態，網路政變的重譯說明併進報告導讀頁，Signal 自動金鑰驗證併進 signal-guide。
+        # 列表、分類與封存頁一律接到技術文章，社群與更新類的分類接到社群動態。
+        'blog/index.md': 'https://anoni.net/articles/'
+        'blog/2025/08/tor-corruption-control.md': 'https://anoni.net/articles/turkmenistan-censorship/'
+        'blog/2025/09/tor-military-to-privacy.md': 'https://anoni.net/articles/tor-history/'
+        'blog/2026/04/what-is-differential-privacy.md': 'https://anoni.net/articles/differential-privacy/'
+        'blog/2026/05/2026-financial-companies-as-censors.md': 'https://anoni.net/articles/financial-censorship/'
+        'blog/2026/07/2026-defending-the-public-s-right-to-know.md': 'https://anoni.net/articles/ooni-public-right-to-know/'
+        'blog/2026/07/2026-measuring-internet-censorship-challenges-trends-and-impact.md': 'https://anoni.net/articles/measuring-internet-censorship/'
+        'blog/2026/07/2026-victory-702-has-expired.md': 'https://anoni.net/articles/fisa-702-expired/'
+        'blog/2026/08/docs-corrections-202608.md': 'https://anoni.net/updates/2026/08/docs-corrections-202608/'
+        'blog/2026/08/signal-automatic-key-verification.md': 'tools/signal-guide.md'
+        'blog/2026/09/2026-anthropic-threat-report-taiwan.md': 'https://anoni.net/articles/anthropic-threat-report-taiwan/'
+        'blog/2026/09/site-updates-202609.md': 'https://anoni.net/updates/2026/09/site-updates-202609/'
+        'blog/2026/10/interseclab-coup-retranslation.md': 'https://anoni.net/library/interseclab-network-coup/'
+        'blog/archive/2025.md': 'https://anoni.net/articles/'
+        'blog/archive/2026.md': 'https://anoni.net/articles/'
+        'blog/category/ooni.md': 'https://anoni.net/articles/'
+        'blog/category/tails.md': 'https://anoni.net/articles/'
+        'blog/category/tor.md': 'https://anoni.net/articles/'
+        'blog/category/技術.md': 'https://anoni.net/articles/'
+        'blog/category/更新.md': 'https://anoni.net/updates/'
+        'blog/category/社群.md': 'https://anoni.net/updates/'
+        'blog/category/翻譯文章.md': 'https://anoni.net/articles/'
+        'blog/category/觀察.md': 'https://anoni.net/articles/'
+        'blog/category/隱私.md': 'https://anoni.net/articles/'
+        'blog/page/2.md': 'https://anoni.net/articles/'
         # 2026-10 搬到 anoni.net 頂層的頁面（toomore/anoni-net-ws#397）。m6 的 nginx 會先回 301，
         # 對照表在 anoni-net/www 的 tools/nginx-docs-moved.conf，這裡是給沒有那層 nginx 的
         # 鏡像（例如 IPFS）用的。
@@ -438,12 +462,12 @@ plugins:
         'blog/2026/10/geedge-leak-one-year.md': 'https://anoni.net/articles/geedge-leak-one-year/'
         'blog/2026/10/community-posts-moved.md': 'https://anoni.net/updates/'
         'blog/2026/10/tech-articles-moved.md': 'https://anoni.net/articles/'
-        # 文章變少之後消失的分頁，接回部落格首頁
-        'blog/page/3.md': 'blog/index.md'
-        'blog/archive/2026/page/3.md': 'blog/index.md'
-        'blog/archive/2026/page/2.md': 'blog/index.md'
-        'blog/category/更新/page/2.md': 'blog/index.md'
-        'blog/category/翻譯文章/page/2.md': 'blog/index.md'
+        # 文章變少之後消失的分頁，部落格下架後接到社群首頁的技術文章
+        'blog/page/3.md': 'https://anoni.net/articles/'
+        'blog/archive/2026/page/3.md': 'https://anoni.net/articles/'
+        'blog/archive/2026/page/2.md': 'https://anoni.net/articles/'
+        'blog/category/更新/page/2.md': 'https://anoni.net/articles/'
+        'blog/category/翻譯文章/page/2.md': 'https://anoni.net/articles/'
         'community/brand-assets.md': 'https://anoni.net/brand/'
         'activity/index.md': 'https://anoni.net/events/'
         'activity/gg2026.md': 'https://anoni.net/events/gg2026/'
@@ -538,7 +562,7 @@ plugins:
         'blog/2025/12/ntnu-nz.md': 'https://anoni.net/updates/2025/12/ntnu-nz/'
         # 「公告」分類的文章都搬到社群首頁之後，分類頁不再產生
         'blog/category/公告.md': 'https://anoni.net/updates/'
-        'blog/2026/02/ooni-全新的匿名凭证系统.md': 'blog/index.md'
+        'blog/2026/02/ooni-全新的匿名凭证系统.md': 'https://anoni.net/articles/'
         'regional.md': 'https://anoni.net/join/privacy-guide/'
         'regional/tor-relay-watcher.md': 'https://anoni.net/projects/pulse/'
         # 2026-12 寫給組織、志工與社群規劃的七頁搬到社群首頁（toomore/anoni-net-ws#544）
@@ -581,23 +605,6 @@ plugins:
       locale: en
       enable_creation_date: true
       enable_parallel_processing: true
-  - blog:
-      post_url_date_format: yyyy/MM
-      post_url_format: "{date}/{slug}"
-      archive: true
-      categories: true
-      categories_name: !ENV [CATE_NAME, "文章類型"]
-  - rss:
-      image: https://anoni.net/docs/assets/images/logo-tonal.png
-      match_path: blog/posts/.*
-      date_from_meta:
-        as_creation: date
-        as_update: git
-      categories:
-        - categories
-        - tages
-      pretty_print: false
-      abstract_chars_count: -1
   - charts:
       vega_theme_light: powerbi
       vega_theme_dark: carbong100

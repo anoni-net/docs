@@ -73,7 +73,6 @@ Anonymity and privacy are the subject of this site, and the writing has to hold 
 ## 7. Output conventions
 
 - Filenames all lowercase, hyphen-separated, English slugs.
-- Blog front matter needs `date`, `slug`, `categories`, and `authors`, plus `summary` or `description`.
 - Internal links use relative paths, not absolute URLs. The exception is linking to a page that exists only in Chinese, which needs a full URL and a `(in Chinese)` marker.
 - Full external URLs: the default language zh-TW carries no language segment (`https://anoni.net/docs/...`). zh-CN uses lowercase `https://anoni.net/docs/zh-cn/...` and English uses `https://anoni.net/docs/en/...`.
 - To show a banned construction as an example in a Chinese page, wrap the passage in `<!-- docs-style-lint: disable -->` and `<!-- docs-style-lint: enable -->`. The linter in CI only covers `docs/zh-TW` and `docs/zh-CN`, so these markers do nothing in an English page and the English rules in section 3 rest on human review.

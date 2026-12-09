@@ -124,7 +124,7 @@ icon: material/shield-search
 - 与流亡社区或跨国倡议网络的协作。这类连结是已记录的监控作业长期锁定的对象
 - 本人或核心伙伴的家人是否仍住在中国大陆或香港。施力点落在境内的家人身上时，人在海外不构成保护
 
-三项的依据见 [Anthropic 九月威胁报告写到台湾的四个段落](../blog/posts/2026-anthropic-threat-report-taiwan.md)，逐段标了报告页码。这一层的能力边界见 [监控现在做得到什么](./surveillance-capability.md) 的公开来源的情报建档一节。
+三项的依据见 [Anthropic 九月威胁报告写到台湾的四个段落](https://anoni.net/zh-cn/articles/anthropic-threat-report-taiwan/){target="_blank"}，逐段标了报告页码。这一层的能力边界见 [监控现在做得到什么](./surveillance-capability.md) 的公开来源的情报建档一节。
 
 ## 威胁模型不是「设定一次就完成」
 

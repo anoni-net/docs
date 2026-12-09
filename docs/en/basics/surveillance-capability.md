@@ -180,7 +180,7 @@ Being written into a file and being acted on are different things. The summonses
 
 ### Where the boundary sits
 
-Anthropic sees only what passed through its own models, so equivalent activity elsewhere is out of scope. Attribution and confidence levels are Anthropic's own judgments, and several cases carry a low or medium confidence marker in the report. Page-by-page notes and the report's own limits are in [our summary of it](../blog/posts/2026-anthropic-threat-report-taiwan.md).
+Anthropic sees only what passed through its own models, so equivalent activity elsewhere is out of scope. Attribution and confidence levels are Anthropic's own judgments, and several cases carry a low or medium confidence marker in the report. Page-by-page notes and the report's own limits are in [our summary of it](https://anoni.net/en/articles/anthropic-threat-report-taiwan/){target="_blank"}.
 
 ### The one thing an ordinary person can do
 
@@ -227,7 +227,7 @@ Both capability and law keep moving, and the facial-recognition legislative trac
 - [How phones are tracked and monitored](./phone-surveillance.md) — cell towers, fake base stations, Wi-Fi, and apps, seen from the phone itself
 - [Networks mistaken for anonymity](mistaken-for-anonymity.md) — changing tools does not by itself reduce the number of observers
 - [VPN risks and how to choose one](../tools/vpn-guide.md) — what the VPN row in the table above does and does not buy you
-- [Four cases in Anthropic's September 2026 threat report involve Taiwan](../blog/posts/2026-anthropic-threat-report-taiwan.md) — an operation outside the four layers on this page: open-source profiling whose labor cost has dropped to what a single operator can sustain
+- [Four cases in Anthropic's September 2026 threat report involve Taiwan](https://anoni.net/en/articles/anthropic-threat-report-taiwan/){target="_blank"} — an operation outside the four layers on this page: open-source profiling whose labor cost has dropped to what a single operator can sustain
 
 [^anthropic2026]: [Detecting and countering misuse of AI: September 2026](https://www.anthropic.com/threat-intelligence-report-september-2026){target="_blank"} — Anthropic, 10 September 2026. 154 pages, covering abuse cases detected and disrupted between December 2025 and August 2026. Page numbers in this section refer to the report PDF. Attribution and confidence levels are Anthropic's own. Verified 2026-09.
 

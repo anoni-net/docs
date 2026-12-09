@@ -17,7 +17,7 @@
 （tools/check_url_contract.py），拿掉篩選項會讓對應的 feed 消失，那是對訂閱者的破壞性
 變更，CI 會擋。
 
-改成生成的理由跟首頁的 latest_posts 一樣，手寫的摘要會過期。changelog 的數字一週
+改成生成的理由是手寫的摘要會過期。changelog 的數字一週
 內就可能改好幾次（Windows 2026 年 9 月那則三天內改了兩次），摘要要是手抄，首頁與
 內頁很快就對不起來。
 
