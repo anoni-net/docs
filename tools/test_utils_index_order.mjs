@@ -91,12 +91,13 @@ function cardGroups(lang) {
       continue;
     }
     if (line.startsWith('</div>')) { current = null; continue; }
-    const card = line.match(/^-\s+:[a-z0-9-]+:\s+\*\*\[[^\]]+\]\(([a-z0-9-]+)\.md\)\*\*/);
+    const card = line.match(/^-\s+:[a-z0-9-]+:\s+\*\*\[[^\]]+\]\(([a-z0-9-]+)\.md(?:#[^)]*)?\)\*\*/);
     if (card && current) current.slugs.push(card[1]);
   }
-  // case-* 情境頁只從索引頁的卡片進入，不放 nav（toomore/anoni-net-ws#544），不列入比對
+  // 情境卡片連到 cases.md 的各節（2026-12 九篇併成一頁），那一頁只從卡片進入、不放 nav
+  // （toomore/anoni-net-ws#544），不列入比對
   return groups
-    .map((g) => ({ ...g, slugs: g.slugs.filter((s) => !s.startsWith('case-')) }))
+    .map((g) => ({ ...g, slugs: g.slugs.filter((s) => s !== 'cases') }))
     .filter((g) => g.slugs.length);
 }
 

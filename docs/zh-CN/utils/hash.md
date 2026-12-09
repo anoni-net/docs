@@ -28,7 +28,7 @@ icon: material/file-compare
 
 断网的时候这件事更重要，见[网络中断时的准备与应对](../scenarios/shutdown.md)。实体递送在那种情况下是主要的渠道，而收件的人没有第二次机会回头要一份。
 
-这一步在实际流程里的位置，见[把名单交给外部伙伴](case-roster.md)与[工作坊现场要发东西给大家](case-workshop.md)。
+这一步在实际流程里的位置，见[把名单交给外部伙伴](cases.md#roster)与[工作坊现场要发东西给大家](cases.md#workshop)。
 
 ## 相符代表什么
 

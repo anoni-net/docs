@@ -32,7 +32,7 @@ icon: material/qrcode
 
 生成完想确认内容没错，用 [QR code 读取器](qr-read.md)扫回来看看。
 
-现场要发给二十个人的时候怎么用，见[工作坊现场要发东西给大家](case-workshop.md)。
+现场要发给二十个人的时候怎么用，见[工作坊现场要发东西给大家](cases.md#workshop)。
 
 ## QR code 里面是明文
 

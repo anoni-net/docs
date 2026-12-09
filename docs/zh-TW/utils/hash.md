@@ -28,7 +28,7 @@ icon: material/file-compare
 
 斷網的時候這件事更重要，見[網路中斷時的準備與應對](../scenarios/shutdown.md)。實體遞送在那種情況下是主要的管道，而收件的人沒有第二次機會回頭要一份。
 
-這一步在實際流程裡的位置，見[把名單交給外部夥伴](case-roster.md)與[工作坊現場要發東西給大家](case-workshop.md)。
+這一步在實際流程裡的位置，見[把名單交給外部夥伴](cases.md#roster)與[工作坊現場要發東西給大家](cases.md#workshop)。
 
 ## 相符代表什麼
 

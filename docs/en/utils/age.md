@@ -107,7 +107,7 @@ age -d -o backup.tar backup.tar.age
 
 What age is, what the format looks like and how it differs from PGP are on [What is age?](../tools/what-is-age.md).
 
-For what the whole path looks like, see [handing a list to an outside partner](case-roster.md) and [a file from a source](case-source-file.md).
+For what the whole path looks like, see [handing a list to an outside partner](cases.md#roster) and [a file from a source](cases.md#source-file).
 
 ## Across devices, through your password manager
 

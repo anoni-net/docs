@@ -86,7 +86,7 @@ Windows 與 macOS 都內建免費的全碟加密，不必另外安裝軟體。�
 - **Android**：先記下手機上的 Google 帳戶與密碼，再恢復原廠設定，各品牌的選單位置不同[^google-reset]
 - **光碟**：跟紙本一樣用碎紙機處理，沒有碎紙機就折成小塊再丟[^ssd-del]
 
-在二手平台出售物品時的照片與資料處理，見 [在二手平台賣東西](../utils/case-secondhand.md)。
+在二手平台出售物品時的照片與資料處理，見 [在二手平台賣東西](../utils/cases.md#secondhand)。
 
 ## 刪除單一檔案
 
@@ -119,7 +119,7 @@ Windows 與 macOS 都內建免費的全碟加密，不必另外安裝軟體。�
 
 - [一般人平常該做到什麼](../scenarios/everyday-baseline.md)：全碟加密在日常準備裡的位置
 - [出差與研討會的數位準備](../scenarios/asia-travel.md)：被要求當場解鎖時，加密之外要準備的事
-- [在二手平台賣東西](../utils/case-secondhand.md)：上架照片的 metadata 與截圖遮蔽
+- [在二手平台賣東西](../utils/cases.md#secondhand)：上架照片的 metadata 與截圖遮蔽
 - [什麼是 age](./what-is-age.md)：只加密單一檔案時的做法
 
 [^ssd-enc]: [How to: Encrypt Your Windows, Mac, or Linux Computer](https://ssd.eff.org/module/how-encrypt-your-windows-device){target="_blank"} - EFF Surveillance Self-Defense，審閱日 2025-02-06。

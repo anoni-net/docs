@@ -131,25 +131,25 @@ icon: material/tools
 | 檔案要託人帶走或放進隨身碟 | [密語與密碼產生器](passphrase.md)抽一組密語，[本機檔案加密](age.md)封起來，[檔案雜湊比對](hash.md)讓收的人核對 |
 | 臨時要一組之後找得回來的密碼 | [密語與密碼產生器](passphrase.md)抽，[passkey 鑰匙](passkey.md)當鑰匙，[我的準備清單](checklist.md)記下已經做到哪裡 |
 
-走完一整條路徑長什麼樣，用九件具體的事各寫一篇。日常情境那組不需要你先有特殊身分或特別的處境，工作情境那組對著站上服務的幾種工作寫。
+走完一整條路徑長什麼樣，[小工具的使用情境](cases.md)用九件具體的事各走一遍。日常情境那組不需要你先有特殊身分或特別的處境，工作情境那組對著站上服務的幾種工作寫。
 
 ### 日常情境
 
 <div class="grid cards" markdown>
 
--   :material-target-account: **[廣告好像知道你在想什麼](case-profile.md)**
+-   :material-target-account: **[廣告好像知道你在想什麼](cases.md#profile)**
 
     剛在別的地方看過的東西，轉頭就出現在動態牆的廣告裡。任何網站不必問就拿得到你哪些資訊、那些值加起來為什麼足以認出你，以及連結尾巴帶著誰的識別碼。
 
--   :material-file-send-outline: **[寄一份履歷出去](case-resume.md)**
+-   :material-file-send-outline: **[寄一份履歷出去](cases.md#resume)**
 
     期限剩一個晚上，履歷是舊版改的，作品集分成三個檔，其中一頁是前公司還沒公開的畫面。轉出來的 PDF 為什麼帶著你電腦的帳號名稱，黑色方塊蓋住的字為什麼還在檔案裡。
 
--   :material-tag-outline: **[在二手平台賣東西](case-secondhand.md)**
+-   :material-tag-outline: **[在二手平台賣東西](cases.md#secondhand)**
 
     搬家前拍了十四張照片要上架，背景有門牌、對面大樓的招牌與桌上的帳單。截圖遮蔽與 metadata 清除器什麼時候該用哪一個，以及買家要你出示證件時該怎麼回。
 
--   :material-message-alert-outline: **[群組轉來的連結](case-link.md)**
+-   :material-message-alert-outline: **[群組轉來的連結](cases.md#link)**
 
     社區群組轉來一則限時登記的訊息，附一個看起來像官網的網址與一張 QR code 圖。註冊網域為什麼是唯一該看的部分，看不見的字元能查到什麼、查不到什麼。
 
@@ -159,23 +159,23 @@ icon: material/tools
 
 <div class="grid cards" markdown>
 
--   :material-account-plus-outline: **[帶新同事做一次裝置盤點](case-onboarding.md)**
+-   :material-account-plus-outline: **[帶新同事做一次裝置盤點](cases.md#onboarding)**
 
     新人下週報到，權限開好了，而沒有人跟他談過裝置該怎麼準備。為什麼三題要有人在旁邊問，錯配清單為什麼比答案本身有用，以及進度為什麼存在他自己的裝置上。
 
--   :material-account-multiple-outline: **[把名單交給外部夥伴](case-roster.md)**
+-   :material-account-multiple-outline: **[把名單交給外部夥伴](cases.md#roster)**
 
     年度申報要把捐款人名單交給會計師，往年都當附件寄出去。密語為什麼要走另一個管道，加密過的檔案為什麼還要算一次雜湊。
 
--   :material-presentation: **[工作坊現場要發東西給大家](case-workshop.md)**
+-   :material-presentation: **[工作坊現場要發東西給大家](cases.md#workshop)**
 
     場地的 Wi-Fi 是主辦方的，二十個人的裝置各不相同。哪些東西該印成 QR code、哪些用螢幕跟鏡頭傳、哪些只能靠隨身碟。
 
--   :material-file-account-outline: **[收到來源給的檔案](case-source-file.md)**
+-   :material-file-account-outline: **[收到來源給的檔案](cases.md#source-file)**
 
     來源傳來一份內部簡報，你要查證它、要引用它，而且不能讓提供的人被指認出來。文件外流追蹤怎麼運作，為什麼引用要靠重打與遮蔽。
 
--   :material-folder-account-outline: **[把對話截圖整理成送件附件](case-evidence.md)**
+-   :material-folder-account-outline: **[把對話截圖整理成送件附件](cases.md#evidence)**
 
     四十幾張對話截圖要整理成一份送出去的附件，畫面上有第三人的名字與頭像。遮蔽、合併與確認的順序，以及交出去之前最後那一步要查什麼。
 

@@ -115,7 +115,8 @@ nav:
           - utils/clean-url.md
           - utils/invisible.md
           - utils/leaks.md
-      # utils/case-* 九篇情境不放側邊欄，從索引頁「工具怎麼接起來」的卡片進入（toomore/anoni-net-ws#544）。
+      # utils/cases.md 不放側邊欄，從索引頁「工具怎麼接起來」的卡片進入。原本的 case-* 九篇
+      # 2026-12 併成這一頁，各篇一個 ### 小節，舊網址轉到對應的錨點（toomore/anoni-net-ws#544）。
       # 遊戲與地球儀只留入口，各頁從 games/index.md 的卡片進入（toomore/anoni-net-ws#544）。
       # 排在 utils 那一串後面，index 頁的卡片順序不含它（那一串由
       # tools/test_utils_index_order.mjs 盯著，只認 utils/*.md）。
@@ -491,6 +492,16 @@ plugins:
         'community/skill-level.md': 'https://anoni.net/join/skill-level/'
         'community/zh-hant-naming.md': 'https://anoni.net/about/zh-hant-naming/'
         'start/developer.md': 'https://anoni.net/join/'
+        # 2026-12 小工具的九篇情境併成 utils/cases.md，各轉到自己那一節（toomore/anoni-net-ws#544）
+        'utils/case-profile.md': 'utils/cases.md#profile'
+        'utils/case-resume.md': 'utils/cases.md#resume'
+        'utils/case-secondhand.md': 'utils/cases.md#secondhand'
+        'utils/case-link.md': 'utils/cases.md#link'
+        'utils/case-onboarding.md': 'utils/cases.md#onboarding'
+        'utils/case-roster.md': 'utils/cases.md#roster'
+        'utils/case-workshop.md': 'utils/cases.md#workshop'
+        'utils/case-source-file.md': 'utils/cases.md#source-file'
+        'utils/case-evidence.md': 'utils/cases.md#evidence'
         'community/visual-guide.md': 'https://github.com/anoni-net/docs/blob/main/docs/VISUAL_GUIDE.md'
         'community/passkey-lab.md': 'utils/passkey.md'
         'community/vault-lab.md': 'lab/vault-lab.md'
