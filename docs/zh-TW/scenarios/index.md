@@ -118,19 +118,13 @@ icon: material/account-group-outline
 
     ---
 
-    東亞與東南亞十四地的網路審查、VPN 與 Tor 可達性、SIM 實名與入境查機對照。
+    東亞與東南亞十四地的網路審查、VPN 與 Tor 可達性、SIM 實名與入境查機對照，其他目的地附一組問自己 AI 的提問。
 
 - :material-sim-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[出國的門號與網路連線](./travel-connectivity.md)**
 
     ---
 
     原門號漫遊、旅遊 eSIM 與當地 SIM 卡各由誰登記身分、流量從哪裡出去，適用任何目的地。
-
-- :material-shield-airplane-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[出國前用 AI 自助產生目的地概況](./travel-ai-briefing.md)**
-
-    ---
-
-    複製 prompt 問你自己的 AI，產出任何目的地的審查、法律、SIM 與緊急聯絡概況。
 
 - :material-lan-disconnect:{ .lg .middle style="color: var(--cat-privacy);" } **[網路中斷時的準備與應對](./shutdown.md)**
 

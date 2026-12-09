@@ -171,7 +171,7 @@ Official entry points for the three largest: [OpenAI's data usage policy](https:
 
 ## Confabulation is also a safety problem
 
-Beyond leakage, wrong answers cause harm. Language models state incorrect things confidently, and phone numbers, statute numbers, tariffs, and emergency contacts are where this bites hardest. Treat output as a list of things to verify, and check each against a primary source. [Pre-departure digital safety](../scenarios/travel-ai-briefing.md) works through this in detail with copy-paste prompts.
+Beyond leakage, wrong answers cause harm. Language models state incorrect things confidently, and phone numbers, statute numbers, tariffs, and emergency contacts are where this bites hardest. Treat output as a list of things to verify, and check each against a primary source. The [pre-departure briefing prompts](../scenarios/asia-travel.md#ai-briefing) work through this in detail with copy-paste prompts.
 
 ## This page will age
 
@@ -181,7 +181,7 @@ The sections on agentic AI, temporary chats, shared links, law enforcement reque
 
 ## Where to go from here
 
-- [Pre-departure digital safety](../scenarios/travel-ai-briefing.md) — prompts for briefing yourself on a destination, with the same caution about what you reveal in the query
+- [Pre-departure briefing prompts](../scenarios/asia-travel.md#ai-briefing) — prompts for briefing yourself on a destination, with the same caution about what you reveal in the query
 - [How platforms collect your data](../basics/platform-tracking.md) — the same "where does this actually go" question, applied to social platforms
 - [Threat modeling](../basics/threat-model.md) — decide the adversary before deciding the tier
 - [Journalists and source protection](../scenarios/journalist.md) — why source material is the clearest case of data you cannot consent to share

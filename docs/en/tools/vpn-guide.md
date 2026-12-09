@@ -15,7 +15,7 @@ This page answers three questions: what the concrete risks of a VPN are, how to 
     - A VPN changes *who can see your traffic*. It moves trust from your ISP to the VPN provider — it does not make you anonymous.
     - For everyday protection against public Wi-Fi snooping and for unblocking geo-restricted sites, an independently audited, ownership-transparent provider is enough. If you have no preference, start with Mullvad or Proton VPN.
     - To resist an adversary who can subpoena the provider, or to protect a source, a VPN is not enough — use [Tor](https://www.torproject.org/){target="_blank"}.
-    - In heavily censored places (China, Myanmar, and others), pick a service with obfuscation and test it before you travel. For the pre-departure workflow, see [Pre-departure digital safety](../scenarios/travel-ai-briefing.md).
+    - In heavily censored places (China, Myanmar, and others), pick a service with obfuscation and test it before you travel. For the pre-departure workflow, see the [briefing prompts](../scenarios/asia-travel.md#ai-briefing).
 
 ## What a VPN actually changes
 
@@ -175,7 +175,7 @@ Extra risks in censored countries:
 - Street checks and border device inspections may search the VPN apps and social content on your device — Myanmar and some regions already have such cases.
 - For high-sensitivity tasks, bring a clean device (a dedicated phone with no everyday accounts and no personal data, e.g. a factory reset or a separately prepared one), and assume monitoring throughout. When the VPN won't connect, switch to Tor's WebTunnel or Snowflake bridges; for setup see [bridges in Tor Browser](./tor-browser-advanced.md#Bridges-for-where-Tor-is-blocked).
 
-For the full pre-departure briefing workflow — censorship, legal, SIM, and emergency contacts for any destination — see [Pre-departure digital safety](../scenarios/travel-ai-briefing.md).
+For the full pre-departure briefing workflow — censorship, legal, SIM, and emergency contacts for any destination — see the [pre-departure briefing prompts](../scenarios/asia-travel.md#ai-briefing).
 
 ## VPN or Tor?
 
@@ -211,7 +211,7 @@ What actually matters is often what you left in your accounts and what you publi
 <div class="grid cards" markdown>
 
 - [:material-chat-question: Why networked freedom matters](https://anoni.net/en/about/internet-freedom/){target="_blank"}
-- [:material-shield-airplane-outline: Pre-departure digital safety](../scenarios/travel-ai-briefing.md)
+- [:material-shield-airplane-outline: Pre-departure briefing prompts](../scenarios/asia-travel.md#ai-briefing)
 - [:material-shield-check: Cure53's audit of Tor VPN](https://blog.torproject.org/code-audit-tor-vpn/){target="_blank"}
 
 </div>

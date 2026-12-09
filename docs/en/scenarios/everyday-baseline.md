@@ -202,7 +202,7 @@ The baseline above assumes no specific adversary. When one of the following beco
 | You need to control the pace of disclosure, or use the internet under family monitoring | [LGBTQ+ and sexual minorities](./lgbtq.md) |
 | You are observing an election or recording at a polling station | [election observer self-protection](./election-observer.md) (outline; full text in progress) |
 | You want to donate anonymously, or design a donation channel for an organization | [choosing a donation channel](../basics/payments-anonymity.md#Choosing-a-channel-when-you-donate); for organizations, [anonymous donation channels](https://anoni.net/en/join/payments-research/nonprofit-donation/){target="_blank"} |
-| You are traveling to a jurisdiction with border device searches | [cross-border travel and device searches in Asia](./asia-travel.md), [pre-departure briefing prompts](./travel-ai-briefing.md) |
+| You are traveling to a jurisdiction with border device searches | [cross-border travel and device searches in Asia](./asia-travel.md), and its [briefing prompts for any destination](./asia-travel.md#ai-briefing) |
 | You plan to post publicly where the state polices online speech | [posting on mainland Chinese platforms](./mainland-speech.md), [speaking online from Singapore and Malaysia](./singapore-malaysia-speech.md) |
 
 ## Where to go from here

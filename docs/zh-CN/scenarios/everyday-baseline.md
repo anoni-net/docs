@@ -212,7 +212,7 @@ Signal 这类工具保护的是内容，不保护「谁在什么时候联系谁�
 | 出柜节奏需要控制，或在家人监看下使用网络 | [LGBTQ+ 与性少数的匿名社交](./lgbtq.md) |
 | 担任选举观察员，或到投开票所记录 | [选举观察员的自保](./election-observer.md) |
 | 要匿名捐款，或替组织设计捐款管道 | [捐款时的通道选择](../basics/payments-anonymity.md#捐款时的通道选择)、组织方见[倡议组织的匿名捐款管道](https://anoni.net/zh-cn/join/payments-research/nonprofit-donation/){target="_blank"} |
-| 要前往中国大陆、香港、缅甸这类地区 | [出差与研讨会的数字准备](./asia-travel.md)、[出国前数字安全](./travel-ai-briefing.md) |
+| 要前往中国大陆、香港、缅甸这类地区 | [出差与研讨会的数字准备](./asia-travel.md) |
 | 要在国家管制网络言论的地方公开发言 | [在中国大陆的公开平台传播信息](./mainland-speech.md)、[在新加坡与马来西亚的网络发言](./singapore-malaysia-speech.md) |
 
 ## 相关阅读

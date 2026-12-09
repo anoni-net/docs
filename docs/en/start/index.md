@@ -285,8 +285,7 @@ See [device minimization and border crossings in Asia](../scenarios/asia-travel.
 
 #### Going out to report
 
-- [Device minimization and border crossings in Asia](../scenarios/asia-travel.md): censorship, SIM registration, and device inspection across fourteen jurisdictions
-- [Brief yourself with AI prompts](../scenarios/travel-ai-briefing.md): when your destination is not on that list, copy the prompts and produce your own briefing
+- [Device minimization and border crossings in Asia](../scenarios/asia-travel.md): censorship, SIM registration, and device inspection across fourteen jurisdictions; when your destination is not on that list, [copy the prompts on the page](../scenarios/asia-travel.md#ai-briefing) and produce your own briefing
 
 #### The regional angle {#independent-journalist-law}
 

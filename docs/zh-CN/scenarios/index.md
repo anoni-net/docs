@@ -118,19 +118,13 @@ icon: material/account-group-outline
 
     ---
 
-    东亚与东南亚十四地的网络审查、VPN 与 Tor 可达性、SIM 实名与入境查机对照。
+    东亚与东南亚十四地的网络审查、VPN 与 Tor 可达性、SIM 实名与入境查机对照，其他目的地附一组问自己 AI 的提问。
 
 - :material-sim-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[出国的手机号与网络连接](./travel-connectivity.md)**
 
     ---
 
     原号码漫游、旅游 eSIM 与当地 SIM 卡各由谁登记身份、流量从哪里出去，适用任何目的地。
-
-- :material-shield-airplane-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[出国前用 AI 自助生成目的地概况](./travel-ai-briefing.md)**
-
-    ---
-
-    复制 prompt 问你自己的 AI，产出任何目的地的审查、法律、SIM 与紧急联络概况。
 
 - :material-lan-disconnect:{ .lg .middle style="color: var(--cat-privacy);" } **[网络中断时的准备与应对](./shutdown.md)**
 

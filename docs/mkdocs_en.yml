@@ -86,7 +86,6 @@ nav:
           - scenarios/singapore-malaysia-speech.md
           - scenarios/asia-travel.md
           - scenarios/travel-connectivity.md
-          - scenarios/travel-ai-briefing.md
           - scenarios/shutdown.md
   - !ENV [NAV_UTILS, "Utilities"]:
       - utils/index.md
@@ -534,7 +533,8 @@ plugins:
         'blog/2026/07/2026-grapheneos-android-17.md': 'tools/grapheneos.md'
         'blog/2026/08/2026-browser-side-utils.md': 'utils/index.md'
         'blog/2026/09/2026-offline-first-docs.md': 'offline.md'
-        'blog/2026/06/travel-ai-briefing.md': 'scenarios/travel-ai-briefing.md'
+        'blog/2026/06/travel-ai-briefing.md': 'scenarios/asia-travel.md#ai-briefing'
+        'scenarios/travel-ai-briefing.md': 'scenarios/asia-travel.md#ai-briefing'
         'blog/2026/10/geedge-leak-one-year.md': 'https://anoni.net/en/articles/geedge-leak-one-year/'
         'blog/2026/10/community-posts-moved.md': 'https://anoni.net/en/updates/'
         'blog/2026/10/tech-articles-moved.md': 'https://anoni.net/en/articles/'

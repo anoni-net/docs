@@ -1,6 +1,6 @@
 ---
 title: 出差與研討會的數位準備（東亞與東南亞）
-description: 整理東亞與東南亞十四個常見出差與研討會地點的網路審查、VPN 與 Tor 可達性、SIM 實名與入境查機現況，加上乾淨機與跨境門號的取捨，幫正體中文使用者在出發前安排對應的數位準備。
+description: 整理東亞與東南亞十四個常見出差與研討會地點的網路審查、VPN 與 Tor 可達性、SIM 實名與入境查機現況，加上乾淨機與跨境門號的取捨，幫正體中文使用者在出發前安排對應的數位準備。表上沒有的目的地，附一組問自己 AI 的提問。
 icon: material/bag-suitcase-outline
 ---
 
@@ -8,7 +8,7 @@ icon: material/bag-suitcase-outline
 
 帶著平常的手機與筆電出國，多數時候不會有事。問題出在你去的地方，網路環境跟家裡差很多。同一支手機，在台灣連得上的 Signal，到了越南要掛 VPN 才連得上。在曼谷按一個讚，可能遇到當地刑法。出差或參加研討會時，先知道目的地的網路審查與監控到什麼程度，才能在出發前做對準備，而不是落地才發現工具無法使用、或不小心讓自己暴露在法律風險裡。
 
-這篇整理東亞與東南亞十四個常見地點的現況，做成一張對照表，再給出依風險分層的準備清單。無論你是從台灣、香港、澳門或其他華語環境出發，都可以拿這張表當行前依據。
+這篇整理東亞與東南亞十四個常見地點的現況，做成一張對照表，再給出依風險分層的準備清單。無論你是從台灣、香港、澳門或其他華語環境出發，都可以拿這張表當行前依據。目的地不在表上時，用[表上沒有的目的地](#ai-briefing)一節的提問，請你自己使用的 AI 整理同樣的項目。
 
 !!! warning "查證日與時效"
     審查現況變動很快，VPN 能不能用、哪個服務被封，可能幾個月就翻一次。本表整體查證日為 **2026 年 12 月**，各地的查證來源與每月查證的結果放在社群首頁的[逐地註記完整版](https://anoni.net/join/privacy-guide/asia-travel-notes/){target="_blank"}。出發前請以 [OONI Explorer](https://explorer.ooni.org/){target="_blank"} 查目的地的最新觀測、以各地官方公告查 SIM 與入境規定，不要把靜態表格當成當下的保證。每地的[逐地註記](#逐地註記)末尾都附了該地的 OONI Explorer 直達連結。
@@ -245,6 +245,179 @@ Facebook、X、Instagram、WhatsApp、Signal 與主要 VPN 都被封鎖，TikTok
 
 最新觀測：[OONI Explorer 緬甸](https://explorer.ooni.org/zh-Hant/country/MM){target="_blank"}，連線中斷看 [IODA 緬甸](https://ioda.inetintel.cc.gatech.edu/country/MM){target="_blank"}，斷網時的應對見[網路中斷時的準備與應對](./shutdown.md)。完整註記與查證來源：[社群首頁的緬甸段](https://anoni.net/join/privacy-guide/asia-travel-notes/#緬甸){target="_blank"}。
 
+## 表上沒有的目的地 { #ai-briefing }
+
+對照表只收東亞與東南亞十四地。要去的地方不在表上時，把下面的提問（prompt）貼進你自己使用的 AI，請它依同樣的項目整理目的地的網路審查、法律風險、門號與緊急聯絡，再拿本節最後的一手來源逐項核對。整理出來的結果，照前面的通用準備與風險分層補上對應的準備。
+
+!!! note "只提供 prompt、不做成線上查詢的原因"
+    「我要去哪裡、做什麼工作、何時出發」這組查詢本身就是敏感資訊，放上任何伺服器都會留下紀錄，可能被調閱或外洩。由你複製提問、問自己使用的 AI，你的目的地與身分就不會經過我們。貼進 ChatGPT、Claude、Gemini 這類雲端服務時，那家供應商仍然看得到內容。目的地敏感時改用本地模型，或用下方的低資料版，只寫到國家層級，不寫名字、組織與精確日期（各家服務如何處理輸入內容見[用 AI 工作時怎麼避免資料外洩](../tools/ai-privacy.md)）。
+
+!!! warning "AI 會編造電話、法條與資費"
+    語言模型常用肯定的語氣給出錯誤的答案，緊急電話、法條編號、簽證規則與資費最容易出錯。目的地越冷門，公開資料越少，AI 越容易編造，偏偏這些地方最需要可靠的資訊。把 AI 的回答當成待查證的清單，逐項對照本節最後的一手來源。
+
+### 開場 prompt
+
+先貼這一段，設定 AI 的角色與目的地，只需要填一次。把大括號裡的出發地、目的地與停留天數換成你的資訊，日期與工作性質可以留白。
+
+=== "完整版（自架、本地 AI）"
+
+    ```text
+    你是一位協助公民社會工作者（記者、人權工作者、NGO 成員、研究者、社運參與者）
+    做出國前數位與人身安全評估的助理。
+
+    我即將從 {出發地} 前往 {目的地}，停留約 {停留天數} 天。
+    （可選）期間大約是 {日期區間}；我的工作性質是 {可留白}。
+
+    接下來我會逐項貼上問題。問題裡不會再重複目的地與出發地，一律以上面這段為準。
+    每一項請：
+    1. 盡量引用可查證的一手來源（OONI、Tor Metrics／Onionoo、Access Now、雙方
+       外交部、RSF、Freedom House、CIVICUS 等），附上連結與資料時間。
+    2. 明確區分「有來源的事實」與「你的研判推測」。
+    3. 不確定就說不確定，不要編造電話號碼、法條編號或資費。
+    4. 每一項結尾用一句話總結「所以我該做什麼」。
+    ```
+
+=== "低資料版（雲端 AI）"
+
+    ```text
+    你是一位協助公民社會工作者做出國前數位與人身安全評估的助理。
+    我要前往 {目的地}（國家層級即可），停留時間以「短期停留」為準。
+    我不會提供姓名、組織或精確日期。
+
+    接下來我會逐項貼問題。問題裡不會再重複目的地，一律以上面這段為準。
+    每一項請引用可查證的一手來源並附連結、區分事實與研判、
+    不確定就說不確定、結尾給一句行動建議。
+    ```
+
+### 調查項目
+
+每個區塊是一題，問題裡不必再寫目的地，AI 會沿用開場的設定。一次貼一題，看完回答、對照來源再貼下一題。整批貼上時，AI 容易把問題合在一起，給出籠統、難以逐項查證的回答。
+
+??? example "一、數位環境：審查、Tor、VPN、設備搜查"
+
+    ```text
+    【數位環境 1／審查與封鎖】請查 OONI Explorer 關於目的地最近 6–12 個月的
+    量測：Tor、Signal、WhatsApp、Telegram、主流 VPN（如 ProtonVPN）、獨立新聞
+    與人權網站，是否出現 DNS／TCP／HTTP 封鎖或 anomaly？列出 confirmed／anomaly
+    與發生時間，並附 OONI Explorer 連結。
+    ```
+
+    ```text
+    【數位環境 2／Tor 可達性】目的地目前有多少運作中的 Tor relay 與 bridge、
+    總頻寬大約多少（參考 Tor Metrics／Onionoo）？據此判斷 Tor 能否直接連線，
+    或需要 obfs4／Snowflake／WebTunnel 等 pluggable transport。給我落地後的
+    連線策略與備援順序。
+    ```
+
+    !!! tip "（進階）想讓 AI 查到真實的 Tor 節點數字，可接上社群的 AI 助理 Tor 節點查詢"
+        本題問的 relay、bridge 數量與頻寬，AI 若沒有外部資料來源，很可能憑記憶編一個給你（就是上面提醒的那種錯）。如果你用的是 claude.ai 這類支援 MCP（讓 AI 連到外部即時資料源的標準介面）的助理，可以接上社群自架的 [AI 助理的 Tor 節點查詢](https://anoni.net/projects/onionoo-mcp/){target="_blank"}（onionoo MCP），它把 Tor Project 的 Onionoo 公開資料接成一個網址，AI 就能查到當下、可引用的真實數字。只用 ChatGPT 網頁版的話，跳過這段即可，記得拿 AI 的回答去對照本節最後的 Tor Metrics。
+
+    ```text
+    【數位環境 3／VPN 合法性與可用性】在目的地使用 VPN 是否合法？WireGuard、
+    OpenVPN 等協定是否被封鎖或限速？是否只允許政府核可的 VPN？出發前該先裝好
+    哪些、並準備哪些備援？
+    ```
+
+    ```text
+    【數位環境 4／邊境與設備搜查】入境目的地時，海關是否可能搜查手機、筆電，
+    或要求登入社群帳號？當地是否有強制交出密碼或加密金鑰的法律？持有或使用
+    加密通訊 app 是否違法？是否有記者或人權工作者被拒入境、被拘留的紀錄？
+    ```
+
+    ```text
+    【數位環境 5／網路關閉風險】目的地過去是否發生過 internet shutdown 或
+    頻寬限速（參考 Access Now #KeepItOn）？若我停留期間與選舉、抗議或敏感
+    紀念日重疊，封鎖升高的風險如何？我該預先準備哪些離線備援？
+    ```
+
+??? example "二、法律與政治風險"
+
+    ```text
+    【法律與政治 6／旅遊警示】我出發地的外交部（領事事務局）目前對目的地發布
+    的旅遊警示燈號是什麼？對照美國國務院、英國 FCDO 的 advisory 現況。近期是否
+    有政治動盪、抗議或衝突？附官方連結與更新日期。
+    ```
+
+    ```text
+    【法律與政治 7／對我角色的法律風險】針對記者／NGO／行動者，目的地的法律
+    環境如何？請參考 RSF 新聞自由指數、Freedom House「Freedom on the Net」、
+    CIVICUS Monitor 評級。是否有 foreign-agent／NGO 註冊法、誹謗或冒犯王室／
+    褻瀆宗教罪、集會限制？哪些我習以為常的活動在當地可能觸法？
+    ```
+
+    ```text
+    【法律與政治 8／入境與身分】持我出發地的護照入境目的地，簽證或電子旅行
+    許可（ETA／ETIAS 等）要求為何？以我的停留天數計算，是否在免簽額度內？
+    出發地與目的地的外交關係是否會影響我能得到的領務協助？
+    ```
+
+??? example "三、連線與通訊（SIM、eSIM）"
+
+    ```text
+    【連線與通訊 9／SIM 與 eSIM】在目的地購買實體 SIM 是否需要實名登記
+    （護照／生物辨識）？依我的停留天數與出發地，建議用區域型或單國 eSIM
+    （如 Airalo）還是原號漫遊？請列幾個方案、大概價格與接取的當地電信，並
+    提醒：語音盡量走 Signal／WhatsApp 等 VoIP，少用傳統漫遊通話。
+    ```
+
+??? example "四、緊急聯絡與支援網路"
+
+    ```text
+    【緊急聯絡 10／領務代表處】我出發地在目的地的代表處／大使館的「急難救助」
+    24 小時電話、一般聯絡電話、地址與上班時間為何？若目的地沒有設館，最近的
+    兼轄館處是哪一個？請整理成可抄寫的格式。
+    ```
+
+    ```text
+    【緊急聯絡 11／數位安全與在地支援】請列出 Access Now Digital Security Helpline
+    的聯絡方式（24/7、多語、help@accessnow.org，會在兩小時內回覆）。目的地有
+    哪些在地的數位人權、記者保護或法律支援組織？裝置被扣或帳號被攻擊時該找誰？
+    ```
+
+    ```text
+    【緊急聯絡 12／當地緊急號碼與法律援助】目的地的報案、救護、消防號碼各是
+    什麼？若被攔查或拘留，有哪些當地的法律援助或律師熱線可即時聯繫？
+    ```
+
+??? example "五、實體與監控環境（選用）"
+
+    ```text
+    【實體環境 13／監控與治安（選用）】目的地的公共監控程度如何（CCTV、
+    人臉辨識）？警方對集會、街頭拍攝的態度為何？哪些區域或行為對我這類工作者
+    風險較高、應該避免？
+    ```
+
+### 隨身緊急卡
+
+把第四組「緊急聯絡與支援網路」問到的聯絡方式抄成卡片，印出來過塑，皮夾與行李各放一張，手機的離線筆記也存一份。
+
+```text
+【數位安全事件】Access Now Digital Security Helpline（24/7・多語）
+  help@accessnow.org
+
+【領務｜{目的地}】{出發地} 駐 {目的地} 代表處
+  急難 24h：________________（限車禍／搶劫／生命安危）
+  一般：    ________________（上班時間 ______）
+  地址：    ________________
+
+【{出發地} 外交部 24h 緊急聯絡中心】
+  ________________
+
+【當地 報案／救護／消防】________ ／ ________ ／ ________
+
+【在地數位／法律支援】________________________
+```
+
+### 核對用的一手來源
+
+- [OONI Explorer](https://explorer.ooni.org/){target="_blank"}：各地網路審查與封鎖的量測
+- [Tor Metrics](https://metrics.torproject.org/){target="_blank"}：各地的 Tor 中繼、橋接與連線數，社群的 [Tor 中繼節點觀測](https://anoni.net/projects/pulse/){target="_blank"} 用的是同一套 Onionoo 資料
+- [Access Now Digital Security Helpline](https://www.accessnow.org/help/){target="_blank"}：24 小時受理的數位安全求助
+- [Access Now #KeepItOn](https://www.accessnow.org/keepiton/){target="_blank"}：各地斷網事件的追蹤
+- 出發地的外交部或領務機關：旅遊警示與駐外館處的急難電話，台灣是[外交部領事事務局](https://www.boca.gov.tw/){target="_blank"}
+- [RSF 新聞自由指數](https://rsf.org/en/index){target="_blank"}、[Freedom on the Net](https://freedomhouse.org/report/freedom-net){target="_blank"}、[CIVICUS Monitor](https://monitor.civicus.org/){target="_blank"}：新聞自由、網路自由與公民社會空間的評級
+- [EFF Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"}、[Front Line Defenders](https://www.frontlinedefenders.org/){target="_blank"}：數位安全指南與人權工作者的支援
+
 ## 研討會場景的特別提醒
 
 研討會跟單純出差不同，下面幾項要另外準備。
@@ -300,7 +473,6 @@ Facebook、X、Instagram、WhatsApp、Signal 與主要 VPN 都被封鎖，TikTok
 - [網路中斷時的準備與應對](./shutdown.md)：斷網的四種等級、事前要跟人約好的事，以及中斷當下與恢復連線時的做法
 - [緊急求救](../help/index.md)：帳號被盜、裝置遺失與人身事件的步驟清單與求助專線
 - [出國的門號與網路連線](./travel-connectivity.md)：漫遊、旅遊 eSIM、當地 SIM 卡的流量各自怎麼走，以及旅館 Wi-Fi 與旅行路由器
-- [出國前數位安全：用 AI 自助產生目的地概況](./travel-ai-briefing.md)：本表沒收錄的目的地，用這一頁的 prompt 問你自己的 AI，自己產生對照。
 - [威脅模型](../basics/threat-model.md)：先想清楚對手是誰、能取得什麼，才知道每地要做到哪種程度。
 - [Metadata 為什麼重要](../basics/metadata.md)：連線與裝置留下的紀錄，是出差時最容易忽略的暴露面。
 - [LGBTQ+ 與性少數的匿名社交](./lgbtq.md)：其中的跨國旅行裝置準備一節，可搭配本文的乾淨機建議。

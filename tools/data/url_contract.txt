@@ -344,7 +344,7 @@
 /blog/2026/05/report-madlink/ -> https://anoni.net/updates/2026/05/report-madlink/
 /blog/2026/06/2026-ooni-run-v2-usage-patterns/ -> https://anoni.net/articles/ooni-run-v2-usage-patterns/
 /blog/2026/06/keeping-the-doors-open/ -> https://anoni.net/articles/keeping-the-doors-open/
-/blog/2026/06/travel-ai-briefing/ -> /scenarios/travel-ai-briefing/
+/blog/2026/06/travel-ai-briefing/ -> /scenarios/asia-travel/#ai-briefing
 /blog/2026/07/2026-coscup-anoni-track-staff/ -> https://anoni.net/updates/2026/07/2026-coscup-anoni-track-staff/
 /blog/2026/07/2026-defending-the-public-s-right-to-know/ -> https://anoni.net/articles/ooni-public-right-to-know/
 /blog/2026/07/2026-grapheneos-android-17/ -> /tools/grapheneos/
@@ -844,7 +844,7 @@
 /en/blog/2026/05/report-madlink/ -> https://anoni.net/en/updates/2026/05/report-madlink/
 /en/blog/2026/06/2026-ooni-run-v2-usage-patterns/ -> https://anoni.net/en/articles/ooni-run-v2-usage-patterns/
 /en/blog/2026/06/keeping-the-doors-open/ -> https://anoni.net/en/articles/keeping-the-doors-open/
-/en/blog/2026/06/travel-ai-briefing/ -> /en/scenarios/travel-ai-briefing/
+/en/blog/2026/06/travel-ai-briefing/ -> /en/scenarios/asia-travel/#ai-briefing
 /en/blog/2026/07/2026-coscup-anoni-track-staff/ -> https://anoni.net/en/updates/2026/07/2026-coscup-anoni-track-staff/
 /en/blog/2026/07/2026-defending-the-public-s-right-to-know/ -> https://anoni.net/en/articles/ooni-public-right-to-know/
 /en/blog/2026/07/2026-grapheneos-android-17/ -> /en/tools/grapheneos/
@@ -1217,10 +1217,14 @@
 	#Mainland-China
 	#Malaysia
 	#Per-jurisdiction-border-context-Asia
+	#Pocket-emergency-card
+	#Primary-sources-to-check-against
+	#Priming-prompt
 	#SIM-eSIM-and-the-history-that-travels-with-you
 	#Singapore
 	#Thailand
 	#The-clean-device-strategy
+	#The-questions
 	#The-whole-area-loses-connectivity
 	#United-States-and-United-Kingdom-the-rules-people-already-know
 	#What-changes-when-you-take-it-home
@@ -1228,6 +1232,7 @@
 	#Why-minimize-before-you-travel
 	#You-are-detained-out-of-contact-or-questioned-over-something-you-posted
 	#Your-device-was-out-of-your-sight-at-the-border
+	#ai-briefing
 /en/scenarios/domestic-violence/
 	#Account-access-and-shared-plans
 	#Build-the-new-identity-off-to-the-side
@@ -1420,19 +1425,7 @@
 	#Sources-and-review
 	#What-schools-can-see
 	#Where-to-go-from-here
-/en/scenarios/travel-ai-briefing/
-	#1-Digital-environment-censorship-Tor-VPN-device-search
-	#2-Legal-and-political-risk
-	#3-Connectivity-SIM--eSIM
-	#4-Emergency-contacts-and-support-network
-	#5-Physical-and-surveillance-environment-optional
-	#How-to-use-it
-	#Pre-departure-digital-safety--brief-yourself-with-AI-prompts
-	#Primary-sources-verify-the-AI-against-these
-	#Priming-prompt-paste-this-first
-	#See-also
-	#The-questions-copy-one-at-a-time
-	#Turn-the-results-into-a-pocket-emergency-card
+/en/scenarios/travel-ai-briefing/ -> /en/scenarios/asia-travel/#ai-briefing
 /en/scenarios/travel-connectivity/
 	#Before-you-leave
 	#Checking-your-exit-point-on-arrival
@@ -2428,6 +2421,7 @@
 	#雲端文件先撤到-Cryptpad
 	#香港的脈絡
 /scenarios/asia-travel/
+	#ai-briefing
 	#burner-幫不上忙的地方
 	#中國大陸
 	#中風險菲律賓馬來西亞新加坡印尼澳門
@@ -2454,6 +2448,7 @@
 	#東亞與東南亞網路監控對照表
 	#某個-App-或網站連不上
 	#柬埔寨
+	#核對用的一手來源
 	#極高風險緬甸
 	#比較實際的做法
 	#泰國
@@ -2465,8 +2460,11 @@
 	#菲律賓
 	#裝置遺失或被扣
 	#誰需要
+	#調查項目
 	#越南
 	#逐地註記
+	#開場-prompt
+	#隨身緊急卡
 	#香港
 	#馬來西亞
 	#高風險香港泰國越南柬埔寨中國大陸
@@ -2719,19 +2717,7 @@
 	#本頁的來源與核對
 	#校園網路
 	#相關閱讀
-/scenarios/travel-ai-briefing/
-	#一手來源請自行核對-AI-的答案
-	#一數位環境審查TorVPN設備搜查
-	#三連線與通訊SIMeSIM
-	#二法律與政治風險
-	#五實體與監控環境選用
-	#出國前數位安全用-AI-自助產生目的地概況
-	#四緊急聯絡與支援網路
-	#延伸閱讀
-	#怎麼用
-	#把結果整理成一張隨身緊急卡
-	#調查項目逐項複製
-	#開場-prompt先貼這個設定-AI-角色
+/scenarios/travel-ai-briefing/ -> /scenarios/asia-travel/#ai-briefing
 /scenarios/travel-connectivity/
 	#三種方式對照
 	#三種門號流量各自怎麼走
@@ -3931,7 +3917,7 @@
 /zh-cn/blog/2026/05/report-madlink/ -> https://anoni.net/zh-cn/updates/2026/05/report-madlink/
 /zh-cn/blog/2026/06/2026-ooni-run-v2-usage-patterns/ -> https://anoni.net/zh-cn/articles/ooni-run-v2-usage-patterns/
 /zh-cn/blog/2026/06/keeping-the-doors-open/ -> https://anoni.net/zh-cn/articles/keeping-the-doors-open/
-/zh-cn/blog/2026/06/travel-ai-briefing/ -> /zh-cn/scenarios/travel-ai-briefing/
+/zh-cn/blog/2026/06/travel-ai-briefing/ -> /zh-cn/scenarios/asia-travel/#ai-briefing
 /zh-cn/blog/2026/07/2026-coscup-anoni-track-staff/ -> https://anoni.net/zh-cn/updates/2026/07/2026-coscup-anoni-track-staff/
 /zh-cn/blog/2026/07/2026-defending-the-public-s-right-to-know/ -> https://anoni.net/zh-cn/articles/ooni-public-right-to-know/
 /zh-cn/blog/2026/07/2026-grapheneos-android-17/ -> /zh-cn/tools/grapheneos/
@@ -4303,6 +4289,7 @@
 	#通讯群组的设计与隔离
 	#香港的脉络
 /zh-cn/scenarios/asia-travel/
+	#ai-briefing
 	#burner-帮不上忙的地方
 	#东亚与东南亚网络监控对照表
 	#中国大陆
@@ -4323,6 +4310,7 @@
 	#如何读这张表
 	#带回中国境内会发生什么
 	#干净机与-burner-手机的取舍
+	#开场-prompt
 	#当地号码办不成或被停机
 	#整个地区断网
 	#新加坡
@@ -4331,6 +4319,7 @@
 	#极高风险缅甸
 	#某个-App-或网站连不上
 	#柬埔寨
+	#核对用的一手来源
 	#比较实际的做法
 	#泰国
 	#澳门
@@ -4340,8 +4329,10 @@
 	#菲律宾
 	#设备遗失或被扣
 	#谁需要
+	#调查项目
 	#越南
 	#逐地注记
+	#随身紧急卡
 	#香港
 	#马来西亚
 	#高风险香港泰国越南柬埔寨中国大陆
@@ -4602,19 +4593,7 @@
 	#本页的来源与核对
 	#校园网络
 	#相关阅读
-/zh-cn/scenarios/travel-ai-briefing/
-	#一手来源请自行核对-AI-的答案
-	#一数字环境审查TorVPN设备搜查
-	#三连线与通讯SIMeSIM
-	#二法律与政治风险
-	#五实体与监控环境选用
-	#出国前数字安全用-AI-自助生成目的地概况
-	#四紧急联络与支持网络
-	#延伸阅读
-	#开场-prompt先贴这个设定-AI-角色
-	#怎么用
-	#把结果整理成一张随身紧急卡
-	#调查项目逐项复制
+/zh-cn/scenarios/travel-ai-briefing/ -> /zh-cn/scenarios/asia-travel/#ai-briefing
 /zh-cn/scenarios/travel-connectivity/
 	#三种号码流量各自怎么走
 	#三种方式对照

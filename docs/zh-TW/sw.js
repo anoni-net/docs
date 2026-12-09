@@ -258,7 +258,6 @@ const CORE_PAGES_ZH = [
   // 工具與概念頁保留：那是說明書，讀者拿去做什麼是開放的，不鎖定身分。
   "scenarios/",
   "scenarios/asia-travel/",
-  "scenarios/travel-ai-briefing/",
   // 家長與孩子：讀者是任何家長，不指向受威脅的身分，跟旅行類同一個判準
   "scenarios/parents-youth/",
   // 學生的校園隱私：讀者是任何學生，不指向受威脅的身分，跟家長頁同一個判準
@@ -352,7 +351,6 @@ const CORE_PAGES_EN = [
   // scenarios（場景，只留不指向特定受威脅身分的）
   "scenarios/",
   "scenarios/asia-travel/",
-  "scenarios/travel-ai-briefing/",
   // 家長與孩子：讀者是任何家長，不指向受威脅的身分，跟旅行類同一個判準
   "scenarios/parents-youth/",
   // 學生的校園隱私：讀者是任何學生，不指向受威脅的身分，跟家長頁同一個判準

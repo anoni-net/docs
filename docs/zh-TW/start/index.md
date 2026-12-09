@@ -282,8 +282,7 @@ offline_paths:
 
 #### 出門採訪
 
-- [出差與研討會的數位準備](../scenarios/asia-travel.md)：東亞與東南亞十四地的審查、SIM 實名與入境查機對照
-- [出國前數位安全：用 AI 自助產生目的地概況](../scenarios/travel-ai-briefing.md)：目的地不在上一篇的清單裡時，複製 prompt 自己產生一份
+- [出差與研討會的數位準備](../scenarios/asia-travel.md)：東亞與東南亞十四地的審查、SIM 實名與入境查機對照，目的地不在清單上時，[複製頁內的 prompt](../scenarios/asia-travel.md#ai-briefing) 請自己的 AI 整理一份
 
 #### 台灣的法規 {#independent-journalist-law}
 
