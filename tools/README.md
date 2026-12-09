@@ -84,7 +84,6 @@ pre-commit autoupdate --repo https://github.com/anoni-net/docs --bleeding-edge
 | `buzhi-ershi` | error | 「不再只是…而是…」句型 |
 | `quote-juxtapose` | error | 並列引號之間缺「、」（`」「`）|
 | `ai-opener` | error | 句首「值得注意的是/總的來說/綜上所述」|
-| `frontmatter-missing` | error | blog post 缺 date/slug/categories/authors |
 | `definition-phrasing` | warn | 「談的是/指的是/涵蓋的是」|
 | `zhe-repeat` | warn | 「這／这」同句堆疊（3 次以上，或相鄰兩個相隔不到 9 個字）|
 | `regional-term-site` | warn | 「站台」（中國慣用詞，臺灣用「網站」）|
@@ -97,7 +96,6 @@ pre-commit autoupdate --repo https://github.com/anoni-net/docs --bleeding-edge
 | `colloquial-hands-on` | warn | 「動手」，改用「實際操作／著手／實作」|
 | `colloquial-word` | warn | 踩到、找上門、省事、省力、怎樣、照舊、差不多、沒空、搞、弄壞、弄錯、掛了 |
 | `machine-field` | warn | 機器欄位名直接出現在內文（如 `web_connectivity`）|
-| `title-missing` / `frontmatter-summary` | warn | blog 無 H1 標題 / 無 summary |
 
 <!-- docs-style-lint: enable -->
 

@@ -40,10 +40,6 @@
         <link rel="next" href="{{ page.next_page.url | url }}">
       {% endif %}
       {% include "partials/hreflang_alternate_links.html" %}
-      {% if "rss" in config.plugins %}
-        <link rel="alternate" type="application/rss+xml" title="{{ lang.t('rss.created') }}" href="{{ 'feed_rss_created.xml' | url }}">
-        <link rel="alternate" type="application/rss+xml" title="{{ lang.t('rss.updated') }}" href="{{ 'feed_rss_updated.xml' | url }}">
-      {% endif %}
       <link rel="icon" href="{{ config.theme.favicon | url }}">
       <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
       <link rel="apple-touch-icon" href="{{ 'assets/images/icon-192.png' | url }}">

@@ -107,10 +107,6 @@ OUTPUT_NAME = "offline-index.json"
 # 前兩者由 service worker 的預快取直接負責，讀者不必也不該自己去勾。
 SKIP_URLS = {"offline/", "not-stored/", "404.html", "tags/"}
 
-# blog plugin 生成的聚合頁：分頁、年份彙整、分類索引。內容都在個別文章裡，
-# 讓讀者勾這些只會下載到一堆重複的摘要。
-SKIP_SEGMENTS = ("/page/", "/archive/", "/category/")
-
 # 起步頁的目錄與 Markdown 站內連結的形狀：](../a/b.md#anchor) 與 ](./a.md)。
 # 圖片 ![](../assets/x.png) 也會被抓到，_link_url 看副檔名把非 .md 的丟掉。
 _START_DIR = "start/"
@@ -303,8 +299,6 @@ def on_post_page(output, page, config, **kwargs):
     url = page.url
     if url in SKIP_URLS:
         return output
-    if any(segment in "/" + url for segment in SKIP_SEGMENTS):
-        return output
     group, section = _nav_titles(page)
     _pages.append(
         {
@@ -401,9 +395,8 @@ def on_post_build(config, **kwargs):
             }
         )
 
-    # nav 走過的先排。nav 上沒有的插回同一個頂層章節的尾巴，不要一律丟到最後：
-    # blog 外掛的文章結構在 on_nav 之後才建，一律附在後面的話「近期公告」會離它的
-    # 「資訊更新」隔著整個社群，讀者不會知道那兩者是同一節。
+    # nav 走過的先排。nav 上沒有的頁面（例如不放側邊欄的 utils/cases.md）插回同一個
+    # 頂層章節的尾巴，不要一律丟到最後，讀者才看得出它屬於哪一節。
     ordered = [groups.pop(key) for key in _order if key in groups]
     for group in groups.values():
         at = len(ordered)

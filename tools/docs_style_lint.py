@@ -301,7 +301,6 @@ COLLOQUIAL_RULES = [
 ]
 
 # 部落格 front matter 必填欄位（title 來自 H1，不在此列）
-BLOG_REQUIRED = ["date", "slug", "categories", "authors"]
 
 # inline 關閉指令：<!-- docs-style-lint: disable --> / enable / disable-line
 LINT_DIRECTIVE = re.compile(r"<!--\s*docs-style-lint:\s*(disable|enable|disable-line)\s*-->")
@@ -674,20 +673,6 @@ def lint_file(path: Path):
         return findings
 
     fm_lines, body_start, fm = split_front_matter(text)
-
-    # front matter 欄位檢查（只對 blog posts 強制全部欄位）
-    if "/blog/posts/" in path.as_posix():
-        for key in BLOG_REQUIRED:
-            if key not in fm:
-                findings.append((1, ERROR, "frontmatter-missing",
-                                 f"blog post 缺 front matter 欄位「{key}」", ""))
-        has_h1 = re.search(r"^# \S", text, re.MULTILINE) is not None
-        if "title" not in fm and not has_h1:
-            findings.append((1, WARN, "title-missing",
-                             "blog post 沒有 title front matter，也沒有 H1 標題", ""))
-        if "summary" not in fm and "description" not in fm:
-            findings.append((1, WARN, "frontmatter-summary",
-                             "blog post 建議有 summary 或 description", ""))
 
     english = is_english_doc(path)
     simplified = is_simplified_doc(path)
