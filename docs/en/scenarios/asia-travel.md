@@ -1,6 +1,6 @@
 ---
 title: Device minimization and border crossings in Asia
-description: A general device-minimization and border OPSEC guide plus Asia-specific border-search context and the burner question (buying abroad, bringing it home), because EFF's gold-standard crossing guide describes only US law and misleads travelers in Asia.
+description: A general device-minimization and border OPSEC guide plus Asia-specific border-search context and the burner question (buying abroad, bringing it home), because EFF's gold-standard crossing guide describes only US law and misleads travelers in Asia. For anywhere else, prompts to brief yourself with your own AI.
 icon: material/bag-suitcase-outline
 ---
 
@@ -8,7 +8,7 @@ icon: material/bag-suitcase-outline
 
 Carrying your everyday phone and laptop across a border is fine almost everywhere, almost always. The risk lives in the small set of crossings where it isn't: a destination where customs can inspect your device, where a chat history or a single app is enough to start an investigation, or where your account stays signed in and an officer scrolls through it while you stand at the desk. For journalists, human-rights defenders, NGO staff, researchers, LGBTQ+ travelers, and anyone returning to a less open jurisdiction, the safest device is the one that holds almost nothing when it crosses the line.
 
-This page is built in two halves. The first is general device-minimization OPSEC that applies to any border. The second is Asia-specific border-search context, jurisdiction by jurisdiction, because the rules differ sharply and the wrong assumption is dangerous here.
+This page is built in two halves. The first is general device-minimization OPSEC that applies to any border. The second is Asia-specific border-search context, jurisdiction by jurisdiction, because the rules differ sharply and the wrong assumption is dangerous here. For a destination these notes don't cover, [destinations not covered here](#ai-briefing) gives you prompts to brief yourself with your own AI.
 
 !!! info "Why this page exists"
 
@@ -142,7 +142,190 @@ Routine checks are not deep device searches; officers may ask for proof of touri
 
 ### Macau, and the rest of the region
 
-For Macau and several other Asian jurisdictions, verifiable information on border device-search powers is thin, so apply the general OPSEC above: minimized device, strong passcode, biometrics off, powered down at arrival. Myanmar is the exception: each traveler may bring at most two phones, must list each unregistered phone's IMEI on the customs declaration, and has 30 days to register it with CEIR, which ties the handset to your passport, clean device or not[^12]. For a briefing tuned to your exact destination, see the [pre-departure AI briefing page](./travel-ai-briefing.md). [Full notes for Macau and the rest of the region](https://anoni.net/en/join/privacy-guide/asia-travel-notes/#Macau-and-the-rest-of-the-region){target="_blank"}.
+For Macau and several other Asian jurisdictions, verifiable information on border device-search powers is thin, so apply the general OPSEC above: minimized device, strong passcode, biometrics off, powered down at arrival. Myanmar is the exception: each traveler may bring at most two phones, must list each unregistered phone's IMEI on the customs declaration, and has 30 days to register it with CEIR, which ties the handset to your passport, clean device or not[^12]. For a briefing tuned to your exact destination, use the [prompts for destinations not covered here](#ai-briefing). [Full notes for Macau and the rest of the region](https://anoni.net/en/join/privacy-guide/asia-travel-notes/#Macau-and-the-rest-of-the-region){target="_blank"}.
+
+## Destinations not covered here { #ai-briefing }
+
+The notes above cover a handful of crossings in Asia. For any other destination, paste the prompts below into an AI you use yourself and have it draft the same picture: censorship, legal risk, SIM registration, and emergency contacts. Then check each answer against the primary sources at the end of this section, and apply the minimization steps above at whatever depth the answers call for.
+
+!!! note "Why prompts instead of an online lookup tool"
+    The query itself ("I'm going to country X, I'm a journalist, I leave on date Y") is sensitive. On any server it gets logged and could be subpoenaed or leaked, so we hand you the prompts and you ask your own AI: your destination and identity never reach us. A cloud AI such as ChatGPT, Claude, or Gemini still sees what you paste. For a sensitive destination use a local model, or the low-data priming prompt below, which names only the country and leaves out your name, organization, and exact dates. How providers differ on retention and training is in [using AI at work without leaking data](../tools/ai-privacy.md).
+
+!!! warning "AI will fabricate phone numbers, laws, and prices"
+    Language models sound confident while being wrong, and emergency numbers, legal citations, visa rules, and tariffs are where it happens most. The more obscure the destination, the less the model has to go on and the more it invents, which is exactly when you need accuracy. Treat each reply as a list of things to verify against the primary sources at the end of this section.
+
+### Priming prompt
+
+Paste this first to set the AI's role and your destination; you fill it in only once. Replace the origin, destination, and length of stay in braces with your own details; dates and role are optional.
+
+=== "Full (self-hosted / local AI)"
+
+    ```text
+    You are an assistant helping a civil-society worker (journalist, human-rights
+    defender, NGO staffer, researcher, activist) assess digital and physical safety
+    before travel.
+
+    I'm travelling from {origin} to {destination}, staying about {length of stay} days.
+    (Optional) The dates are roughly {date range}; my line of work is {leave blank if unsure}.
+
+    I'll paste questions one at a time — they won't repeat the destination or origin,
+    so always use what I set above. For each, please:
+    1. Cite verifiable primary sources where possible (OONI, Tor Metrics/Onionoo,
+       Access Now, both countries' foreign ministries, RSF, Freedom House, CIVICUS),
+       with links and the date of the data.
+    2. Clearly separate "sourced fact" from "your inference".
+    3. Say so when you're unsure — do not invent phone numbers, statute numbers, or prices.
+    4. End each item with a one-line "so what should I do".
+    ```
+
+=== "Low-data (cloud AI)"
+
+    ```text
+    You are an assistant helping a civil-society worker assess digital and physical
+    safety before travel. I'm going to {destination} (country level is enough); assume
+    a short stay. I will not give my name, organization, or exact dates.
+
+    I'll paste questions one at a time — they won't repeat the destination, so always
+    use what I set above. For each, cite verifiable primary sources with links, separate
+    fact from inference, say when you're unsure, and end with one actionable line.
+    ```
+
+### The questions
+
+Each block is one question. None of them repeats the destination, because the AI carries it over from the priming prompt. Paste one, read the answer, check it, then paste the next: pasted all at once, the questions tend to blur into one vague reply that is hard to verify.
+
+??? example "1. Digital environment: censorship, Tor, VPN, device search"
+
+    ```text
+    [Digital 1 / Censorship & blocking] Check OONI Explorer for the destination over the
+    last 6–12 months: are Tor, Signal, WhatsApp, Telegram, major VPNs (e.g. ProtonVPN),
+    and independent news / human-rights sites showing DNS/TCP/HTTP blocking or anomalies?
+    List confirmed/anomaly findings with dates and link to OONI Explorer.
+    ```
+
+    ```text
+    [Digital 2 / Tor reachability] How many running Tor relays and bridges, and roughly
+    how much bandwidth, does the destination have (per Tor Metrics / Onionoo)? Based on that,
+    can Tor connect directly, or will I need a pluggable transport (obfs4 / Snowflake /
+    WebTunnel)? Give me an on-arrival connection plan with a fallback order.
+    ```
+
+    !!! tip "(advanced) Want real Tor relay numbers? Connect the community's Tor relay lookup for AI assistants"
+        With no external data source, an AI will often invent the relay/bridge counts and bandwidth this question asks for (exactly the failure warned about above). If your assistant supports MCP (a standard interface that lets an AI connect to external live data sources), such as claude.ai, you can connect our community-run [Tor relay lookup for AI assistants](https://anoni.net/en/projects/onionoo-mcp/){target="_blank"} (onionoo MCP). It wraps Tor Project's public Onionoo data behind a single URL, so the AI can pull real, citable numbers as of the moment you ask, instead of guessing. If you only use the ChatGPT web app, skip this and cross-check the AI's answer against Tor Metrics in the primary sources at the end of this section.
+
+    ```text
+    [Digital 3 / VPN legality & usability] Is using a VPN legal in the destination? Are
+    protocols like WireGuard or OpenVPN blocked or throttled? Are only government-approved
+    VPNs allowed? What should I install before departure, and what backups should I prepare?
+    ```
+
+    ```text
+    [Digital 4 / Border & device search] On entry to the destination, might customs search my
+    phone or laptop, or ask me to log into social accounts? Are there laws compelling
+    disclosure of passwords or encryption keys? Is possessing or using encrypted messaging
+    apps illegal? Any record of journalists or HRDs being denied entry or detained?
+    ```
+
+    ```text
+    [Digital 5 / Shutdown risk] Has the destination had internet shutdowns or throttling in
+    the past (see Access Now #KeepItOn)? If my stay overlaps an election, protests, or a
+    sensitive anniversary, how elevated is the risk? What offline fallbacks should I prepare?
+    ```
+
+??? example "2. Legal and political risk"
+
+    ```text
+    [Legal 6 / Travel advisory] What advisory level has my origin's foreign ministry issued
+    for the destination? Cross-check the current US State Department and UK FCDO advisories.
+    Any recent unrest, protests, or conflict? Include official links and update dates.
+    ```
+
+    ```text
+    [Legal 7 / Risk to my role] For journalists / NGOs / activists, what is the legal climate
+    in the destination? Reference the RSF Press Freedom Index, Freedom House "Freedom on the
+    Net", and the CIVICUS Monitor rating. Are there foreign-agent / NGO-registration laws,
+    defamation / lèse-majesté / blasphemy offences, or assembly restrictions? Which routine
+    activities of mine could break local law?
+    ```
+
+    ```text
+    [Legal 8 / Entry & identity] Entering the destination on my passport — what visa
+    or electronic travel authorization (ETA / ETIAS, etc.) is required? Does my length of
+    stay fit the visa-free allowance? Do my origin's and the destination's diplomatic
+    relations affect the consular help I can get?
+    ```
+
+??? example "3. Connectivity (SIM / eSIM)"
+
+    ```text
+    [Connectivity 9 / SIM & eSIM] Does buying a physical SIM in the destination require
+    real-name registration (passport / biometrics)? Given my length of stay and origin,
+    should I use a regional or single-country eSIM (e.g. Airalo)
+    or home-number roaming? List a few options with rough prices and the local carriers
+    they use — and remind me to use VoIP (Signal/WhatsApp) for voice over traditional roaming.
+    ```
+
+??? example "4. Emergency contacts and support network"
+
+    ```text
+    [Emergency 10 / Consular office] What are the 24-hour emergency line, general phone,
+    address, and office hours of my origin's embassy/representative office in the destination?
+    If my origin has no office there, which nearest accredited office covers it? Format it so
+    I can copy it onto a card.
+    ```
+
+    ```text
+    [Emergency 11 / Digital security & local support] Give me the Access Now Digital Security
+    Helpline contact (24/7, multilingual, help@accessnow.org, responds within two hours).
+    What local digital-rights, journalist-protection, or legal-aid organizations exist in
+    the destination? Who do I contact if a device is seized or an account is attacked?
+    ```
+
+    ```text
+    [Emergency 12 / Local emergency numbers & legal aid] What are the police, ambulance, and
+    fire numbers in the destination? If I'm stopped or detained, what local legal-aid or lawyer
+    hotlines can I reach in real time?
+    ```
+
+??? example "5. Physical and surveillance environment (optional)"
+
+    ```text
+    [Physical 13 / Surveillance & safety, optional] How pervasive is public surveillance in
+    the destination (CCTV, facial recognition)? What is the police attitude toward assemblies
+    and street photography? Which areas or behaviours carry higher risk for someone in my
+    line of work, and should be avoided?
+    ```
+
+### Pocket emergency card
+
+Copy the contacts from group 4 (emergency contacts and support network) onto a card, print and laminate it, keep one in your wallet and one in your luggage, and save a copy to an offline note on your phone.
+
+```text
+[Digital security incident] Access Now Digital Security Helpline (24/7, multilingual)
+  help@accessnow.org
+
+[Consular | {destination}] {origin} office in {destination}
+  Emergency 24h: ________________ (accidents / robbery / life-threatening only)
+  General:       ________________ (hours ______)
+  Address:       ________________
+
+[{origin} foreign-ministry 24h emergency center]
+  ________________
+
+[Local police / ambulance / fire] ________ / ________ / ________
+
+[Local digital / legal support] ________________________
+```
+
+### Primary sources to check against
+
+- [OONI Explorer](https://explorer.ooni.org/){target="_blank"} — per-country censorship and blocking measurements
+- [Tor Metrics](https://metrics.torproject.org/){target="_blank"} — Tor relays, bridges, and connections per country; the community's [Tor relay observatory](https://anoni.net/en/projects/pulse/){target="_blank"} draws on the same Onionoo data
+- [Access Now Digital Security Helpline](https://www.accessnow.org/help/){target="_blank"} — 24/7 digital-security help
+- [Access Now #KeepItOn](https://www.accessnow.org/keepiton/){target="_blank"} — internet shutdown tracker
+- Your foreign ministry — travel advisories and consular emergency numbers
+- [RSF Press Freedom Index](https://rsf.org/en/index){target="_blank"}, [Freedom on the Net](https://freedomhouse.org/report/freedom-net){target="_blank"}, and [CIVICUS Monitor](https://monitor.civicus.org/){target="_blank"} — press freedom, internet freedom, and civic-space ratings
+- [EFF Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"} and [Front Line Defenders](https://www.frontlinedefenders.org/){target="_blank"} — digital-security guides and support for human rights defenders
 
 ## If something goes wrong
 
@@ -182,7 +365,6 @@ What each monthly verification pass changed is recorded in the [change log of th
 - [Preparing for and responding to a network shutdown](./shutdown.md) — the four levels of shutdown, what to agree with people beforehand, and how to work during and after one
 - [Emergency help](../help/index.md) — step-by-step lists for a compromised account, a lost device, and getting help across borders
 - [Phone numbers and connectivity abroad](./travel-connectivity.md) — where traffic exits with roaming, a travel eSIM, or a local SIM card, plus hotel Wi-Fi and travel routers
-- [Pre-departure digital safety — brief yourself with AI prompts](./travel-ai-briefing.md) — generate a destination-specific censorship, legal, SIM, and emergency-contact briefing for any country, with no query reaching us.
 - [LGBTQ+ digital safety](./lgbtq.md) — the border section there covers the same device prep with attention to dating apps and destinations that criminalize same-sex conduct.
 - [Threat modeling](../basics/threat-model.md) — the five questions to ask before deciding how far to minimize for a given trip.
 - [Maintaining multiple online identities](../basics/multiple-identities.md) — keeping business contacts, conference socializing, and personal accounts on separate layers, so one being flagged doesn't reach the others.

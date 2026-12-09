@@ -120,19 +120,13 @@ Start from the shared baseline, then pick the pages that match your role and sit
 
     ---
 
-    Device minimization plus Asia-specific border searches, and whether you need a burner.
+    Device minimization plus Asia-specific border searches, whether you need a burner, and AI prompts for any other destination.
 
 - :material-sim-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[Phone numbers and connectivity abroad](./travel-connectivity.md)**
 
     ---
 
     Roaming, a travel eSIM, or a local SIM: who registers your identity and where your traffic exits.
-
-- :material-shield-airplane-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[Brief yourself with AI before you travel](./travel-ai-briefing.md)**
-
-    ---
-
-    Copy-paste prompts for your own AI to get a destination's censorship, legal, SIM, and emergency-contact picture.
 
 - :material-lan-disconnect:{ .lg .middle style="color: var(--cat-privacy);" } **[Preparing for and responding to a network shutdown](./shutdown.md)**
 

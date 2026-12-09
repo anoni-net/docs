@@ -283,8 +283,7 @@ offline_paths:
 
 #### 出门采访
 
-- [出差与研讨会的数字准备](../scenarios/asia-travel.md)：东亚与东南亚十四地的审查、SIM 实名与入境查机对照
-- [出国前数字安全：用 AI 自助产生目的地概况](../scenarios/travel-ai-briefing.md)：目的地不在上一篇的清单里时，复制 prompt 自己产生一份
+- [出差与研讨会的数字准备](../scenarios/asia-travel.md)：东亚与东南亚十四地的审查、SIM 实名与入境查机对照，目的地不在清单上时，[复制页内的 prompt](../scenarios/asia-travel.md#ai-briefing) 请自己的 AI 整理一份
 
 #### 三地的法规脉络 {#independent-journalist-law}
 

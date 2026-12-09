@@ -241,7 +241,7 @@ Signal 這類工具保護的是內容，不保護「誰在什麼時候聯繫誰�
 | 出櫃節奏需要控制，或在家人監看下使用網路 | [LGBTQ+ 與性少數的匿名社交](./lgbtq.md) |
 | 擔任選舉觀察員，或到投開票所記錄 | [選舉觀察員的自保](./election-observer.md) |
 | 要匿名捐款，或替組織設計捐款管道 | [捐款時的通道選擇](../basics/payments-anonymity.md#捐款時的通道選擇)、組織方見[倡議組織的匿名捐款管道](https://anoni.net/join/payments-research/nonprofit-donation/){target="_blank"} |
-| 要前往中國大陸、香港、緬甸這類地區 | [出差與研討會的數位準備](./asia-travel.md)、[出國前數位安全](./travel-ai-briefing.md) |
+| 要前往中國大陸、香港、緬甸這類地區 | [出差與研討會的數位準備](./asia-travel.md) |
 | 要在國家管制網路言論的地方公開發言 | [在中國大陸的公開平台傳播資訊](./mainland-speech.md)、[在新加坡與馬來西亞的網路發言](./singapore-malaysia-speech.md) |
 
 ## 相關閱讀
