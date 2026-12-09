@@ -106,7 +106,7 @@ age -d -o backup.tar backup.tar.age
 
 age 是什么、格式长什么样、跟 PGP 差在哪，见[什么是 age](../tools/what-is-age.md)。
 
-整条路径走完长什么样，见[把名单交给外部伙伴](case-roster.md)与[收到来源给的文件](case-source-file.md)。
+整条路径走完长什么样，见[把名单交给外部伙伴](cases.md#roster)与[收到来源给的文件](cases.md#source-file)。
 
 ## 跨设备，贴进你的密码管理器
 

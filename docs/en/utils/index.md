@@ -131,25 +131,25 @@ Each tool above covers one action, and one thing on your plate usually runs thro
 | A file travelling by courier or on a USB stick | [Passphrase and password generator](passphrase.md) for a passphrase, [Local file encryption](age.md) to seal it, [File hash comparison](hash.md) so the recipient can verify |
 | A password you need now and again later | [Passphrase and password generator](passphrase.md) to draw one, [Passkey as your key](passkey.md) to hold it, [My preparation checklist](checklist.md) to record where you got to |
 
-Nine concrete situations, each written up as a full walk through one of these paths. The everyday group assumes no particular role or threat. The group at work is written against the kinds of work this site serves.
+[Utilities in practice](cases.md) walks through nine concrete situations, each following one of these paths from start to finish. The everyday group assumes no particular role or threat. The group at work is written against the kinds of work this site serves.
 
 ### Everyday cases
 
 <div class="grid cards" markdown>
 
--   :material-target-account: **[The ads seem to know what you are thinking](case-profile.md)**
+-   :material-target-account: **[The ads seem to know what you are thinking](cases.md#profile)**
 
     Something you looked at elsewhere turns up in your feed shortly afterwards. What any website receives without asking, why those values together identify a person, and whose identifier rides on the end of a link.
 
--   :material-file-send-outline: **[Sending out a job application](case-resume.md)**
+-   :material-file-send-outline: **[Sending out a job application](cases.md#resume)**
 
     One evening before the deadline, a CV edited from an old version, a portfolio in three files, and one page showing work a previous employer has not published. Why an exported PDF carries the account name from your computer, and why text under a black box is still in the file.
 
--   :material-tag-outline: **[Selling things on a secondhand marketplace](case-secondhand.md)**
+-   :material-tag-outline: **[Selling things on a secondhand marketplace](cases.md#secondhand)**
 
     Fourteen photos taken before a move, with a house number, the sign on the building opposite, and a utility bill in the backgrounds. When to reach for screenshot redaction and when for the metadata remover, and what to say when a buyer asks you for ID.
 
--   :material-message-alert-outline: **[A link forwarded into a group chat](case-link.md)**
+-   :material-message-alert-outline: **[A link forwarded into a group chat](cases.md#link)**
 
     A neighbourhood group chat forwards a limited-time registration, with a URL that looks official and a QR code image. Why the registered domain is the only part worth reading, and what invisible characters can and cannot tell you.
 
@@ -159,23 +159,23 @@ Nine concrete situations, each written up as a full walk through one of these pa
 
 <div class="grid cards" markdown>
 
--   :material-account-plus-outline: **[Walking a new colleague through a device review](case-onboarding.md)**
+-   :material-account-plus-outline: **[Walking a new colleague through a device review](cases.md#onboarding)**
 
     Someone starts next week with access provisioned and nobody has talked to them about their devices. Why the three questions need a second person asking, why the mismatch list beats the answers, and why the progress stays on their device.
 
--   :material-account-multiple-outline: **[Handing a list to an outside partner](case-roster.md)**
+-   :material-account-multiple-outline: **[Handing a list to an outside partner](cases.md#roster)**
 
     The annual filing means sending a donor list to your accountant, which used to travel as an email attachment. Why the passphrase takes a different route, and why an encrypted file still gets a hash.
 
--   :material-presentation: **[Handing things out at a workshop](case-workshop.md)**
+-   :material-presentation: **[Handing things out at a workshop](cases.md#workshop)**
 
     The venue Wi-Fi belongs to the host and twenty people brought twenty different devices. What belongs on a printed QR code, what travels by screen and camera, and what still needs a USB stick.
 
--   :material-file-account-outline: **[A file from a source](case-source-file.md)**
+-   :material-file-account-outline: **[A file from a source](cases.md#source-file)**
 
     A source sends an internal deck, you need to verify it and quote from it, and nobody should be able to work out who handed it over. How document leak tracking works, and why quoting means retyping and redacting.
 
--   :material-folder-account-outline: **[Turning conversation screenshots into a submission](case-evidence.md)**
+-   :material-folder-account-outline: **[Turning conversation screenshots into a submission](cases.md#evidence)**
 
     Forty-odd conversation screenshots have to become one attachment, with third parties' names and avatars in frame. The order of redacting, merging and confirming, and what the last check before sending looks for.
 

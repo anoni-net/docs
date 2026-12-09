@@ -28,7 +28,7 @@ When a file travels without going over the network, the person receiving it has 
 
 During an outage this matters more; see [Preparing for and handling a network outage](../scenarios/shutdown.md). Physical delivery becomes the main channel, and the recipient does not get a second chance to ask for another copy.
 
-For where this step sits in a real workflow, see [handing a list to an outside partner](case-roster.md) and [handing things out at a workshop](case-workshop.md).
+For where this step sits in a real workflow, see [handing a list to an outside partner](cases.md#roster) and [handing things out at a workshop](cases.md#workshop).
 
 ## What a match means
 

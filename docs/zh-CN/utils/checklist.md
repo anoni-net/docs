@@ -96,7 +96,7 @@ offline_assets:
 <script src="../../js/vault.js"></script>
 <script src="../../js/checklist.js"></script>
 
-勾完之后接下来做什么，见[带新同事做一次设备盘点](case-onboarding.md)。
+勾完之后接下来做什么，见[带新同事做一次设备盘点](cases.md#onboarding)。
 
 ## 怎么运作
 

@@ -86,7 +86,7 @@ Windows 与 macOS 都内置免费的全盘加密，不必另外安装软件。�
 - **Android**：先记下手机上的 Google 账户与密码，再恢复出厂设置，各品牌的菜单位置不同[^google-reset]
 - **光盘**：跟纸本一样用碎纸机处理，没有碎纸机就折成小块再丢[^ssd-del]
 
-在二手平台出售物品时的照片与数据处理，见 [在二手平台卖东西](../utils/case-secondhand.md)。
+在二手平台出售物品时的照片与数据处理，见 [在二手平台卖东西](../utils/cases.md#secondhand)。
 
 ## 删除单一文件
 
@@ -119,7 +119,7 @@ Windows 与 macOS 都内置免费的全盘加密，不必另外安装软件。�
 
 - [一般人平常该做到什么](../scenarios/everyday-baseline.md)：全盘加密在日常准备里的位置
 - [出差与研讨会的数字准备](../scenarios/asia-travel.md)：被要求当场解锁时，加密之外要准备的事
-- [在二手平台卖东西](../utils/case-secondhand.md)：上架照片的 metadata 与截屏屏蔽
+- [在二手平台卖东西](../utils/cases.md#secondhand)：上架照片的 metadata 与截屏屏蔽
 - [什么是 age](./what-is-age.md)：只加密单一文件时的做法
 
 [^ssd-enc]: [How to: Encrypt Your Windows, Mac, or Linux Computer](https://ssd.eff.org/module/how-encrypt-your-windows-device){target="_blank"} - EFF Surveillance Self-Defense，审阅日 2025-02-06。

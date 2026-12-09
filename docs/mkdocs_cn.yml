@@ -9,16 +9,15 @@ repo_name: 匿名网络社区文件
 copyright: "CC-BY 4.0 2023-2026 anoni.net Docs Project"
 nav:
   - index.md
-  # 依身分的起步路径，顺序跟 start/index.md 的卡片一致，改一边要改另一边。开发者那张卡
-  # 2026-12 改连社区首页的 /join/（toomore/anoni-net-ws#544），nav 只列其余四页。
+  # 依身分的起步路径。开发者那张卡 2026-12 改连社区首页的 /join/，公民团体、新闻媒体、
+  # 独立记者三条同月并进 start/index.md 各自的 ## 小节（toomore/anoni-net-ws#544），
+  # nav 只剩索引页与一般大众。索引页的卡片、三个小节与 frontmatter 的 offline_paths
+  # （决定路径下载按钮的顺序）三者顺序一致，改一边要改另一边。
   # 这一组页面只做聚合，内容全部指向站上既有文章，本身不写新知识。改文章路径或
-  # 改章节标题时记得回头检查，media.md 与 independent-journalist.md 连的是
+  # 改章节标题时记得回头检查，新闻媒体与独立记者两节连的是
   # scenarios/journalist.md 的中文锚点，标题一改连结就断。
   - !ENV [NAV_START, "开始"]:
       - start/index.md
-      - start/civil-society.md
-      - start/media.md
-      - start/independent-journalist.md
       - start/everyone.md
   - !ENV [NAV_GUIDES, "指南"]:
       - guides/index.md
@@ -115,7 +114,8 @@ nav:
           - utils/clean-url.md
           - utils/invisible.md
           - utils/leaks.md
-      # utils/case-* 九篇情境不放側邊欄，從索引頁「工具怎麼接起來」的卡片進入（toomore/anoni-net-ws#544）。
+      # utils/cases.md 不放側邊欄，從索引頁「工具怎麼接起來」的卡片進入。原本的 case-* 九篇
+      # 2026-12 併成這一頁，各篇一個 ### 小節，舊網址轉到對應的錨點（toomore/anoni-net-ws#544）。
       # 遊戲與地球儀只留入口，各頁從 games/index.md 的卡片進入（toomore/anoni-net-ws#544）。
       # 排在 utils 那一串後面，index 頁的卡片順序不含它（那一串由
       # tools/test_utils_index_order.mjs 盯著，只認 utils/*.md）。
@@ -460,6 +460,20 @@ plugins:
         'community/skill-level.md': 'https://anoni.net/zh-cn/join/skill-level/'
         'community/zh-hant-naming.md': 'https://anoni.net/zh-cn/about/zh-hant-naming/'
         'start/developer.md': 'https://anoni.net/zh-cn/join/'
+        # 2026-12 小工具的九篇情境併成 utils/cases.md，各轉到自己那一節（toomore/anoni-net-ws#544）
+        'utils/case-profile.md': 'utils/cases.md#profile'
+        'utils/case-resume.md': 'utils/cases.md#resume'
+        'utils/case-secondhand.md': 'utils/cases.md#secondhand'
+        'utils/case-link.md': 'utils/cases.md#link'
+        'utils/case-onboarding.md': 'utils/cases.md#onboarding'
+        'utils/case-roster.md': 'utils/cases.md#roster'
+        'utils/case-workshop.md': 'utils/cases.md#workshop'
+        'utils/case-source-file.md': 'utils/cases.md#source-file'
+        'utils/case-evidence.md': 'utils/cases.md#evidence'
+        # 2026-12 起步區的公民團體、新聞媒體、獨立記者三頁併進 start/index.md 各自的小節（toomore/anoni-net-ws#544）
+        'start/civil-society.md': 'start/index.md#civil-society'
+        'start/media.md': 'start/index.md#media'
+        'start/independent-journalist.md': 'start/index.md#independent-journalist'
         'community/visual-guide.md': 'https://github.com/anoni-net/docs/blob/main/docs/VISUAL_GUIDE.md'
         # 部落格的社群文章搬到社群首頁的動態（anoni-net/www#42），正式站與 onion 由 nginx 回 301，這裡給 IPFS 鏡像用
         'blog/2025/07/move-to-anoni-net.md': 'https://anoni.net/zh-cn/updates/2025/07/move-to-anoni-net/'

@@ -33,7 +33,7 @@ What the three have in common: the file is small, both devices are within arm's 
 
 If you just need to send a colleague a file and you do not mind it crossing a network, use whatever you already use. This page gains you nothing and is slower.
 
-For using this with twenty people in a room, see [handing things out at a workshop](case-workshop.md).
+For using this with twenty people in a room, see [handing things out at a workshop](cases.md#workshop).
 
 ## How it works
 

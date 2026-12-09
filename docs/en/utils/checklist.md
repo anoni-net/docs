@@ -96,7 +96,7 @@ No passkey yet? Create one on [Passkey as your key](passkey.md) first, or create
 <script src="../../js/vault.js"></script>
 <script src="../../js/checklist.js"></script>
 
-For what comes after the ticking, see [walking a new colleague through a device review](case-onboarding.md).
+For what comes after the ticking, see [walking a new colleague through a device review](cases.md#onboarding).
 
 ## How it works
 

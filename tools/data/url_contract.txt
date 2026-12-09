@@ -1470,26 +1470,54 @@
 /en/sitemap.xml
 /en/sitemap.xml.gz
 /en/start/
+	#A-leaked-document-arrives-and-has-to-be-verified-without-exposing-the-source
+	#Donors-do-not-want-a-record-and-the-organization-still-has-to-issue-receipts
 	#Five-entry-points
+	#Going-out-to-report
 	#How-this-differs-from-the-other-entry-points
 	#If-none-of-these-fit
-	#Start-by-role
-	#Store-a-path-on-your-device
-/en/start/civil-society/
-	#Building-the-foundation-over-a-week
-	#Civil-society-starts-here
-	#Donors-do-not-want-a-record-and-the-organization-still-has-to-issue-receipts
 	#Intake-and-donations
 	#Internal-collaboration
+	#Material-scattered-across-reporters-personal-devices-and-assorted-cloud-accounts
+	#No-institutional-address-so-sources-can-only-reach-you-through-a-personal-account
+	#One-phone-and-one-laptop-carrying-both-the-work-and-the-life
 	#Organizational-data-scattered-across-free-services
-	#Regulation-as-a-worked-example
+	#Reporting-abroad-with-devices-to-bring-through-a-border
+	#Retention-and-cleanup
+	#Separate-the-work-from-the-life
+	#Setting-up-intake
 	#Someone-wants-to-pass-you-information-but-will-not-use-a-named-channel
+	#Start-by-role
+	#Store-a-path-on-your-device
 	#The-organizations-website
-	#Three-pages-for-your-first-twenty-minutes
-	#Three-things-you-are-probably-dealing-with
-	#What-this-path-does-not-cover
-	#What-to-take-with-you
-	#Your-own-baseline-still-matters
+	#The-site-lists-a-contact-address-that-no-source-will-use
+	#Verification-and-publication
+	#What-one-person-can-still-do
+	#civil-society
+	#civil-society-20min
+	#civil-society-baseline
+	#civil-society-law
+	#civil-society-not-covered
+	#civil-society-situations
+	#civil-society-take-away
+	#civil-society-week
+	#independent-journalist
+	#independent-journalist-20min
+	#independent-journalist-baseline
+	#independent-journalist-law
+	#independent-journalist-not-covered
+	#independent-journalist-situations
+	#independent-journalist-take-away
+	#independent-journalist-week
+	#media
+	#media-20min
+	#media-baseline
+	#media-law
+	#media-not-covered
+	#media-situations
+	#media-take-away
+	#media-week
+/en/start/civil-society/ -> /en/start/#civil-society
 /en/start/developer/ -> https://anoni.net/en/join/
 /en/start/everyone/
 	#Apps-keep-asking-for-permissions-and-it-is-unclear-which-to-refuse
@@ -1505,36 +1533,8 @@
 	#Understanding-what-is-happening
 	#What-this-path-does-not-cover
 	#What-to-take-with-you
-/en/start/independent-journalist/
-	#Building-the-foundation-over-a-week
-	#Going-out-to-report
-	#Independent-journalists-start-here
-	#No-institutional-address-so-sources-can-only-reach-you-through-a-personal-account
-	#One-phone-and-one-laptop-carrying-both-the-work-and-the-life
-	#Reporting-abroad-with-devices-to-bring-through-a-border
-	#Separate-the-work-from-the-life
-	#The-regional-angle
-	#Three-pages-for-your-first-twenty-minutes
-	#Three-things-you-are-probably-dealing-with
-	#What-one-person-can-still-do
-	#What-this-path-does-not-cover
-	#What-to-take-with-you
-	#Your-own-baseline-still-matters
-/en/start/media/
-	#A-leaked-document-arrives-and-has-to-be-verified-without-exposing-the-source
-	#Building-the-process-over-a-week
-	#Material-scattered-across-reporters-personal-devices-and-assorted-cloud-accounts
-	#Newsrooms-start-here
-	#Retention-and-cleanup
-	#Setting-up-intake
-	#The-regional-angle
-	#The-site-lists-a-contact-address-that-no-source-will-use
-	#Three-pages-for-your-first-twenty-minutes
-	#Three-things-you-are-probably-dealing-with
-	#Verification-and-publication
-	#What-this-path-does-not-cover
-	#What-to-take-with-you
-	#Your-own-baseline-still-matters
+/en/start/independent-journalist/ -> /en/start/#independent-journalist
+/en/start/media/ -> /en/start/#media
 /en/taiwan/ -> https://anoni.net/en/join/privacy-guide/
 /en/taiwan/digital-wallet-privacy/ -> https://anoni.net/en/articles/digital-wallet-privacy/
 /en/taiwan/ooni-asn-coverage/ -> https://anoni.net/en/projects/asn-coverage/asn-diversity/
@@ -1954,83 +1954,87 @@
 	#Things-to-keep-in-mind
 	#Using-a-passkey-as-the-key
 	#Works-offline
-/en/utils/case-evidence/
+/en/utils/case-evidence/ -> /en/utils/cases/#evidence
+/en/utils/case-link/ -> /en/utils/cases/#link
+/en/utils/case-onboarding/ -> /en/utils/cases/#onboarding
+/en/utils/case-profile/ -> /en/utils/cases/#profile
+/en/utils/case-resume/ -> /en/utils/cases/#resume
+/en/utils/case-roster/ -> /en/utils/cases/#roster
+/en/utils/case-secondhand/ -> /en/utils/cases/#secondhand
+/en/utils/case-source-file/ -> /en/utils/cases/#source-file
+/en/utils/case-workshop/ -> /en/utils/cases/#workshop
+/en/utils/cases/
+	#A-recipient-with-an-age-public-key-needs-no-passphrase
+	#Accurate-to-an-uncomfortable-degree
+	#After-the-checks
+	#An-encrypted-file-still-gets-a-hash
+	#An-internal-deck-arrives
+	#Confirm-both-sides-hold-the-same-file
 	#Cover-what-should-not-appear
 	#Dozens-of-screenshots
-	#Merge-into-one-file-in-date-order
-	#The-last-check-before-it-goes
-	#The-originals-stay
-	#The-same-path-applies-well-beyond-submissions
-	#Turning-conversation-screenshots-into-a-submission
-/en/utils/case-link/
-	#A-link-forwarded-into-a-group-chat
-	#After-the-checks
-	#One-ordering-problem-if-you-use-Tor-Browser
-	#Start-with-what-is-in-the-QR-code
-	#The-real-destination-is-the-registered-domain
-	#The-same-path-applies-well-beyond-group-chat-forwards
-	#The-text-of-the-message-is-worth-a-look-as-well
-	#What-the-message-looks-like
-/en/utils/case-onboarding/
-	#One-hour-on-their-first-day
-	#Pick-what-the-next-three-months-hold
-	#The-mismatch-list-is-the-useful-part
-	#The-progress-stays-on-their-device
-	#The-same-path-applies-well-beyond-onboarding
-	#The-three-questions-need-a-second-person-asking
-	#Walking-a-new-colleague-through-a-device-review
-	#What-that-hour-does-not-do
-/en/utils/case-profile/
-	#Accurate-to-an-uncomfortable-degree
+	#Draw-a-passphrase-first
+	#Drawing-fewer-boxes
+	#Encrypt-before-it-leaves
+	#Files-of-a-few-kilobytes-travel-by-screen-and-camera
+	#Fourteen-photos-ready-to-list
 	#Handed-over-on-page-load-without-a-prompt
+	#How-document-leak-tracking-works
+	#Keeping-the-original
+	#Large-files-still-need-a-USB-stick
 	#Links-carry-identifiers-too
+	#Long-strings-go-on-a-printed-QR-code
+	#Merge-into-one-file-in-date-order
+	#One-hour-on-their-first-day
+	#One-ordering-problem-if-you-use-Tor-Browser
 	#Open-it-again-in-a-different-browser
-	#The-ads-seem-to-know-what-you-are-thinking
-	#The-same-path-applies-well-beyond-advertising
-	#Together-they-identify-a-person
-	#What-this-page-cannot-prove
-/en/utils/case-resume/
 	#Photo-metadata-has-to-be-handled-earlier
-	#Sending-out-a-job-application
+	#Pick-what-the-next-three-months-hold
+	#Practising-with-files-before-sharing-them
+	#Quoting-means-retyping-and-redacting
+	#See-what-the-file-carries
+	#Start-with-what-is-in-the-QR-code
 	#Text-under-a-black-box-is-still-in-the-file
 	#The-author-field-names-a-different-company
 	#The-deadline-is-midnight-tonight
-	#The-same-path-applies-well-beyond-job-applications
-	#Three-things-all-on-one-page
-/en/utils/case-roster/
-	#A-recipient-with-an-age-public-key-needs-no-passphrase
-	#An-encrypted-file-still-gets-a-hash
-	#Draw-a-passphrase-first
-	#Encrypt-before-it-leaves
-	#Handing-a-list-to-an-outside-partner
+	#The-last-check-before-it-goes
+	#The-mismatch-list-is-the-useful-part
+	#The-originals-stay
 	#The-passphrase-takes-a-different-route
+	#The-progress-stays-on-their-device
+	#The-real-destination-is-the-registered-domain
+	#The-same-path-applies-well-beyond-advertising
 	#The-same-path-applies-well-beyond-annual-filings
-	#Three-hundred-rows-in-a-spreadsheet
-/en/utils/case-secondhand/
-	#Drawing-fewer-boxes
-	#Fourteen-photos-ready-to-list
-	#Selling-things-on-a-secondhand-marketplace
-	#The-same-path-applies-well-beyond-secondhand-sales
-	#Two-tools-and-usually-you-only-need-one
-	#What-stays-and-what-goes
-	#When-a-buyer-asks-you-for-ID
-/en/utils/case-source-file/
-	#A-file-from-a-source
-	#An-internal-deck-arrives
-	#Confirm-both-sides-hold-the-same-file
-	#How-document-leak-tracking-works
-	#Keeping-the-original
-	#Quoting-means-retyping-and-redacting
-	#See-what-the-file-carries
+	#The-same-path-applies-well-beyond-group-chat-forwards
 	#The-same-path-applies-well-beyond-internal-documents
-/en/utils/case-workshop/
-	#Files-of-a-few-kilobytes-travel-by-screen-and-camera
-	#Handing-things-out-at-a-workshop
-	#Large-files-still-need-a-USB-stick
-	#Long-strings-go-on-a-printed-QR-code
-	#Practising-with-files-before-sharing-them
+	#The-same-path-applies-well-beyond-job-applications
+	#The-same-path-applies-well-beyond-onboarding
+	#The-same-path-applies-well-beyond-secondhand-sales
+	#The-same-path-applies-well-beyond-submissions
 	#The-same-path-applies-well-beyond-workshops
+	#The-text-of-the-message-is-worth-a-look-as-well
+	#The-three-questions-need-a-second-person-asking
+	#Three-hundred-rows-in-a-spreadsheet
+	#Three-things-all-on-one-page
+	#Together-they-identify-a-person
 	#Twenty-people-one-afternoon
+	#Two-tools-and-usually-you-only-need-one
+	#Utilities-in-practice
+	#What-stays-and-what-goes
+	#What-that-hour-does-not-do
+	#What-the-list-cannot-prove
+	#What-the-message-looks-like
+	#When-a-buyer-asks-you-for-ID
+	#everyday
+	#evidence
+	#link
+	#onboarding
+	#profile
+	#resume
+	#roster
+	#secondhand
+	#source-file
+	#work
+	#workshop
 /en/utils/checklist/
 	#How-it-works
 	#My-preparation-checklist
@@ -2765,26 +2769,54 @@
 /sitemap.xml
 /sitemap.xml.gz
 /start/
+	#civil-society
+	#civil-society-20min
+	#civil-society-baseline
+	#civil-society-law
+	#civil-society-not-covered
+	#civil-society-situations
+	#civil-society-take-away
+	#civil-society-week
+	#independent-journalist
+	#independent-journalist-20min
+	#independent-journalist-baseline
+	#independent-journalist-law
+	#independent-journalist-not-covered
+	#independent-journalist-situations
+	#independent-journalist-take-away
+	#independent-journalist-week
+	#media
+	#media-20min
+	#media-baseline
+	#media-law
+	#media-not-covered
+	#media-situations
+	#media-take-away
+	#media-week
+	#一個人也做得到的幾件事
+	#一台手機與一台筆電承載採訪與生活的全部
 	#五個入口
+	#出國採訪裝置要過海關
+	#出門採訪
+	#官網有聯絡信箱卻沒有一條來源敢用的通道
+	#對外的線索與捐款
+	#建立收件管道
 	#從你的身分開始
 	#找不到你的身分
 	#把一條路徑存進裝置
-	#跟站上其他入口的差別
-/start/civil-society/
-	#一週把基本功補起來
-	#不分身分都要做到的
-	#二十分鐘先讀這三篇
-	#你大概正在處理的三件事
-	#公民團體從這裡開始
-	#台灣的法規
-	#對外的線索與捐款
-	#帶得走的東西
+	#把工作與生活分開
 	#捐款人不想留下紀錄組織仍需開立收據
+	#收到疑似內部文件需要在不燒掉來源的前提下查證
 	#有人想提供線索卻不敢用實名管道
+	#查證與刊出
+	#沒有機構信箱來源只能從個人社群帳號找到你
+	#素材散在記者的個人裝置與各種雲端
+	#素材的保存與清理
 	#組織內部的協作
 	#組織的網站
 	#組織的資料散在各種免費服務上
-	#這條路徑沒有處理的
+	#跟站上其他入口的差別
+/start/civil-society/ -> /start/#civil-society
 /start/developer/ -> https://anoni.net/join/
 /start/everyone/
 	#一般大眾從這裡開始
@@ -2800,36 +2832,8 @@
 	#看到無痕模式VPN的說法不確定有沒有用
 	#知道正在發生什麼
 	#這條路徑沒有處理的
-/start/independent-journalist/
-	#一個人也做得到的幾件事
-	#一台手機與一台筆電承載採訪與生活的全部
-	#一週把基本功補起來
-	#不分身分都要做到的
-	#二十分鐘先讀這三篇
-	#你大概正在處理的三件事
-	#出國採訪裝置要過海關
-	#出門採訪
-	#台灣的法規
-	#帶得走的東西
-	#把工作與生活分開
-	#沒有機構信箱來源只能從個人社群帳號找到你
-	#獨立記者從這裡開始
-	#這條路徑沒有處理的
-/start/media/
-	#一週把制度補起來
-	#不分身分都要做到的
-	#二十分鐘先讀這三段
-	#你大概正在處理的三件事
-	#台灣的法規
-	#官網有聯絡信箱卻沒有一條來源敢用的通道
-	#帶得走的東西
-	#建立收件管道
-	#收到疑似內部文件需要在不燒掉來源的前提下查證
-	#新聞媒體從這裡開始
-	#查證與刊出
-	#素材散在記者的個人裝置與各種雲端
-	#素材的保存與清理
-	#這條路徑沒有處理的
+/start/independent-journalist/ -> /start/#independent-journalist
+/start/media/ -> /start/#media
 /sw.js
 /taiwan/ -> https://anoni.net/join/privacy-guide/
 /taiwan/digital-wallet-privacy/ -> https://anoni.net/articles/digital-wallet-privacy/
@@ -3305,83 +3309,87 @@
 	#用公鑰加密給別人
 	#跨裝置貼進你的密碼管理器
 	#離線可用
-/utils/case-evidence/
-	#交出去前再查一次有沒有漏遮
-	#原始截圖要留著
-	#合併成一份排出時間順序
-	#幾十張截圖
-	#把對話截圖整理成送件附件
-	#這條路徑不只用在送件
-	#遮掉不該出現的部分
-/utils/case-link/
-	#先看圖裡的-QR-code-是什麼
-	#查完之後
-	#用-Tor-Browser-的話有一個順序問題
-	#網址真正的落點在註冊網域
-	#群組轉來的連結
-	#訊息的文字也值得查一次
-	#訊息長這樣
-	#這條路徑不只用在群組轉貼
-/utils/case-onboarding/
-	#三題要有人在旁邊問
-	#勾出接下來三個月要做的
-	#報到那天的一小時
-	#帶新同事做一次裝置盤點
-	#真正有用的是錯配清單
-	#這一小時做不到的事
-	#這條路徑不只用在新人報到
-	#進度存在他自己的裝置上
-/utils/case-profile/
-	#加起來就認得出人
-	#廣告好像知道你在想什麼
-	#打開就拿得到不會問你
-	#換一個瀏覽器再看一次
-	#清單證明不了的事
-	#準得有點過頭
-	#這條路徑不只用在廣告
-	#連結的尾巴也帶著識別碼
-/utils/case-resume/
-	#今天午夜的期限
-	#寄一份履歷出去
-	#實際要做的三件事
-	#照片的拍攝資訊要更早處理
-	#這條路徑不只用在應徵
-	#附件的作者欄寫著另一家公司
-	#黑色方塊蓋住的字還在檔案裡
-/utils/case-roster/
+/utils/case-evidence/ -> /utils/cases/#evidence
+/utils/case-link/ -> /utils/cases/#link
+/utils/case-onboarding/ -> /utils/cases/#onboarding
+/utils/case-profile/ -> /utils/cases/#profile
+/utils/case-resume/ -> /utils/cases/#resume
+/utils/case-roster/ -> /utils/cases/#roster
+/utils/case-secondhand/ -> /utils/cases/#secondhand
+/utils/case-source-file/ -> /utils/cases/#source-file
+/utils/case-workshop/ -> /utils/cases/#workshop
+/utils/cases/
+	#everyday
+	#evidence
+	#link
+	#onboarding
+	#profile
+	#resume
+	#roster
+	#secondhand
+	#source-file
+	#work
+	#workshop
 	#一份三百多列的試算表
+	#一份內部簡報
+	#三題要有人在旁邊問
+	#二十個人一個下午
+	#交出去前再查一次有沒有漏遮
+	#今天午夜的期限
 	#先抽一組密語
+	#先看圖裡的-QR-code-是什麼
+	#先確認兩邊是同一份
+	#兩個工具多數時候只需要用一個
+	#分享檔案之前的練習
 	#加密再交出去
 	#加密過的檔案還是要算一次雜湊
-	#密語不要跟檔案走同一個管道
-	#把名單交給外部夥伴
-	#收件人有-age-公鑰就不必約密語
-	#這條路徑不只用在年度申報
-/utils/case-secondhand/
-	#兩個工具多數時候只需要用一個
+	#加起來就認得出人
+	#勾出接下來三個月要做的
 	#十四張照片準備上架
-	#在二手平台賣東西
-	#每一段的去留都會列出來
-	#買家要你出示證件的時候
-	#這條路徑不只用在二手交易
-	#遮的時候可以少拉幾個框
-/utils/case-source-file/
-	#一份內部簡報
-	#先確認兩邊是同一份
+	#原始截圖要留著
 	#原始檔怎麼收著
-	#引用要靠重打與遮蔽
-	#收到來源給的檔案
-	#文件外流追蹤是怎麼運作的
-	#看清楚這個檔案帶著什麼
-	#這條路徑不只用在內部文件
-/utils/case-workshop/
-	#二十個人一個下午
-	#分享檔案之前的練習
+	#合併成一份排出時間順序
+	#報到那天的一小時
 	#大檔案改用隨身碟送
-	#工作坊現場要發東西給大家
+	#密語不要跟檔案走同一個管道
+	#實際要做的三件事
+	#小工具的使用情境
 	#幾-KB-的檔案用螢幕跟鏡頭傳
+	#幾十張截圖
+	#引用要靠重打與遮蔽
 	#很長的字串印成-QR-code
+	#打開就拿得到不會問你
+	#換一個瀏覽器再看一次
+	#收件人有-age-公鑰就不必約密語
+	#文件外流追蹤是怎麼運作的
+	#查完之後
+	#每一段的去留都會列出來
+	#清單證明不了的事
+	#準得有點過頭
+	#照片的拍攝資訊要更早處理
+	#用-Tor-Browser-的話有一個順序問題
+	#看清楚這個檔案帶著什麼
+	#真正有用的是錯配清單
+	#網址真正的落點在註冊網域
+	#訊息的文字也值得查一次
+	#訊息長這樣
+	#買家要你出示證件的時候
+	#這一小時做不到的事
+	#這條路徑不只用在二手交易
+	#這條路徑不只用在內部文件
 	#這條路徑不只用在工作坊
+	#這條路徑不只用在年度申報
+	#這條路徑不只用在廣告
+	#這條路徑不只用在應徵
+	#這條路徑不只用在新人報到
+	#這條路徑不只用在群組轉貼
+	#這條路徑不只用在送件
+	#連結的尾巴也帶著識別碼
+	#進度存在他自己的裝置上
+	#遮掉不該出現的部分
+	#遮的時候可以少拉幾個框
+	#附件的作者欄寫著另一家公司
+	#黑色方塊蓋住的字還在檔案裡
 /utils/checklist/
 	#怎麼運作
 	#我的準備清單
@@ -4644,27 +4652,55 @@
 /zh-cn/sitemap.xml
 /zh-cn/sitemap.xml.gz
 /zh-cn/start/
+	#civil-society
+	#civil-society-20min
+	#civil-society-baseline
+	#civil-society-law
+	#civil-society-not-covered
+	#civil-society-situations
+	#civil-society-take-away
+	#civil-society-week
+	#independent-journalist
+	#independent-journalist-20min
+	#independent-journalist-baseline
+	#independent-journalist-law
+	#independent-journalist-not-covered
+	#independent-journalist-situations
+	#independent-journalist-take-away
+	#independent-journalist-week
+	#media
+	#media-20min
+	#media-baseline
+	#media-law
+	#media-not-covered
+	#media-situations
+	#media-take-away
+	#media-week
+	#一个人也做得到的几件事
+	#一台手机与一台笔记本承载采访与生活的全部
 	#五个入口
 	#从你的身分开始
+	#出国采访设备要过海关
+	#出门采访
 	#地区差异请自行评估
+	#官网有联络邮箱却没有一条来源敢用的通道
+	#对外的线索与捐款
+	#建立收件渠道
 	#找不到你的身分
 	#把一条路径存进设备
-	#跟站上其他入口的差别
-/zh-cn/start/civil-society/
-	#一周把基本功补起来
-	#个人的基线也要顾
-	#二十分钟先读这三篇
-	#你大概正在处理的三件事
-	#公民团体从这里开始
-	#台湾的法规
-	#对外的线索与捐款
-	#带得走的东西
+	#把工作与生活分开
 	#捐款人不想留下记录组织仍需开立收据
+	#收到疑似内部文件需要在不烧掉来源的前提下查证
 	#有人想提供线索却不敢用实名渠道
+	#查证与刊出
+	#没有机构邮箱来源只能从个人社交账号找到你
+	#素材散在记者的个人设备与各种云端
+	#素材的保存与清理
 	#组织内部的协作
 	#组织的数据散在各种免费服务上
 	#组织的网站
-	#这条路径没有处理的
+	#跟站上其他入口的差别
+/zh-cn/start/civil-society/ -> /zh-cn/start/#civil-society
 /zh-cn/start/developer/ -> https://anoni.net/zh-cn/join/
 /zh-cn/start/everyone/
 	#一周把基本功补起来
@@ -4680,36 +4716,8 @@
 	#看到隐私浏览窗口VPN的说法不确定有没有用
 	#知道正在发生什么
 	#这条路径没有处理的
-/zh-cn/start/independent-journalist/
-	#一个人也做得到的几件事
-	#一台手机与一台笔记本承载采访与生活的全部
-	#一周把基本功补起来
-	#三地的法规脉络
-	#个人的基线也要顾
-	#二十分钟先读这三篇
-	#你大概正在处理的三件事
-	#出国采访设备要过海关
-	#出门采访
-	#带得走的东西
-	#把工作与生活分开
-	#没有机构邮箱来源只能从个人社交账号找到你
-	#独立记者从这里开始
-	#这条路径没有处理的
-/zh-cn/start/media/
-	#一周把制度补起来
-	#三地的法规脉络
-	#个人的基线也要顾
-	#二十分钟先读这三段
-	#你大概正在处理的三件事
-	#官网有联络邮箱却没有一条来源敢用的通道
-	#带得走的东西
-	#建立收件渠道
-	#收到疑似内部文件需要在不烧掉来源的前提下查证
-	#新闻媒体从这里开始
-	#查证与刊出
-	#素材散在记者的个人设备与各种云端
-	#素材的保存与清理
-	#这条路径没有处理的
+/zh-cn/start/independent-journalist/ -> /zh-cn/start/#independent-journalist
+/zh-cn/start/media/ -> /zh-cn/start/#media
 /zh-cn/taiwan/ -> https://anoni.net/zh-cn/join/privacy-guide/
 /zh-cn/taiwan/digital-wallet-privacy/ -> https://anoni.net/zh-cn/articles/digital-wallet-privacy/
 /zh-cn/taiwan/ooni-asn-coverage/ -> https://anoni.net/zh-cn/projects/asn-coverage/asn-diversity/
@@ -5191,83 +5199,87 @@
 	#用公钥加密给别人
 	#离线可用
 	#跨设备贴进你的密码管理器
-/zh-cn/utils/case-evidence/
-	#交出去前再查一次有没有漏遮
-	#几十张截图
-	#原始截图要留着
-	#合并成一份排出时间顺序
-	#把对话截图整理成送件附件
-	#这条路径不只用在送件
-	#遮掉不该出现的部分
-/zh-cn/utils/case-link/
-	#先看图里的-QR-code-是什么
-	#查完之后
-	#消息的文字也值得查一次
-	#消息长这样
-	#用-Tor-Browser-的话有一个顺序问题
-	#网址真正的落点在注册域名
-	#群里转来的链接
-	#这条路径不只用在群里转发
-/zh-cn/utils/case-onboarding/
-	#三题要有人在旁边问
-	#勾出接下来三个月要做的
-	#带新同事做一次设备盘点
-	#报到那天的一小时
-	#真正有用的是错配清单
-	#这一小时做不到的事
-	#这条路径不只用在新人报到
-	#进度存在他自己的设备上
-/zh-cn/utils/case-profile/
-	#准得有点过头
-	#加起来就认得出人
-	#广告好像知道你在想什么
-	#打开就拿得到不会问你
-	#换一个浏览器再看一次
-	#清单证明不了的事
-	#这条路径不只用在广告
-	#链接的尾巴也带着标识码
-/zh-cn/utils/case-resume/
-	#今天午夜的截止时间
-	#发一份简历出去
-	#实际要做的三件事
-	#照片的拍摄信息要更早处理
-	#这条路径不只用在投递简历
-	#附件的作者栏写着另一家公司
-	#黑色方块盖住的字还在文件里
-/zh-cn/utils/case-roster/
+/zh-cn/utils/case-evidence/ -> /zh-cn/utils/cases/#evidence
+/zh-cn/utils/case-link/ -> /zh-cn/utils/cases/#link
+/zh-cn/utils/case-onboarding/ -> /zh-cn/utils/cases/#onboarding
+/zh-cn/utils/case-profile/ -> /zh-cn/utils/cases/#profile
+/zh-cn/utils/case-resume/ -> /zh-cn/utils/cases/#resume
+/zh-cn/utils/case-roster/ -> /zh-cn/utils/cases/#roster
+/zh-cn/utils/case-secondhand/ -> /zh-cn/utils/cases/#secondhand
+/zh-cn/utils/case-source-file/ -> /zh-cn/utils/cases/#source-file
+/zh-cn/utils/case-workshop/ -> /zh-cn/utils/cases/#workshop
+/zh-cn/utils/cases/
+	#everyday
+	#evidence
+	#link
+	#onboarding
+	#profile
+	#resume
+	#roster
+	#secondhand
+	#source-file
+	#work
+	#workshop
 	#一份三百多行的表格
-	#先抽一组密语
-	#加密再交出去
-	#加密过的文件还是要算一次哈希
-	#密语不要跟文件走同一个渠道
-	#把名单交给外部伙伴
-	#收件人有-age-公钥就不必约密语
-	#这条路径不只用在年度申报
-/zh-cn/utils/case-secondhand/
+	#一份内部简报
+	#三题要有人在旁边问
 	#两个工具多数时候只需要用一个
 	#买家要你出示证件的时候
-	#十四张照片准备上架
-	#在二手平台卖东西
-	#每一段的去留都会列出来
-	#这条路径不只用在二手交易
-	#遮的时候可以少拉几个框
-/zh-cn/utils/case-source-file/
-	#一份内部简报
-	#先确认两边是同一份
-	#原文件怎么收着
-	#引用要靠重打与遮蔽
-	#收到来源给的文件
-	#文件外泄追踪是怎么运作的
-	#看清楚这个文件带着什么
-	#这条路径不只用在内部文件
-/zh-cn/utils/case-workshop/
 	#二十个人一个下午
+	#交出去前再查一次有没有漏遮
+	#今天午夜的截止时间
+	#先抽一组密语
+	#先看图里的-QR-code-是什么
+	#先确认两边是同一份
+	#准得有点过头
 	#几-KB-的文件用屏幕跟镜头传
+	#几十张截图
 	#分享文件之前的练习
+	#加密再交出去
+	#加密过的文件还是要算一次哈希
+	#加起来就认得出人
+	#勾出接下来三个月要做的
+	#十四张照片准备上架
+	#原始截图要留着
+	#原文件怎么收着
+	#合并成一份排出时间顺序
 	#大文件改用-U-盘送
-	#工作坊现场要发东西给大家
+	#实际要做的三件事
+	#密语不要跟文件走同一个渠道
+	#小工具的使用场景
+	#引用要靠重打与遮蔽
 	#很长的字符串印成-QR-code
+	#打开就拿得到不会问你
+	#报到那天的一小时
+	#换一个浏览器再看一次
+	#收件人有-age-公钥就不必约密语
+	#文件外泄追踪是怎么运作的
+	#查完之后
+	#每一段的去留都会列出来
+	#消息的文字也值得查一次
+	#消息长这样
+	#清单证明不了的事
+	#照片的拍摄信息要更早处理
+	#用-Tor-Browser-的话有一个顺序问题
+	#看清楚这个文件带着什么
+	#真正有用的是错配清单
+	#网址真正的落点在注册域名
+	#这一小时做不到的事
+	#这条路径不只用在二手交易
+	#这条路径不只用在内部文件
 	#这条路径不只用在工作坊
+	#这条路径不只用在年度申报
+	#这条路径不只用在广告
+	#这条路径不只用在投递简历
+	#这条路径不只用在新人报到
+	#这条路径不只用在群里转发
+	#这条路径不只用在送件
+	#进度存在他自己的设备上
+	#遮掉不该出现的部分
+	#遮的时候可以少拉几个框
+	#链接的尾巴也带着标识码
+	#附件的作者栏写着另一家公司
+	#黑色方块盖住的字还在文件里
 /zh-cn/utils/checklist/
 	#怎么运作
 	#我的准备清单

@@ -96,7 +96,7 @@ Create a passkey for this site here and store it in your password manager or key
 2. For the checklist and similar tools, you are done here. Open [my preparation checklist](checklist.md) and press "Open with my existing key".
 3. For local file encryption, press "Test an unlock" first to confirm this environment can derive a key, then "Generate a backup key" and store the secret in your password manager, apart from the ciphertexts. The backup key is post-quantum (its public key starts with `age1pq1`); decrypting with the age command line needs version 1.3.0 or later. Then go to [local file encryption](age.md) and choose the "passkey" mode.
 
-For where this key sits in a real workflow, see [walking a new colleague through a device review](case-onboarding.md).
+For where this key sits in a real workflow, see [walking a new colleague through a device review](cases.md#onboarding).
 
 ## What this key can do
 

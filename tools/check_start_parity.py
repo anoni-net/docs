@@ -24,9 +24,11 @@ start/ 是依身分的起步入口，整區只做聚合，每一頁的內容幾�
    docs/zh-TW/start/media.md 的 #媒體側的紀錄 改成一個不存在的錨點，sh run.sh
    照樣 Documentation built，連一句警告都沒有。
 
-   而 media.md 與 independent-journalist.md 三分之一的連結都指向
-   scenarios/journalist.md 的章節錨點，那一篇改個小標就會整批斷掉，斷了以後讀者
-   點進去落在文章開頭，看起來像是連結沒問題，只是「跳錯地方」。
+   而新聞媒體與獨立記者兩條路徑三分之一的連結都指向 scenarios/journalist.md
+   的章節錨點，那一篇改個小標就會整批斷掉，斷了以後讀者點進去落在文章開頭，
+   看起來像是連結沒問題，只是「跳錯地方」。2026-12 這兩條連同公民團體併進
+   index.md 各自的 ## 小節（toomore/anoni-net-ws#544），卡片改連頁內的 #id，
+   頁內錨點同樣要命中。
 
 === 怎麼驗 ===
 
@@ -70,6 +72,12 @@ RE_LINK = re.compile(r"\]\((\.{1,2}/[^)\s]+)\)")
 # 連結加上後面那句說明。start/ 的寫法是 [文字](路徑)：說明，說明講的是目標頁有什麼。
 RE_CLAIM = re.compile(r"\[([^\]]+)\]\((\.\./[^)#]+\.md)\)([^\n]*)")
 RE_FRONTMATTER = re.compile(r"^---\n.*?\n---\n", re.S)
+# 頁內錨點的連結 ](#id)
+RE_SELF_LINK = re.compile(r"\]\(#([^)\s]+)\)")
+# attr_list 寫在標題尾巴的明確 id，例如 ## 公民團體 {#civil-society}
+RE_ATTR_ID = re.compile(r"\{[^}]*#([^\s}]+)[^}]*\}\s*$")
+# index.md frontmatter 的 offline_paths 宣告哪幾個 ## 小節是一條路徑（hooks/offline_index.py 讀同一份）
+RE_PATH_ID = re.compile(r"^\s*-\s*id:\s*([^\s#]+)", re.M)
 
 
 def slugify(text: str) -> str:
@@ -107,8 +115,38 @@ def headings(path: pathlib.Path) -> list[tuple[int, str]]:
     return out
 
 
+def anchor_of(text: str) -> str:
+    """標題的錨點。有 {#id} 就是那個 id，否則照 slugify 算。"""
+    attr = RE_ATTR_ID.search(text)
+    return attr.group(1) if attr else slugify(text)
+
+
 def anchors_of(path: pathlib.Path) -> set[str]:
-    return {slugify(text) for _, text in headings(path)}
+    return {anchor_of(text) for _, text in headings(path)}
+
+
+def path_sections(path: pathlib.Path) -> tuple[list[str], dict[str, str]]:
+    """index.md 宣告的路徑 id，以及每個帶 {#id} 的 ## 小節內文（到下一個 ## 為止）。"""
+    text = path.read_text(encoding="utf-8")
+    fm = RE_FRONTMATTER.match(text)
+    declared = RE_PATH_ID.findall(fm.group(0)) if fm else []
+    body = text[fm.end():] if fm else text
+    sections: dict[str, list[str]] = {}
+    current = None
+    in_fence = False
+    for line in body.splitlines():
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+        m = None if in_fence else RE_HEADING.match(line)
+        if m and len(m.group(1)) <= 2:
+            attr = RE_ATTR_ID.search(m.group(2)) if len(m.group(1)) == 2 else None
+            current = attr.group(1) if attr else None
+            if current:
+                sections[current] = []
+            continue
+        if current:
+            sections[current].append(line)
+    return declared, {key: "\n".join(lines) for key, lines in sections.items()}
 
 
 def start_pages(lang: str) -> dict[str, pathlib.Path]:
@@ -193,6 +231,13 @@ def main() -> int:
                         f"{lang} 的 {SECTION}/{name} 指向 {rel} 的錨點 #{frag}，"
                         "那一篇沒有這個小標。改標題的時候要一起改"
                     )
+            # 頁內錨點。index.md 的卡片連到三個身分的小節，壞了讀者只會停在頁首
+            own = anchors_of(path)
+            for frag in sorted(set(RE_SELF_LINK.findall(body))):
+                if frag not in own:
+                    errors.append(
+                        f"{lang} 的 {SECTION}/{name} 連到頁內錨點 #{frag}，這一頁沒有這個小標"
+                    )
 
     # 四、每個入口頁都要通往那份不分身分的內容
     #
@@ -203,10 +248,26 @@ def main() -> int:
     #
     # 這一項機械驗得出來：每一頁都要連到 scenarios/everyday-baseline.md。身分特有的
     # 建議永遠蓋不掉「帳號被盜、密碼重複用」這一層，那是每一種處境都要做到的。
+    #
+    # 公民團體、新聞媒體、獨立記者三條 2026-12 併進 index.md 各自的 ## 小節，index.md
+    # 本身不算一條路徑，改成逐一檢查它 frontmatter 的 offline_paths 宣告的小節。宣告了
+    # 卻找不到小節的也在這裡報，路徑下載按鈕會少一顆（hook 那邊同樣會讓建置紅）。
     BASELINE = "scenarios/everyday-baseline.md"
     for lang in LANGS:
         for name, path in sorted(pages[lang].items()):
             if name == "index.md":
+                declared, sections = path_sections(path)
+                for key in declared:
+                    if key not in sections:
+                        errors.append(
+                            f"{lang} 的 {SECTION}/index.md 的 offline_paths 宣告了 {key}，"
+                            f"找不到 {{#{key}}} 的 ## 小節"
+                        )
+                    elif BASELINE not in sections[key]:
+                        errors.append(
+                            f"{lang} 的 {SECTION}/index.md#{key} 沒有連到 {BASELINE}。"
+                            "那是所有身分同樣要做到的，每條路徑都要走得到"
+                        )
                 continue
             body = path.read_text(encoding="utf-8")
             if BASELINE not in body:

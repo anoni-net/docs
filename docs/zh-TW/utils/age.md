@@ -106,7 +106,7 @@ age -d -o backup.tar backup.tar.age
 
 age 是什麼、格式長什麼樣、跟 PGP 差在哪，見[什麼是 age](../tools/what-is-age.md)。
 
-整條路徑走完長什麼樣，見[把名單交給外部夥伴](case-roster.md)與[收到來源給的檔案](case-source-file.md)。
+整條路徑走完長什麼樣，見[把名單交給外部夥伴](cases.md#roster)與[收到來源給的檔案](cases.md#source-file)。
 
 ## 跨裝置，貼進你的密碼管理器
 

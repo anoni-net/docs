@@ -1,6 +1,6 @@
 /*
  * 離線內容管理頁（offline.md）的介面，也是起步索引頁（start/index.md）上路徑下載按鈕
- * 的介面。根節點是 #offline-library 就畫章節清單，是 #start-offline 就畫五條路徑各一顆
+ * 的介面。根節點是 #offline-library 就畫章節清單，是 #start-offline 就畫每條路徑各一顆
  * 按鈕，見 renderPicker。兩邊共用同一套 service worker 的等待、詢問與進度回饋。
  *
  * 資料有兩個來源：offline-index.json 說這個語系有哪些頁面、多大，service worker 說
@@ -997,17 +997,19 @@
   // === 起步索引頁的路徑下載 ===
   //
   // 同一支程式在 start/index.md 上以 #start-offline 為根節點跑，畫的不是章節清單，
-  // 而是五條起步路徑各一顆按鈕。按下去把該路徑連到的頁面連同內文圖送進 LIBRARY，
+  // 而是每條起步路徑各一顆按鈕。按下去把該路徑連到的頁面連同內文圖送進 LIBRARY，
   // 跟讀者在管理頁勾完再按套用的結果相同。哪條路徑有哪些頁面由 offline-index.json
-  // 的 paths 說（hooks/offline_index.py 從起步頁自己的連結解析），這裡不另外列。
+  // 的 paths 說（hooks/offline_index.py 從起步區自己的連結解析，公民團體、新聞媒體、
+  // 獨立記者三條是 start/index.md 的小節，網址寫成 start/#<id>），這裡不另外列。
   //
   // 刻意不記住讀者選了哪一條，也不記住他按過。那是一個身分的自我宣告，而網站除了
   // 閱讀語言之外不存任何描述讀者的東西，威脅模型清單連答案都不留。想再存一條就
   // 再按一次，想改成自己挑就去管理頁。
   //
-  // 哪幾條要在按鈕旁掛敏感提醒（記者、媒體、公民團體那幾條含場景頁），由起步頁
-  // frontmatter 的 offline_caution 決定，經索引的 caution 欄位帶進來。這裡不重複
-  // 判斷，也不因為有提醒就改變按鈕的行為，選擇仍然是讀者的。
+  // 哪幾條要在按鈕旁掛敏感提醒（記者、媒體、公民團體那幾條含場景頁），由起步區的
+  // frontmatter（index.md 的 offline_paths、獨立起步頁的 offline_caution）決定，
+  // 經索引的 caution 欄位帶進來。這裡不重複判斷，也不因為有提醒就改變按鈕的行為，
+  // 選擇仍然是讀者的。
   function renderPicker(message) {
     root.textContent = "";
     const notice = renderFallbackNotice();

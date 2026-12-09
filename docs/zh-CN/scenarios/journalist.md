@@ -164,7 +164,7 @@ icon: material/newspaper-variant-outline
 
 ### 去除 metadata
 
-收到文件先留一份原始文件、跟来源比对哈希，再看里面带着什么。追踪文件外流的标记常藏在 metadata 与内容里，一开始就清掉会查不到，所以清除留到查证完、要引用或转交的时候（完整的顺序见[收到来源给的文件](../utils/case-source-file.md)）。Office 文件、PDF、照片、视频都会带 metadata，包括：
+收到文件先留一份原始文件、跟来源比对哈希，再看里面带着什么。追踪文件外流的标记常藏在 metadata 与内容里，一开始就清掉会查不到，所以清除留到查证完、要引用或转交的时候（完整的顺序见[收到来源给的文件](../utils/cases.md#source-file)）。Office 文件、PDF、照片、视频都会带 metadata，包括：
 
 - 作者名称、公司信息（Office 档的 author 栏位）
 - 拍照的 GPS 坐标、相机型号、时间戳

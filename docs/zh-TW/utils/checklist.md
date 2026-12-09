@@ -96,7 +96,7 @@ offline_assets:
 <script src="../../js/vault.js"></script>
 <script src="../../js/checklist.js"></script>
 
-勾完之後接下來做什麼，見[帶新同事做一次裝置盤點](case-onboarding.md)。
+勾完之後接下來做什麼，見[帶新同事做一次裝置盤點](cases.md#onboarding)。
 
 ## 怎麼運作
 
