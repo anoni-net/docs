@@ -160,21 +160,17 @@ check(
 
 # --- 排除 ---
 
-post = FakePage("blog/2026/04/x/", "某篇文章")
+post = FakePage("changelog/tor/", "Tor 更新日誌")
 section = FakeSection("資訊更新", [post])
 skipped = [
-    FakePage("blog/page/2/", "第 2 頁"),
-    FakePage("blog/archive/2025/", "2025 年"),
-    FakePage("blog/category/updates/", "更新"),
     FakePage("offline/", "離線閱讀"),
     FakePage("404.html", "找不到"),
 ]
 for page in skipped:
     page.parent = section
 index3 = build(FakeNav([section]), [post] + skipped)
-# 聚合頁的內容都在個別文章裡，讓讀者勾只會下載到一堆重複的摘要
-check("只留真正的文章", [p["url"] for p in index3["sections"][0]["pages"]], ["blog/2026/04/x/"])
-check("管理頁與 404 不列", len(index3["sections"]), 1)
+check("管理頁與 404 不列", [p["url"] for p in index3["sections"][0]["pages"]], ["changelog/tor/"])
+check("只剩一個章節", len(index3["sections"]), 1)
 
 # --- 大小 ---
 

@@ -11,8 +11,8 @@ Markdown 裡的 img 路徑不做存在性檢查，站上就是一個破圖，通
 
 比對的是檔名，不是相對路徑的深度。站上圖片全部集中在 `<lang>/assets/images/`，
 而引用要寫幾個 `../` 取決於該頁產生出來的網址深度（`use_directory_urls` 會讓
-`basics/foo.md` 變成 `/basics/foo/`，blog 文章又多帶年月兩層）。照著檔案位置
-去算深度會對 blog 全體誤報，所以這裡只回答「這個檔名在這個語系有沒有」。
+`basics/foo.md` 變成 `/basics/foo/`，索引頁又少一層）。照著檔案位置去算深度
+容易誤報，所以這裡只回答「這個檔名在這個語系有沒有」。
 
 外部圖不在範圍內。`https://assets.anoni.net/...` 由 mkdocs-material 的 privacy
 外掛在建置時抓取，抓不到會直接讓建置失敗，那條路徑本來就擋得住。
@@ -45,9 +45,9 @@ DEFAULT_LANGS = ["zh-TW", "zh-CN", "en"]
 def scan(lang_root: Path) -> list[tuple[Path, str]]:
     """回傳 (markdown 檔, 引用字串) 的清單，只含在 assets/images/ 找不到的。
 
-    一個語系底下不只一個 assets/images。除了語系根目錄那個，blog 另外有
-    `blog/posts/assets/images/`，文章寫的是 `./assets/images/...`。這裡把該語系
-    底下所有 assets/images 的檔名收成一個集合，不去分辨引用該落在哪一個。
+    一個語系底下可能不只一個 assets/images（2026-12 下架的部落格就另有
+    `blog/posts/assets/images/`）。這裡把該語系底下所有 assets/images 的檔名收成
+    一個集合，不去分辨引用該落在哪一個。
     """
     have = {
         p.name

@@ -11,7 +11,6 @@ dependencies = [
     "mkdocs-git-revision-date-localized-plugin>=1.4.5",
     "mkdocs-material[imaging]>=9.7,<10",
     "mkdocs-redirects>=1.2.2",
-    "mkdocs-rss-plugin>=1.17.1",
 ]
 
 [dependency-groups]

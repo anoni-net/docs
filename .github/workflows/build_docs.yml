@@ -182,9 +182,23 @@ jobs:
             mkdocs-privacy-${{ matrix.variant }}-
             mkdocs-privacy-
 
+      # 2026-12 有九次部署卡在這一步，都是 Ubuntu 鏡像站逾時，內容本身沒有問題，每次都要
+      # 手動重跑失敗的 job。原本沒有設連線逾時，一次卡住就耗光 timeout-minutes。
+      # 改成每次安裝最多三分鐘，失敗就重抓套件清單再試，最多三次。三次都失敗才讓這一步
+      # 變紅，跟原本一樣在碰 S3 之前停下，站上維持上一版。
       - name: Install mkdocs-material social dependencies
-        timeout-minutes: 10
-        run: sudo apt-get install libcairo2-dev libfreetype6-dev libffi-dev libjpeg-dev libpng-dev libz-dev
+        timeout-minutes: 15
+        run: |
+          for i in 1 2 3; do
+            if sudo timeout 180 apt-get -y -o Acquire::Retries=3 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 \
+                install libcairo2-dev libfreetype6-dev libffi-dev libjpeg-dev libpng-dev libz-dev; then
+              exit 0
+            fi
+            echo "::warning::第 $i 次安裝系統套件失敗，$((i * 15)) 秒後重試"
+            sleep $((i * 15))
+            sudo timeout 120 apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 update || true
+          done
+          exit 1
       # zh-TW 只建一份，就在根路徑。曾經另外跑 run_zh-tw.sh 建一棵 /docs/zh-tw/，
       # 內容與根路徑逐位元組相同，只為了讓語言選單有對稱的網址。兩棵樹各自
       # self-canonical 又各自進 sitemap，等於自己製造重複內容。選單改填 /docs/ 之後
