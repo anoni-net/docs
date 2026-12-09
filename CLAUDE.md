@@ -24,7 +24,7 @@
 
 ### `.claude/skills/translate-blog/`
 
-部落格 2026 年 12 月起不再新增，skill 改成說明外部文章改用的做法（併進手冊頁、交給新聞導讀或收進社群首頁的 `/library/`），細節寫在社群首頁[中文化與文件翻譯](https://anoni.net/join/i18n/)的「翻譯外部文章到 blog」（原始檔是 anoni-net/www 的 `pages/zh-TW/join/i18n.md`）。
+部落格 2026 年 12 月起不再新增，同月整區下架、文章搬到社群首頁，skill 改成說明外部文章改用的做法（併進手冊頁、交給新聞導讀或收進社群首頁的 `/library/`），細節寫在社群首頁[中文化與文件翻譯](https://anoni.net/join/i18n/)的「翻譯外部文章到 blog」（原始檔是 anoni-net/www 的 `pages/zh-TW/join/i18n.md`）。
 
 ### 不進版控的部分
 

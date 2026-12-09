@@ -24,7 +24,6 @@ icon: material/book-information-variant
 | [指南](../guides/index.md) | 概念、工具、場景三個層次由淺到深，另有外部研究報告的中譯 |
 | [小工具](../utils/index.md) | 在瀏覽器裡執行的工具，資料不會上傳 |
 | [軟體更新日誌](../changelog/index.md) | 匿名網路工具與常用作業系統的版本更新 |
-| [部落格封存](../blog/index.md) | 2026 年 12 月以前的外部文章翻譯與文件站更新，之後不再新增 |
 
 關注的範圍是華語六地區（中國大陸、香港、澳門、新加坡、馬來西亞、台灣），以及在各地之間移動的華語使用者。台灣是社群唯一能以第一手經驗發言的地方，其他地區依據公開資料與當地聯絡人的說法撰寫，用到二手材料的段落會在頁面上標明。
 
@@ -46,7 +45,7 @@ icon: material/book-information-variant
 
 ## 更正
 
-寫錯的地方直接修改原文，影響讀者做法的更正另外寫成公告。公告說明改了什麼、依據在哪裡，以及照著舊版做過準備的人要補上什麼，例如 [2026/08 的更正回顧](../blog/posts/docs-corrections-202608.md)與 [2026/09 的文件站更新回顧](../blog/posts/site-updates-202609.md)。
+寫錯的地方直接修改原文，影響讀者做法的更正另外寫成公告。公告說明改了什麼、依據在哪裡，以及照著舊版做過準備的人要補上什麼，例如 [2026/08 的更正回顧](https://anoni.net/updates/2026/08/docs-corrections-202608/){target="_blank"}與 [2026/09 的文件站更新回顧](https://anoni.net/updates/2026/09/site-updates-202609/){target="_blank"}。
 
 發現錯誤或過時的內容，可以到 [GitHub 開 Issue](https://github.com/anoni-net/docs/issues){target="_blank"}，或寫信到 <whisper@anoni.net>（PGP 公鑰見[聯絡頁](https://anoni.net/contact/#pgp){target="_blank"}）。
 

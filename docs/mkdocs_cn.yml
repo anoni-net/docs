@@ -120,7 +120,7 @@ nav:
       # 排在 utils 那一串後面，index 頁的卡片順序不含它（那一串由
       # tools/test_utils_index_order.mjs 盯著，只認 utils/*.md）。
       - !ENV [NAV_GAMES, "互动与呈现"]: games/index.md
-  # 博客 2026-12 起停止新增，移到「关于文档站」底下作为存档（toomore/anoni-net-ws#544）。
+  # 博客 2026-12 起停止新增，同月整区下架，文章搬到社区首页（toomore/anoni-net-ws#544）。
   - !ENV [NAV_POST, "信息更新"]:
       # 部落格移走之後這一組只剩更新日誌，changelog/index.md 直接當索引頁，導覽才帶得出圖示
       - changelog/index.md
@@ -143,9 +143,6 @@ nav:
       - about/index.md
       - about/how-you-are-reading.md
       - offline.md
-      # 包成一个子分组，blog 插件产生的归档与分类页才会收在这一组底下，不会散进「关于文档站」。
-      - "博客存档":
-          - blog/index.md
   - "社区 anoni.net": https://anoni.net/zh-cn/
 theme:
   name: material
@@ -295,7 +292,6 @@ extra_css:
 extra_javascript:
   - js/vega-vega-lite-vega-embed-ondemand.js
 hooks:
-  - hooks/latest_posts.py
   - hooks/changelog_digest.py
   # 要排在 offline_index 前面，那支記的頁面大小與資產才是換成 <use> 之後的樣子
   - hooks/nav_icon_sprite.py
@@ -307,6 +303,34 @@ plugins:
         - en
   - redirects:
       redirect_maps:
+        # 2026-12 部落格整區下架（toomore/anoni-net-ws#544）：翻譯與分析搬到社群首頁的技術文章，
+        # 文件站更新回顧搬到社群動態，網路政變的重譯說明併進報告導讀頁，Signal 自動金鑰驗證併進 signal-guide。
+        # 列表、分類與封存頁一律接到技術文章，社群與更新類的分類接到社群動態。
+        'blog/index.md': 'https://anoni.net/zh-cn/articles/'
+        'blog/2025/08/tor-corruption-control.md': 'https://anoni.net/zh-cn/articles/turkmenistan-censorship/'
+        'blog/2025/09/tor-military-to-privacy.md': 'https://anoni.net/zh-cn/articles/tor-history/'
+        'blog/2026/04/what-is-differential-privacy.md': 'https://anoni.net/zh-cn/articles/differential-privacy/'
+        'blog/2026/05/2026-financial-companies-as-censors.md': 'https://anoni.net/zh-cn/articles/financial-censorship/'
+        'blog/2026/07/2026-defending-the-public-s-right-to-know.md': 'https://anoni.net/zh-cn/articles/ooni-public-right-to-know/'
+        'blog/2026/07/2026-measuring-internet-censorship-challenges-trends-and-impact.md': 'https://anoni.net/zh-cn/articles/measuring-internet-censorship/'
+        'blog/2026/07/2026-victory-702-has-expired.md': 'https://anoni.net/zh-cn/articles/fisa-702-expired/'
+        'blog/2026/08/docs-corrections-202608.md': 'https://anoni.net/zh-cn/updates/2026/08/docs-corrections-202608/'
+        'blog/2026/08/signal-automatic-key-verification.md': 'tools/signal-guide.md'
+        'blog/2026/09/2026-anthropic-threat-report-taiwan.md': 'https://anoni.net/zh-cn/articles/anthropic-threat-report-taiwan/'
+        'blog/2026/09/site-updates-202609.md': 'https://anoni.net/zh-cn/updates/2026/09/site-updates-202609/'
+        'blog/2026/10/interseclab-coup-retranslation.md': 'https://anoni.net/zh-cn/library/interseclab-network-coup/'
+        'blog/archive/2025.md': 'https://anoni.net/zh-cn/articles/'
+        'blog/archive/2026.md': 'https://anoni.net/zh-cn/articles/'
+        'blog/category/ooni.md': 'https://anoni.net/zh-cn/articles/'
+        'blog/category/tails.md': 'https://anoni.net/zh-cn/articles/'
+        'blog/category/tor.md': 'https://anoni.net/zh-cn/articles/'
+        'blog/category/技术.md': 'https://anoni.net/zh-cn/articles/'
+        'blog/category/更新.md': 'https://anoni.net/zh-cn/updates/'
+        'blog/category/社区.md': 'https://anoni.net/zh-cn/updates/'
+        'blog/category/翻译文章.md': 'https://anoni.net/zh-cn/articles/'
+        'blog/category/观察.md': 'https://anoni.net/zh-cn/articles/'
+        'blog/category/隐私.md': 'https://anoni.net/zh-cn/articles/'
+        'blog/page/2.md': 'https://anoni.net/zh-cn/articles/'
         # 2026-10 搬到 anoni.net 顶层的页面（toomore/anoni-net-ws#397）。m6 的 nginx 会先回 301，
         # 对照表在 anoni-net/www 的 tools/nginx-docs-moved.conf，这里是给没有那层 nginx 的
         # 镜像（例如 IPFS）用的。
@@ -407,12 +431,12 @@ plugins:
         'blog/2026/10/geedge-leak-one-year.md': 'https://anoni.net/zh-cn/articles/geedge-leak-one-year/'
         'blog/2026/10/community-posts-moved.md': 'https://anoni.net/zh-cn/updates/'
         'blog/2026/10/tech-articles-moved.md': 'https://anoni.net/zh-cn/articles/'
-        # 文章變少之後消失的分頁，接回部落格首頁
-        'blog/page/3.md': 'blog/index.md'
-        'blog/archive/2026/page/3.md': 'blog/index.md'
-        'blog/archive/2026/page/2.md': 'blog/index.md'
-        'blog/category/更新/page/2.md': 'blog/index.md'
-        'blog/category/翻译文章/page/2.md': 'blog/index.md'
+        # 文章變少之後消失的分頁，部落格下架後接到社群首頁的技術文章
+        'blog/page/3.md': 'https://anoni.net/zh-cn/articles/'
+        'blog/archive/2026/page/3.md': 'https://anoni.net/zh-cn/articles/'
+        'blog/archive/2026/page/2.md': 'https://anoni.net/zh-cn/articles/'
+        'blog/category/更新/page/2.md': 'https://anoni.net/zh-cn/articles/'
+        'blog/category/翻译文章/page/2.md': 'https://anoni.net/zh-cn/articles/'
         'community/brand-assets.md': 'https://anoni.net/zh-cn/brand/'
         'activity/index.md': 'https://anoni.net/zh-cn/events/'
         'activity/gg2026.md': 'https://anoni.net/zh-cn/events/gg2026/'
@@ -492,7 +516,7 @@ plugins:
         'blog/2025/12/ntnu-nz.md': 'https://anoni.net/zh-cn/updates/2025/12/ntnu-nz/'
         # 「公告」分類的文章都搬到社群首頁之後，分類頁不再產生
         'blog/category/公告.md': 'https://anoni.net/zh-cn/updates/'
-        'blog/2026/02/ooni-全新的匿名憑證系統.md': 'blog/index.md'
+        'blog/2026/02/ooni-全新的匿名憑證系統.md': 'https://anoni.net/zh-cn/articles/'
         'regional.md': 'https://anoni.net/zh-cn/join/privacy-guide/'
         'regional/tor-relay-watcher.md': 'https://anoni.net/zh-cn/projects/pulse/'
         'report/interseclab-the-internet-coup.md': 'https://anoni.net/zh-cn/library/interseclab-network-coup/'
@@ -549,23 +573,6 @@ plugins:
       locale: en
       enable_creation_date: true
       enable_parallel_processing: true
-  - blog:
-      post_url_date_format: yyyy/MM
-      post_url_format: "{date}/{slug}"
-      archive: true
-      categories: true
-      categories_name: !ENV [CATE_NAME, "文章类型"]
-  - rss:
-      image: https://anoni.net/docs/assets/images/logo-tonal.png
-      match_path: blog/posts/.*
-      date_from_meta:
-        as_creation: date
-        as_update: git
-      categories:
-        - categories
-        - tages
-      pretty_print: false
-      abstract_chars_count: -1
   - charts:
       vega_theme_light: powerbi
       vega_theme_dark: carbong100

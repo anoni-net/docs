@@ -40,7 +40,7 @@ anoni-net-docs/
 **技術特點：**
 
 - 三語系內容分別存放於 `docs/zh-TW/`、`docs/zh-CN/`、`docs/en/`，各有一份 mkdocs 設定檔。預設語系 zh-TW 建在根路徑
-- 外掛：`blog`、`rss`、`charts`（Vega-Lite）、`social`（Open Graph 卡片）、`privacy`（建置時把 CDN 資源取回本地）、`git-revision-date-localized`、`redirects`
+- 外掛：`charts`（Vega-Lite）、`social`（Open Graph 卡片）、`privacy`（建置時把 CDN 資源取回本地）、`git-revision-date-localized`、`redirects`
 - 小工具區的運算全部在瀏覽器內完成，不送出使用者輸入。對應的守門測試放在 `tools/`
 - PWA 與離線閱讀：`docs/zh-TW/sw.js` 提供離線路徑，建置時由 `docs/hooks/offline_index.py` 產出各語系的 `offline-index.json`，離線內容管理頁據此列出可下載的章節
 - 三種部署目標：Clearnet（S3 加 Cloudflare）、Tor Onion（同一個 bucket 的另一個 prefix）、IPFS（IPNS 名稱指向最新版本）
@@ -204,14 +204,14 @@ A multilingual site built on [MkDocs Material](https://squidfunk.github.io/mkdoc
 | Local Context | Taiwan-specific measurement data and regulation (PDPA, VASP, whistleblower protection) |
 | Utilities | Privacy tools that run entirely in the browser: threat-model inventory, passphrase generator, QR code generator and reader, metadata stripper, URL cleaner, invisible-character detector, browser fingerprint demo |
 | Interactive | Onion routing and rendezvous animations, plus the Tor relay globe |
-| Updates | Blog plus changelogs for Tor Browser, Tails, OnionShare, messaging apps, and exploited flaws in operating systems and browsers |
+| Updates | Changelogs for Tor Browser, Tails, OnionShare, messaging apps, and exploited flaws in operating systems and browsers |
 | Community | How to participate, translation workflow, contributor handbook, running relays and onion services, reading measurement data |
 | About | Project introduction, contact, offline content manager |
 
 **Technical features:**
 
 - Content for the three locales lives in `docs/zh-TW/`, `docs/zh-CN/`, and `docs/en/`, each with its own mkdocs config. The default locale zh-TW is built at the site root
-- Plugins: `blog`, `rss`, `charts` (Vega-Lite), `social` (Open Graph cards), `privacy` (fetches CDN assets locally at build time), `git-revision-date-localized`, `redirects`
+- Plugins: `charts` (Vega-Lite), `social` (Open Graph cards), `privacy` (fetches CDN assets locally at build time), `git-revision-date-localized`, `redirects`
 - Everything in the utilities section computes in the browser and sends no user input anywhere. The matching guard tests live under `tools/`
 - PWA and offline reading: `docs/zh-TW/sw.js` handles the offline path, and `docs/hooks/offline_index.py` emits a per-locale `offline-index.json` at build time that the offline content manager reads to list downloadable sections
 - Three deployment targets: clearnet (S3 plus Cloudflare), Tor Onion (a second prefix in the same bucket), and IPFS (an IPNS name pointing at the latest build)

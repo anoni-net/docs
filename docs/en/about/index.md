@@ -24,7 +24,6 @@ Where a page goes depends on who it is written for. Anything that assumes the re
 | [Guides](../guides/index.md) | Concepts, tools and scenarios, from basic to in-depth, plus translated research reports |
 | [Utilities](../utils/index.md) | Tools that run in your browser and never upload your data |
 | [Software Changelog](../changelog/index.md) | Release updates for anonymity tools and common operating systems |
-| [Blog archive](../blog/index.md) | Translated articles and site updates published before December 2026, no longer added to |
 
 The region we cover is Mainland China, Hong Kong, Macau, Singapore, Malaysia, Taiwan, and the Chinese-speaking diaspora moving between them. Taiwan is the only place we can speak to first-hand. Everything else rests on public sources and contacts in those places, and pages say so where they rely on second-hand material.
 
@@ -46,7 +45,7 @@ How translation is done and who does what is in [Localization and Translation](h
 
 ## Corrections
 
-We fix mistakes in the page itself. When a correction changes what readers should do, we also publish a note saying what changed, what the change is based on, and what anyone who followed the old version should do now, as in [the August 2026 corrections](../blog/posts/docs-corrections-202608.md) and [the September 2026 site update](../blog/posts/site-updates-202609.md).
+We fix mistakes in the page itself. When a correction changes what readers should do, we also publish a note saying what changed, what the change is based on, and what anyone who followed the old version should do now, as in [the August 2026 corrections](https://anoni.net/en/updates/2026/08/docs-corrections-202608/){target="_blank"} and [the September 2026 site update](https://anoni.net/en/updates/2026/09/site-updates-202609/){target="_blank"}.
 
 If you find something wrong or out of date, [open an issue on GitHub](https://github.com/anoni-net/docs/issues){target="_blank"} or email <whisper@anoni.net> (the PGP key is on the [contact page](https://anoni.net/en/contact/#pgp){target="_blank"}).
 

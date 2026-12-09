@@ -70,7 +70,6 @@ anoni.net 是一个台湾的社群，推广匿名网络 Tor、Tails 和 OONI，�
 ## 7. 产出规范
 
 - 文件名全部小写，使用连字符分隔，slug 以英文为主。
-- blog front matter 需有 `date`、`slug`、`categories`、`authors`，另建议 `summary` 或 `description`。
 - 内部链接用相对路径，不写绝对 URL。
 - 对外完整 URL：默认语言版本 zh-TW 不包含语言路径段（`https://anoni.net/docs/...`）。zh-CN 使用小写路径 `https://anoni.net/docs/zh-cn/...`，en 使用 `https://anoni.net/docs/en/...`。
 - 要展示被禁的句型当例子时，用 `<!-- docs-style-lint: disable -->` 与 `<!-- docs-style-lint: enable -->` 把该段包起来。

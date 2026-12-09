@@ -25,7 +25,7 @@ icon: material/cash-multiple
 
 ## 金流也会被拿来当审查工具
 
-金流除了会被看到，收款管道也可能被金融中介单方面切断，PayPal、Venmo、Stripe 都有冻结特定用户账号的案例（整理见社区首页的[金融中介的审查](https://anoni.net/zh-cn/join/payments-research/#金融中介的审查){target="_blank"}与博客的[金融公司也能当审查者](../blog/posts/2026-financial-companies-as-censors.md)）。
+金流除了会被看到，收款管道也可能被金融中介单方面切断，PayPal、Venmo、Stripe 都有冻结特定用户账号的案例（整理见社区首页的[金融中介的审查](https://anoni.net/zh-cn/join/payments-research/#金融中介的审查){target="_blank"}与博客的[金融公司也能当审查者](https://anoni.net/zh-cn/articles/financial-censorship/){target="_blank"}）。
 
 ## 现金是最成熟的匿名支付
 

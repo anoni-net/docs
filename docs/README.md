@@ -99,7 +99,6 @@ rm -rf .cache/plugin/privacy
 ## 貢獻
 
 - 直接編輯 `zh-TW/`、`zh-CN/`、`en/` 下的 Markdown
-- 部落格文章：`{語言}/blog/posts/`
 - 更多說明請見 [CONTRIBUTING.md](../CONTRIBUTING.md)、專案根目錄 [README](../README.md) 與 [AGENTS.md](../AGENTS.md)
 
 ## 資源連結
@@ -132,7 +131,7 @@ This is the MkDocs-driven documentation subproject, providing Traditional Chines
 
 - Multilingual: zh-TW / zh-CN / en
 - Theme: [MkDocs Material](https://squidfunk.github.io/mkdocs-material/)
-- Blog, RSS, Vega-Lite charts
+- Vega-Lite charts
 - Three deployment targets: standard web, IPFS, Tor Onion
 
 ## Local Development
@@ -211,7 +210,6 @@ rm -rf .cache/plugin/privacy
 ## Contributing
 
 - Edit Markdown under `zh-TW/`, `zh-CN/`, or `en/`
-- Blog posts: `{lang}/blog/posts/`
 - See [CONTRIBUTING.md](../CONTRIBUTING.md), the project root [README](../README.md), and [AGENTS.md](../AGENTS.md) for more.
 
 ## Links
