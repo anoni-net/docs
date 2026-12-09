@@ -125,14 +125,15 @@ nav:
   # The blog stopped taking new posts in 2026-12 and moved under "About the Docs" as an
   # archive (toomore/anoni-net-ws#544).
   - !ENV [NAV_POST, "Updates"]:
+      # With the blog moved out, changelog/index.md leads the group as its index page,
+      # so the nav shows its icon like the other sections
+      - changelog/index.md
+      - changelog/tor.md
+      - changelog/tails.md
+      - changelog/onionshare.md
+      - changelog/os-browsers.md
+      - changelog/messaging.md
       - upstream-translations.md
-      - !ENV [NAV_CHANGELOG, "Software Changelog"]:
-          - changelog/index.md
-          - changelog/tor.md
-          - changelog/tails.md
-          - changelog/onionshare.md
-          - changelog/os-browsers.md
-          - changelog/messaging.md
   # The community's own pages (about, how to take part, self-hosted services, the 2026
   # tracks, events) moved to the anoni.net top level in 2026-10, see
   # toomore/anoni-net-ws#397. Only a link to it stays here. Reference pages moved to
@@ -200,6 +201,9 @@ theme:
     - content.footnote.tooltips
     - announce.dismiss
 extra:
+  # 導覽裡外部連結的圖示，由 hooks/nav_icon_sprite.py 補上（外部網址沒有 front matter）
+  nav_link_icons:
+    "https://anoni.net/en/": material/account-group
   # 每一筆分析資料都帶著這個標籤，改版前後才比較得出來。CI 由 build_docs.yml
   # 帶 commit 短碼進來，本機建置就是 dev。
   build_tag: !ENV [BUILD_TAG, "dev"]

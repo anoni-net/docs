@@ -112,6 +112,17 @@ check("404：沒有 site_url 時從根路徑算", f'<use href="/{path}#material-
 check("404：非 HTML 的樣板不動", hook.on_post_template(nav, "sitemap.xml", Config()), nav)
 
 
+# 導覽裡的外部連結沒有 front matter，依 extra.nav_link_icons 補上圖示
+link = '<a href="https://anoni.net/" class="md-nav__link">\n  <span class="md-ellipsis">社群</span></a>'
+out = hook.add_link_icons(link, {"https://anoni.net/": HOME})
+check("外部連結：補上圖示", HOME in out and out.index(HOME) < out.index("md-ellipsis"), True)
+check("外部連結：補上的圖示換得成 <use>", "<use href" in hook.rewrite(out, "s.svg", mapping), True)
+check("外部連結：已經有圖示的不重複補", hook.add_link_icons(out, {"https://anoni.net/": HOME}), out)
+other = '<a href="https://anoni.net/en/" class="md-nav__link"><span>x</span></a>'
+check("外部連結：網址要完全相同", hook.add_link_icons(other, {"https://anoni.net/": HOME}), other)
+body2 = '<p><a href="https://anoni.net/">社群</a></p>'
+check("外部連結：內文連結不動", hook.add_link_icons(body2, {"https://anoni.net/": HOME}), body2)
+
 if __name__ == "__main__":
     if failures:
         print(f"✗ {len(failures)} 項失敗\n")
