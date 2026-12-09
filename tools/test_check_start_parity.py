@@ -195,6 +195,66 @@ class TestAnchors(Harness):
         self.assertEqual(self.run_check(), 0)
 
 
+INDEX_WITH_PATHS = """---
+title: 起步
+offline_paths:
+  - id: media
+    caution: true
+---
+
+# 起步
+
+看 [新聞媒體](#media)。
+
+## 新聞媒體 {#media}
+
+### 二十分鐘 {#media-20min}
+
+看 [別頁](../scenarios/target.md#存在的小標)。
+
+### 不分身分都要做到的
+
+[一般人平常該做到什麼](../scenarios/everyday-baseline.md)。
+
+## 下一節
+
+不屬於任何一條路徑。
+"""
+
+
+class TestIndexSections(Harness):
+    """2026-12 公民團體、新聞媒體、獨立記者三條併進 index.md 各自的 ## 小節。"""
+
+    def write_index(self, text):
+        for lang in mod.LANGS:
+            (mod.DOCS / lang / "start" / "index.md").write_text(text, encoding="utf-8")
+
+    def test_小節型路徑正常時回_0(self):
+        self.build()
+        self.write_index(INDEX_WITH_PATHS)
+        self.assertEqual(self.run_check(), 0)
+
+    def test_卡片連到不存在的頁內錨點時紅燈(self):
+        # mkdocs 的錨點驗證只有 INFO，卡片連錯讀者只會停在頁首
+        self.build()
+        self.write_index(INDEX_WITH_PATHS.replace("](#media)", "](#newsroom)"))
+        self.assertEqual(self.run_check(), 1)
+
+    def test_路徑小節沒連到那份共同內容時紅燈(self):
+        # 連結出現在小節外面不算，下載這條路徑時存不到它
+        self.build()
+        moved = INDEX_WITH_PATHS.replace(
+            "[一般人平常該做到什麼](../scenarios/everyday-baseline.md)。", "沒有連結。"
+        ).replace("不屬於任何一條路徑。", "[一般人平常該做到什麼](../scenarios/everyday-baseline.md)。")
+        self.write_index(moved)
+        self.assertEqual(self.run_check(), 1)
+
+    def test_宣告的小節不存在時紅燈(self):
+        self.build()
+        self.write_index(INDEX_WITH_PATHS.replace("## 新聞媒體 {#media}", "## 新聞媒體"))
+        self.assertEqual(self.run_check(), 1)
+
+
 class TestSlugify(unittest.TestCase):
     def test_複製了_pymdownx_預設行為(self):
         for text, expected in mod.SLUG_SELFTEST:
@@ -203,6 +263,13 @@ class TestSlugify(unittest.TestCase):
     def test_icon_語法不算進_slug(self):
         # :material-x: 渲染後是 <svg>，會被清掉，只解析原始碼的話要自己拿掉
         self.assertEqual(mod.slugify(":material-home: 首頁"), "首頁")
+
+    def test_明確的_id_取代_slug(self):
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, True)
+        f = tmp / "a.md"
+        f.write_text("## 公民團體 {#civil-society}\n\n#### 台灣的法規 { #law }\n", encoding="utf-8")
+        self.assertEqual(mod.anchors_of(f), {"civil-society", "law"})
 
     def test_code_fence_裡的井號不算標題(self):
         tmp = pathlib.Path(tempfile.mkdtemp())

@@ -382,6 +382,106 @@ plain_a = FakePage("tools/", "工具層")
 plain_b = FakePage("tools/x/", "某頁")
 check("路徑：沒有起步頁時是空清單", build(FakeNav([FakeSection("工具", [plain_a, plain_b])]), [plain_a, plain_b])["paths"], [])
 
+# --- 起步索引頁裡的小節型路徑 ---
+#
+# 公民團體、新聞媒體、獨立記者三條 2026-12 併進 start/index.md 各自的 ## 小節
+# （toomore/anoni-net-ws#544）。index.md 的 frontmatter 用 offline_paths 宣告哪幾個小節
+# 是路徑，清單只取該小節到下一個 ## 之間的連結。網址要彼此不同（offline-library.js
+# 拿它當按鈕的 task key），標題用小標的文字，按鈕上寫的就是它。
+
+SECTION_INDEX_MD = """# :material-sign-direction: 從你的身分開始
+
+[卡片](#media) [另一條](./everyone.md) [索引外的頁](../basics/metadata.md)
+
+## 把一條路徑存進裝置
+
+[離線閱讀](../offline.md)
+
+## 公民團體 {#civil-society}
+
+[a](../basics/metadata.md) [自己頁內](#media)
+
+### 二十分鐘 {#civil-society-20min}
+
+[b](../help/index.md)
+
+## :material-newspaper-variant-outline: 新聞媒體 {#media}
+
+[c](../scenarios/journalist.md#媒體側的紀錄) [d](../scenarios/journalist.md#加密儲存)
+[e](./everyone.md) [f](../help/index.md)
+
+```markdown
+## 不是標題 {#fake}
+```
+
+## 跟站上其他入口的差別
+
+[g](../basics/metadata.md)
+"""
+section_index = start_page(
+    "start/",
+    "從你的身分開始",
+    "start/index.md",
+    SECTION_INDEX_MD,
+    meta={
+        # 宣告順序決定按鈕順序，故意跟頁內順序相反
+        "offline_paths": [
+            {"id": "media", "caution": True},
+            {"id": "civil-society"},
+        ]
+    },
+)
+everyone8 = start_page(
+    "start/everyone/", "一般大眾", "start/everyone.md", "[a](../basics/metadata.md)"
+)
+nav8 = FakeNav([
+    FakeSection("開始", [section_index, everyone8]),
+    FakeSection("指南", [journalist, help_page, metadata]),
+])
+# everyone 刻意排在前面處理，驗順序照 nav 而不是處理先後
+index8 = build(nav8, [everyone8, section_index, journalist, help_page, metadata, offline_page])
+paths8 = index8["paths"]
+check(
+    "小節路徑：網址帶小節 id，順序照 nav 與宣告",
+    [p["url"] for p in paths8],
+    ["start/#media", "start/#civil-society", "start/everyone/"],
+)
+check("小節路徑：標題用小標文字，icon 與 {#id} 去掉", [p["title"] for p in paths8], ["新聞媒體", "公民團體", "一般大眾"])
+check("小節路徑：敏感提醒照宣告", [p["caution"] for p in paths8], [True, False, False])
+check(
+    "小節路徑：索引頁排第一，只取自己小節的連結（下一個 ## 之後的不算），其他起步頁與頁內錨點不列",
+    paths8[0]["pages"],
+    ["start/", "scenarios/journalist/", "help/"],
+)
+check(
+    "小節路徑：### 子小節仍屬於同一條",
+    paths8[1]["pages"],
+    ["start/", "basics/metadata/", "help/"],
+)
+
+# 宣告了找不到的小節要 warning，讓 strict 建置紅
+_warned = []
+_handler = logging.Handler()
+_handler.emit = lambda record: _warned.append(record.getMessage())
+_logger = logging.getLogger("mkdocs.hooks.offline_index")
+_logger.addHandler(_handler)
+_level = _logger.level
+_logger.setLevel(logging.WARNING)
+try:
+    offline_index._paths.clear()
+    missing = start_page(
+        "start/", "從你的身分開始", "start/index.md", SECTION_INDEX_MD,
+        meta={"offline_paths": [{"id": "fake"}, {"id": "nope"}]},
+    )
+    offline_index.on_page_markdown(missing.markdown, missing, None)
+    check("小節路徑：code fence 裡的 ## 不算，宣告的 id 找不到就 warning", len(_warned), 2)
+    check("小節路徑：找不到的不產生路徑", dict(offline_index._paths), {})
+finally:
+    _logger.removeHandler(_handler)
+    _logger.setLevel(_level)
+    offline_index._paths.clear()
+
+
 # 連結換網址的規則本身
 check("連結：a/b.md 是 a/b/", offline_index._link_url("start", "../scenarios/journalist.md#x"), "scenarios/journalist/")
 check("連結：a/index.md 是 a/", offline_index._link_url("start", "../help/index.md"), "help/")

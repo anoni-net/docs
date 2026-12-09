@@ -1470,26 +1470,54 @@
 /en/sitemap.xml
 /en/sitemap.xml.gz
 /en/start/
+	#A-leaked-document-arrives-and-has-to-be-verified-without-exposing-the-source
+	#Donors-do-not-want-a-record-and-the-organization-still-has-to-issue-receipts
 	#Five-entry-points
+	#Going-out-to-report
 	#How-this-differs-from-the-other-entry-points
 	#If-none-of-these-fit
-	#Start-by-role
-	#Store-a-path-on-your-device
-/en/start/civil-society/
-	#Building-the-foundation-over-a-week
-	#Civil-society-starts-here
-	#Donors-do-not-want-a-record-and-the-organization-still-has-to-issue-receipts
 	#Intake-and-donations
 	#Internal-collaboration
+	#Material-scattered-across-reporters-personal-devices-and-assorted-cloud-accounts
+	#No-institutional-address-so-sources-can-only-reach-you-through-a-personal-account
+	#One-phone-and-one-laptop-carrying-both-the-work-and-the-life
 	#Organizational-data-scattered-across-free-services
-	#Regulation-as-a-worked-example
+	#Reporting-abroad-with-devices-to-bring-through-a-border
+	#Retention-and-cleanup
+	#Separate-the-work-from-the-life
+	#Setting-up-intake
 	#Someone-wants-to-pass-you-information-but-will-not-use-a-named-channel
+	#Start-by-role
+	#Store-a-path-on-your-device
 	#The-organizations-website
-	#Three-pages-for-your-first-twenty-minutes
-	#Three-things-you-are-probably-dealing-with
-	#What-this-path-does-not-cover
-	#What-to-take-with-you
-	#Your-own-baseline-still-matters
+	#The-site-lists-a-contact-address-that-no-source-will-use
+	#Verification-and-publication
+	#What-one-person-can-still-do
+	#civil-society
+	#civil-society-20min
+	#civil-society-baseline
+	#civil-society-law
+	#civil-society-not-covered
+	#civil-society-situations
+	#civil-society-take-away
+	#civil-society-week
+	#independent-journalist
+	#independent-journalist-20min
+	#independent-journalist-baseline
+	#independent-journalist-law
+	#independent-journalist-not-covered
+	#independent-journalist-situations
+	#independent-journalist-take-away
+	#independent-journalist-week
+	#media
+	#media-20min
+	#media-baseline
+	#media-law
+	#media-not-covered
+	#media-situations
+	#media-take-away
+	#media-week
+/en/start/civil-society/ -> /en/start/#civil-society
 /en/start/developer/ -> https://anoni.net/en/join/
 /en/start/everyone/
 	#Apps-keep-asking-for-permissions-and-it-is-unclear-which-to-refuse
@@ -1505,36 +1533,8 @@
 	#Understanding-what-is-happening
 	#What-this-path-does-not-cover
 	#What-to-take-with-you
-/en/start/independent-journalist/
-	#Building-the-foundation-over-a-week
-	#Going-out-to-report
-	#Independent-journalists-start-here
-	#No-institutional-address-so-sources-can-only-reach-you-through-a-personal-account
-	#One-phone-and-one-laptop-carrying-both-the-work-and-the-life
-	#Reporting-abroad-with-devices-to-bring-through-a-border
-	#Separate-the-work-from-the-life
-	#The-regional-angle
-	#Three-pages-for-your-first-twenty-minutes
-	#Three-things-you-are-probably-dealing-with
-	#What-one-person-can-still-do
-	#What-this-path-does-not-cover
-	#What-to-take-with-you
-	#Your-own-baseline-still-matters
-/en/start/media/
-	#A-leaked-document-arrives-and-has-to-be-verified-without-exposing-the-source
-	#Building-the-process-over-a-week
-	#Material-scattered-across-reporters-personal-devices-and-assorted-cloud-accounts
-	#Newsrooms-start-here
-	#Retention-and-cleanup
-	#Setting-up-intake
-	#The-regional-angle
-	#The-site-lists-a-contact-address-that-no-source-will-use
-	#Three-pages-for-your-first-twenty-minutes
-	#Three-things-you-are-probably-dealing-with
-	#Verification-and-publication
-	#What-this-path-does-not-cover
-	#What-to-take-with-you
-	#Your-own-baseline-still-matters
+/en/start/independent-journalist/ -> /en/start/#independent-journalist
+/en/start/media/ -> /en/start/#media
 /en/taiwan/ -> https://anoni.net/en/join/privacy-guide/
 /en/taiwan/digital-wallet-privacy/ -> https://anoni.net/en/articles/digital-wallet-privacy/
 /en/taiwan/ooni-asn-coverage/ -> https://anoni.net/en/projects/asn-coverage/asn-diversity/
@@ -2769,26 +2769,54 @@
 /sitemap.xml
 /sitemap.xml.gz
 /start/
+	#civil-society
+	#civil-society-20min
+	#civil-society-baseline
+	#civil-society-law
+	#civil-society-not-covered
+	#civil-society-situations
+	#civil-society-take-away
+	#civil-society-week
+	#independent-journalist
+	#independent-journalist-20min
+	#independent-journalist-baseline
+	#independent-journalist-law
+	#independent-journalist-not-covered
+	#independent-journalist-situations
+	#independent-journalist-take-away
+	#independent-journalist-week
+	#media
+	#media-20min
+	#media-baseline
+	#media-law
+	#media-not-covered
+	#media-situations
+	#media-take-away
+	#media-week
+	#一個人也做得到的幾件事
+	#一台手機與一台筆電承載採訪與生活的全部
 	#五個入口
+	#出國採訪裝置要過海關
+	#出門採訪
+	#官網有聯絡信箱卻沒有一條來源敢用的通道
+	#對外的線索與捐款
+	#建立收件管道
 	#從你的身分開始
 	#找不到你的身分
 	#把一條路徑存進裝置
-	#跟站上其他入口的差別
-/start/civil-society/
-	#一週把基本功補起來
-	#不分身分都要做到的
-	#二十分鐘先讀這三篇
-	#你大概正在處理的三件事
-	#公民團體從這裡開始
-	#台灣的法規
-	#對外的線索與捐款
-	#帶得走的東西
+	#把工作與生活分開
 	#捐款人不想留下紀錄組織仍需開立收據
+	#收到疑似內部文件需要在不燒掉來源的前提下查證
 	#有人想提供線索卻不敢用實名管道
+	#查證與刊出
+	#沒有機構信箱來源只能從個人社群帳號找到你
+	#素材散在記者的個人裝置與各種雲端
+	#素材的保存與清理
 	#組織內部的協作
 	#組織的網站
 	#組織的資料散在各種免費服務上
-	#這條路徑沒有處理的
+	#跟站上其他入口的差別
+/start/civil-society/ -> /start/#civil-society
 /start/developer/ -> https://anoni.net/join/
 /start/everyone/
 	#一般大眾從這裡開始
@@ -2804,36 +2832,8 @@
 	#看到無痕模式VPN的說法不確定有沒有用
 	#知道正在發生什麼
 	#這條路徑沒有處理的
-/start/independent-journalist/
-	#一個人也做得到的幾件事
-	#一台手機與一台筆電承載採訪與生活的全部
-	#一週把基本功補起來
-	#不分身分都要做到的
-	#二十分鐘先讀這三篇
-	#你大概正在處理的三件事
-	#出國採訪裝置要過海關
-	#出門採訪
-	#台灣的法規
-	#帶得走的東西
-	#把工作與生活分開
-	#沒有機構信箱來源只能從個人社群帳號找到你
-	#獨立記者從這裡開始
-	#這條路徑沒有處理的
-/start/media/
-	#一週把制度補起來
-	#不分身分都要做到的
-	#二十分鐘先讀這三段
-	#你大概正在處理的三件事
-	#台灣的法規
-	#官網有聯絡信箱卻沒有一條來源敢用的通道
-	#帶得走的東西
-	#建立收件管道
-	#收到疑似內部文件需要在不燒掉來源的前提下查證
-	#新聞媒體從這裡開始
-	#查證與刊出
-	#素材散在記者的個人裝置與各種雲端
-	#素材的保存與清理
-	#這條路徑沒有處理的
+/start/independent-journalist/ -> /start/#independent-journalist
+/start/media/ -> /start/#media
 /sw.js
 /taiwan/ -> https://anoni.net/join/privacy-guide/
 /taiwan/digital-wallet-privacy/ -> https://anoni.net/articles/digital-wallet-privacy/
@@ -4652,27 +4652,55 @@
 /zh-cn/sitemap.xml
 /zh-cn/sitemap.xml.gz
 /zh-cn/start/
+	#civil-society
+	#civil-society-20min
+	#civil-society-baseline
+	#civil-society-law
+	#civil-society-not-covered
+	#civil-society-situations
+	#civil-society-take-away
+	#civil-society-week
+	#independent-journalist
+	#independent-journalist-20min
+	#independent-journalist-baseline
+	#independent-journalist-law
+	#independent-journalist-not-covered
+	#independent-journalist-situations
+	#independent-journalist-take-away
+	#independent-journalist-week
+	#media
+	#media-20min
+	#media-baseline
+	#media-law
+	#media-not-covered
+	#media-situations
+	#media-take-away
+	#media-week
+	#一个人也做得到的几件事
+	#一台手机与一台笔记本承载采访与生活的全部
 	#五个入口
 	#从你的身分开始
+	#出国采访设备要过海关
+	#出门采访
 	#地区差异请自行评估
+	#官网有联络邮箱却没有一条来源敢用的通道
+	#对外的线索与捐款
+	#建立收件渠道
 	#找不到你的身分
 	#把一条路径存进设备
-	#跟站上其他入口的差别
-/zh-cn/start/civil-society/
-	#一周把基本功补起来
-	#个人的基线也要顾
-	#二十分钟先读这三篇
-	#你大概正在处理的三件事
-	#公民团体从这里开始
-	#台湾的法规
-	#对外的线索与捐款
-	#带得走的东西
+	#把工作与生活分开
 	#捐款人不想留下记录组织仍需开立收据
+	#收到疑似内部文件需要在不烧掉来源的前提下查证
 	#有人想提供线索却不敢用实名渠道
+	#查证与刊出
+	#没有机构邮箱来源只能从个人社交账号找到你
+	#素材散在记者的个人设备与各种云端
+	#素材的保存与清理
 	#组织内部的协作
 	#组织的数据散在各种免费服务上
 	#组织的网站
-	#这条路径没有处理的
+	#跟站上其他入口的差别
+/zh-cn/start/civil-society/ -> /zh-cn/start/#civil-society
 /zh-cn/start/developer/ -> https://anoni.net/zh-cn/join/
 /zh-cn/start/everyone/
 	#一周把基本功补起来
@@ -4688,36 +4716,8 @@
 	#看到隐私浏览窗口VPN的说法不确定有没有用
 	#知道正在发生什么
 	#这条路径没有处理的
-/zh-cn/start/independent-journalist/
-	#一个人也做得到的几件事
-	#一台手机与一台笔记本承载采访与生活的全部
-	#一周把基本功补起来
-	#三地的法规脉络
-	#个人的基线也要顾
-	#二十分钟先读这三篇
-	#你大概正在处理的三件事
-	#出国采访设备要过海关
-	#出门采访
-	#带得走的东西
-	#把工作与生活分开
-	#没有机构邮箱来源只能从个人社交账号找到你
-	#独立记者从这里开始
-	#这条路径没有处理的
-/zh-cn/start/media/
-	#一周把制度补起来
-	#三地的法规脉络
-	#个人的基线也要顾
-	#二十分钟先读这三段
-	#你大概正在处理的三件事
-	#官网有联络邮箱却没有一条来源敢用的通道
-	#带得走的东西
-	#建立收件渠道
-	#收到疑似内部文件需要在不烧掉来源的前提下查证
-	#新闻媒体从这里开始
-	#查证与刊出
-	#素材散在记者的个人设备与各种云端
-	#素材的保存与清理
-	#这条路径没有处理的
+/zh-cn/start/independent-journalist/ -> /zh-cn/start/#independent-journalist
+/zh-cn/start/media/ -> /zh-cn/start/#media
 /zh-cn/taiwan/ -> https://anoni.net/zh-cn/join/privacy-guide/
 /zh-cn/taiwan/digital-wallet-privacy/ -> https://anoni.net/zh-cn/articles/digital-wallet-privacy/
 /zh-cn/taiwan/ooni-asn-coverage/ -> https://anoni.net/zh-cn/projects/asn-coverage/asn-diversity/

@@ -11,10 +11,18 @@
 
 三語系是三次獨立的 mkdocs 執行，各自產出自己那一份，寫進各自的 site_dir 根目錄。
 
-`paths` 是五條起步路徑（`start/*.md`）各自連到哪些頁面。`start/index.md` 上的路徑下載
-按鈕靠它知道「存下這條路徑」實際要送哪些網址。清單從起步頁自己的 Markdown 連結解析，
-起步頁改了連結這裡就跟著變，不另外維護一份會脫節的名單。哪幾條要在按鈕旁掛敏感提醒，
-由起步頁 frontmatter 的 `offline_caution: true` 決定，這裡只是帶過去。
+`paths` 是起步路徑各自連到哪些頁面。`start/index.md` 上的路徑下載按鈕靠它知道「存下
+這條路徑」實際要送哪些網址。清單從起步區自己的 Markdown 連結解析，起步區改了連結這裡
+就跟著變，不另外維護一份會脫節的名單。路徑有兩種寫法：
+
+- 獨立的起步頁（`start/everyone.md`），整頁是一條路徑，敏感提醒看該頁 frontmatter 的
+  `offline_caution: true`
+- 起步索引頁裡的一個 `##` 小節。公民團體、新聞媒體、獨立記者三條 2026-12 併進
+  `start/index.md`（toomore/anoni-net-ws#544），索引頁 frontmatter 的 `offline_paths`
+  列出哪幾個小節是路徑（`id` 對到小標的 `{#id}`）與各自的 `caution`。清單只取該小節
+  到下一個 `##` 之間的連結，路徑的網址是 `start/#<id>`，標題是小標的文字
+
+兩種的清單都以起步頁自己（索引頁或獨立頁）排第一，讀者離線時才有地方看這條路徑的說明。
 
 `bytes` 是渲染後 HTML 的位元組數，不含圖片與 CSS/JS。頁面自己引用的圖與程式列在
 `assets`，大小在 `assetBytes` 與全域的 `assets` 表，讀者勾一頁時兩者一起下載，管理頁
@@ -108,10 +116,15 @@ SKIP_SEGMENTS = ("/page/", "/archive/", "/category/")
 _START_DIR = "start/"
 RE_MD_LINK = re.compile(r"\]\((\.{1,2}/[^)\s]+)\)")
 _CAUTION_META_KEY = "offline_caution"
+# 起步索引頁 frontmatter 裡宣告「哪幾個 ## 小節是一條路徑」的欄位
+_SECTIONS_META_KEY = "offline_paths"
+RE_H2 = re.compile(r"^##(?!#)\s+(.*?)\s*$")
+RE_ATTR_ID = re.compile(r"\{[^}]*#([^\s}]+)[^}]*\}\s*$")
+RE_EMOJI = re.compile(r":[a-z0-9_+-]+:", re.IGNORECASE)
 
 # 收集在模組層級。mkdocs 一次執行只建一個語系，三語系是三個 process，不會互相污染。
 _pages = []
-# 起步頁各自連到哪些頁面，url -> {"pages": [...], "caution": bool}
+# 起步路徑各自連到哪些頁面，url -> {"pages": [...], "caution": bool, "title": str | None}
 _paths = {}
 # nav 上每一頁的 url，照側邊欄順序。paths 照它排，跟起步索引頁上五張卡的順序一致。
 _nav_urls = []
@@ -201,25 +214,88 @@ def _link_url(src_dir, link):
     return path[:-3] + "/"
 
 
-def on_page_markdown(markdown, page, config, files=None, **kwargs):
-    """起步頁的話，記下它連到哪些頁面。
+def _collect(src_dir, own_url, markdown):
+    """一段 Markdown 連到的頁面，起步頁自己排第一。
 
-    只認 start/ 底下、index.md 以外的頁面。連到其他起步頁的連結不列（那是另一條
-    路徑的入口），起步頁自己排第一，讀者離線時才有地方看這條路徑的說明。連到的
-    頁面存不存在、有沒有進索引，等 on_post_build 對照 _pages 再篩。
+    連到其他起步頁的連結不列（那是另一條路徑的入口），頁內錨點的 `](#id)` 本來就不在
+    RE_MD_LINK 的範圍。連到的頁面存不存在、有沒有進索引，等 on_post_build 對照 _pages 再篩。
     """
-    src = _src_uri(page)
-    if not src.startswith(_START_DIR) or src == _START_DIR + "index.md":
-        return markdown
-    src_dir = posixpath.dirname(src)
-    pages = [page.url]
+    pages = [own_url]
     for link in RE_MD_LINK.findall(markdown):
         url = _link_url(src_dir, link)
         if url is None or url.startswith(_START_DIR) or url in pages:
             continue
         pages.append(url)
+    return pages
+
+
+def _h2_sections(markdown):
+    """切出每個帶 {#id} 的 ## 小節，回傳 {id: (標題, 內文)}。跳過 code fence 裡的 #。"""
+    sections = {}
+    current = None
+    in_fence = False
+    for line in markdown.split("\n"):
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+        heading = None if in_fence else RE_H2.match(line)
+        if heading or (not in_fence and line.startswith("# ")):
+            current = None
+            attr = RE_ATTR_ID.search(heading.group(1)) if heading else None
+            if attr:
+                title = RE_EMOJI.sub("", heading.group(1)[: attr.start()]).strip()
+                current = attr.group(1)
+                sections[current] = (title, [])
+            continue
+        if current is not None:
+            sections[current][1].append(line)
+    return {key: (title, "\n".join(lines)) for key, (title, lines) in sections.items()}
+
+
+def _index_paths(page, src_dir, markdown, meta):
+    """起步索引頁 frontmatter 的 offline_paths 宣告的那幾個 ## 小節，各記成一條路徑。
+
+    宣告了卻找不到小節、或小節裡一個站內連結都沒有，用 warning 讓 strict 建置紅。
+    這兩種的症狀都是按鈕少一顆或存下去只有索引頁，而建置照樣綠。
+    """
+    declared = meta.get(_SECTIONS_META_KEY) or []
+    if not declared:
+        return
+    sections = _h2_sections(markdown)
+    for item in declared:
+        key = item.get("id") if isinstance(item, dict) else None
+        if not key or key not in sections:
+            log.warning("offline_index: %s 的 %s 宣告了 %r，找不到帶這個 id 的 ## 小節", page.url, _SECTIONS_META_KEY, key)
+            continue
+        title, body = sections[key]
+        pages = _collect(src_dir, page.url, body)
+        if len(pages) < 2:
+            log.warning("offline_index: %s#%s 這條路徑沒有連到任何站內頁面", page.url, key)
+        _paths[f"{page.url}#{key}"] = {
+            "pages": pages,
+            "caution": bool(item.get("caution")),
+            "title": title,
+        }
+
+
+def on_page_markdown(markdown, page, config, files=None, **kwargs):
+    """起步區的頁面，記下各條路徑連到哪些頁面。
+
+    start/ 底下 index.md 以外的頁面整頁是一條路徑。index.md 本身不算一條，只有它
+    frontmatter 的 offline_paths 宣告的小節各算一條，見 _index_paths。
+    """
+    src = _src_uri(page)
+    if not src.startswith(_START_DIR):
+        return markdown
+    src_dir = posixpath.dirname(src)
     meta = getattr(page, "meta", None) or {}
-    _paths[page.url] = {"pages": pages, "caution": bool(meta.get(_CAUTION_META_KEY))}
+    if src == _START_DIR + "index.md":
+        _index_paths(page, src_dir, markdown, meta)
+        return markdown
+    _paths[page.url] = {
+        "pages": _collect(src_dir, page.url, markdown),
+        "caution": bool(meta.get(_CAUTION_META_KEY)),
+        "title": None,
+    }
     return markdown
 
 
@@ -363,18 +439,23 @@ def on_post_build(config, **kwargs):
         for page in section["pages"]
         for asset in page["assets"]
     }
-    # 起步路徑。只留真的進了索引的頁面（連到 offline.md 那種被排除的就不送），
-    # 標題用頁面自己的標題，順序照 nav。
+    # 起步路徑。只留真的進了索引的頁面（連到 offline.md 那種被排除的就不送）。
+    # 獨立起步頁的標題用頁面自己的標題，索引頁小節的標題用小標的文字。順序照 nav，
+    # 索引頁的幾個小節跟著索引頁的位置、照頁內的先後，跟索引頁上的卡片順序一致。
     known = {entry["url"]: entry for entry in _pages}
-    ordered_paths = [url for url in _nav_urls if url in _paths]
-    ordered_paths += [url for url in _paths if url not in ordered_paths]
+
+    def nav_position(url):
+        base = url.split("#", 1)[0]
+        return _nav_urls.index(base) if base in _nav_urls else len(_nav_urls)
+
+    ordered_paths = sorted(_paths, key=nav_position)
     paths = []
     for url in ordered_paths:
         entry = _paths[url]
         paths.append(
             {
                 "url": url,
-                "title": known[url]["title"] if url in known else url,
+                "title": entry.get("title") or (known[url]["title"] if url in known else url),
                 "pages": [page for page in entry["pages"] if page in known],
                 "caution": entry["caution"],
             }

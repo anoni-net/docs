@@ -9,16 +9,15 @@ repo_name: 匿名網路社群文件
 copyright: "CC-BY 4.0 2023-2026 anoni.net Docs Project"
 nav:
   - index.md
-  # 依身分的起步路徑，順序跟 start/index.md 的卡片一致，改一邊要改另一邊。開發者那張卡
-  # 2026-12 改連社群首頁的 /join/（toomore/anoni-net-ws#544），nav 只列其餘四頁。
+  # 依身分的起步路徑。開發者那張卡 2026-12 改連社群首頁的 /join/，公民團體、新聞媒體、
+  # 獨立記者三條同月併進 start/index.md 各自的 ## 小節（toomore/anoni-net-ws#544），
+  # nav 只剩索引頁與一般大眾。索引頁的卡片、三個小節與 frontmatter 的 offline_paths
+  # （決定路徑下載按鈕的順序）三者順序一致，改一邊要改另一邊。
   # 這一組頁面只做聚合，內容全部指向站上既有文章，本身不寫新知識。改文章路徑或
-  # 改章節標題時記得回頭檢查，media.md 與 independent-journalist.md 連的是
+  # 改章節標題時記得回頭檢查，新聞媒體與獨立記者兩節連的是
   # scenarios/journalist.md 的中文錨點，標題一改連結就斷。
   - !ENV [NAV_START, "開始"]:
       - start/index.md
-      - start/civil-society.md
-      - start/media.md
-      - start/independent-journalist.md
       - start/everyone.md
   - !ENV [NAV_GUIDES, "指南"]:
       - guides/index.md
@@ -502,6 +501,10 @@ plugins:
         'utils/case-workshop.md': 'utils/cases.md#workshop'
         'utils/case-source-file.md': 'utils/cases.md#source-file'
         'utils/case-evidence.md': 'utils/cases.md#evidence'
+        # 2026-12 起步區的公民團體、新聞媒體、獨立記者三頁併進 start/index.md 各自的小節（toomore/anoni-net-ws#544）
+        'start/civil-society.md': 'start/index.md#civil-society'
+        'start/media.md': 'start/index.md#media'
+        'start/independent-journalist.md': 'start/index.md#independent-journalist'
         'community/visual-guide.md': 'https://github.com/anoni-net/docs/blob/main/docs/VISUAL_GUIDE.md'
         'community/passkey-lab.md': 'utils/passkey.md'
         'community/vault-lab.md': 'lab/vault-lab.md'
