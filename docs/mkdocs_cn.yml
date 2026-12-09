@@ -122,13 +122,13 @@ nav:
       - !ENV [NAV_GAMES, "互动与呈现"]: games/index.md
   # 博客 2026-12 起停止新增，移到「关于文档站」底下作为存档（toomore/anoni-net-ws#544）。
   - !ENV [NAV_POST, "信息更新"]:
-      - !ENV [NAV_CHANGELOG, "软件更新日志"]:
-          - changelog/index.md
-          - changelog/tor.md
-          - changelog/tails.md
-          - changelog/onionshare.md
-          - changelog/os-browsers.md
-          - changelog/messaging.md
+      # 部落格移走之後這一組只剩更新日誌，changelog/index.md 直接當索引頁，導覽才帶得出圖示
+      - changelog/index.md
+      - changelog/tor.md
+      - changelog/tails.md
+      - changelog/onionshare.md
+      - changelog/os-browsers.md
+      - changelog/messaging.md
   # 社群本身的页面（关于我们、参与方式、自架服务、三大主题、活动）2026-10 起搬到
   # anoni.net 顶层，规划见 toomore/anoni-net-ws#397。这里只留一个连过去的入口，
   # 知识类页面换到下面的「架设与运营」与在地脉络的「读懂观测资料」，文档站自己的
@@ -190,6 +190,9 @@ theme:
     - content.footnote.tooltips
     - announce.dismiss
 extra:
+  # 導覽裡外部連結的圖示，由 hooks/nav_icon_sprite.py 補上（外部網址沒有 front matter）
+  nav_link_icons:
+    "https://anoni.net/zh-cn/": material/account-group
   # 每一筆分析資料都帶著這個標籤，改版前後才比較得出來。CI 由 build_docs.yml
   # 帶 commit 短碼進來，本機建置就是 dev。
   build_tag: !ENV [BUILD_TAG, "dev"]

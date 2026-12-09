@@ -20,6 +20,10 @@
 樣板越多，換框架時要處理的就越多。這支只認輸出的 HTML 形狀，對不上的圖示保留 inline
 （寧可省得少，也不要畫出空白的圖示），數量印在建置 log。
 
+導覽裡指向外部網址的項目（例如「社群 anoni.net」）沒有頁面，front matter 給不了圖示。
+這類項目在 `extra.nav_link_icons` 登記「網址: 圖示名稱」，`on_post_page` 先把圖示以
+inline SVG 補進那個連結，再跟其他圖示一樣換成 `<use>`，三個語系各在自己的設定檔登記。
+
 離線：`offline_index.py` 把 `<use href>` 也算成頁面資產，sprite 每一頁都引用，會落進
 索引的 `shell`，由 service worker 跟著每頁共用的樣式一起預快取。
 """
@@ -52,6 +56,8 @@ _symbols = {}
 # 寫進 site_dir 的 sprite 內容與相對路徑
 _sprite = {"text": None, "path": None}
 _stats = {"replaced": 0, "kept": 0}
+# extra.nav_link_icons 登記的外部連結：網址 -> 圖示的 inline SVG
+_link_icons = {}
 
 
 def symbol_id(name):
@@ -111,6 +117,16 @@ def rewrite(html, href, mapping, stats=None):
     return RE_NAV_ICON.sub(swap, html)
 
 
+def add_link_icons(html, link_icons):
+    """在指向登記網址、還沒有圖示的導覽連結開頭補上 inline SVG。"""
+    for url, svg in link_icons.items():
+        pattern = re.compile(
+            r'(<a\b[^>]*\bhref="' + re.escape(url) + r'"[^>]*\bclass="md-nav__link\b[^"]*"[^>]*>)(?!\s*<svg)(\s*)'
+        )
+        html = pattern.sub(lambda m: m.group(1) + m.group(2) + svg, html)
+    return html
+
+
 def _front_matter_icons(files):
     # mkdocs 在用到時才 import。tools/test_nav_icon_sprite.py 在沒有裝 mkdocs 的 CI
     # 環境（tools-tests.yml）裡測底下那幾支純函式。
@@ -137,13 +153,18 @@ def on_env(env, config, files, **kwargs):
     _sprite["path"] = None
     _stats["replaced"] = 0
     _stats["kept"] = 0
+    _link_icons.clear()
     icons = {}
-    for name in _front_matter_icons(files):
+    link_names = (config.get("extra") or {}).get("nav_link_icons") or {}
+    for name in _front_matter_icons(files) | set(link_names.values()):
         try:
             source, _, _ = env.loader.get_source(env, ".icons/" + name + ".svg")
         except Exception:  # noqa: BLE001  找不到的圖示 Material 自己會報錯，這裡略過
             continue
         icons[name] = source
+    for url, name in link_names.items():
+        if name in icons:
+            _link_icons[url] = icons[name].strip()
     text, mapping = build_sprite(icons)
     if text is None:
         return env
@@ -160,7 +181,7 @@ def on_post_page(output, page, config, **kwargs):
 
     # get_relative_url 對目錄形狀的網址算的是相對於該目錄，正好是瀏覽器解析的基準
     href = get_relative_url(_sprite["path"], page.url or ".")
-    return rewrite(output, href, _symbols, _stats)
+    return rewrite(add_link_icons(output, _link_icons), href, _symbols, _stats)
 
 
 def on_post_template(output_content, template_name, config, **kwargs):
@@ -174,7 +195,8 @@ def on_post_template(output_content, template_name, config, **kwargs):
     base = urlsplit(config.get("site_url") or "/").path or "/"
     if not base.endswith("/"):
         base += "/"
-    return rewrite(output_content, base + _sprite["path"], _symbols, _stats)
+    html = add_link_icons(output_content, _link_icons)
+    return rewrite(html, base + _sprite["path"], _symbols, _stats)
 
 
 def on_post_build(config, **kwargs):
