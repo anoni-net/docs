@@ -117,6 +117,7 @@ Signal 或 WhatsApp 被封鎖時，可以透過 Proxy 連線。訊息仍然是�
 - [什麼是 OONI](https://anoni.net/projects/asn-coverage/what-is-ooni/){target="_blank"}：網路審查的公開觀測資料從哪裡來
 - [VPN 的風險與選擇](../tools/vpn-guide.md)：挑選標準、混淆與各地區的可用性
 - [什麼是 Tor](../tools/what-is-tor.md)：Tor Browser 的基本用法與注意事項
+- [經 Tor 可以看的台灣新聞網站](../tools/taiwan-news-over-tor.md)：連上 Tor 之後，實際測試過打得開的台灣新聞網站
 - [在中國大陸的公開平台傳播資訊](../scenarios/mainland-speech.md)：實名環境下的風險與取捨
 
 [^ssd-cens]: [How to: Understand and Circumvent Network Censorship](https://ssd.eff.org/module/understanding-and-circumventing-network-censorship){target="_blank"} - EFF Surveillance Self-Defense，審閱日 2024-02-01。
