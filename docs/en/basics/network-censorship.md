@@ -54,6 +54,7 @@ Adapted from [How to: Understand and Circumvent Network Censorship](https://ssd.
 - [What is OONI](https://anoni.net/en/projects/asn-coverage/what-is-ooni/){target="_blank"}: where public censorship measurements come from
 - [VPN: risks and how to choose](../tools/vpn-guide.md): choosing a provider, obfuscation, and regional availability
 - [What is Tor](../tools/what-is-tor.md): using Tor Browser
+- [Taiwanese news sites you can read over Tor](../tools/taiwan-news-over-tor.md): sites blocked in China that we tested and that open over Tor
 
 [^ssd-cens]: [How to: Understand and Circumvent Network Censorship](https://ssd.eff.org/module/understanding-and-circumventing-network-censorship){target="_blank"} - EFF Surveillance Self-Defense, last reviewed 2024-02-01.
 [^moda-rpz]: [運用 DNS RPZ 自律機制停止解析違法網站處理參考程序](https://www-api.moda.gov.tw/File/Get/moda/zh-tw/Qv1tZuiNEVfsLIl){target="_blank"} - Ministry of Digital Affairs (Chinese), January 2025.

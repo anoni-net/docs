@@ -59,6 +59,7 @@ To check whether what you are hitting is actually blocking, see [How network blo
 - [Cryptocurrency privacy spectrum](./crypto-privacy-spectrum.md) — where Bitcoin, Lightning, stablecoins, Monero, and Zcash actually sit on a transparency-to-privacy axis, and what that means for at-risk users in the region.
 - [Tor Browser advanced settings](./tor-browser-advanced.md) — the security-level slider, fingerprinting protections, and the common hardening mistakes, pointing to the canonical Tor docs for specifics.
 - [Tor on a phone](./tor-browser-mobile.md) — the official Tor Browser on Android and the community-maintained Onion Browser on iOS: installing, first launch, confirming you are actually on Tor, and when to switch to a computer.
+- [Taiwanese news sites you can read over Tor](./taiwan-news-over-tor.md) — 20 sites blocked in China that we tested over Tor, and what to do when one won't open.
 - [VPN: risks and how to choose](./vpn-guide.md) — what a VPN actually changes (it moves the party watching your traffic from your ISP to the provider, not away), how to judge a trustworthy service, the trade-offs of self-hosting, and how to tell whether a VPN is usable where you are.
 - [Encrypted DNS: how to choose, and how to check it actually works](./encrypted-dns.md) — why typing `1.1.1.1` into Wi-Fi settings is not encrypted DNS, what shape each platform's field accepts, which defaults silently fall back to plaintext, and why a filtering resolver quietly corrupts your OONI measurements.
 
