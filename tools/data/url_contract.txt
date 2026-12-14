@@ -1823,6 +1823,17 @@
 	#Sources-and-review
 	#Where-to-go-from-here
 /en/tools/tails-vs-whonix-vs-qubes/ -> https://anoni.net/en/articles/tails-vs-whonix-vs-qubes/
+/en/tools/taiwan-news-over-tor/
+	#Business-and-technology
+	#Environment-and-Hakka-affairs
+	#Fact-checking
+	#General-news
+	#In-English
+	#In-depth-reporting-and-commentary
+	#Taiwanese-news-sites-you-can-read-over-Tor
+	#When-a-site-wont-open
+	#Where-this-list-comes-from
+	#Where-to-go-from-here
 /en/tools/tor-browser-advanced/
 	#Bridges-for-where-Tor-is-blocked
 	#Fingerprinting-why-you-should-look-like-everyone-else
@@ -3173,6 +3184,17 @@
 	#隱藏封鎖與已讀
 	#非好友的訊息與群組邀請
 /tools/tails-vs-whonix-vs-qubes/ -> https://anoni.net/articles/tails-vs-whonix-vs-qubes/
+/tools/taiwan-news-over-tor/
+	#事實查核
+	#名單的由來
+	#打不開的時候
+	#深度報導與評論
+	#環境與族群議題
+	#相關閱讀
+	#經-Tor-可以看的台灣新聞網站
+	#綜合新聞
+	#英文新聞
+	#財經與科技
 /tools/tor-browser-advanced/
 	#Onion-站點偏好
 	#Tor-Browser-進階設定
@@ -5057,6 +5079,17 @@
 	#隐藏封锁与已读
 	#非好友的消息与群组邀请
 /zh-cn/tools/tails-vs-whonix-vs-qubes/ -> https://anoni.net/zh-cn/articles/tails-vs-whonix-vs-qubes/
+/zh-cn/tools/taiwan-news-over-tor/
+	#事实核查
+	#列表的由来
+	#打不开的时候
+	#深度报道与评论
+	#环境与族群议题
+	#相关阅读
+	#经-Tor-可以看的台湾新闻网站
+	#综合新闻
+	#英文新闻
+	#财经与科技
 /zh-cn/tools/tor-browser-advanced/
 	#Onion-站点偏好
 	#Tor-Browser-进阶设定

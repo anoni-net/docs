@@ -26,6 +26,7 @@ icon: material/toolbox-outline
 - [什么是 Tor](./what-is-tor.md)：Tor 如何使用、跟 VPN 差在哪、什么时候不该用。
 - [Tor Browser 进阶设定](./tor-browser-advanced.md)：网桥、安全等级、Onion 站点与身分隔离。
 - [手机上的 Tor](./tor-browser-mobile.md)：Android 的官方 Tor Browser 与 iOS 的 Onion Browser，安装、第一次启动、确认连接真的经由 Tor，以及什么时候该改用电脑。
+- [经 Tor 可以看的台湾新闻网站](./taiwan-news-over-tor.md)：在中国被封锁、经 Tor 实际测试过打得开的 20 个网站，以及打不开时的处理方式。
 - [Signal Proxy](./signal-proxy.md)：Signal 被封锁的地区怎么用 proxy 连回服务，以及运营者看得到什么。
 - [OnionShare](./onionshare.md)：透过 Tor 起临时 onion service，匿名传档、收档、架站、聊天。
 - [VPN 的风险与选择](./vpn-guide.md)：VPN 的具体风险、怎么挑值得信任的服务、各地能不能用，以及什么时候该改用 Tor。

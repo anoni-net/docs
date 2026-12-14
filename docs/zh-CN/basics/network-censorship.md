@@ -121,6 +121,7 @@ Signal 或 WhatsApp 被封锁时，可以通过 Proxy 连接。消息仍然是�
 - [什么是 OONI](https://anoni.net/zh-cn/projects/asn-coverage/what-is-ooni/){target="_blank"}：网络审查的公开观测数据从哪里来
 - [VPN 的风险与选择](../tools/vpn-guide.md)：挑选标准、混淆与各地区的可用性
 - [什么是 Tor](../tools/what-is-tor.md)：Tor Browser 的基本用法与注意事项
+- [经 Tor 可以看的台湾新闻网站](../tools/taiwan-news-over-tor.md)：连上 Tor 之后，实际测试过打得开的台湾新闻网站
 - [在中国大陆的公开平台传播信息](../scenarios/mainland-speech.md)：实名环境下的风险与取舍
 
 [^ssd-cens]: [How to: Understand and Circumvent Network Censorship](https://ssd.eff.org/module/understanding-and-circumventing-network-censorship){target="_blank"} - EFF Surveillance Self-Defense，审阅日 2024-02-01。
