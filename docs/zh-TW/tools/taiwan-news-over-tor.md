@@ -73,6 +73,8 @@ icon: material/newspaper-variant-outline
 
 網站的設定會改變，名單會定期重新測試。發現連結打不開，或想建議加入其他網站，歡迎[告訴我們](https://anoni.net/contact/){target="_blank"}。
 
+你負責管理的網站經過 Tor 打不開時，可以參考[網站開放 Tor 讀者的設定指南](https://anoni.net/join/allow-tor-readers/){target="_blank"}，開放讀者看文章，同時保留登入與後台的防護。
+
 2026 年 12 月 13 日測試。
 
 ## 相關閱讀
