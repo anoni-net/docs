@@ -73,6 +73,8 @@ The tests used several different Tor circuits, loading each front page with both
 
 Sites change their settings, so we retest the list regularly. If a link stops working or you want to suggest another site, [let us know](https://anoni.net/en/contact/){target="_blank"}.
 
+If you run a website that does not open over Tor, [Opening your website to Tor readers](https://anoni.net/en/join/allow-tor-readers/){target="_blank"} explains how to let readers see your articles while keeping logins and the admin area protected.
+
 Tested 13 December 2026.
 
 ## Where to go from here
