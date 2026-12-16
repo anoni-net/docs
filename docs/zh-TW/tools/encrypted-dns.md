@@ -71,15 +71,14 @@ DoH 常被說成抗封鎖能力最好，這句話要限縮。它擋住的只有�
 
 家裡有需要保護的成員時，過濾型 resolver 是合理選擇，同一台裝置若還要拿來判斷網路有沒有被封鎖，量測前需先關閉。
 
-### 逐一對過官方文件的四家
+### 逐一對過官方文件的三家
 
-只收四家，因為這四家的位址、加密端點與政策逐一對過它們自己的文件。查證日 `2026-07`。
+只收三家，因為這三家的位址、加密端點與政策逐一對過它們自己的文件。查證日 `2026-07`。原本也在表上的 Mullvad 已於 2026 年 11 月 2 日停止公共加密 DNS，改為出資贊助 Quad9，之前設過 `dns.mullvad.net` 的裝置需要換掉[^mullvad]。
 
 | 服務 | 司法管轄 | 記錄政策 | 獨立稽核 | 不過濾的位址與端點 | 過濾選項 |
 |---|---|---|---|---|---|
 | **Cloudflare** | 美國 | 不寫進長期儲存，25 小時內刪除[^cf-privacy] | 有，四大之一[^cf-privacy] | `1.1.1.1`、`1.0.0.1`、`2606:4700:4700::1111` | `1.1.1.2` 擋惡意軟體、`1.1.1.3` 再加擋成人內容。加密端點 `security.cloudflare-dns.com`、`family.cloudflare-dns.com`[^cf-families] |
 | **Quad9** | 瑞士，基金會設於蘇黎世。曾在德國、法國被訴要求封鎖網域[^quad9-press] | 官方文件未於本次查證的頁面載明 | 未於本次查證的頁面載明 | `9.9.9.10`、`149.112.112.10`、`dns10.quad9.net`、`https://dns10.quad9.net/dns-query` | `9.9.9.9`（預設位址）擋惡意軟體並驗證 DNSSEC、`9.9.9.11` 再加 ECS[^quad9] |
-| **Mullvad** | 瑞典。不需帳號即可使用 | 官方文件未於本次查證的頁面載明 | 未於本次查證的頁面載明 | `194.242.2.2`、`2a07:e340::2`、`dns.mullvad.net`、`https://dns.mullvad.net/dns-query` | `194.242.2.3` 擋廣告，另有四種層級，`194.242.2.9` 把全部清單都打開[^mullvad] |
 | **Quad101** | 臺灣，由 TWNIC 營運 | 暫時性紀錄最長保留 30 天，內容含來源與目的 IP、查詢網域與時間[^quad101-privacy] | 未於本次查證的頁面載明 | 沒有不過濾的選項。`101.101.101.101`、`101.102.103.104`、`2001:de4::101`、`2001:de4::102`，官網說明支援 DoH 與 DoT 但未公布端點[^quad101] | 預設過濾釣魚、惡意軟體、殭屍網路 C&C，以及「違反適用法令之內容網域」[^quad101-terms] |
 
 這張表有兩個容易誤解的地方。第一，Quad9 對外主打的 `9.9.9.9` 是**有過濾**的那一組，不想要過濾需改用 `9.9.9.10`，預設值跟 Cloudflare 剛好相反。第二，Quad9 的 `9.9.9.11` 多出來的 ECS（EDNS Client Subnet）會把你 IP 位址的一段前綴附在查詢裡送給權威伺服器，用途是讓 CDN 選近一點的節點，代價是原本只有 resolver 知道的來源資訊，上游也拿得到一部分，以隱私而言那是減項。
@@ -136,7 +135,7 @@ Firefox 另外有一個機制，網路可以透過一個特定的查詢回應讓
 
 ### 實測一次
 
-前兩項查的是你填了什麼，查不出靜默退回、瀏覽器另有一份正在運作、或某個 App 硬寫死了 resolver。三家都有檢測頁：Cloudflare 的 [1.1.1.1/help](https://1.1.1.1/help){target="_blank"}、Quad9 的 [on.quad9.net](https://on.quad9.net/){target="_blank"}、Mullvad 的 [連線檢查](https://mullvad.net/en/check){target="_blank"}。要看的是它回報的 resolver 跟加密狀態，是否等於你設的那一家。在你平常用的瀏覽器與其他 App 環境下各測一次，兩邊結果可能不同。
+前兩項查的是你填了什麼，查不出靜默退回、瀏覽器另有一份正在運作、或某個 App 硬寫死了 resolver。Cloudflare 與 Quad9 都有檢測頁：Cloudflare 的 [1.1.1.1/help](https://1.1.1.1/help){target="_blank"}、Quad9 的 [on.quad9.net](https://on.quad9.net/){target="_blank"}。要看的是它回報的 resolver 跟加密狀態，是否等於你設的那一家。在你平常用的瀏覽器與其他 App 環境下各測一次，兩邊結果可能不同。
 
 ## 什麼時候會失效
 
@@ -204,7 +203,7 @@ DoT 的第 853 埠很容易被擋掉。DoH 混在 HTTPS 裡比較難用埠號擋
 
 ??? question "免費的 resolver 為什麼免費"
 
-    各家的位置不同，Cloudflare 是基礎設施業者，順帶取得網路效能的量測資料。Quad9 是瑞士的非營利基金會，靠捐款與贊助營運。Mullvad 是付費 VPN 業者，把 resolver 當成附帶服務公開提供。直接看它的記錄政策與資金來源，不要以收不收費作為判斷依據。
+    各家的位置不同，Cloudflare 是基礎設施業者，順帶取得網路效能的量測資料。Quad9 是瑞士的非營利基金會，靠捐款與贊助營運。Mullvad 原本把 resolver 當成付費 VPN 的附帶服務公開提供，2026 年 11 月收掉，改為出資贊助 Quad9。直接看它的記錄政策與資金來源，不要以收不收費作為判斷依據。
 
 ??? question "DNSSEC 跟加密 DNS 是同一件事嗎"
 
@@ -237,7 +236,7 @@ DoT 的第 853 埠很容易被擋掉。DoH 混在 HTTPS 裡比較難用埠號擋
 [^cf-macos]: [Set up 1.1.1.1 on macOS](https://developers.cloudflare.com/1.1.1.1/setup/macos/){target="_blank"} - Cloudflare 開發者文件。
 [^quad9]: [Service Addresses and Features](https://quad9.net/service/service-addresses-and-features/){target="_blank"} - Quad9 官方站。
 [^quad9-press]: [Quad9 Press](https://quad9.net/news/press/){target="_blank"} - Quad9 官方新聞稿，其中提到德國 Sony Music 案於 2023 年 12 月取得有利結果，以及 2024 年 12 月來自法國 Canal+ 的新訴訟。
-[^mullvad]: [Mullvad DNS over HTTPS and DNS over TLS](https://mullvad.net/en/help/dns-over-https-and-dns-over-tls){target="_blank"} - Mullvad 官方說明。
+[^mullvad]: [Shutting down our public encrypted DNS servers and sponsoring Quad9 instead](https://mullvad.net/en/blog/2026/9/3/shutting-down-our-public-encrypted-dns-servers-and-sponsoring-quad9-instead/){target="_blank"} - Mullvad 官方部落格（2026-09-03），停止日期與改用 Quad9 的說明在此頁。
 [^android]: [Change your Android device's Private DNS settings](https://support.google.com/android/answer/9089903){target="_blank"} - Google 支援文件。
 [^android-dot]: [DNS over TLS support in Android P](https://android-developers.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html){target="_blank"} - Android Developers Blog，自動升級與指定主機名稱兩種模式的差別在此頁。
 [^google-dot]: [DNS-over-TLS](https://developers.google.com/speed/public-dns/docs/dns-over-tls){target="_blank"} - Google Public DNS 文件，Android 9 起支援 DoT 的說明在此頁。

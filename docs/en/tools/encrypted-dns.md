@@ -71,20 +71,19 @@ The blocklist and the classification method are usually unpublished, so you cann
 
 If you are protecting people in a household, a filtering resolver is reasonable. If the same device is also meant to tell you whether a network is being interfered with, turn it off before measuring.
 
-### Four operators checked line by line
+### Three operators checked line by line
 
-Only four, because these are the ones whose addresses, encrypted endpoints and policies were checked against their own documentation. Checked `2026-07`.
+Only three, because these are the ones whose addresses, encrypted endpoints and policies were checked against their own documentation. Checked `2026-07`. Mullvad used to be listed here too; it shut down its public encrypted DNS on 2 November 2026 and now sponsors Quad9 instead, so any device still set to `dns.mullvad.net` needs a new resolver[^mullvad].
 
 | Service | Jurisdiction | Retention | Independent audit | Non-filtering address and endpoints | Filtering options |
 |---|---|---|---|---|---|
 | **Cloudflare** | United States | Not written to non-volatile storage; deleted within 25 hours[^cf-privacy] | Yes, a top-four firm[^cf-privacy] | `1.1.1.1`, `1.0.0.1`, `2606:4700:4700::1111` | `1.1.1.2` blocks malware, `1.1.1.3` adds adult content; encrypted endpoints `security.cloudflare-dns.com`, `family.cloudflare-dns.com`[^cf-families] |
 | **Quad9** | Switzerland, foundation based in Zürich; has been sued in Germany and France over domain blocking[^quad9-press] | Not stated on the pages checked | Not stated on the pages checked | `9.9.9.10`, `149.112.112.10`, `dns10.quad9.net`, `https://dns10.quad9.net/dns-query` | `9.9.9.9` (the headline address) blocks malware and validates DNSSEC, `9.9.9.11` adds ECS[^quad9] |
-| **Mullvad** | Sweden; usable without an account | Not stated on the pages checked | Not stated on the pages checked | `194.242.2.2`, `2a07:e340::2`, `dns.mullvad.net`, `https://dns.mullvad.net/dns-query` | `194.242.2.3` blocks ads, with four further levels up to `194.242.2.9` with every list on[^mullvad] |
 | **Quad101** | Taiwan, operated by TWNIC | Temporary records kept up to 30 days, including source and destination IPs, queried domains and timestamps[^quad101-privacy] | Not stated on the pages checked | No non-filtering option. `101.101.101.101`, `101.102.103.104`, `2001:de4::101`, `2001:de4::102`; the site states DoH and DoT are supported but publishes no endpoint[^quad101] | Filters phishing, malware, botnet C&C, and "domains in violation of applicable law" by default[^quad101-terms] |
 
 Two traps in that table. First, Quad9's headline `9.9.9.9` is the **filtering** one, so unfiltered means `9.9.9.10` — the opposite default to Cloudflare. Second, the ECS on `9.9.9.11` (EDNS Client Subnet) attaches a prefix of your IP address to queries sent onward to authoritative servers so a CDN can pick a closer node; the cost is that information previously known only to the resolver reaches the upstream too. In privacy terms that is a subtraction.
 
-Quad101 is the only regionally-operated option among these four; see the regional section below. Other operators include AdGuard, NextDNS, dns0.eu and Control D — take addresses and endpoints from their own documentation, because reposted lists go stale silently. Google's `8.8.8.8` is heavily used across the region and also offers DoH and DoT[^google-dot]; it is absent from the table because its policies were not checked line by line this round, not because it was judged unsuitable.
+Quad101 is the only regionally-operated option among these three; see the regional section below. Other operators include AdGuard, NextDNS, dns0.eu and Control D — take addresses and endpoints from their own documentation, because reposted lists go stale silently. Google's `8.8.8.8` is heavily used across the region and also offers DoH and DoT[^google-dot]; it is absent from the table because its policies were not checked line by line this round, not because it was judged unsuitable.
 
 ## Self-hosting is not free either
 
@@ -136,7 +135,7 @@ System and browser settings are independent — a browser with DoH on leaves eve
 
 ### Test it once
 
-The first two checks tell you what you typed; they cannot catch a silent fallback, a browser running its own resolver, or an app with one hardcoded. All three operators publish a check page: Cloudflare's [1.1.1.1/help](https://1.1.1.1/help){target="_blank"}, Quad9's [on.quad9.net](https://on.quad9.net/){target="_blank"}, and Mullvad's [connection check](https://mullvad.net/en/check){target="_blank"}. What you want is the resolver and encryption status it reports matching the operator you configured. Test once in your everyday browser and once outside it, since the two can differ.
+The first two checks tell you what you typed; they cannot catch a silent fallback, a browser running its own resolver, or an app with one hardcoded. Cloudflare and Quad9 both publish a check page: Cloudflare's [1.1.1.1/help](https://1.1.1.1/help){target="_blank"} and Quad9's [on.quad9.net](https://on.quad9.net/){target="_blank"}. What you want is the resolver and encryption status it reports matching the operator you configured. Test once in your everyday browser and once outside it, since the two can differ.
 
 ## When it breaks
 
@@ -204,7 +203,7 @@ Before running OONI Probe, run them in reverse: turn off every third-party resol
 
 ??? question "Why are these resolvers free?"
 
-    The positions differ. Cloudflare is an infrastructure company that gets network performance measurement out of it. Quad9 is a Swiss non-profit foundation funded by donations and sponsorship. Mullvad is a paid VPN provider offering its resolver as a side service. Read the retention policy and the funding model rather than judging by price.
+    The positions differ. Cloudflare is an infrastructure company that gets network performance measurement out of it. Quad9 is a Swiss non-profit foundation funded by donations and sponsorship. Mullvad used to offer its resolver as a side service of its paid VPN; it shut that down in November 2026 and funds Quad9 instead. Read the retention policy and the funding model rather than judging by price.
 
 ??? question "Is DNSSEC the same thing as encrypted DNS?"
 
@@ -239,7 +238,7 @@ Before running OONI Probe, run them in reverse: turn off every third-party resol
 [^cf-macos]: [Set up 1.1.1.1 on macOS](https://developers.cloudflare.com/1.1.1.1/setup/macos/){target="_blank"} - Cloudflare developer docs.
 [^quad9]: [Service Addresses and Features](https://quad9.net/service/service-addresses-and-features/){target="_blank"} - Quad9.
 [^quad9-press]: [Quad9 Press](https://quad9.net/news/press/){target="_blank"} - Quad9 press releases, which reference the successful result in the German Sony Music case in December 2023 and the new French case from Canal+ in December 2024.
-[^mullvad]: [Mullvad DNS over HTTPS and DNS over TLS](https://mullvad.net/en/help/dns-over-https-and-dns-over-tls){target="_blank"} - Mullvad.
+[^mullvad]: [Shutting down our public encrypted DNS servers and sponsoring Quad9 instead](https://mullvad.net/en/blog/2026/9/3/shutting-down-our-public-encrypted-dns-servers-and-sponsoring-quad9-instead/){target="_blank"} - Mullvad blog (2026-09-03); the shutdown date and the move to Quad9 are on this page.
 [^android]: [Change your Android device's Private DNS settings](https://support.google.com/android/answer/9089903){target="_blank"} - Google Support.
 [^android-dot]: [DNS over TLS support in Android P](https://android-developers.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html){target="_blank"} - Android Developers Blog; the difference between automatic upgrade and a specified hostname is described here.
 [^google-dot]: [DNS-over-TLS](https://developers.google.com/speed/public-dns/docs/dns-over-tls){target="_blank"} - Google Public DNS docs; Android 9 and later DoT support is noted here.
