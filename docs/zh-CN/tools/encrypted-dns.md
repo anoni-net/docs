@@ -49,7 +49,7 @@ DoH 常被说成抗封锁能力最好，这句话要限缩。它挡住的只有�
 
 ### 司法管辖在哪
 
-业者能被谁用法律手段要求交出数据或配合封锁，取决于它在哪里注册、服务器放在哪。这一项有真实案例可看，Quad9 这几年在欧洲面对过两次要求它封锁域名的诉讼，德国 Sony Music 那件打到 2023 年 12 月有了对它有利的结果，2024 年 12 月又被法国的 Canal+ 提告[^quad9-press]。注册在瑞士并不等于免疫于其他国家的法院命令。
+业者能被谁用法律手段要求交出数据或配合封锁，取决于它在哪里注册、服务器放在哪。这一项有真实案例可看，Quad9 这几年在欧洲面对过两次要求它封锁域名的诉讼，德国 Sony Music 那件打到 2023 年 12 月有了对它有利的结果，2024 年 12 月法国的 Canal+ 在巴黎法院取得判决，Quad9 依判决封锁了对方指定的网站，而且因为不区分用户所在地，是对所有用户一起封锁[^quad9-press]。注册在瑞士并不等于免疫于其他国家的法院命令。
 
 ### 记录什么、留多久
 
@@ -73,17 +73,17 @@ DoH 常被说成抗封锁能力最好，这句话要限缩。它挡住的只有�
 
 ### 逐一对过官方文档的三家
 
-只收三家，因为这三家的地址、加密端点与政策逐一对过它们自己的文档。查证日 `2026-07`。原本也在表上的 Mullvad 已于 2026 年 11 月 2 日停止公共加密 DNS，改为出资赞助 Quad9，之前设过 `dns.mullvad.net` 的设备需要换掉[^mullvad]。
+只收三家，因为这三家的地址、加密端点与政策逐一对过它们自己的文档。查证日 `2026-12`。原本也在表上的 Mullvad 已于 2026 年 11 月 2 日停止公共加密 DNS，改为出资赞助 Quad9，之前设过 `dns.mullvad.net` 的设备需要换掉[^mullvad]。
 
 | 服务 | 司法管辖 | 记录政策 | 独立审计 | 不过滤的地址与端点 | 过滤选项 |
 |---|---|---|---|---|---|
 | **Cloudflare** | 美国 | 不写进长期存储，25 小时内删除[^cf-privacy] | 有，四大之一[^cf-privacy] | `1.1.1.1`、`1.0.0.1`、`2606:4700:4700::1111` | `1.1.1.2` 挡恶意软件、`1.1.1.3` 再加挡成人内容。加密端点 `security.cloudflare-dns.com`、`family.cloudflare-dns.com`[^cf-families] |
-| **Quad9** | 瑞士，基金会设于苏黎世。曾在德国、法国被诉要求封锁域名[^quad9-press] | 官方文档未于本次查证的页面载明 | 未于本次查证的页面载明 | `9.9.9.10`、`149.112.112.10`、`dns10.quad9.net`、`https://dns10.quad9.net/dns-query` | `9.9.9.9`（默认地址）挡恶意软件并验证 DNSSEC、`9.9.9.11` 再加 ECS[^quad9] |
+| **Quad9** | 瑞士，基金会设于苏黎世。曾在德国、法国被诉要求封锁域名[^quad9-press] | 不收集、不记录用户 IP，IP 只在内存中留到处理完该笔查询，保留的是不含个人信息的统计计数[^quad9-privacy] | 未于本次查证的页面载明 | `9.9.9.10`、`149.112.112.10`、`dns10.quad9.net`、`https://dns10.quad9.net/dns-query` | `9.9.9.9`（默认地址）挡恶意软件、`9.9.9.11` 再加 ECS[^quad9]。2026 年 6 月 15 日起每个地址都验证 DNSSEC，`9.9.9.10` 也包括在内[^quad9-dnssec] |
 | **Quad101** | 台湾，由 TWNIC 营运 | 临时性记录最长保留 30 天，内容含来源与目的 IP、查询域名与时间[^quad101-privacy] | 未于本次查证的页面载明 | 没有不过滤的选项。`101.101.101.101`、`101.102.103.104`、`2001:de4::101`、`2001:de4::102`，官网说明支持 DoH 与 DoT 但未公布端点[^quad101] | 默认过滤钓鱼、恶意软件、僵尸网络 C&C，以及「违反适用法令之内容域名」[^quad101-terms] |
 
 这张表有两个容易误解的地方。第一，Quad9 对外主打的 `9.9.9.9` 是**有过滤**的那一组，不想要过滤需改用 `9.9.9.10`，默认值跟 Cloudflare 刚好相反。第二，Quad9 的 `9.9.9.11` 多出来的 ECS（EDNS Client Subnet）会把你 IP 地址的一段前缀附在查询里送给权威服务器，用途是让 CDN 选近一点的节点，代价是原本只有 resolver 知道的来源信息，上游也拿得到一部分，以隐私而言那是减项。
 
-Quad101 是这几家里唯一的台湾在地选项，细节见下面的在地脉络。其他运营者还有 AdGuard、NextDNS、dns0.eu、Control D 等，地址与端点请直接从各家官方文档取得，这类信息变动时网络上的转贴往往没跟着更新。Google 的 `8.8.8.8` 使用率很高，它同样提供 DoH 与 DoT[^google-dot]，没有列进上表是因为这次没有逐一核对它的政策，不是因为判定它不合格。
+Quad101 是这几家里唯一的台湾在地选项，细节见下面的在地脉络。其他运营者还有 AdGuard、NextDNS、Control D 等，地址与端点请直接从各家官方文档取得，这类信息变动时网络上的转贴往往没跟着更新。Google 的 `8.8.8.8` 使用率很高，它同样提供 DoH 与 DoT[^google-dot]，没有列进上表是因为这次没有逐一核对它的政策，不是因为判定它不合格。
 
 ## 自架不等于没有代价
 
@@ -161,11 +161,11 @@ DoT 的第 853 端口很容易被挡掉。DoH 混在 HTTPS 里比较难用端口
 
 它没有不过滤的版本，官网列出的过滤范围除了钓鱼、恶意软件、僵尸网络 C&C 这三类，还有一类是「违反适用法令之内容域名」[^quad101-terms]，这一类比前三类宽得多，而且跟其他家一样没有公布清单，你无法事先知道涵盖哪些域名。要拿它来判断网络有没有被干扰，或者要执行 OONI Probe，这个性质会直接影响结果。
 
-记录保留期间也长于境外那三家，官方说明是仅保留最低限度的查询数据，临时性记录最长 30 天，内容包含来源与目的 IP、端口、查询类型、域名、时间戳与回应数据，长期保留的则是排除个人信息的抽样[^quad101-privacy]。对照 Cloudflare 对 `1.1.1.1` 承诺的 25 小时内删除，差距在这里。
+记录保留期间也长于境外那两家，官方说明是仅保留最低限度的查询数据，临时性记录最长 30 天，内容包含来源与目的 IP、端口、查询类型、域名、时间戳与回应数据，长期保留的则是排除个人信息的抽样[^quad101-privacy]。对照 Cloudflare 对 `1.1.1.1` 承诺的 25 小时内删除，差距在这里。
 
 加密端点则没有公布，官网说明支持 DoH 与 DoT，却没有给出主机名称或网址[^quad101-terms]。照这页前面的逻辑，只填 `101.101.101.101` 这个 IP 得到的是明文查询，要用加密就需先向 TWNIC 取得端点。
 
-选 Quad101 等于把数据留在台湾、交给本地机构保管，代价是接受一组包含法令遵循在内的过滤，以及长于境外那三家的记录保留期间。这个取舍没有标准答案，但它跟表上另外三家不是同一种产品，选之前先知道差在哪里。
+选 Quad101 等于把数据留在台湾、交给本地机构保管，代价是接受一组包含法令遵循在内的过滤，以及长于境外那两家的记录保留期间。这个取舍没有标准答案，但它跟表上另外两家不是同一种产品，选之前先知道差在哪里。
 
 执行 OONI Probe 的人要特别留意。依 `ts-017` 规格，网络连接测试（Web Connectivity）先用系统 resolver 解析域名，再跟测试辅助服务器解出来的结果比对，地址或 ASN 对得上才算一致[^ooni-wc]。
 
@@ -235,7 +235,9 @@ DoT 的第 853 端口很容易被挡掉。DoH 混在 HTTPS 里比较难用端口
 [^cf-ios]: [Set up 1.1.1.1 on iOS](https://developers.cloudflare.com/1.1.1.1/setup/ios/){target="_blank"} - Cloudflare 开发者文档，手动设置只提供 IP 地址，加密需另装 App。
 [^cf-macos]: [Set up 1.1.1.1 on macOS](https://developers.cloudflare.com/1.1.1.1/setup/macos/){target="_blank"} - Cloudflare 开发者文档。
 [^quad9]: [Service Addresses and Features](https://quad9.net/service/service-addresses-and-features/){target="_blank"} - Quad9 官方站。
-[^quad9-press]: [Quad9 Press](https://quad9.net/news/press/){target="_blank"} - Quad9 官方新闻稿，其中提到德国 Sony Music 案于 2023 年 12 月取得有利结果，以及 2024 年 12 月来自法国 Canal+ 的新诉讼。
+[^quad9-press]: [Quad9 Faces New DNS Censorship Legal Challenge in France from Canal+](https://quad9.net/news/press/quad9-faces-new-dns-censorship-legal-challenge-in-france-from-canal/){target="_blank"} - Quad9 官方新闻稿（2024-12-10），德国 Sony Music 案于 2023 年 12 月取得有利结果、巴黎法院判决与全面封锁的说明都在此页。
+[^quad9-privacy]: [Data and Privacy Policy](https://quad9.net/privacy/policy/){target="_blank"} - Quad9 官方隐私政策（1.1 版，2026-06-24 发布），IP 地址的处理方式在第 1.0 与 2.1 节。
+[^quad9-dnssec]: [Quad9 Enables DNSSEC on All Service Endpoints](https://quad9.net/news/blog/quad9-enables-dnssec-on-all-service-endpoints/){target="_blank"} - Quad9 官方博客（2026-04-09），`9.9.9.10` 自 2026-06-15 起启用 DNSSEC 验证的说明在此页。
 [^mullvad]: [Shutting down our public encrypted DNS servers and sponsoring Quad9 instead](https://mullvad.net/en/blog/2026/9/3/shutting-down-our-public-encrypted-dns-servers-and-sponsoring-quad9-instead/){target="_blank"} - Mullvad 官方博客（2026-09-03），停止日期与改用 Quad9 的说明在此页。
 [^android]: [Change your Android device's Private DNS settings](https://support.google.com/android/answer/9089903){target="_blank"} - Google 支持文档。
 [^android-dot]: [DNS over TLS support in Android P](https://android-developers.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html){target="_blank"} - Android Developers Blog，自动升级与指定主机名称两种模式的差别在此页。

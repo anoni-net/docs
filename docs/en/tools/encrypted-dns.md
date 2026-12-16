@@ -49,7 +49,7 @@ Once queries are encrypted, one company receives all of them and knows who asked
 
 ### Jurisdiction
 
-Who can compel the operator to hand over data or to block a domain depends on where it is incorporated and where the servers sit. There is a real test case here: Quad9 has faced two European actions demanding it block domains — the German case brought by Sony Music ran until a favourable result in December 2023, and in December 2024 Canal+ filed a new one in France[^quad9-press]. Being registered in Switzerland does not confer immunity from another country's court order.
+Who can compel the operator to hand over data or to block a domain depends on where it is incorporated and where the servers sit. There is a real test case here: Quad9 has faced two European actions demanding it block domains — the German case brought by Sony Music ran until a favourable result in December 2023, and in December 2024 Canal+ won a ruling in Paris, after which Quad9 blocked the listed sites for every user, since it does not tell users apart by location[^quad9-press]. Being registered in Switzerland does not confer immunity from another country's court order.
 
 ### What is logged and for how long
 
@@ -73,17 +73,17 @@ If you are protecting people in a household, a filtering resolver is reasonable.
 
 ### Three operators checked line by line
 
-Only three, because these are the ones whose addresses, encrypted endpoints and policies were checked against their own documentation. Checked `2026-07`. Mullvad used to be listed here too; it shut down its public encrypted DNS on 2 November 2026 and now sponsors Quad9 instead, so any device still set to `dns.mullvad.net` needs a new resolver[^mullvad].
+Only three, because these are the ones whose addresses, encrypted endpoints and policies were checked against their own documentation. Checked `2026-12`. Mullvad used to be listed here too; it shut down its public encrypted DNS on 2 November 2026 and now sponsors Quad9 instead, so any device still set to `dns.mullvad.net` needs a new resolver[^mullvad].
 
 | Service | Jurisdiction | Retention | Independent audit | Non-filtering address and endpoints | Filtering options |
 |---|---|---|---|---|---|
 | **Cloudflare** | United States | Not written to non-volatile storage; deleted within 25 hours[^cf-privacy] | Yes, a top-four firm[^cf-privacy] | `1.1.1.1`, `1.0.0.1`, `2606:4700:4700::1111` | `1.1.1.2` blocks malware, `1.1.1.3` adds adult content; encrypted endpoints `security.cloudflare-dns.com`, `family.cloudflare-dns.com`[^cf-families] |
-| **Quad9** | Switzerland, foundation based in Zürich; has been sued in Germany and France over domain blocking[^quad9-press] | Not stated on the pages checked | Not stated on the pages checked | `9.9.9.10`, `149.112.112.10`, `dns10.quad9.net`, `https://dns10.quad9.net/dns-query` | `9.9.9.9` (the headline address) blocks malware and validates DNSSEC, `9.9.9.11` adds ECS[^quad9] |
+| **Quad9** | Switzerland, foundation based in Zürich; has been sued in Germany and France over domain blocking[^quad9-press] | Does not collect or record user IP addresses; an IP is held in memory only while the query is served, and what is kept is aggregate counters with no personal data[^quad9-privacy] | Not stated on the pages checked | `9.9.9.10`, `149.112.112.10`, `dns10.quad9.net`, `https://dns10.quad9.net/dns-query` | `9.9.9.9` (the headline address) blocks malware, `9.9.9.11` adds ECS[^quad9]; since 15 June 2026 every address validates DNSSEC, `9.9.9.10` included[^quad9-dnssec] |
 | **Quad101** | Taiwan, operated by TWNIC | Temporary records kept up to 30 days, including source and destination IPs, queried domains and timestamps[^quad101-privacy] | Not stated on the pages checked | No non-filtering option. `101.101.101.101`, `101.102.103.104`, `2001:de4::101`, `2001:de4::102`; the site states DoH and DoT are supported but publishes no endpoint[^quad101] | Filters phishing, malware, botnet C&C, and "domains in violation of applicable law" by default[^quad101-terms] |
 
 Two traps in that table. First, Quad9's headline `9.9.9.9` is the **filtering** one, so unfiltered means `9.9.9.10` — the opposite default to Cloudflare. Second, the ECS on `9.9.9.11` (EDNS Client Subnet) attaches a prefix of your IP address to queries sent onward to authoritative servers so a CDN can pick a closer node; the cost is that information previously known only to the resolver reaches the upstream too. In privacy terms that is a subtraction.
 
-Quad101 is the only regionally-operated option among these three; see the regional section below. Other operators include AdGuard, NextDNS, dns0.eu and Control D — take addresses and endpoints from their own documentation, because reposted lists go stale silently. Google's `8.8.8.8` is heavily used across the region and also offers DoH and DoT[^google-dot]; it is absent from the table because its policies were not checked line by line this round, not because it was judged unsuitable.
+Quad101 is the only regionally-operated option among these three; see the regional section below. Other operators include AdGuard, NextDNS and Control D — take addresses and endpoints from their own documentation, because reposted lists go stale silently. Google's `8.8.8.8` is heavily used across the region and also offers DoH and DoT[^google-dot]; it is absent from the table because its policies were not checked line by line this round, not because it was judged unsuitable.
 
 ## Self-hosting is not free either
 
@@ -161,11 +161,11 @@ For anyone who would rather keep the data in the region, TWNIC's Quad101 is the 
 
 It has no non-filtering variant, and the published scope covers phishing, malware and botnet C&C plus a fourth category, "domains in violation of applicable law"[^quad101-terms]. That last one is considerably broader than the other three and, as with every operator here, the list itself is unpublished, so you cannot know in advance what it covers. If the device is also meant to tell you whether a network is being interfered with, or to run OONI Probe, that property changes the results directly.
 
-Retention also runs longer than the overseas three: the stated policy is to keep only minimal query data, with temporary records held up to 30 days covering source and destination IPs, ports, query types, domain names, timestamps and response data, while what is kept long-term is a sample stripped of personal information[^quad101-privacy]. Set against Cloudflare's commitment to delete within 25 hours for `1.1.1.1`, that is the gap.
+Retention also runs longer than the overseas two: the stated policy is to keep only minimal query data, with temporary records held up to 30 days covering source and destination IPs, ports, query types, domain names, timestamps and response data, while what is kept long-term is a sample stripped of personal information[^quad101-privacy]. Set against Cloudflare's commitment to delete within 25 hours for `1.1.1.1`, that is the gap.
 
 The encrypted endpoints are not published: the site states DoH and DoT are supported without giving a hostname or a URL[^quad101-terms]. By this page's own logic, entering only the IP `101.101.101.101` yields plaintext queries, so using encryption means asking TWNIC for the endpoint first.
 
-Choosing Quad101 means keeping the data in Taiwan with a local institution, at the price of accepting a filtering set that includes legal compliance and a longer retention window than the overseas three. There is no single right answer to that trade, but it is not the same kind of product as the other three in the table, and it is worth knowing where the difference sits before choosing.
+Choosing Quad101 means keeping the data in Taiwan with a local institution, at the price of accepting a filtering set that includes legal compliance and a longer retention window than the overseas two. There is no single right answer to that trade, but it is not the same kind of product as the other two in the table, and it is worth knowing where the difference sits before choosing.
 
 If you run OONI Probe, this matters for the data. Under the `ts-017` specification, Web Connectivity resolves the domain with the system resolver, then compares against a test helper, counting it consistent only when addresses or ASNs line up[^ooni-wc].
 
@@ -237,7 +237,9 @@ Before running OONI Probe, run them in reverse: turn off every third-party resol
 [^cf-ios]: [Set up 1.1.1.1 on iOS](https://developers.cloudflare.com/1.1.1.1/setup/ios/){target="_blank"} - Cloudflare developer docs; the manual method offers IP addresses only, and encryption requires the app.
 [^cf-macos]: [Set up 1.1.1.1 on macOS](https://developers.cloudflare.com/1.1.1.1/setup/macos/){target="_blank"} - Cloudflare developer docs.
 [^quad9]: [Service Addresses and Features](https://quad9.net/service/service-addresses-and-features/){target="_blank"} - Quad9.
-[^quad9-press]: [Quad9 Press](https://quad9.net/news/press/){target="_blank"} - Quad9 press releases, which reference the successful result in the German Sony Music case in December 2023 and the new French case from Canal+ in December 2024.
+[^quad9-press]: [Quad9 Faces New DNS Censorship Legal Challenge in France from Canal+](https://quad9.net/news/press/quad9-faces-new-dns-censorship-legal-challenge-in-france-from-canal/){target="_blank"} - Quad9 press release (2024-12-10); the favourable Sony Music result of December 2023, the Paris ruling and the global block are all described here.
+[^quad9-privacy]: [Data and Privacy Policy](https://quad9.net/privacy/policy/){target="_blank"} - Quad9 (version 1.1, published 2026-06-24); IP address handling is in sections 1.0 and 2.1.
+[^quad9-dnssec]: [Quad9 Enables DNSSEC on All Service Endpoints](https://quad9.net/news/blog/quad9-enables-dnssec-on-all-service-endpoints/){target="_blank"} - Quad9 blog (2026-04-09); DNSSEC validation on `9.9.9.10` from 2026-06-15 is described here.
 [^mullvad]: [Shutting down our public encrypted DNS servers and sponsoring Quad9 instead](https://mullvad.net/en/blog/2026/9/3/shutting-down-our-public-encrypted-dns-servers-and-sponsoring-quad9-instead/){target="_blank"} - Mullvad blog (2026-09-03); the shutdown date and the move to Quad9 are on this page.
 [^android]: [Change your Android device's Private DNS settings](https://support.google.com/android/answer/9089903){target="_blank"} - Google Support.
 [^android-dot]: [DNS over TLS support in Android P](https://android-developers.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html){target="_blank"} - Android Developers Blog; the difference between automatic upgrade and a specified hostname is described here.
