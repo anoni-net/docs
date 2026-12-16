@@ -1,12 +1,12 @@
 ---
 title: How to choose encrypted DNS, and how to check it actually works
-description: Typing 1.1.1.1 into Wi-Fi settings is not encrypted DNS — it swaps which server answers while the query still goes out in plaintext. DoH, DoT and DoQ; how to judge a resolver operator; what each platform's field accepts; which defaults silently fall back to plaintext; and how to test.
+description: Typing 1.1.1.1 into Wi-Fi settings does not guarantee encrypted DNS — it swaps which server answers while the query usually still goes out in plaintext. DoH, DoT and DoQ; how to judge a resolver operator; what each platform's field accepts; which defaults silently fall back to plaintext; and how to test.
 icon: material/dns
 ---
 
 # :material-dns: How to choose encrypted DNS, and how to check it actually works
 
-Filling `1.1.1.1` into the DNS field of your phone's Wi-Fi settings is, for many people, the first privacy setting they ever change. It swaps which server answers you. The query still leaves your device in plaintext, and every device along the path still reads the full domain name.
+Filling `1.1.1.1` into the DNS field of your phone's Wi-Fi settings is, for many people, the first privacy setting they ever change. It swaps which server answers you. The query usually still leaves your device in plaintext, and every device along the path still reads the full domain name. From iOS 16 and macOS 13, if that resolver advertises its encrypted endpoints through DDR (Discovery of Designated Resolvers), the system upgrades automatically[^ddr], but not every operator does, so it is no guarantee.
 
 Whether you should do this at all depends on what you are solving. To stop your ISP seeing which domains you look up, encrypted DNS works, at the price of handing that record to a different company. To get around blocking, first find out which layer the blocking sits at. To become anonymous, this is the wrong tool — it does not hide your IP from anything you connect to.
 
@@ -14,10 +14,10 @@ This page does not walk through per-platform setup screens; those steps change w
 
 !!! tip "No time to read it all? Start here."
 
-    - Encrypted DNS needs a hostname or a URL. Most platforms' ordinary DNS field only takes an IP, and an IP means plaintext. Windows is the exception — it matches the IP against a built-in list of known DoH servers
+    - Encrypted DNS needs a hostname or a URL. Most platforms' ordinary DNS field only takes an IP, and an IP does not guarantee encryption. Windows 11 is the exception: with DoH turned on it encrypts using a built-in list or a template you enter
     - After encryption, the party seeing your queries moves from your ISP to the resolver operator. It gets smaller, not zero
     - Choosing a resolver means choosing whose logs you are comfortable being in: jurisdiction, retention, independent audit, and whether it filters
-    - **"Enabled" in the UI does not mean encrypted right now**: The default modes in Windows, Firefox and Chrome all fall back to plaintext on failure, without telling you
+    - **"Enabled" in the UI does not mean encrypted right now**: Windows with fallback to plaintext on, Firefox mode `2` and Chrome's automatic mode all fall back to plaintext on failure, without telling you
     - System-level and browser-level are separate settings. Changing one leaves the other alone
     - Test after you set it. Looking at what you typed cannot detect a silent fallback
 
@@ -25,7 +25,7 @@ This page does not walk through per-platform setup screens; those steps change w
 
 DNS queries default to plaintext on port 53. Every time your device asks "what is the IP for this domain", the home router, your ISP, and everything in between reads the full domain name. The accumulated query log alone reconstructs which sites you visited and when, regardless of whether the connections themselves were encrypted. Where domain queries sit among the rest of what you leak is covered in [what metadata is and why it matters](../basics/metadata.md).
 
-Anyone on the path can also rewrite the answer, not just read the question. Ordinary DNS-layer blocking works exactly that way: return a wrong address for a specific domain and the connection simply fails. The filtering resolvers and the measurement contamination discussed below all rest on that same mechanism.
+Anyone on the path can also rewrite the answer, not just read the question. Ordinary DNS-layer blocking works exactly that way: return a wrong address for a specific domain, or claim it does not exist, and the connection simply fails. The filtering resolvers and the measurement contamination discussed below all rest on that same mechanism.
 
 ## DoH, DoT and DoQ
 
@@ -35,13 +35,13 @@ All three encrypt the query. What differs is the protocol wrapped around it, whi
 |---|---|---|---|
 | **DoH** (DNS over HTTPS) | `RFC 8484` | HTTPS, usually port 443 | Shares a port with ordinary web traffic; a blanket port block does not catch it |
 | **DoT** (DNS over TLS) | `RFC 7858` | TLS on port 853 | Dedicated port, identifiable at a glance, easy to allow or block |
-| **DoQ** (DNS over QUIC) | `RFC 9250` | QUIC, port 853 | Shares with QUIC traffic, identifiable by port |
+| **DoQ** (DNS over QUIC) | `RFC 9250` | QUIC, UDP port 853 | Uses QUIC but on its own UDP port 853, so it can be told apart from ordinary HTTP/3 (UDP 443) by port |
 
 DoQ was only finalised in 2022 and OS and resolver support is still thin.
 
 DoH gets described as the censorship-resistant option, and that claim needs narrowing. What it defeats is the blanket port block, and nothing more: a DoH connection's own TLS handshake carries the resolver's hostname, so blocking by SNI or by the resolver's IP works fine. On a network that specifically targets encrypted DNS, do not count on DoH getting through.
 
-There is also ODoH (Oblivious DoH, `RFC 9230`), aimed squarely at the problem in the next section. It puts a proxy between the two halves so that knowing *who you are* and knowing *what you asked* land on different servers; the spec's phrasing is that no single server entity is aware of both the client IP address and the content of the queries[^odoh]. Deployment is still thin, but it is the direction worth watching.
+There is also ODoH (Oblivious DoH, `RFC 9230`, still an experimental spec), aimed squarely at the problem in the next section. It puts a proxy between the two halves so that knowing *who you are* and knowing *what you asked* land on different servers; the spec's phrasing is that no single server entity is aware of both the client IP address and the content of the queries[^odoh]. Deployment is still thin, the best-known case being Apple's iCloud Private Relay, which uses ODoH for DNS queries[^private-relay], but it is the direction worth watching.
 
 ## The resolver is your new observer
 
@@ -49,7 +49,7 @@ Once queries are encrypted, one company receives all of them and knows who asked
 
 ### Jurisdiction
 
-Who can compel the operator to hand over data or to block a domain depends on where it is incorporated and where the servers sit. There is a real test case here: Quad9 has faced two European actions demanding it block domains — the German case brought by Sony Music ran until a favourable result in December 2023, and in December 2024 Canal+ won a ruling in Paris, after which Quad9 blocked the listed sites for every user, since it does not tell users apart by location[^quad9-press]. Being registered in Switzerland does not confer immunity from another country's court order.
+Who can compel the operator to hand over data or to block a domain depends on where it is incorporated and where the servers sit. There is a real test case here: Quad9 has faced several European actions demanding it block domains — the German case brought by Sony Music ran until a favourable result in December 2023, and in December 2024 Canal+ won a ruling in Paris, after which Quad9 blocked the listed sites for every user, since it does not tell users apart by location[^quad9-press]. Then the sports rights holder beIN demanded blocks in France; the courts sided with beIN and fined Quad9, which stopped serving users in France on 24 November 2026, refusing every query from there[^quad9-france]. Being registered in Switzerland does not confer immunity from another country's court order.
 
 ### What is logged and for how long
 
@@ -65,7 +65,7 @@ See below.
 
 ### Filtering resolvers cut both ways
 
-A filtering resolver returns a dead address for blocked domains — Cloudflare returns `0.0.0.0`[^cf-ip]. That does stop a share of malicious domains, and for a household or small organisation it is cheap protection. It is also the same technical action as DNS-layer censorship, differing in who decides.
+A filtering resolver returns a dead address for blocked domains, or says they do not exist: Cloudflare returns `0.0.0.0`[^cf-ip], Quad9 answers NXDOMAIN[^quad9-faq]. That does stop a share of malicious domains, and for a household or small organisation it is cheap protection. It is also the same technical action as DNS-layer censorship, differing in who decides.
 
 The blocklist and the classification method are usually unpublished, so you cannot know in advance what is covered, and a false positive begins as an unexplained "why won't this site load". The second cost lands on measurement: run OONI Probe behind a filtering resolver and blocked domains get recorded as anomalies that came from your own resolver rather than the network.
 
@@ -78,12 +78,12 @@ Only three, because these are the ones whose addresses, encrypted endpoints and 
 | Service | Jurisdiction | Retention | Independent audit | Non-filtering address and endpoints | Filtering options |
 |---|---|---|---|---|---|
 | **Cloudflare** | United States | Not written to non-volatile storage; deleted within 25 hours[^cf-privacy] | Yes, a top-four firm[^cf-privacy] | `1.1.1.1`, `1.0.0.1`, `2606:4700:4700::1111` | `1.1.1.2` blocks malware, `1.1.1.3` adds adult content; encrypted endpoints `security.cloudflare-dns.com`, `family.cloudflare-dns.com`[^cf-families] |
-| **Quad9** | Switzerland, foundation based in Zürich; has been sued in Germany and France over domain blocking[^quad9-press] | Does not collect or record user IP addresses; an IP is held in memory only while the query is served, and what is kept is aggregate counters with no personal data[^quad9-privacy] | Not stated on the pages checked | `9.9.9.10`, `149.112.112.10`, `dns10.quad9.net`, `https://dns10.quad9.net/dns-query` | `9.9.9.9` (the headline address) blocks malware, `9.9.9.11` adds ECS[^quad9]; since 15 June 2026 every address validates DNSSEC, `9.9.9.10` included[^quad9-dnssec] |
+| **Quad9** | Switzerland, foundation based in Zürich; has been sued in Germany and France over domain blocking[^quad9-press]; stopped serving France from November 2026[^quad9-france] | Does not collect or record user IP addresses; an IP is held in memory only while the query is served, and what is kept is aggregate counters with no personal data[^quad9-privacy] | Not stated on the pages checked | `9.9.9.10`, `149.112.112.10`, `dns10.quad9.net`, `https://dns10.quad9.net/dns-query` | `9.9.9.9` (the headline address) blocks malware, `9.9.9.11` adds ECS[^quad9]; since 15 June 2026 every address validates DNSSEC, `9.9.9.10` included[^quad9-dnssec] |
 | **Quad101** | Taiwan, operated by TWNIC | Temporary records kept up to 30 days, including source and destination IPs, queried domains and timestamps[^quad101-privacy] | Not stated on the pages checked | No non-filtering option. `101.101.101.101`, `101.102.103.104`, `2001:de4::101`, `2001:de4::102`; the site states DoH and DoT are supported but publishes no endpoint[^quad101] | Filters phishing, malware, botnet C&C, and "domains in violation of applicable law" by default[^quad101-terms] |
 
 Two traps in that table. First, Quad9's headline `9.9.9.9` is the **filtering** one, so unfiltered means `9.9.9.10` — the opposite default to Cloudflare. Second, the ECS on `9.9.9.11` (EDNS Client Subnet) attaches a prefix of your IP address to queries sent onward to authoritative servers so a CDN can pick a closer node; the cost is that information previously known only to the resolver reaches the upstream too. In privacy terms that is a subtraction.
 
-Quad101 is the only regionally-operated option among these three; see the regional section below. Other operators include AdGuard, NextDNS and Control D — take addresses and endpoints from their own documentation, because reposted lists go stale silently. Google's `8.8.8.8` is heavily used across the region and also offers DoH and DoT[^google-dot]; it is absent from the table because its policies were not checked line by line this round, not because it was judged unsuitable.
+Quad101 is the only regionally-operated option among these three; see the regional section below. Other operators include AdGuard, NextDNS, Control D and DNS4EU — take addresses and endpoints from their own documentation, because reposted lists go stale silently. Google's `8.8.8.8` is heavily used across the region and also offers DoH[^google-doh] and DoT[^google-dot]; it is absent from the table because its policies were not checked line by line this round, not because it was judged unsuitable.
 
 ## Self-hosting is not free either
 
@@ -91,17 +91,17 @@ Running your own recursive resolver — the kind that walks the root, TLD and au
 
 Your queries now reach each authoritative server from your own IP, making you the only source on the internet sending that particular set of lookups. On a public resolver they sit inside millions of other people's.
 
-More importantly, **the queries a recursive resolver sends outward are still overwhelmingly plaintext on port 53**. Authoritative servers largely do not support encrypted transport, so after self-hosting your ISP can once again see every domain you look up — the counterparty simply changed from one resolver to a whole row of authoritative servers. If your ISP is the adversary you care most about, self-hosting a recursive resolver exposes more than using one trustworthy operator's DoH.
+More importantly, **the queries a recursive resolver sends outward are still overwhelmingly plaintext on port 53**. Authoritative servers largely do not support encrypted transport (in RIPE Labs' 2026 measurement, fewer than 1% of domains had authoritative servers accepting encrypted queries[^adox]), so after self-hosting your ISP can once again see every domain you look up — the counterparty simply changed from one resolver to a whole row of authoritative servers. If your ISP is the adversary you care most about, self-hosting a recursive resolver exposes more than using one trustworthy operator's DoH.
 
 To decide which fits, start from [building a threat model](../basics/threat-model.md). If the goal is to trust no single operator *and* keep your ISP out of it, the direction to look at is something like the ODoH design above, not self-hosted recursion.
 
-(dnscrypt-proxy often gets mentioned alongside Unbound, but it is a local forwarding proxy: it encrypts queries and hands them to an upstream public resolver, so an operator still receives them. That is a different thing from the self-hosting discussed here.)
+(dnscrypt-proxy often gets mentioned alongside Unbound, but it is a local forwarding proxy: it encrypts queries and hands them to an upstream public resolver, so an operator still receives them. That is a different thing from the self-hosting discussed here. It does support ODoH and Anonymized DNS relays, which makes it a ready-made client for the split approach above[^dnscrypt-proxy].)
 
 ## What encrypted DNS does not cover
 
 Encrypted DNS covers the query, and only the query. When you then open a TLS connection, the SNI field (Server Name Indication, which carries the destination hostname in plaintext during the handshake) still exposes the domain to anyone on the path. Even with SNI solved, the destination IP address is still in the packets.
 
-Encrypted Client Hello (ECH) is designed for that leg. It needs server-side support, it can be blocked by middleboxes, and you should not assume every connection's SNI is protected. Conversely, ECH needs the server's published configuration to work, and that configuration is fetched over DNS — so encrypted DNS is a prerequisite for ECH rather than an alternative to it.
+Encrypted Client Hello (ECH) is designed for that leg, and was published as `RFC 9849` in March 2026[^ech]. It needs server-side support, it can be blocked by middleboxes, and you should not assume every connection's SNI is protected. Conversely, ECH needs the server's published configuration to work, and that configuration is fetched over DNS — so encrypted DNS is a prerequisite for ECH rather than an alternative to it; the spec itself says ECH needs encrypted DNS to be an effective privacy protection[^ech].
 
 Tor Browser does not use your system DNS at all. Tor's SOCKS interface takes hostnames and resolves them inside the Tor network; the specification is explicit that if clients do their own DNS lookup, the DNS server learns which addresses the client wants to reach[^tor-socks]. Changing your system DNS for Tor's sake accomplishes nothing, because Tor Browser's traffic never touched that setting — only the other apps on the device are affected. This holds for Tor Browser specifically; Orbot's VPN mode, Tails and Whonix each resolve differently and need checking against their own documentation.
 
@@ -111,15 +111,15 @@ The shape the field accepts decides whether you configured encryption or plainte
 
 | Platform | What encrypted DNS takes | On failure |
 |---|---|---|
-| **Android Private DNS** (hostname) | A hostname, over DoT, supported from Android 9[^android][^google-dot] | Marks the network as having no internet rather than falling back to plaintext[^android-dot] |
+| **Android Private DNS** (hostname) | A hostname, over DoT, supported from Android 9[^android][^google-dot]; from Android 11, well-known providers such as Google and Cloudflare use DoH3 instead[^android-doh3] | Marks the network as having no internet rather than falling back to plaintext[^android-dot] |
 | **Android Private DNS** (automatic) | Nothing to enter | Upgrades to encryption only when the network's resolver supports it, otherwise stays plaintext[^android-dot] |
-| **iOS** | The built-in Wi-Fi DNS field takes only an IP and does not apply to cellular. Encryption requires the operator's app or a configuration profile[^cf-ios] | Depends on the app installed |
+| **iOS** | The built-in Wi-Fi DNS field takes only an IP and does not apply to cellular. Encryption requires the operator's app or a configuration profile[^cf-ios]; Apple marks the DNSSettings profile format deprecated from iOS 27 in favour of a new declarative configuration[^apple-dns] | Depends on the app installed |
 | **macOS** | The network settings DNS field likewise takes an IP; encryption is handled separately[^cf-macos] | Depends on the method |
-| **Windows** | An IP — but one that appears in the built-in known-DoH-server list, with encryption chosen from a separate dropdown[^ms-doh] | "Encrypted preferred, unencrypted allowed" falls back, and Microsoft's documentation states plainly that you get no notification[^ms-doh] |
+| **Windows** | An IP, then turn on DoH. In Windows 11 an IP on the built-in known list can use the automatic template; otherwise choose the manual template and enter the DoH URL yourself[^win11-dns] | With "Fallback to plaintext" on, a query that cannot go over HTTPS is sent unencrypted[^win11-dns], and Microsoft's Windows Server documentation states plainly that you get no notification[^ms-doh] |
 | **Firefox** | A resolver plus a resolution mode | Mode `2` falls back to the native resolver when resolution fails; mode `3` uses encryption only[^mozilla-trr] |
 | **Chrome** | Current provider or a custom provider | Automatic mode reverts to unencrypted on trouble; a custom provider does not fall back[^chrome-dns] |
 
-**Windows is the exception to "an IP means plaintext"** — it uses that built-in table to map the IP to an encrypted endpoint. **iOS has no built-in encrypted DNS field at all**, so typing `1.1.1.1` into Wi-Fi settings yields pure plaintext, and cellular is not covered in any case. **Most platforms' defaults fall back silently**: Windows, Firefox mode `2` and Chrome's automatic mode all do, while Android's hostname mode is the unusual one that fails closed instead.
+**Windows is the exception to "an IP means plaintext"**: Windows 11 maps the IP to an encrypted endpoint through its built-in table or a template you enter. **iOS has no built-in encrypted DNS field at all**, so typing `1.1.1.1` into Wi-Fi settings does not guarantee encryption; it upgrades only when the resolver publishes DDR records[^ddr], and cellular is not covered in any case. **Many settings fall back silently**: Windows with fallback to plaintext on, Firefox mode `2` and Chrome's automatic mode all do, while Android's hostname mode is the unusual one that fails closed instead.
 
 Firefox also has a mechanism by which a network can signal it to disable encrypted DNS through a particular query response; the diagnostic codes call it the canary heuristic[^firefox-trr-skip]. Enterprise networks use it, and the cost is that your browser may drop back to plaintext without your knowing.
 
@@ -127,7 +127,7 @@ Firefox also has a mechanism by which a network can signal it to disable encrypt
 
 ### Look at the shape of what you entered
 
-Against the table above: a hostname, a URL, or an IP decides whether it is encrypted. Windows is the exception, where what matters is the encryption dropdown.
+Against the table above: a hostname, a URL, or an IP decides whether it is encrypted. Windows is the exception, where what matters is whether DoH is on and fallback to plaintext is off.
 
 ### Look at which layer you changed
 
@@ -135,7 +135,7 @@ System and browser settings are independent — a browser with DoH on leaves eve
 
 ### Test it once
 
-The first two checks tell you what you typed; they cannot catch a silent fallback, a browser running its own resolver, or an app with one hardcoded. Cloudflare and Quad9 both publish a check page: Cloudflare's [1.1.1.1/help](https://1.1.1.1/help){target="_blank"} and Quad9's [on.quad9.net](https://on.quad9.net/){target="_blank"}. What you want is the resolver and encryption status it reports matching the operator you configured. Test once in your everyday browser and once outside it, since the two can differ.
+The first two checks tell you what you typed; they cannot catch a silent fallback, a browser running its own resolver, or an app with one hardcoded. Cloudflare and Quad9 both offer a check, and each recognises only its own service. Cloudflare's [one.one.one.one/help](https://one.one.one.one/help){target="_blank"} shows whether you are using `1.1.1.1` and whether over DoH or DoT. Quad9's [on.quad9.net](https://on.quad9.net/){target="_blank"} only answers whether you are using Quad9; for encryption, look up the TXT record `proto.on.quad9.net`, for example with `Resolve-DnsName -Type TXT proto.on.quad9.net` in Windows PowerShell, where `doh` means DoH[^quad9-win11]. What you want is the resolver and encryption status reported matching the operator you configured. Test once in your everyday browser and once outside it, since the two can differ.
 
 ## When it breaks
 
@@ -155,7 +155,7 @@ DoT's port 853 is trivially blocked. DoH is harder to block by port, but a netwo
 
 Across the region the common reasons for changing DNS are speed and reachability — some domain does not resolve on the ISP's resolver. That second motive depends on which layer the blocking sits at: DNS-layer blocking is defeated by changing resolver, blocking at the IP or SNI layer is not, whoever answers you.
 
-It is also worth knowing what you give up. In Taiwan, Chunghwa Telecom's content filter and the anti-fraud domain blocking run by the Ministry of Digital Affairs with TWNIC both operate at the DNS layer. Moving to an overseas resolver disables those alongside everything else: you gain queries your ISP cannot see, and lose the phishing and fraud domains those blocks were catching. For a household with children or older relatives that trade needs weighing, and a filtering resolver is one middle path.
+It is also worth knowing what you give up. In Taiwan, Chunghwa Telecom's HiNet content filter (its own FAQ says it stops filtering once you switch to a non-HiNet DNS[^hinet-filter]) and the anti-fraud blocking that TWNIC carries out through DNS RPZ on orders issued under Article 42 of the Fraud Crime Hazard Prevention Act[^fraud-law][^twnic-rpz] both operate at the DNS layer. Moving to an overseas resolver disables those alongside everything else: you gain queries your ISP cannot see, and lose the phishing and fraud domains those blocks were catching. For a household with children or older relatives that trade needs weighing, and a filtering resolver is one middle path.
 
 For anyone who would rather keep the data in the region, TWNIC's Quad101 is the one public option, at `101.101.101.101` and `101.102.103.104`, with DNSSEC validation enabled[^quad101]. Run it past the four criteria above and three things stand out.
 
@@ -163,13 +163,13 @@ It has no non-filtering variant, and the published scope covers phishing, malwar
 
 Retention also runs longer than the overseas two: the stated policy is to keep only minimal query data, with temporary records held up to 30 days covering source and destination IPs, ports, query types, domain names, timestamps and response data, while what is kept long-term is a sample stripped of personal information[^quad101-privacy]. Set against Cloudflare's commitment to delete within 25 hours for `1.1.1.1`, that is the gap.
 
-The encrypted endpoints are not published: the site states DoH and DoT are supported without giving a hostname or a URL[^quad101-terms]. By this page's own logic, entering only the IP `101.101.101.101` yields plaintext queries, so using encryption means asking TWNIC for the endpoint first.
+The encrypted endpoints are not published: the site states DoH and DoT are supported without giving a hostname or a URL[^quad101-terms]. By this page's own logic, entering only the IP `101.101.101.101` yields plaintext queries. Tested in December 2026, it publishes no DDR records, so newer Apple systems will not upgrade automatically. DoH (`https://dns.twnic.tw/dns-query`) and DoT on `dns.twnic.tw` both worked, but that endpoint is not in the official documentation and may change at any time; for long-term use, confirm with TWNIC first.
 
 Choosing Quad101 means keeping the data in Taiwan with a local institution, at the price of accepting a filtering set that includes legal compliance and a longer retention window than the overseas two. There is no single right answer to that trade, but it is not the same kind of product as the other two in the table, and it is worth knowing where the difference sits before choosing.
 
 If you run OONI Probe, this matters for the data. Under the `ts-017` specification, Web Connectivity resolves the domain with the system resolver, then compares against a test helper, counting it consistent only when addresses or ASNs line up[^ooni-wc].
 
-Any third-party resolver on the device skews the result, in two different directions. A filtering resolver makes blocked domains resolve to `0.0.0.0`, so the measurement reads as local interference — a false positive, which at least someone will investigate. A non-filtering overseas encrypted resolver is worse: it bypasses the ISP-layer blocking that is actually there, the measurement looks clean, and nobody notices what was missed. So when measuring, use the resolver handed out by that network's DHCP and turn off every third-party encrypted DNS, filtering or not.
+Any third-party resolver on the device skews the result, in two different directions. A filtering resolver makes blocked domains resolve to `0.0.0.0` or come back as nonexistent, so the measurement reads as local interference — a false positive, which at least someone will investigate. A non-filtering overseas encrypted resolver is worse: it bypasses the ISP-layer blocking that is actually there, the measurement looks clean, and nobody notices what was missed. So when measuring, use the resolver handed out by that network's DHCP and turn off every third-party encrypted DNS, filtering or not.
 
 Three easy misses: Android's Private DNS is a system-wide setting that applies across Wi-Fi and cellular alike. A Pi-hole or AdGuard Home at home filters resolution even though nothing is configured on the device. A clean laptop says nothing about the phone.
 
@@ -177,7 +177,7 @@ Three easy misses: Android's Private DNS is a system-wide setting that applies a
 
 Run these three after setting up; all three have to answer cleanly.
 
-1. Does the field I filled take a hostname or URL? (Windows excepted — check the encryption dropdown)
+1. Does the field I filled take a hostname or URL? (Windows excepted: check that DoH is on and fallback to plaintext is off)
 2. Have I checked all three layers: system, browser, router?
 3. Does the check page report the resolver and encryption status I configured?
 
@@ -191,7 +191,7 @@ Before running OONI Probe, run them in reverse: turn off every third-party resol
 
 ??? question "What happens if I run encrypted DNS and a VPN together?"
 
-    Usually the VPN wins. Most VPN clients take over the device's DNS and send queries down the tunnel to their own resolver, so the encrypted DNS you configured may not take effect at all. That is not necessarily bad — the queries are inside the tunnel — but the party you are trusting becomes the VPN provider. To find out what is actually happening, load one of the check pages above with the VPN on and see who it reports. The trade-offs are in [VPN: risks and how to choose](./vpn-guide.md).
+    Usually the VPN wins. Most VPN clients take over the device's DNS and send queries down the tunnel to their own resolver, so the encrypted DNS you configured may not take effect at all. The exceptions are a browser's own DoH and Android's Private DNS, which can bypass the VPN's DNS; Mullvad's Android guide tells users to turn both off[^mullvad-android]. That is not necessarily bad — the queries are inside the tunnel — but the party you are trusting becomes the VPN provider. To find out what is actually happening, load one of the check pages above with the VPN on and see who it reports. The trade-offs are in [VPN: risks and how to choose](./vpn-guide.md).
 
 ??? question "Will it be slower?"
 
@@ -203,11 +203,11 @@ Before running OONI Probe, run them in reverse: turn off every third-party resol
 
 ??? question "Why are these resolvers free?"
 
-    The positions differ. Cloudflare is an infrastructure company that gets network performance measurement out of it. Quad9 is a Swiss non-profit foundation funded by donations and sponsorship. Mullvad used to offer its resolver as a side service of its paid VPN; it shut that down in November 2026 and funds Quad9 instead. Read the retention policy and the funding model rather than judging by price.
+    The positions differ. Cloudflare is an infrastructure company that gets network performance measurement out of it, and shares anonymised logs with APNIC under a research agreement[^cf-privacy]. Quad9 is a Swiss non-profit foundation funded by donations and sponsorship. Mullvad used to offer its resolver as a side service of its paid VPN; it shut that down in November 2026 and funds Quad9 instead. Read the retention policy and the funding model rather than judging by price.
 
 ??? question "Is DNSSEC the same thing as encrypted DNS?"
 
-    No. Encrypted DNS keeps the query from being read in transit; DNSSEC uses signatures to prove the answer was not tampered with. Two caveats: validation normally happens at the resolver, so what reaches your device is a "validated" flag, and without encrypted transport that flag can itself be forged by someone on the path. DNSSEC also only protects signed domains, and plenty of common domains are unsigned, so for those it does nothing at all.
+    No. Encrypted DNS keeps the query from being read in transit; DNSSEC uses signatures to prove the answer was not tampered with. Two caveats: validation normally happens at the resolver, so what reaches your device is a "validated" flag, and without encrypted transport that flag can itself be forged by someone on the path. DNSSEC also only protects signed domains, and plenty of common domains are unsigned (APNIC counted about 9.4% of the top million domains validly signed in 2024[^apnic-dnssec]), so for those it does nothing at all.
 
 ## :material-chat-question: Related reading
 
@@ -244,9 +244,9 @@ Before running OONI Probe, run them in reverse: turn off every third-party resol
 [^android]: [Change your Android device's Private DNS settings](https://support.google.com/android/answer/9089903){target="_blank"} - Google Support.
 [^android-dot]: [DNS over TLS support in Android P](https://android-developers.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html){target="_blank"} - Android Developers Blog; the difference between automatic upgrade and a specified hostname is described here.
 [^google-dot]: [DNS-over-TLS](https://developers.google.com/speed/public-dns/docs/dns-over-tls){target="_blank"} - Google Public DNS docs; Android 9 and later DoT support is noted here.
-[^ms-doh]: [Secure DNS Client over HTTPS (DoH)](https://learn.microsoft.com/en-us/windows-server/networking/dns/doh-client-support){target="_blank"} - Microsoft Learn; the known-DoH-server list and the three encryption settings are described here.
-[^mozilla-trr]: [Trusted Recursive Resolver](https://wiki.mozilla.org/Trusted_Recursive_Resolver){target="_blank"} - Mozilla Wiki; the resolver modes are defined here.
-[^firefox-trr-skip]: [TRR Skip Reasons](https://firefox-source-docs.mozilla.org/networking/dns/trr-skip-reasons.html){target="_blank"} - Firefox source docs; the canary heuristic diagnostic code appears here.
+[^ms-doh]: [Secure DNS Client over HTTPS (DoH)](https://learn.microsoft.com/en-us/windows-server/networking/dns/doh-client-support){target="_blank"} - Microsoft Learn (Windows Server 2022 documentation); the known-DoH-server list, the three encryption settings and the lack of notification are described here.
+[^mozilla-trr]: [DNS over HTTPS (Trusted Recursive Resolver)](https://source.firefox.dev/docs/networking/dns/dns-over-https-trr.html){target="_blank"} - Firefox source docs; modes `2` and `3` are defined here.
+[^firefox-trr-skip]: [TRR Skip Reasons](https://source.firefox.dev/docs/networking/dns/trr-skip-reasons.html){target="_blank"} - Firefox source docs; the canary heuristic diagnostic code appears here.
 [^chrome-dns]: [Use secure DNS in Chrome](https://support.google.com/chrome/answer/10468685){target="_blank"} - Google Chrome Help; the fallback difference between automatic mode and a custom provider is described here.
 [^tor-socks]: [SOCKS extensions](https://spec.torproject.org/socks-extensions.html){target="_blank"} - Tor specifications.
 [^odoh]: [RFC 9230: Oblivious DNS over HTTPS](https://www.rfc-editor.org/rfc/rfc9230.html){target="_blank"} - IETF.
@@ -254,3 +254,20 @@ Before running OONI Probe, run them in reverse: turn off every third-party resol
 [^quad101-terms]: [Quad101 terms of service](https://101.101.101.101/ann1.html){target="_blank"} - TWNIC; the four filtering categories are enumerated here.
 [^quad101-privacy]: [Quad101 privacy policy](https://101.101.101.101/ann2.html){target="_blank"} - TWNIC; retention periods and DNSSEC validation are described here.
 [^ooni-wc]: [ts-017-web-connectivity](https://github.com/ooni/spec/blob/master/nettests/ts-017-web-connectivity.md){target="_blank"} - OONI test specification.
+[^ddr]: [RFC 9462: Discovery of Designated Resolvers](https://www.rfc-editor.org/rfc/rfc9462.html){target="_blank"} - IETF, and [Improve DNS security for apps and servers](https://developer.apple.com/videos/play/wwdc2022/10079/){target="_blank"} - Apple WWDC22; automatic encrypted DNS in iOS 16 and macOS Ventura is described in the latter.
+[^private-relay]: [iCloud Private Relay Overview](https://www.apple.com/icloud/docs/iCloud_Private_Relay_Overview_Dec2021.pdf){target="_blank"} - Apple (December 2021); the use of ODoH for DNS queries is described here.
+[^quad9-france]: [Quad9 Service Deactivation in France](https://quad9.net/news/blog/quad9-service-deactivation-in-france/){target="_blank"} - Quad9 blog (2026-11-24); beIN's demands, the fines and the shutdown are described here.
+[^quad9-faq]: [FAQs](https://docs.quad9.net/FAQs/){target="_blank"} - Quad9 documentation; NXDOMAIN for blocked domains is described here.
+[^quad9-win11]: [Windows 11 (Encrypted)](https://docs.quad9.net/Setup_Guides/Windows/Windows_11_%28Encrypted%29/){target="_blank"} - Quad9 documentation; the `proto.on.quad9.net` check is described here.
+[^google-doh]: [DNS-over-HTTPS (DoH)](https://developers.google.com/speed/public-dns/docs/doh){target="_blank"} - Google Public DNS docs.
+[^adox]: [ADoX Deployment in the Wild](https://labs.ripe.net/author/yevheniya-nosyk/adox-deployment-in-the-wild/){target="_blank"} - RIPE Labs (2026-04-24); the share of domains with encrypted authoritative transport is reported here.
+[^dnscrypt-proxy]: [dnscrypt-proxy](https://github.com/DNSCrypt/dnscrypt-proxy){target="_blank"} - GitHub; ODoH and Anonymized DNS support are listed in the README.
+[^ech]: [RFC 9849: TLS Encrypted Client Hello](https://www.rfc-editor.org/rfc/rfc9849.html){target="_blank"} - IETF (March 2026).
+[^android-doh3]: [DNS-over-HTTP/3 in Android](https://security.googleblog.com/2022/07/dns-over-http3-in-android.html){target="_blank"} - Google Security Blog (July 2022).
+[^apple-dns]: [DNSSettings](https://developer.apple.com/documentation/devicemanagement/dnssettings){target="_blank"} - Apple developer documentation; deprecation from iOS 27 in favour of `com.apple.configuration.network.dns-settings` is noted here.
+[^win11-dns]: [Essential network settings and tasks in Windows](https://support.microsoft.com/en-us/windows/experience/connectivity-networking/essential-network-settings-and-tasks-in-windows){target="_blank"} - Microsoft Support; the Windows 11 automatic and manual templates and the fallback switch are described here.
+[^hinet-filter]: [FAQ (in Chinese)](https://familycare.hinet.net/faq){target="_blank"} - Chunghwa Telecom content filter; the statement that it cannot filter on a non-HiNet DNS is here.
+[^fraud-law]: [Fraud Crime Hazard Prevention Act, Article 42 (in Chinese)](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080226&flno=42){target="_blank"} - Laws & Regulations Database of Taiwan.
+[^twnic-rpz]: [TWNIC activates DNS RPZ blocking under a lawful order (in Chinese)](https://twnic.tw/blog/contents.php?id=69){target="_blank"} - TWNIC (2025-12-04).
+[^mullvad-android]: [Using Mullvad VPN on Android](https://mullvad.net/en/help/using-mullvad-vpn-on-android){target="_blank"} - Mullvad help; the advice to turn off Private DNS and the browser's secure DNS is here.
+[^apnic-dnssec]: [Calling time on DNSSEC?](https://blog.apnic.net/2024/05/28/calling-time-on-dnssec/){target="_blank"} - APNIC Blog (2024-05-28); the 9.4% figure for the top million domains is here.
