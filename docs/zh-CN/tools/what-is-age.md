@@ -1,6 +1,6 @@
 ---
 title: 什么是 age
-description: age 是 2019 年出现的文件加密格式与工具，规范只有一页长，没有选项可以设错，密钥只有一行。介绍它怎么用、格式长什么样、跟 PGP 差在哪，以及站上规划中的本机文件加密工具为什么选它而非 PGP。
+description: age 是 2019 年出现的文件加密格式与工具，规范只有一页长，没有选项可以设错，密钥只有一行。介绍它怎么用、格式长什么样、跟 PGP 差在哪，以及站上的本机文件加密工具为什么选它而非 PGP。
 icon: material/file-key-outline
 ---
 
@@ -88,7 +88,7 @@ age 也放弃了几件事。它不签名，能解开一个文件不代表知道�
 
 在公开格式里选 age 而非 PGP，理由是上面那张表的每一行都指向同一件事：没有选项就没有设错的机会，规范短就能在浏览器里实现得小而能审，密语模式不需要任何密钥管理。[本机文件加密](../utils/age.md)有密语、passkey 与公钥三种模式，最简单的一条只要选文件、输入密语、下载。
 
-PGP 留在它该在的地方。站上的[敏感数据上传](https://anoni.net/zh-cn/join/upload-sensitive/){target="_blank"}流程用 PGP，因为那里需要长期的身份、要跟邮件生态兼容，而且对方是已经在用 PGP 的记者与组织。分工是：邮件与身份用 PGP，文件与备份用 age。
+社区在[持续关注](https://anoni.net/zh-cn/contact/#pgp){target="_blank"}页公开联系邮箱 `whisper@anoni.net` 的 PGP 公钥，给社区写信时可以用它加密。Thunderbird 与 Proton Mail 都内置 PGP，可以直接用这把公钥加密。公钥也是社区在邮件往来中长期不变的身份。要把文件交给社区时，依照[上传机敏信息流程](https://anoni.net/zh-cn/join/upload-sensitive/){target="_blank"}用社区自架的 Send 上传，文件在浏览器加密后才发出。邮件与身份用 PGP，交给社区的文件用 Send，自己保存的文件与备份用 age。
 
 ## 注意
 
@@ -103,4 +103,4 @@ PGP 留在它该在的地方。站上的[敏感数据上传](https://anoni.net/z
 - [密语与密码生成器](../utils/passphrase.md)：在浏览器里抽一组，不送出任何数据
 - [端对端加密](../basics/e2ee.md)：加密在传输与存储两端各解决什么
 - [网络中断时的准备与应对](../scenarios/shutdown.md)：加密备份要断网也解得开，age 不需要联网
-- [敏感数据上传](https://anoni.net/zh-cn/join/upload-sensitive/){target="_blank"}：站上用 PGP 的地方
+- [持续关注](https://anoni.net/zh-cn/contact/#pgp){target="_blank"}：社区联系邮箱的 PGP 公钥

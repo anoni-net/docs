@@ -1,6 +1,6 @@
 ---
 title: What is age?
-description: age is a file encryption format and tool from 2019 whose specification fits on one page, with no options to get wrong and keys that are a single line. How to use it, what the format looks like, how it differs from PGP, and why the planned local file encryption tool on this site chose it over PGP.
+description: age is a file encryption format and tool from 2019 whose specification fits on one page, with no options to get wrong and keys that are a single line. How to use it, what the format looks like, how it differs from PGP, and why the local file encryption tool on this site chose it over PGP.
 icon: material/file-key-outline
 ---
 
@@ -86,9 +86,9 @@ age also gives some things up. It does not sign, so being able to open a file sa
 
 When a reader needs to open a backup three years from now, they may have nothing but a computer with a command-line tool, and whether this site still exists is not guaranteed. age is a public format with three interoperable independent implementations, and any computer can open it. That is the entire argument for a public format over a custom one.
 
-Among public formats, age over PGP comes down to every row of the table above pointing the same way: no options means nothing to misconfigure, a short specification means a browser implementation small enough to audit, and passphrase mode needs no key management at all. [Local file encryption](../utils/age.md) offers passphrase, passkey and public-key modes; the simplest path is pick a file, type a passphrase, download. The reader picks a file, types a passphrase, and downloads.
+Among public formats, age over PGP comes down to every row of the table above pointing the same way: no options means nothing to misconfigure, a short specification means a browser implementation small enough to audit, and passphrase mode needs no key management at all. [Local file encryption](../utils/age.md) offers passphrase, passkey and public-key modes; the simplest path is pick a file, type a passphrase, download.
 
-PGP stays where it belongs. The [sensitive upload](https://anoni.net/en/join/upload-sensitive/){target="_blank"} process on this site uses PGP, because that needs a long-lived identity, has to work with the email ecosystem, and the people on the other end are journalists and organisations who already use PGP. The split is: PGP for mail and identity, age for files and backups.
+The community publishes a PGP key for its mailbox `whisper@anoni.net` on the [Stay informed](https://anoni.net/en/contact/#pgp){target="_blank"} page, so you can encrypt mail you send us. Thunderbird and Proton Mail both have PGP built in and can use the key directly. The key also gives the community a long-lived identity across correspondence. To hand files to the community, follow [Sending Us Sensitive Material](https://anoni.net/en/join/upload-sensitive/){target="_blank"} and upload them through the community's self-hosted Send, which encrypts each file in your browser before uploading. The split is PGP for mail and identity, Send for files you hand to the community, and age for files and backups you keep.
 
 ## Things to keep in mind
 
@@ -103,4 +103,4 @@ PGP stays where it belongs. The [sensitive upload](https://anoni.net/en/join/upl
 - [Passphrase and password generator](../utils/passphrase.md): draw one in the browser, nothing is sent anywhere
 - [End-to-end encryption](../basics/e2ee.md): what encryption solves in transit and at rest
 - [Preparing for and handling network shutdowns](../scenarios/shutdown.md): encrypted backups have to open offline, and age needs no connection
-- [Sensitive upload](https://anoni.net/en/join/upload-sensitive/){target="_blank"}: where this site uses PGP
+- [Stay informed](https://anoni.net/en/contact/#pgp){target="_blank"}: the PGP key for the community mailbox
