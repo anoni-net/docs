@@ -24,7 +24,7 @@ The fingerprint identifies a public key: 40 characters, usually shown as 10 grou
 
 ## Thunderbird setup
 
-[Thunderbird](https://www.thunderbird.net/){target="_blank"} is a free, open-source email client with PGP built in (labelled OpenPGP in the interface), so no add-on is needed. The interface labels below come from the English strings of Thunderbird 162; the steps themselves were carried out on the Linux version with the Traditional Chinese interface. Menu locations on Windows and macOS may differ slightly.
+[Thunderbird](https://www.thunderbird.net/){target="_blank"} is a free, open-source email client with PGP built in (labelled OpenPGP in the interface), so no add-on is needed. The interface labels below come from the Linux version of Thunderbird 162 with the English interface. Menu locations on Windows and macOS may differ slightly.
 
 Before you start, install Thunderbird and add your email account by following the on-screen prompts.
 
@@ -32,7 +32,7 @@ Before sending your first encrypted email, work through the first four sections 
 
 ### Your own key
 
-1. Open Account Settings and select "End-to-end Encryption" under your account on the left.
+1. Open Account Settings and select "End-To-End Encryption" under your account on the left.
 2. In the OpenPGP section, click "Add Key…" and choose "Create a new OpenPGP Key". If you already have a key from other software, see [Importing an existing key](#Importing-an-existing-key) below instead.
 3. Under "Identity", pick the account to use. "Key expiry" defaults to 3 years; during the last six months the account settings show an expiry notice, and you can extend it then. Leave the key type under the advanced settings at its default.
 4. Click "Generate key", then "Confirm" in the confirmation dialog, and wait for "OpenPGP Key created successfully!" (the new key is set as this account's key automatically).
@@ -48,7 +48,7 @@ Go to "Settings → Privacy & Security → Passwords", tick "Use Primary Passwor
 
 A journalist's public key usually comes as an `.asc` file, or as a block of text on a web page that starts with `-----BEGIN PGP PUBLIC KEY BLOCK-----` and ends with `-----END PGP PUBLIC KEY BLOCK-----`. The community's key on the [Stay informed](https://anoni.net/en/contact/#pgp){target="_blank"} page, under "PGP public key", is such a block.
 
-1. Open the "End-to-end Encryption" page and click "OpenPGP Key Manager" below the key list.
+1. Open the "End-To-End Encryption" page and click "OpenPGP Key Manager" below the key list.
 2. For an `.asc` file, choose "Import Public Key(s) From File" from the "File" menu and select the file. For a block of text, copy all of it, from the `BEGIN` line to the `END` line, choose "Import Key(s) From Clipboard" from the "Edit" menu, and confirm the "Do you want to import some key(s) from clipboard?" dialog.
 3. The dialog lists the key ID, fingerprint and User ID. Leave the acceptance option at its default, "Not accepted (undecided)", until you have compared the fingerprint, and click "Import".
 4. Click "View Details and manage key acceptance" and compare the fingerprint group by group on the key properties screen.
@@ -64,7 +64,7 @@ Once the other person's key is accepted, the compose window shows "OpenPGP end-t
 
 After sending, the subject appears as `...` in the "Sent" folder list; open the message to see the real subject. Thunderbird also encrypts each message to you, so being able to open it in Sent means encryption and sending both worked. Whether the recipient can open it is something only their reply can confirm.
 
-By default Thunderbird attaches your public key to the headers of the mail you send (this is called Autocrypt, a way for mail clients to exchange keys), so the recipient can reply encrypted right away. The name and address on your key go along with it. To stop that, untick "Include this account’s public key in message headers (for Autocrypt compatibility)" under "Advanced encryption settings" near the bottom of the "End-to-end Encryption" page.
+By default Thunderbird attaches your public key to the headers of the mail you send (this is called Autocrypt, a way for mail clients to exchange keys), so the recipient can reply encrypted right away. The name and address on your key go along with it. To stop that, untick "Include this account’s public key in message headers (for Autocrypt compatibility)" under "Advanced encryption settings" near the bottom of the "End-To-End Encryption" page.
 
 ### Encrypted mail you receive
 
@@ -74,7 +74,7 @@ Thunderbird decrypts encrypted mail with your private key automatically when you
 
 ### Backing up your private key and revocation certificate
 
-On the "End-to-end Encryption" page, expand your key and click "More":
+On the "End-To-End Encryption" page, expand your key and click "More":
 
 - "Backup Secret Key To File": choose where to save it, then set a "Secret Key backup password" and enter it again. Keep it separate from the Primary Password; if you forget it, the backup cannot be restored.
 - "Export Public Key To File": produces the public key file you can give to others. This is the file to send the journalist. Never hand anyone the private key backup.
@@ -87,10 +87,10 @@ Keep the private key backup and the revocation certificate somewhere other than 
 
 If you already created a key in other software, such as Kleopatra or GnuPG, export the private key as an `.asc` file and import it into Thunderbird:
 
-1. On the "End-to-end Encryption" page, click "Add Key…", choose "Import an existing OpenPGP Key", then click "Select File to Import…".
+1. On the "End-To-End Encryption" page, click "Add Key…", choose "Import an existing OpenPGP Key", then click "Select File to Import…".
 2. Check that the key listed is the one you mean to import, leave "Treat this key as a Personal Key" ticked, and click "Continue".
 3. Enter the key's existing passphrase. Keys created with Kleopatra or GnuPG trigger a notice that "Some of the imported secret keys advertise an unsupported feature"; click "OK" to continue.
-4. When "OpenPGP Keys successfully imported!" appears, go back to the "End-to-end Encryption" page and select the key you just imported (Thunderbird does not switch to it automatically).
+4. When "OpenPGP Keys successfully imported!" appears, go back to the "End-To-End Encryption" page and select the key you just imported (Thunderbird does not switch to it automatically).
 
 The key's User ID must contain the account's email address for the key to be selectable for that account. A key with only a name and no address can be imported, but it cannot be selected in the account settings.
 
@@ -98,14 +98,14 @@ The key's User ID must contain the account's email address for the key to be sel
 
 [Proton Mail](https://proton.me/mail){target="_blank"} creates a PGP key for every account automatically, and mail between Proton users is encrypted without any setup. To exchange encrypted mail with PGP users outside Proton, two things need to be done in the web app; the official steps are in [How to use PGP](https://proton.me/support/how-to-use-pgp){target="_blank"}.
 
-- Giving the other person your public key: it is under "Settings → All settings → Encryption and keys" and can be exported to a file ([official guide](https://proton.me/support/download-public-private-key){target="_blank"}). You can also turn on "Attach Public Key" from the "⋯" menu at the bottom left of the compose window so it is attached when you send.
-- Adding the other person's public key: go to "Contacts", select the person, click the email settings icon, open "Show advanced PGP settings", and upload their key file under "Public Keys". Encryption for that contact can only be turned on after that, and an expired key cannot turn it on. If a signed message from them arrives with their key attached, you can also click "Trust key" on the message.
+- Giving the other person your public key: it is under "Settings → All settings → Encryption and keys" and can be exported to a file from the "Email encryption keys" list ([official guide](https://proton.me/support/download-public-private-key){target="_blank"}). You can also tick "Attach public key" from the "⋯" menu at the bottom left of the compose window so it is attached when you send.
+- Adding the other person's public key: go to "Contacts", select the person, click the "Email settings" icon, open "Show advanced PGP settings", and under "Public keys" click "Upload" and choose their key file. Encryption for that contact can only be turned on after that, and an expired key cannot turn it on. If a signed message from them arrives with their key attached, you can also click "Trust key" on the message.
 
-After uploading, the key list under the advanced PGP settings has a "Fingerprint" column; compare it with the fingerprint the other person published before turning on encryption. The menu names above come from Proton's English help pages and the web app's source code.
+After uploading, the "Fingerprint" column of the key list shows the key's fingerprint; compare it with the fingerprint the other person published before turning on encryption.
 
 ## On a phone
 
-The most workable option on a phone today is the Proton Mail app. Proton manages the keys, and the app uses the same keys as the web app. Proton's help pages only describe adding an outside contact's key in the web app, so set that up on a computer first.
+The most workable option on a phone today is the Proton Mail app. Proton manages the keys, and the app uses the same keys as the web app. Once an outside contact's key is set up in the web app, mail you write to them from the app is encrypted too.
 
 Thunderbird for Android handles PGP through a separate app, [OpenKeychain](https://github.com/open-keychain/open-keychain){target="_blank"}, but OpenKeychain no longer gets new features and only receives security fixes. On the [Thunderbird for iOS roadmap](https://roadmaps.thunderbird.net/en-US/ios){target="_blank"}, OpenPGP is planned for 2027.
 
@@ -113,7 +113,7 @@ Thunderbird for Android handles PGP through a separate app, [OpenKeychain](https
 
 If the private key is lost and there is no backup, mail encrypted to it can never be opened again. All you can do is create a new key and give the new public key to your contacts.
 
-If the private key may have leaked (a lost or seized computer, or a malware infection), revoke it as soon as possible. On the original computer, expand the key on the "End-to-end Encryption" page and click "Revoke Key" in the "More" menu. On a different computer, first import your public key, then choose "Import Revocation(s) From File" from the key manager's "File" menu and import the revocation certificate you saved. After revoking, give the public key to your contacts again, and if you published it, publish it again, so others know to stop encrypting to it.
+If the private key may have leaked (a lost or seized computer, or a malware infection), revoke it as soon as possible. On the original computer, expand the key on the "End-To-End Encryption" page and click "Revoke Key" in the "More" menu. On a different computer, first import your public key, then choose "Import Revocation(s) From File" from the key manager's "File" menu and import the revocation certificate you saved. After revoking, give the public key to your contacts again, and if you published it, publish it again, so others know to stop encrypting to it.
 
 After revocation you can still use the private key to open old mail, but mail that has already been taken cannot be recalled. Then create a new key and check the computer following [Preventing and handling malware](./malware.md).
 

@@ -24,7 +24,7 @@ PGP 的密钥是成对的。公钥交给别人，别人用它加密发给你的�
 
 ## Thunderbird 的设置
 
-[Thunderbird](https://www.thunderbird.net/){target="_blank"} 是免费、开源的邮件软件，内置 PGP（界面上写作 OpenPGP），不需要另外安装插件。以下的界面字样取自 Thunderbird 162 简体中文界面的语言文件，步骤在 Linux 版的正体中文界面实际操作过，Windows 与 macOS 版的菜单位置可能略有不同。
+[Thunderbird](https://www.thunderbird.net/){target="_blank"} 是免费、开源的邮件软件，内置 PGP（界面上写作 OpenPGP），不需要另外安装插件。以下的界面字样取自 Thunderbird 162 的 Linux 版、简体中文界面，Windows 与 macOS 版的菜单位置可能略有不同。
 
 开始之前，先安装 Thunderbird，依界面指示加入你的邮件账户。
 
@@ -98,14 +98,14 @@ Thunderbird 默认在发出的邮件标头附上你的公钥（称为 Autocrypt�
 
 [Proton Mail](https://proton.me/mail){target="_blank"} 替每个账户自动新建 PGP 密钥，Proton 用户之间的邮件自动加密，不需要任何设置。要跟 Proton 以外、使用 PGP 的人收发加密邮件，需要在网页版补两件事，官方的步骤见 [How to use PGP](https://proton.me/support/how-to-use-pgp){target="_blank"}。
 
-- 把自己的公钥交给对方：公钥在「Settings → All settings → Encryption and keys」，可以导出为文件（[官方说明](https://proton.me/support/download-public-private-key){target="_blank"}）。也可以在写信窗口左下角的「⋯」菜单开启附上公钥（Attach Public Key），发出时一起附上。
-- 加入对方的公钥：到「Contacts」选对方，按电子邮件设置的图标，展开高级 PGP 设置（Show advanced PGP settings），在 Public Keys 下面上传对方的公钥文件，之后才能开启对这位联系人的加密。已经过期的公钥无法开启加密。对方发来的邮件若附上了公钥并且有签名，也可以直接在邮件上按「Trust key」接受。
+- 把自己的公钥交给对方：公钥在「设置 → 所有设置 → 加密与密钥」，可以从邮件密钥的列表导出为文件（[官方说明](https://proton.me/support/download-public-private-key){target="_blank"}）。也可以在写信窗口左下角的「⋯」菜单勾选「附加公钥」，发出时一起附上。
+- 加入对方的公钥：到「通讯录」选对方，按「邮件设置」的图标，展开「显示高级 PGP 设置」，在「公钥」下面按「上传」选对方的公钥文件，之后才能开启对这位联系人的加密。已经过期的公钥无法开启加密。对方发来的邮件若附上了公钥并且有签名，也可以直接在邮件上按「信任密钥」接受。
 
-上传之后，高级 PGP 设置的密钥列表有指纹（Fingerprint）栏位，跟对方公开的指纹比对过再开启加密。以上的菜单名称取自 Proton 的英文说明与网页版的源代码，中文界面的字样可能不同。
+上传之后，密钥列表的「指纹」栏位列出这把公钥的指纹，跟对方公开的指纹比对过再开启加密。
 
 ## 手机上的选择
 
-手机上目前最可行的是 Proton Mail 的 App，密钥由 Proton 管理，跟网页版是同一组。加入外部联系人公钥的步骤，官方说明只写了网页版，先在电脑上设置好。
+手机上目前最可行的是 Proton Mail 的 App，密钥由 Proton 管理，跟网页版是同一组。外部联系人的公钥在网页版设置好之后，用 App 写信给对方也会加密。
 
 Android 版 Thunderbird 的 PGP 要搭配另一个 App [OpenKeychain](https://github.com/open-keychain/open-keychain){target="_blank"}，但 OpenKeychain 已经停止开发新功能，只处理安全修补。iPhone 版 Thunderbird 的[开发路线图](https://roadmaps.thunderbird.net/en-US/ios){target="_blank"}上，OpenPGP 排在 2027 年。
 

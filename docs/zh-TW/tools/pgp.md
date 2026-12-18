@@ -98,14 +98,14 @@ Thunderbird 預設在寄出的信件標頭附上你的公鑰（稱為 Autocrypt�
 
 [Proton Mail](https://proton.me/mail){target="_blank"} 替每個帳號自動建立 PGP 金鑰，Proton 使用者之間的信件自動加密，不需要任何設定。要跟 Proton 以外、使用 PGP 的人收發加密信，需要在網頁版補兩件事，官方的步驟見 [How to use PGP](https://proton.me/support/how-to-use-pgp){target="_blank"}。
 
-- 把自己的公鑰交給對方：公鑰在「Settings → All settings → Encryption and keys」，可以匯出成檔案（[官方說明](https://proton.me/support/download-public-private-key){target="_blank"}）。也可以在寫信視窗左下角的「⋯」選單開啟附上公鑰（Attach Public Key），寄出時一起附上。
-- 加入對方的公鑰：到「Contacts」選對方，按電子郵件設定的圖示，展開進階 PGP 設定（Show advanced PGP settings），在 Public Keys 底下上傳對方的公鑰檔，之後才能開啟對這位聯絡人的加密。已經過期的公鑰無法開啟加密。對方寄來的信若附上了公鑰並且有簽章，也可以直接在信件上按「Trust key」接受。
+- 把自己的公鑰交給對方：公鑰在「設定 → 所有設定 → 加密和金鑰」，可以從「電郵金鑰」的清單匯出成檔案（[官方說明](https://proton.me/support/download-public-private-key){target="_blank"}）。也可以在寫信視窗左下角的「⋯」選單勾選「附上公鑰」，寄出時一起附上。
+- 加入對方的公鑰：到「聯絡人」選對方，按「電郵設定」的圖示，展開「顯示進階 PGP 設定」，在「公開金鑰」底下按「上載」選對方的公鑰檔，之後才能開啟對這位聯絡人的加密。已經過期的公鑰無法開啟加密。對方寄來的信若附上了公鑰並且有簽章，也可以直接在信件上按「信任金鑰」接受。
 
-上傳之後，進階 PGP 設定的金鑰清單有指紋（Fingerprint）欄位，跟對方公開的指紋比對過再開啟加密。以上的選單名稱取自 Proton 的英文說明與網頁版的原始碼，正體中文介面的字樣可能不同。
+上傳之後，金鑰清單的「指紋」欄位列出這把公鑰的指紋，跟對方公開的指紋比對過再開啟加密。
 
 ## 手機上的選擇
 
-手機上目前最可行的是 Proton Mail 的 App，金鑰由 Proton 管理，跟網頁版是同一組。加入外部聯絡人公鑰的步驟，官方說明只寫了網頁版，先在電腦上設定好。
+手機上目前最可行的是 Proton Mail 的 App，金鑰由 Proton 管理，跟網頁版是同一組。外部聯絡人的公鑰在網頁版設定好之後，用 App 寫信給對方也會加密。
 
 Android 版 Thunderbird 的 PGP 要搭配另一個 App [OpenKeychain](https://github.com/open-keychain/open-keychain){target="_blank"}，但 OpenKeychain 已經停止開發新功能，只處理安全修補。iPhone 版 Thunderbird 的[開發路線圖](https://roadmaps.thunderbird.net/en-US/ios){target="_blank"}上，OpenPGP 排在 2027 年。
 
