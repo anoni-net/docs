@@ -37,6 +37,10 @@ CASES: list[tuple[str, bool, str]] = [
     # --- em-dash（error）---
     ("這是一段話——插入語——後面接著。", True, "em-dash 雙破折號"),
     ("這是一段話：後面接著。", False, "冒號取代破折號"),
+    # --- halfwidth-comma（warn）---
+    ("在台灣架設 Tor WebTunnel 橋接,把流量偽裝成 HTTPS。", True, "中文句子裡的半形逗號"),
+    ("支援 Linux, macOS 與 Windows。", False, "英文詞之間的半形逗號"),
+    ("數量是 1,024 個。", False, "數字的千分位"),
 
     # --- 不是…而是…（error）---
     ("重點不是速度，而是正確。", True, "不是…而是…"),
@@ -250,6 +254,8 @@ CN_CASES: list[tuple[str, bool, str]] = [
     ("架设一个 WebTunnel 网桥。", False, "「网桥」跟 Tor Browser 簡體介面一致"),
     ("## WebTunnel 网桥 { #WebTunnel-桥接 }", False, "保留的舊錨點不算"),
     ("把橋接流量偽裝成 HTTPS。", False, "正體字的「橋接」不在簡體規則裡"),
+    ("[社群的基本設計說明](https://help.line.me/){target=\"_blank\"} - LINE 支持中心。",
+     False, "連結文字照錄外部來源的原始標題，不套簡體用詞"),
 ]
 
 
@@ -302,11 +308,13 @@ HEADING_CASES: list[tuple[str, bool, str]] = [
     ("## Note:\n\nText.", False, "行尾冒號沒有說明部分"),
 ]
 
-# title-colon 只對 docs/en 生效，zh 側維持原樣。這條驗證範圍沒有溢出。
+# title-colon 在 2026-12 起也掃 zh。
 # (整份文件, 應該被攔下來嗎, 說明)
 ZH_HEADING_CASES: list[tuple[str, bool, str]] = [
-    ("## 一對一通訊：Diffie-Hellman 金鑰交換\n\n內文。",
-     False, "zh 的冒號標題不由 linter 攔（見 docs_style_lint 的說明）"),
+    ("## 一對一通訊：Diffie-Hellman 金鑰交換\n\n內文。", True, "zh 的冒號句構標題"),
+    ("## 一對一通訊的 Diffie-Hellman 金鑰交換\n\n內文。", False, "zh 的名詞片語標題"),
+    ("### 第 3 天：實作\n\n內文。", False, "zh 的編號式標題"),
+    ("### Day 1：2026/08/08（六）\n\n內文。", False, "議程的日期序號"),
 ]
 
 
@@ -461,8 +469,8 @@ JS_CASES: list[tuple[str, bool, str]] = [
      "})();\n", True, "空字串不影響同一行後面的抽取"),
 ]
 
-# --changed-since 的行為。貢獻者百科寫著標題句構「既有文章不必回頭改寫」，
-# linter 給了 --changed-since 之後 title-colon 只在作者動過的行上報。
+# --changed-since 的行為。改標題會換掉錨點，linter 給了 --changed-since 之後
+# title-colon 只在作者動過的行上報，理由見 docs_style_lint 的 GRANDFATHERED。
 # 這三個案例分別對應：既有的不報、新增的要報、改動既有那一行的也要報。
 def run_grandfather_cases() -> list[str]:
     import shutil
@@ -491,11 +499,11 @@ def run_grandfather_cases() -> list[str]:
     if lint() != 1:
         fails.append("  [豁免／沒給旗標] 期望照舊報 1 件")
     if lint("--changed-since", "HEAD") != 0:
-        fails.append("  [豁免／既有標題] 期望 0 件，既有文章不必回頭改寫")
+        fails.append("  [豁免／既有標題] 期望 0 件，作者沒動到的既有標題不報")
 
     md.write_text(base + "\n## Added heading: also with a colon\n\nMore.\n", encoding="utf-8")
     if lint("--changed-since", "HEAD") != 1:
-        fails.append("  [豁免／新增標題] 期望報 1 件，新文章與大幅改版時套用")
+        fails.append("  [豁免／新增標題] 期望報 1 件，新增的標題要報")
 
     md.write_text(base.replace("Existing heading: with a colon",
                                "Existing heading: with a colon, edited"), encoding="utf-8")
