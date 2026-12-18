@@ -88,7 +88,7 @@ When a reader needs to open a backup three years from now, they may have nothing
 
 Among public formats, age over PGP comes down to every row of the table above pointing the same way: no options means nothing to misconfigure, a short specification means a browser implementation small enough to audit, and passphrase mode needs no key management at all. [Local file encryption](../utils/age.md) offers passphrase, passkey and public-key modes; the simplest path is pick a file, type a passphrase, download.
 
-The community publishes a PGP key for its mailbox `whisper@anoni.net` on the [Stay informed](https://anoni.net/en/contact/#pgp){target="_blank"} page, so you can encrypt mail you send us. Thunderbird and Proton Mail both have PGP built in and can use the key directly. The key also gives the community a long-lived identity across correspondence. To hand files to the community, follow [Sending Us Sensitive Material](https://anoni.net/en/join/upload-sensitive/){target="_blank"} and upload them through the community's self-hosted Send, which encrypts each file in your browser before uploading. The split is PGP for mail and identity, Send for files you hand to the community, and age for files and backups you keep.
+The community publishes a PGP key for its mailbox `whisper@anoni.net` on the [Stay informed](https://anoni.net/en/contact/#pgp){target="_blank"} page, so you can encrypt mail you send us. Thunderbird and Proton Mail both have PGP built in and can use the key directly (see [Getting started with PGP-encrypted email](./pgp.md) for the steps). The key also gives the community a long-lived identity across correspondence. To hand files to the community, follow [Sending Us Sensitive Material](https://anoni.net/en/join/upload-sensitive/){target="_blank"} and upload them through the community's self-hosted Send, which encrypts each file in your browser before uploading. The split is PGP for mail and identity, Send for files you hand to the community, and age for files and backups you keep.
 
 ## Things to keep in mind
 
@@ -103,4 +103,5 @@ The community publishes a PGP key for its mailbox `whisper@anoni.net` on the [St
 - [Passphrase and password generator](../utils/passphrase.md): draw one in the browser, nothing is sent anywhere
 - [End-to-end encryption](../basics/e2ee.md): what encryption solves in transit and at rest
 - [Preparing for and handling network shutdowns](../scenarios/shutdown.md): encrypted backups have to open offline, and age needs no connection
+- [Getting started with PGP-encrypted email](./pgp.md): sending and receiving PGP-encrypted mail in Thunderbird and Proton Mail
 - [Stay informed](https://anoni.net/en/contact/#pgp){target="_blank"}: the PGP key for the community mailbox
