@@ -8,7 +8,7 @@ icon: material/email-lock-outline
 
 Journalists, human rights organisations and many open-source projects publish a PGP public key on their websites and ask anyone sending sensitive information to encrypt it first. The community mailbox `whisper@anoni.net` has its key on the [Stay informed](https://anoni.net/en/contact/#pgp){target="_blank"} page too. Create your own key in Thunderbird, import the other person's public key and check its fingerprint, and you can send your first encrypted email. What Proton Mail users need to set up, and what PGP does not protect, are covered further down.
 
-Webmail such as Gmail or Outlook cannot encrypt with PGP on its own. If your mailbox is Proton Mail, go straight to [Proton Mail setup](#Proton-Mail-setup). For any other mailbox, follow the Thunderbird steps below; the first time takes about thirty minutes.
+Webmail such as Gmail or Outlook cannot encrypt with PGP on its own. If your mailbox is Proton Mail, go straight to [Proton Mail setup](#Proton-Mail-setup). For any other mailbox, follow the Thunderbird steps below.
 
 For files and backups you keep yourself, [age](./what-is-age.md) is simpler. This site's [local file encryption](../utils/age.md) uses the age format, which also offers post-quantum protection (encryption designed to resist future quantum computers). PGP fits when the other side only accepts PGP, or when you want to send and receive encrypted mail under one identity for a long time.
 
@@ -16,7 +16,7 @@ For files and backups you keep yourself, [age](./what-is-age.md) is simpler. Thi
 
 PGP keys come in pairs. You hand the public key to others, and they use it to encrypt mail to you. The private key stays on your own computer; it opens that mail, and it signs the mail you send so the recipient can confirm it came from you and was not altered on the way.
 
-When you write to a journalist, the encryption uses the journalist's public key. Thunderbird also needs a key pair of your own before it will send encrypted mail; without one, it reports that the message cannot be sent encrypted. When the journalist replies, they use your public key.
+When you write to a journalist, the encryption uses the journalist's public key. Thunderbird also needs a key pair of your own before it will send encrypted mail; without one, the "Encrypt" button in the compose window stays greyed out. When the journalist replies, they use your public key.
 
 Besides the key itself, a public key carries a name and email address (its User ID) and a creation date, which anyone holding the key can see. If you want to contact a journalist anonymously, open a dedicated mailbox first and create the key with that address.
 
@@ -24,11 +24,11 @@ The fingerprint identifies a public key: 40 characters, usually shown as 10 grou
 
 ## Thunderbird setup
 
-[Thunderbird](https://www.thunderbird.net/){target="_blank"} is a free, open-source email client with PGP built in (labelled OpenPGP in the interface), so no add-on is needed. The interface labels below come from the English strings of Thunderbird 162; the steps were carried out on the Linux version. Menu locations on Windows and macOS may differ slightly.
+[Thunderbird](https://www.thunderbird.net/){target="_blank"} is a free, open-source email client with PGP built in (labelled OpenPGP in the interface), so no add-on is needed. The interface labels below come from the English strings of Thunderbird 162; the steps themselves were carried out on the Linux version with the Traditional Chinese interface. Menu locations on Windows and macOS may differ slightly.
 
-Before you start, install Thunderbird and add your email account. Accounts such as Gmail open the provider's sign-in page while being added; sign in and grant access.
+Before you start, install Thunderbird and add your email account by following the on-screen prompts.
 
-Before sending your first encrypted email, work through the first four sections below in order: your own key, the Primary Password, the other person's key and fingerprint, and sending encrypted mail. Backing up your private key can wait until after you have sent the message, but do not put it off.
+Before sending your first encrypted email, work through the first four sections below in order: your own key, the Primary Password, the other person's key and fingerprint, and sending encrypted mail. Backing up your private key can wait until after you have sent the message, but do it soon.
 
 ### Your own key
 
@@ -36,7 +36,7 @@ Before sending your first encrypted email, work through the first four sections 
 2. In the OpenPGP section, click "Add Key…" and choose "Create a new OpenPGP Key". If you already have a key from other software, see [Importing an existing key](#Importing-an-existing-key) below instead.
 3. Under "Identity", pick the account to use. "Key expiry" defaults to 3 years; during the last six months the account settings show an expiry notice, and you can extend it then. Leave the key type under the advanced settings at its default.
 4. Click "Generate key", then "Confirm" in the confirmation dialog, and wait for "OpenPGP Key created successfully!" (the new key is set as this account's key automatically).
-5. The result screen has a "Publish" button. Do not click it yet. It uploads your public key, together with your email address, to a public keyserver where anyone can look it up by your address. Give the journalist your key by attaching it to a message or exporting it to a file instead.
+5. In the key list, this key's entry has a "Publish" button next to "Publishing the public key on a keyserver allows others to discover it." Do not click it yet. It uploads your public key, together with your email address, to a public keyserver where anyone can look it up by your address. Give the journalist your key by attaching it to a message or exporting it to a file instead.
 
 ### Primary Password
 
@@ -46,11 +46,11 @@ Go to "Settings → Privacy & Security → Passwords", tick "Use Primary Passwor
 
 ### The other person's key and fingerprint
 
-A journalist's public key usually comes as an `.asc` file, or as a block of text on a web page that starts with `-----BEGIN PGP PUBLIC KEY BLOCK-----` and ends with `-----END PGP PUBLIC KEY BLOCK-----`. Opening the `.asc` file in a text editor such as Notepad shows the same text.
+A journalist's public key usually comes as an `.asc` file, or as a block of text on a web page that starts with `-----BEGIN PGP PUBLIC KEY BLOCK-----` and ends with `-----END PGP PUBLIC KEY BLOCK-----`. The community's key on the [Stay informed](https://anoni.net/en/contact/#pgp){target="_blank"} page, under "PGP public key", is such a block.
 
-1. Copy the whole block, from the `BEGIN` line to the `END` line. The community's key is on the [Stay informed](https://anoni.net/en/contact/#pgp){target="_blank"} page; expand "PGP public key" to copy it.
-2. In Thunderbird, open the "OpenPGP Key Manager", choose "Import Key(s) From Clipboard" from the "Edit" menu, and confirm the "Do you want to import some key(s) from clipboard?" dialog.
-3. The dialog lists the key ID, fingerprint and User ID. Leave the acceptance option at its default, "Not accepted (undecided)", until you have compared the fingerprint, and finish the import.
+1. Open the "End-to-end Encryption" page and click "OpenPGP Key Manager" below the key list.
+2. For an `.asc` file, choose "Import Public Key(s) From File" from the "File" menu and select the file. For a block of text, copy all of it, from the `BEGIN` line to the `END` line, choose "Import Key(s) From Clipboard" from the "Edit" menu, and confirm the "Do you want to import some key(s) from clipboard?" dialog.
+3. The dialog lists the key ID, fingerprint and User ID. Leave the acceptance option at its default, "Not accepted (undecided)", until you have compared the fingerprint, and click "Import".
 4. Click "View Details and manage key acceptance" and compare the fingerprint group by group on the key properties screen.
 5. If it matches, select "Yes, I’ve verified in person this key has the correct fingerprint." on the "Your Acceptance" tab.
 
@@ -64,7 +64,7 @@ Once the other person's key is accepted, the compose window shows "OpenPGP end-t
 
 After sending, the subject appears as `...` in the "Sent" folder list; open the message to see the real subject. Thunderbird also encrypts each message to you, so being able to open it in Sent means encryption and sending both worked. Whether the recipient can open it is something only their reply can confirm.
 
-By default Thunderbird attaches your public key to the headers of the mail you send (this is called Autocrypt, a way for mail clients to exchange keys), so the recipient can reply encrypted right away. The name and address on your key go along with it. To stop that, untick "Include this account’s public key in message headers (for Autocrypt compatibility)" in the advanced settings of the account's "End-to-end Encryption" page.
+By default Thunderbird attaches your public key to the headers of the mail you send (this is called Autocrypt, a way for mail clients to exchange keys), so the recipient can reply encrypted right away. The name and address on your key go along with it. To stop that, untick "Include this account’s public key in message headers (for Autocrypt compatibility)" under "Advanced encryption settings" near the bottom of the "End-to-end Encryption" page.
 
 ### Encrypted mail you receive
 
@@ -79,7 +79,7 @@ On the "End-to-end Encryption" page, expand your key and click "More":
 - "Backup Secret Key To File": choose where to save it, then set a "Secret Key backup password" and enter it again. Keep it separate from the Primary Password; if you forget it, the backup cannot be restored.
 - "Export Public Key To File": produces the public key file you can give to others. This is the file to send the journalist. Never hand anyone the private key backup.
 
-A revocation certificate is a small file that declares your key void if the private key is lost or compromised. Thunderbird saves one in the profile folder automatically when it creates the key, without telling you. To keep a separate copy, open the "OpenPGP Key Manager" and choose "Save Revocation Certificate To File" from the "File" menu.
+A revocation certificate is a small file that declares your key void if the private key is lost or compromised. Thunderbird saves one in the profile folder automatically when it creates the key, without telling you. To keep a separate copy, open the "OpenPGP Key Manager", select your own key in the list, and choose "Save Revocation Certificate To File" from the "File" menu.
 
 Keep the private key backup and the revocation certificate somewhere other than this computer, such as an encrypted USB drive or as attachments in a password manager, and store the two apart. If the computer is lost or breaks, these are what let you restore the key and tell others to stop using it.
 
@@ -101,11 +101,11 @@ The key's User ID must contain the account's email address for the key to be sel
 - Giving the other person your public key: it is under "Settings → All settings → Encryption and keys" and can be exported to a file ([official guide](https://proton.me/support/download-public-private-key){target="_blank"}). You can also turn on "Attach Public Key" from the "⋯" menu at the bottom left of the compose window so it is attached when you send.
 - Adding the other person's public key: go to "Contacts", select the person, click the email settings icon, open "Show advanced PGP settings", and upload their key file under "Public Keys". Encryption for that contact can only be turned on after that, and an expired key cannot turn it on. If a signed message from them arrives with their key attached, you can also click "Trust key" on the message.
 
-Compare fingerprints with the other person before uploading, just as in Thunderbird. The menu names above come from Proton's English help pages.
+After uploading, the key list under the advanced PGP settings has a "Fingerprint" column; compare it with the fingerprint the other person published before turning on encryption. The menu names above come from Proton's English help pages and the web app's source code.
 
 ## On a phone
 
-The most workable option on a phone today is the Proton Mail app. Proton manages the keys and shares them with the web app, so once a contact's key is set up on the web, mail you write to them in the app is encrypted too.
+The most workable option on a phone today is the Proton Mail app. Proton manages the keys, and the app uses the same keys as the web app. Proton's help pages only describe adding an outside contact's key in the web app, so set that up on a computer first.
 
 Thunderbird for Android handles PGP through a separate app, [OpenKeychain](https://github.com/open-keychain/open-keychain){target="_blank"}, but OpenKeychain no longer gets new features and only receives security fixes. On the [Thunderbird for iOS roadmap](https://roadmaps.thunderbird.net/en-US/ios){target="_blank"}, OpenPGP is planned for 2027.
 
