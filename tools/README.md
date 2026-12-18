@@ -2,7 +2,7 @@
 
 把社群首頁公開的[寫作風格規範](https://anoni.net/join/writing-style/)裡可機器判斷的硬規則做成檢查，輸出 `file:line` 與規則代碼。
 
-編輯標準的單一來源是貢獻者百科，這支腳本是它的執法工具。三個語系都掃，但套用的規則不同。中文那組是標點與句型，套用在 zh-TW 與 zh-CN。英文那組獨立（破折號與分號在英文是正常標點），2026-08 起納入 docs/en，目前實作 `bold-lead-sentence`、`title-colon` 與 `machine-field` 三條。linter 依路徑自動選規則集，見 `is_english_doc`。透過 [`.github/workflows/docs-style-lint.yml`](../.github/workflows/docs-style-lint.yml) 在每個 PR 對變更的 Markdown 自動執行。error 級擋 merge，warn 級只提醒。
+編輯標準的單一來源是社群首頁的[寫作風格規範](https://anoni.net/join/writing-style/)，這支腳本是它的執法工具。三個語系都掃，但套用的規則不同。中文那組是標點、句型與用詞，套用在 zh-TW 與 zh-CN。標題的冒號句構（`title-colon`）2026-12 起中英都掃。英文那組獨立（破折號與分號在英文是正常標點），2026-08 起納入 docs/en，目前實作 `bold-lead-sentence`、`title-colon`、`machine-field` 與英文的 AI 開頭語（`ai-opener`），連到 anoni.net 其他網站的連結開新分頁（`anoni-link-new-tab`）則三個語系共用。linter 依路徑自動選規則集，見 `is_english_doc`。透過 [`.github/workflows/docs-style-lint.yml`](../.github/workflows/docs-style-lint.yml) 在每個 PR 對變更的 Markdown 自動執行。error 級擋 merge，warn 級只提醒。
 
 ## 用法
 

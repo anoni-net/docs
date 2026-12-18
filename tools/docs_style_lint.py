@@ -38,6 +38,10 @@ PROSE_RULES = [
      "避免分號「；」，改用「。」或拆句"),
     ("fullwidth-slash", ERROR, re.compile(r"／"),
      "不使用全形「／」，並列用「、」，需斜線用半形 /"),
+    # 中文句子裡的半形逗號，中英混排時最容易誤打。只認兩側都是漢字的情況，英文、
+    # 數字與程式碼裡的半形逗號不會命中（code span 已在 strip_noise 剝掉）
+    ("halfwidth-comma", WARN, re.compile(r"[\u4e00-\u9fff],(?=[\u4e00-\u9fff])"),
+     "中文句子裡的逗號用全形「，」"),
     ("bushi-ershi", ERROR, re.compile(r"不是[^。！？\n]{0,40}?而是"),
      "禁用「不是…而是…」句型，改用正向直述"),
     ("buzhi-ershi", ERROR, re.compile(r"不再只是[^。！？\n]{0,40}?而是"),
@@ -83,14 +87,11 @@ PROSE_RULES_EN = [
      "機器欄位名請人性化並附原文，例：Web Connectivity"),
 ]
 
-# 標題的「主題：說明」冒號句構。中英兩邊的貢獻者百科都有這條規則，但這裡只對
-# docs/en 生效。
+# 標題的「主題：說明」冒號句構。中英兩組寫作風格規範都有這條規則，三個語系都掃。
 #
-# 理由是既有內容的量差很多：en 是 2026-08 新建的，127 處命中都在這批新頁裡，
-# 邊寫邊修成本低。zh 有 194 處既有命中，而百科那條規則本身寫著「既有文章不必
-# 回頭改寫，新文章與大幅改版時套用」，掃描器全面報警跟那個但書對不上。
-#
-# zh 要不要一起納入是 zh 側的決定，改法是把下面呼叫處的 english 條件拿掉。
+# 2026-08 起先只掃 docs/en。當時 zh 有 194 處既有命中，而規範寫著「既有文章不必
+# 回頭改寫」，全面報警跟那個但書對不上。2026-12 文件站部落格下架，規範的豁免條文
+# 一併刪掉，zh 從那時起一起掃。既有的命中仍列在 GRANDFATHERED，理由見那裡。
 #
 # 照錄外部來源原始標題時是例外（翻譯文章的連結文字），機器判斷不出來，列 warn。
 #
@@ -106,7 +107,7 @@ TITLE_COLON_BODY_RE = re.compile(r"\S:\s+\S|\S：\s*\S")
 # Option A: …。那是列舉的序號，不是拿冒號代替一句完整的話。判準是冒號前只有一個
 # 詞加一個序號，序號可以是阿拉伯數字、中文數字，或單一個大寫拉丁字母。
 NUMBERED_HEADING_RE = re.compile(
-    r"^\s*\S{1,12}\s*(?:\d+|[一二三四五六七八九十百]+|[A-Z])\s*[:：]")
+    r"^\s*\S{1,12}\s*(?:\d+|[一二三四五六七八九十百]+|[A-Z])\s*[天週周章節节部步篇講讲場场題题]?\s*[:：]")
 
 
 def has_title_colon(clean: str) -> bool:
@@ -300,18 +301,19 @@ COLLOQUIAL_RULES = [
      "口語「就行」改書面語（即可）"),
 ]
 
-# 部落格 front matter 必填欄位（title 來自 H1，不在此列）
-
 # inline 關閉指令：<!-- docs-style-lint: disable --> / enable / disable-line
 LINT_DIRECTIVE = re.compile(r"<!--\s*docs-style-lint:\s*(disable|enable|disable-line)\s*-->")
 
 # 規則文件本身會引用被禁的句型當例子，預設略過（可用 --include-rule-docs 強制掃）
-# 貢獻者百科明文豁免既有內容的規則。百科的「標題句構」一節寫著「既有文章不必回頭
-# 改寫，新文章與大幅改版時套用」，所以這些規則只在作者真的動過的行上報。沒有給
-# --changed-since 時照舊全掃，本機想看全貌仍然看得到。
+# 給了 --changed-since 時只在作者動過的行上報的規則。沒有給時照舊全掃，本機想看全貌
+# 仍然看得到。
 #
-# 不放進來的規則是那些「既有內容也該修」的：破折號、分號、不是…而是、AI 開頭語
-# 這幾條沒有既有豁免，掃到就是該改。
+# title-colon 放在這裡，是因為改標題會換掉小標的錨點，站內外指向那一段的連結會失效
+# （check_url_contract.py 會擋下錨點被移除的 PR）。既有的冒號標題留到作者動到那一行、
+# 能同時處理錨點時再改，CI 不在每個 PR 上把整份檔案的舊命中都列出來。
+#
+# 不放進來的規則是那些「既有內容也該修」的：破折號、分號、不是…而是、AI 開頭語，
+# 掃到就是該改。
 GRANDFATHERED = {"title-colon"}
 
 HUNK_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@", re.M)
@@ -341,7 +343,7 @@ RULE_DOCS = {
     # anoni-net/www 的 pages/<語系>/join/writing-style.md，寫作風格規範的原始檔
     "writing-style.md",
     # 貢獻者百科，2026-12 搬到 anoni-net/www 的 pages/<語系>/join/contributor-handbook.md
-    # （toomore/anoni-net-ws#544）。依檔名比對，工作區的 pre-commit 掃 www 時照樣豁免
+    # （toomore/anoni-net-ws#544）。依檔名比對，社群首頁的 CI 掃 www 時照樣豁免
     "contributor-handbook.md",
     "docs-writing-style.md",
     "BECOME_ANONI.md",
@@ -622,9 +624,9 @@ def lint_line(i: int, raw: str, clean: str, english: bool, simplified: bool):
     elif AI_OPENER_RE.search(clean):
         findings.append((i, ERROR, "ai-opener",
                          "避免以「值得注意的是/總的來說/綜上所述」開頭", raw.strip()[:24]))
-    if english and has_title_colon(clean):
+    if has_title_colon(clean):
         findings.append((i, WARN, "title-colon",
-                         "標題不用「主題：說明」的冒號句構，改寫成一句完整的話"
+                         "標題用名詞片語，不用「主題：說明」的冒號句構"
                          "（照錄外部來源原始標題時不在此限）", raw.strip()[:40]))
     for code, rx, word in DEMONSTRATIVE_RULES:
         for msg, snippet in check_zhe_repeat(raw, clean, rx, word):
@@ -658,6 +660,9 @@ def lint_line(i: int, raw: str, clean: str, english: bool, simplified: bool):
         no_anchor = ATTR_ANCHOR_RE.sub("", clean)
         for code, rx, allow, msg in SIMPLIFIED_RULES:
             for m in rx.finditer(no_anchor):
+                # 連結文字多半照錄外部來源的原始標題（例如正體中文的說明頁），不改
+                if in_link_text(no_anchor, m.start()):
+                    continue
                 findings.append((i, WARN, code, msg,
                                  no_anchor[max(0, m.start() - 6): m.start() + 6].strip()))
 
