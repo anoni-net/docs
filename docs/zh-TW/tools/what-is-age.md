@@ -88,7 +88,7 @@ age 也放棄了幾件事。它不簽章，能解開一個檔案不代表知道�
 
 在公開格式裡選 age 而非 PGP，理由是上面那張表的每一列都指向同一件事：沒有選項就沒有設錯的機會，規格短就能在瀏覽器裡實作得小而能審，密語模式不需要任何金鑰管理。[本機檔案加密](../utils/age.md)有密語、passkey 與公鑰三種模式，最簡單的一條只要選檔案、輸入密語、下載。
 
-社群在[持續關注](https://anoni.net/contact/#pgp){target="_blank"}頁公開聯絡信箱 `whisper@anoni.net` 的 PGP 公鑰，寫信給社群時可以用它加密。Thunderbird 與 Proton Mail 都內建 PGP，可以直接用這把公鑰加密。公鑰也是社群在信件往來中長期不變的身分。要把檔案交給社群時，依照[上傳機敏資訊流程](https://anoni.net/join/upload-sensitive/){target="_blank"}用社群自架的 Send 上傳，檔案在瀏覽器加密後才送出。郵件與身分用 PGP，交給社群的檔案用 Send，自己保存的檔案與備份用 age。
+社群在[持續關注](https://anoni.net/contact/#pgp){target="_blank"}頁公開聯絡信箱 `whisper@anoni.net` 的 PGP 公鑰，寫信給社群時可以用它加密。Thunderbird 與 Proton Mail 都內建 PGP，可以直接用這把公鑰加密（步驟見 [PGP 加密郵件入門](./pgp.md)）。公鑰也是社群在信件往來中長期不變的身分。要把檔案交給社群時，依照[上傳機敏資訊流程](https://anoni.net/join/upload-sensitive/){target="_blank"}用社群自架的 Send 上傳，檔案在瀏覽器加密後才送出。郵件與身分用 PGP，交給社群的檔案用 Send，自己保存的檔案與備份用 age。
 
 ## 注意
 
@@ -103,4 +103,5 @@ age 也放棄了幾件事。它不簽章，能解開一個檔案不代表知道�
 - [密語與密碼產生器](../utils/passphrase.md)：在瀏覽器裡抽一組，不送出任何資料
 - [端對端加密](../basics/e2ee.md)：加密在傳輸與儲存兩端各解決什麼
 - [網路中斷時的準備與應對](../scenarios/shutdown.md)：加密備份要斷網也解得開，age 不需要連線
+- [PGP 加密郵件入門](./pgp.md)：在 Thunderbird 與 Proton Mail 收發 PGP 加密信
 - [持續關注](https://anoni.net/contact/#pgp){target="_blank"}：社群聯絡信箱的 PGP 公鑰
