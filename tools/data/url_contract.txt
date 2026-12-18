@@ -1738,6 +1738,22 @@
 	#Use-a-passphrase-not-a-word
 	#Where-to-go-next
 	#Why-you-need-one
+/en/tools/pgp/
+	#Backing-up-your-private-key-and-revocation-certificate
+	#Encrypted-mail-you-receive
+	#Getting-started-with-PGP-encrypted-email
+	#If-your-private-key-is-lost-or-compromised
+	#Importing-an-existing-key
+	#On-a-phone
+	#Primary-Password
+	#Proton-Mail-setup
+	#Public-keys-private-keys-and-fingerprints
+	#Related-reading
+	#Sending-encrypted-mail
+	#The-other-persons-key-and-fingerprint
+	#Thunderbird-setup
+	#What-PGP-does-not-protect
+	#Your-own-key
 /en/tools/phishing/
 	#Common-techniques
 	#Defenses
@@ -3066,6 +3082,22 @@
 	#量子電腦與-2026-年-12-月的新聞
 	#離線金庫KeePassXC與-GNOME-Secrets
 	#雲端同步Bitwarden
+/tools/pgp/
+	#PGP-加密郵件入門
+	#PGP-無法保護的部分
+	#Proton-Mail-的設定
+	#Thunderbird-的設定
+	#主控密碼
+	#公鑰私鑰與指紋
+	#寄出加密信
+	#對方的公鑰與指紋
+	#手機上的選擇
+	#收到的加密信
+	#既有金鑰的匯入
+	#相關閱讀
+	#私鑰與撤銷憑證的備份
+	#私鑰遺失或外洩的處理
+	#自己的金鑰
 /tools/phishing/
 	#假登入頁
 	#可疑附件的開啟方式
@@ -4955,6 +4987,22 @@
 	#系统整合Apple-Passwords--iCloud-Keychain
 	#被要求交出密码的情况
 	#量子计算机与-2026-年-12-月的新闻
+/zh-cn/tools/pgp/
+	#PGP-加密邮件入门
+	#PGP-无法保护的部分
+	#Proton-Mail-的设置
+	#Thunderbird-的设置
+	#主密码
+	#公钥私钥与指纹
+	#发出加密邮件
+	#对方的公钥与指纹
+	#手机上的选择
+	#收到的加密邮件
+	#既有密钥的导入
+	#相关阅读
+	#私钥与吊销证书的备份
+	#私钥遗失或外泄的处理
+	#自己的密钥
 /zh-cn/tools/phishing/
 	#假登录页
 	#可疑附件的打开方式

@@ -61,6 +61,7 @@ icon: material/toolbox-outline
 - [密码管理器入门](./password-manager.md)：Bitwarden、KeePassXC、1Password、Apple Passwords 的取舍，加上 TOTP、Passkey、硬件金钥。
 - [Asian Diceware 密语字典](./asian-diceware.md)：社区参考 EFF 做的 7776 字密语词表，混入亚洲外来语，教你怎么用骰子或安全随机数产生好记又够强的密语。
 - [什么是 age](./what-is-age.md)：规范一页、密钥一行、没有选项的文件加密格式。怎么用、格式长什么样、跟 PGP 差在哪，以及站上的文件加密工具为什么选它。
+- [PGP 加密邮件入门](./pgp.md)：记者或组织请你用 PGP 加密发信时，在 Thunderbird 新建密钥、导入对方的公钥、核对指纹并发出加密邮件，Proton Mail 要补的设置，以及 PGP 无法保护的部分。
 - [邮件别名怎么用，以及它把信任交给谁](./email-alias.md)：转发服务、自有域名 catch-all 与加号子地址的差别，别名把往来记录集中到谁手上，以及哪些场合用得上、哪些场合接不上。
 - [RSS 订阅入门](./rss.md)：不必注册账号、按发布时间排列的网站追踪方式，阅读器如何挑选、本地与云端阅读器的取舍，以及经由 Tor 读取 onion 版本的 feed。
 - [加密货币的隐私光谱](./crypto-privacy-spectrum.md)：BTC、Monero、Zcash、稳定币的隐私差异与自管钱包、multisig。
