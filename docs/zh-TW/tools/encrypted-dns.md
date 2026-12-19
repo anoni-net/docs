@@ -6,7 +6,7 @@ icon: material/dns
 
 # :material-dns: 加密 DNS 怎麼選、怎麼確認真的生效
 
-在手機的 Wi-Fi 設定裡把 DNS 那一欄填成 `1.1.1.1`，是很多人做過的第一個隱私設定。換掉的只有回答你的那台伺服器，查詢本身多半仍然以明文送出去，路徑上的設備照樣讀得到你問過哪些網域。iOS 16 與 macOS 13 起，如果那家 resolver 用 DDR（Discovery of Designated Resolvers）公布了自己的加密端點，系統會自動改走加密[^ddr]，但不是每家都有公布，不能當成保證。
+在手機的 Wi-Fi 設定裡把 DNS 那一欄填成 `1.1.1.1`，是很多人做過的第一個隱私設定。多數情況下，換掉的只有回答你的那台伺服器，查詢本身仍然以明文送出去，路徑上的設備照樣讀得到你問過哪些網域。例外是 iOS 16、macOS 13 以上的 Apple 裝置，如果那家 resolver 用 DDR（Discovery of Designated Resolvers）公布了自己的加密端點，系統會自動改走加密[^ddr]。Cloudflare 的 `1.1.1.1` 就有公布，依 Apple 的說明，填它的新版 iPhone 與 Mac 會自動升級，Quad9 與 Quad101 實測沒有公布，填它們的 IP 仍是明文。
 
 要不要換，看你想解決什麼，想讓電信商看不到你查詢過哪些網域，加密 DNS 有效，代價是換一家業者保管這批紀錄。想繞過封鎖，需先確認封鎖在哪一層。想匿名，加密 DNS 做不到，理由寫在 [常被誤認為匿名的網路](../basics/mistaken-for-anonymity.md)。
 
@@ -71,6 +71,9 @@ DoH 常被說成抗封鎖能力最好，這句話要限縮。它擋住的只有�
 
 家裡有需要保護的成員時，過濾型 resolver 是合理選擇，同一台裝置若還要拿來判斷網路有沒有被封鎖，量測前需先關閉。
 
+<!-- 舊錨點：2026-12 小標題從四家改為三家，保留給外部連結 -->
+<a id="逐一對過官方文件的四家"></a>
+
 ### 逐一對過官方文件的三家
 
 只收三家，因為這三家的位址、加密端點與政策逐一對過它們自己的文件。查證日 `2026-12`。原本也在表上的 Mullvad 已於 2026 年 11 月 2 日停止公共加密 DNS，改為出資贊助 Quad9，之前設過 `dns.mullvad.net` 的裝置需要換掉[^mullvad]。
@@ -78,7 +81,7 @@ DoH 常被說成抗封鎖能力最好，這句話要限縮。它擋住的只有�
 | 服務 | 司法管轄 | 記錄政策 | 獨立稽核 | 不過濾的位址與端點 | 過濾選項 |
 |---|---|---|---|---|---|
 | **Cloudflare** | 美國 | 不寫進長期儲存，25 小時內刪除[^cf-privacy] | 有，四大之一[^cf-privacy] | `1.1.1.1`、`1.0.0.1`、`2606:4700:4700::1111` | `1.1.1.2` 擋惡意軟體、`1.1.1.3` 再加擋成人內容。加密端點 `security.cloudflare-dns.com`、`family.cloudflare-dns.com`[^cf-families] |
-| **Quad9** | 瑞士，基金會設於蘇黎世。曾在德國、法國被訴要求封鎖網域[^quad9-press]，2026 年 11 月起停止對法國提供服務[^quad9-france] | 不收集、不記錄使用者 IP，IP 只在記憶體中留到處理完該筆查詢，保留的是不含個資的統計計數[^quad9-privacy] | 未於本次查證的頁面載明 | `9.9.9.10`、`149.112.112.10`、`dns10.quad9.net`、`https://dns10.quad9.net/dns-query` | `9.9.9.9`（預設位址）擋惡意軟體、`9.9.9.11` 再加 ECS[^quad9]。2026 年 6 月 15 日起每個位址都驗證 DNSSEC，`9.9.9.10` 也包括在內[^quad9-dnssec] |
+| **Quad9** | 瑞士，基金會設於蘇黎世。曾在德國、法國被訴要求封鎖網域[^quad9-press]，2026 年 11 月起停止對法國提供服務[^quad9-france] | 不收集、不記錄使用者 IP，IP 只在記憶體中留到處理完該筆查詢，保留的是統計計數，最細到 IPv4 /24、IPv6 /56 網段與所屬的 ASN（網路業者編號）[^quad9-privacy] | 未於本次查證的頁面載明 | `9.9.9.10`、`149.112.112.10`、`dns10.quad9.net`、`https://dns10.quad9.net/dns-query` | `9.9.9.9`（預設位址）擋惡意軟體、`9.9.9.11` 再加 ECS[^quad9]。2026 年 6 月 15 日起每個位址都驗證 DNSSEC，`9.9.9.10` 也包括在內[^quad9-dnssec] |
 | **Quad101** | 臺灣，由 TWNIC 營運 | 暫時性紀錄最長保留 30 天，內容含來源與目的 IP、查詢網域與時間[^quad101-privacy] | 未於本次查證的頁面載明 | 沒有不過濾的選項。`101.101.101.101`、`101.102.103.104`、`2001:de4::101`、`2001:de4::102`，官網說明支援 DoH 與 DoT 但未公布端點[^quad101] | 預設過濾釣魚、惡意軟體、殭屍網路 C&C，以及「違反適用法令之內容網域」[^quad101-terms] |
 
 這張表有兩個容易誤解的地方。第一，Quad9 對外主打的 `9.9.9.9` 是**有過濾**的那一組，不想要過濾需改用 `9.9.9.10`，預設值跟 Cloudflare 剛好相反。第二，Quad9 的 `9.9.9.11` 多出來的 ECS（EDNS Client Subnet）會把你 IP 位址的一段前綴附在查詢裡送給權威伺服器，用途是讓 CDN 選近一點的節點，代價是原本只有 resolver 知道的來源資訊，上游也拿得到一部分，以隱私而言那是減項。
@@ -115,11 +118,11 @@ Tor Browser 不使用系統的 DNS 設定。Tor 的 SOCKS 介面直接收主機�
 | **Android 私人 DNS**（自動） | 不必填 | 網路的 resolver 支援時才升級為加密，不支援則維持明文[^android-dot] |
 | **iOS** | 內建 Wi-Fi 設定的 DNS 欄位只收 IP，也套用不到行動網路。要加密得裝業者的 App 或設定描述檔[^cf-ios]，描述檔用的 DNSSettings 格式自 iOS 27 起被 Apple 標為淘汰，改用新的宣告式設定[^apple-dns] | 依所裝的 App 而定 |
 | **macOS** | 網路設定的 DNS 欄位同樣填 IP，加密要另外處理[^cf-macos] | 依做法而定 |
-| **Windows** | 填 IP，再從 DoH 選單開啟加密。Windows 11 中，IP 在內建已知清單裡可以用自動範本，不在清單裡就選手動範本，自己填 DoH 網址[^win11-dns] | 打開「退回明文」（Fallback to plaintext）時，DoH 送不出去就改用明文[^win11-dns]，微軟的 Windows Server 文件明白寫著這種情況不會給你任何通知[^ms-doh] |
+| **Windows** | 填 IP，再從 DoH 選單開啟加密，Windows 10 的設定畫面沒有這個選單[^win11-dns]。Windows 11 中，IP 在內建已知清單裡可以用自動範本，不在清單裡就選手動範本，自己填 DoH 網址[^win11-dns] | 打開「退回明文」（Fallback to plaintext）時，DoH 送不出去就改用明文[^win11-dns]，微軟的 Windows Server 文件明白寫著這種情況不會給你任何通知[^ms-doh] |
 | **Firefox** | 選 resolver 並設定解析模式 | 模式 `2` 解析失敗時退回系統原生的解析器，模式 `3` 只用加密不退回[^mozilla-trr] |
 | **Chrome** | 選現有供應商或自訂供應商 | 自動模式遇到問題會改用未加密，選了自訂供應商就不會退回[^chrome-dns] |
 
-**Windows 是「填 IP 就不是加密」這條通則的例外**，Windows 11 靠內建對照表或你自己填的範本把 IP 換成加密端點。**iOS 沒有內建的加密 DNS 欄位**，只在 Wi-Fi 設定裡填 `1.1.1.1` 不保證加密，只有 resolver 公布了 DDR 紀錄時才會自動升級[^ddr]，而且行動網路完全沒被涵蓋。**很多設定會靜默退回明文**，Windows 打開退回明文時、Firefox 模式 `2`、Chrome 自動模式都是，Android 指定主機名稱的嚴格模式反而是少數失敗就直接斷掉的做法。
+**Windows 是「填 IP 就不是加密」這條通則的例外**，Windows 11 靠內建對照表或你自己填的範本把 IP 換成加密端點，Windows 10 沒有這個設定。**iOS 沒有內建的加密 DNS 欄位**，在 Wi-Fi 設定裡填 IP 不保證加密，只有那家 resolver 公布了 DDR 紀錄才會自動升級[^ddr]（`1.1.1.1` 有，Quad9、Quad101 實測沒有），而且行動網路完全沒被涵蓋。**很多設定會靜默退回明文**，Windows 打開退回明文時、Firefox 模式 `2`、Chrome 自動模式都是，Android 指定主機名稱的嚴格模式反而是少數失敗就直接斷掉的做法。
 
 Firefox 另外有一個機制，網路可以透過一個特定的查詢回應讓它自行停用加密 DNS，官方的診斷代碼裡稱為 canary heuristic[^firefox-trr-skip]。企業網路會用到它，代價是你的瀏覽器可能在你不知情的狀況下退回明文。
 
@@ -163,7 +166,7 @@ DoT 的第 853 埠很容易被擋掉。DoH 混在 HTTPS 裡比較難用埠號擋
 
 紀錄保留期間也長於境外那兩家，官方說明是僅保留最低限度的查詢資料，暫時性紀錄最長 30 天，內容包含來源與目的 IP、連接埠、查詢類型、網域名稱、時間戳與回應資料，長期保留的則是排除個人資訊的抽樣[^quad101-privacy]。對照 Cloudflare 對 `1.1.1.1` 承諾的 25 小時內刪除，差距在這裡。
 
-加密端點則沒有公布，官網說明支援 DoH 與 DoT，卻沒有給出主機名稱或網址[^quad101-terms]。照前面說過的邏輯，只填 `101.101.101.101` 這個 IP 得到的是明文查詢。2026 年 12 月實測，它沒有公布 DDR 紀錄，新版 Apple 系統不會自動升級。`dns.twnic.tw` 的 DoH（`https://dns.twnic.tw/dns-query`）與 DoT 都能用，但這組端點不在官方文件裡，隨時可能變動，要長期使用最好先向 TWNIC 確認。
+加密端點則沒有公布，官網說明支援 DoH 與 DoT，卻沒有給出主機名稱或網址[^quad101-terms]。照前面說過的邏輯，只填 `101.101.101.101` 這個 IP 得到的是明文查詢。2026 年 12 月實測，它沒有公布 DDR 紀錄，新版 Apple 系統不會自動升級。同月實測另有可用的 DoH 與 DoT 端點，但 TWNIC 沒有公開，這裡不列出，想用加密請先向 TWNIC 確認。
 
 選 Quad101 等於把資料留在臺灣、交給本地機構保管，代價是接受一組包含法令遵循在內的過濾，以及長於境外那兩家的紀錄保留期間。這個取捨沒有標準答案，但它跟表上另外兩家不是同一種產品，選之前先知道差在哪裡。
 
@@ -263,7 +266,7 @@ DoT 的第 853 埠很容易被擋掉。DoH 混在 HTTPS 裡比較難用埠號擋
 [^ech]: [RFC 9849: TLS Encrypted Client Hello](https://www.rfc-editor.org/rfc/rfc9849.html){target="_blank"} - IETF（2026-03）。
 [^android-doh3]: [DNS-over-HTTP/3 in Android](https://security.googleblog.com/2022/07/dns-over-http3-in-android.html){target="_blank"} - Google Security Blog（2022-07）。
 [^apple-dns]: [DNSSettings](https://developer.apple.com/documentation/devicemanagement/dnssettings){target="_blank"} - Apple 開發者文件，iOS 27 起標為淘汰、改用 `com.apple.configuration.network.dns-settings` 的說明在此頁。
-[^win11-dns]: [Essential network settings and tasks in Windows](https://support.microsoft.com/en-us/windows/experience/connectivity-networking/essential-network-settings-and-tasks-in-windows){target="_blank"} - Microsoft 支援，Windows 11 的自動範本、手動範本與退回明文選項在此頁。
+[^win11-dns]: [Essential network settings and tasks in Windows](https://support.microsoft.com/en-us/windows/experience/connectivity-networking/essential-network-settings-and-tasks-in-windows){target="_blank"} - Microsoft 支援，Windows 11 的自動範本、手動範本、退回明文選項，以及 Windows 10 沒有這個設定的說明都在此頁。
 [^hinet-filter]: [常見問題](https://familycare.hinet.net/faq){target="_blank"} - 中華電信色情守門員，改用非 HiNet DNS 就無法過濾的說明在此頁。
 [^fraud-law]: [詐欺犯罪危害防制條例 第 42 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080226&flno=42){target="_blank"} - 全國法規資料庫。
 [^twnic-rpz]: [TWNIC 依法執行主管機關命令，啟動 DNS RPZ 技術屏蔽措施](https://twnic.tw/blog/contents.php?id=69){target="_blank"} - TWNIC（2025-12-04）。
