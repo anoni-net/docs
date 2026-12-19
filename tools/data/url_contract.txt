@@ -1642,7 +1642,6 @@
 	#Enterprise-and-campus-networks
 	#FAQ
 	#Filtering-resolvers-cut-both-ways
-	#Four-operators-checked-line-by-line
 	#Get-involved
 	#How-to-check-you-got-it-right
 	#How-to-choose-encrypted-DNS-and-how-to-check-it-actually-works
@@ -1655,6 +1654,7 @@
 	#Test-it-once
 	#The-checklist-to-take-away
 	#The-resolver-is-your-new-observer
+	#Three-operators-checked-line-by-line
 	#What-each-platform-takes-and-what-happens-when-it-fails
 	#What-encrypted-DNS-does-not-cover
 	#What-is-logged-and-for-how-long
@@ -2998,7 +2998,7 @@
 	#看你改的是哪一層
 	#自架不等於沒有代價
 	#記錄什麼留多久
-	#逐一對過官方文件的四家
+	#逐一對過官方文件的三家
 	#過不過濾
 	#過濾型-resolver-的兩面
 /tools/grapheneos/
@@ -4903,7 +4903,7 @@
 	#记录什么留多久
 	#过不过滤
 	#过滤型-resolver-的两面
-	#逐一对过官方文档的四家
+	#逐一对过官方文档的三家
 /zh-cn/tools/grapheneos/
 	#Android-17-之后Google-收紧-AOSP-与-Pixel-数据的开放程度
 	#GrapheneOS高度隐私的行动作业系统
