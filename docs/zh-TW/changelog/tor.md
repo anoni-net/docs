@@ -25,7 +25,7 @@ Alpha 從 16.0a6（2026 年 5 月）起改以 Firefox beta 為基底，逐版小
 - <span class="chan-tag chan-tag--alpha">Alpha</span>Alpha 通道僅供測試，一般使用者請繼續用穩定版（16.x）。
 - Firefox 基底換到 158.0a1，Android 版的 GeckoView 同步（公告開頭的提醒沿用上一版的文字寫成 156.0a1，變更清單與內文寫的是 158.0a1）。公告同樣提醒，這個基底不是 Firefox 最新的版本，含有上游已經修掉的安全問題。
 - Android 版第一次有電路顯示，而且已經畫得出多路徑（conflux）電路（tor-browser#44637），設計還沒定案。為了控制安裝檔的大小，Android 版沒有內建 GeoIP 資料庫，暫時顯示不出中繼所在的地區，Tor Project 正在規劃連上 Tor 網路之後再經由 Tor 下載。
-- 安裝檔大小也影響了功能取捨。換到 158.0a1 之後 Android 版大了 2 MB 以上，逼近 Google Play 的 100 MB 上限，Tor Project 在建置時直接關掉 WebGPU（tor-browser#45581），光這一項就讓主程式庫小了 3.4 MB。WebGPU 容易被拿來做瀏覽器指紋，16.0 穩定版已經停用，公告寫明之後也不太可能開啟。Android 版的建置另外關掉了中繼功能（tor-browser-build#41970）。
+- 安裝檔大小也影響了功能取捨。換到 158.0a1 之後 Android 版大了 2 MB 以上，超過 Google Play 的 100 MB 上限（tor-browser-build#41968），Tor Project 在建置時直接關掉 WebGPU（tor-browser#45581），光這一項就讓主程式庫小了 3.4 MB。WebGPU 容易被拿來做瀏覽器指紋，16.0 穩定版已經停用，公告寫明之後也不太可能開啟。Android 版的建置另外關掉了中繼功能（tor-browser-build#41970）。
 - 內建的 tor 升到 0.4.9.18，OpenSSL 升至 3.5.10，NoScript 升至 13.6.40.90201984，Go 工具鏈升到 1.27.5。發布檔的簽章子金鑰維持 `022DA248432D2A0E0F54E65E316C1FACD62D07D9`，已用 17.0a2 的 `sha256sums-signed-build.txt.asc` 核對。
 
 ## Tor Browser 16.0.4
@@ -33,7 +33,7 @@ Alpha 從 16.0a6（2026 年 5 月）起改以 Firefox beta 為基底，逐版小
 > 2026-12-08 · [上游公告](https://blog.torproject.org/new-release-tor-browser-1604/){target="_blank"}
 
 - <span class="chan-tag chan-tag--stable">穩定版</span>主要帶進 Firefox 的安全修補，桌面版與 Android 版都更新到這一版。基底換到 153.9.0esr（tor-browser#45542），Android 版的 GeckoView 同步，另外從 Firefox 162 backport 安全修補（tor-browser#45549）。Mozilla 12 月 8 日的 ESR 153.9 公告列了 103 個 CVE，High 68 個、Moderate 24 個、Low 11 個。Mozilla 沒有標注任何一項已被實際利用，Tor Project 的公告也沒有提到。
-- 內建的 tor 升到 12 月 2 日的 0.4.9.18，帶兩個 TROVE 編號，都在建置與加密設定這一層。TROVE-2026-074 是 tor 搭配 OpenSSL 4.x 時，指定的金鑰交換群組會整組被捨棄、改用 OpenSSL 的預設清單，Tor Browser 內建的是 OpenSSL 3.5，不受影響。TROVE-2026-076 是用舊版 autoconf 產生的建置腳本可能誤判，編譯時沒有套用 `-fPIE` 這類強化選項，Linux 版的建置環境跟著改用 autoconf 2.70（tor-browser-build#41951）。
+- 內建的 tor 升到 12 月 2 日的 0.4.9.18，帶兩個 TROVE 編號，都在建置與加密設定這一層。TROVE-2026-074 是 tor 搭配 OpenSSL 4.x 時，指定的金鑰交換群組會整組被捨棄、改用 OpenSSL 的預設清單，這個問題只發生在 OpenSSL 4.x，Tor Browser 內建的是 OpenSSL 3.5。TROVE-2026-076 是用舊版 autoconf 產生的建置腳本可能誤判，編譯時沒有套用 `-fPIE` 這類強化選項，Linux 版的建置環境跟著改用 autoconf 2.70（tor-browser-build#41951）。
 - 同一版 tor 對用戶端另有一項 onion 位址的修正。v3 位址裡標示的版本現在一定要是 3，否則有人可以發出同一個位址的多個變體，日後用來分辨是哪一位使用者造訪（bug 41497）。
 - OpenSSL 升至 3.5.10，NoScript 升至 13.6.40.1984，Android 版的 Zstandard 升到 1.6.0。發布檔的簽章子金鑰維持 `022DA248432D2A0E0F54E65E316C1FACD62D07D9`，已用 16.0.4 的 `sha256sums-signed-build.txt.asc` 核對。
 

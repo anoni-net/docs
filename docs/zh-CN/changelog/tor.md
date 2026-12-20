@@ -25,7 +25,7 @@ Alpha 从 16.0a6（2026 年 5 月）起改以 Firefox beta 为基底，逐版小
 - <span class="chan-tag chan-tag--alpha">Alpha</span>Alpha 通道仅供测试，一般用户请继续使用稳定版（16.x）。
 - Firefox 基底换到 158.0a1，Android 版的 GeckoView 同步（公告开头的提醒沿用上一版的文字写成 156.0a1，变更清单与正文写的是 158.0a1）。公告同样提醒，这个基底不是 Firefox 最新的版本，含有上游已经修复的安全问题。
 - Android 版第一次有电路显示，而且已经能画出多路径（conflux）电路（tor-browser#44637），设计还没定案。为了控制安装包的大小，Android 版没有内置 GeoIP 数据库，暂时显示不出中继所在的地区，Tor Project 正在规划连上 Tor 网络之后再通过 Tor 下载。
-- 安装包大小也影响了功能取舍。换到 158.0a1 之后 Android 版大了 2 MB 以上，逼近 Google Play 的 100 MB 上限，Tor Project 在构建时直接关掉 WebGPU（tor-browser#45581），光这一项就让主程序库小了 3.4 MB。WebGPU 容易被用来做浏览器指纹，16.0 稳定版已经停用，公告写明之后也不太可能开启。Android 版的构建另外关掉了中继功能（tor-browser-build#41970）。
+- 安装包大小也影响了功能取舍。换到 158.0a1 之后 Android 版大了 2 MB 以上，超过 Google Play 的 100 MB 上限（tor-browser-build#41968），Tor Project 在构建时直接关掉 WebGPU（tor-browser#45581），光这一项就让主程序库小了 3.4 MB。WebGPU 容易被用来做浏览器指纹，16.0 稳定版已经停用，公告写明之后也不太可能开启。Android 版的构建另外关掉了中继功能（tor-browser-build#41970）。
 - 内置的 tor 升到 0.4.9.18，OpenSSL 升至 3.5.10，NoScript 升至 13.6.40.90201984，Go 工具链升到 1.27.5。发布文件的签名子密钥维持 `022DA248432D2A0E0F54E65E316C1FACD62D07D9`，已用 17.0a2 的 `sha256sums-signed-build.txt.asc` 核对。
 
 ## Tor Browser 16.0.4
@@ -33,7 +33,7 @@ Alpha 从 16.0a6（2026 年 5 月）起改以 Firefox beta 为基底，逐版小
 > 2026-12-08 · [上游公告](https://blog.torproject.org/new-release-tor-browser-1604/){target="_blank"}
 
 - <span class="chan-tag chan-tag--stable">稳定版</span>主要带进 Firefox 的安全修补，桌面版与 Android 版都更新到这一版。基础换到 153.9.0esr（tor-browser#45542），Android 版的 GeckoView 同步，另外从 Firefox 162 backport 安全修补（tor-browser#45549）。Mozilla 12 月 8 日的 ESR 153.9 公告列了 103 个 CVE，High 68 个、Moderate 24 个、Low 11 个。Mozilla 没有标注任何一项已被实际利用，Tor Project 的公告也没有提到。
-- 内置的 tor 升到 12 月 2 日的 0.4.9.18，带两个 TROVE 编号，都在构建与加密设置这一层。TROVE-2026-074 是 tor 搭配 OpenSSL 4.x 时，指定的密钥交换组会整组被舍弃、改用 OpenSSL 的默认列表，Tor Browser 内置的是 OpenSSL 3.5，不受影响。TROVE-2026-076 是用旧版 autoconf 生成的构建脚本可能误判，编译时没有套用 `-fPIE` 这类加固选项，Linux 版的构建环境跟着改用 autoconf 2.70（tor-browser-build#41951）。
+- 内置的 tor 升到 12 月 2 日的 0.4.9.18，带两个 TROVE 编号，都在构建与加密设置这一层。TROVE-2026-074 是 tor 搭配 OpenSSL 4.x 时，指定的密钥交换组会整组被舍弃、改用 OpenSSL 的默认列表，这个问题只发生在 OpenSSL 4.x，Tor Browser 内置的是 OpenSSL 3.5。TROVE-2026-076 是用旧版 autoconf 生成的构建脚本可能误判，编译时没有套用 `-fPIE` 这类加固选项，Linux 版的构建环境跟着改用 autoconf 2.70（tor-browser-build#41951）。
 - 同一版 tor 对客户端另有一项 onion 地址的修正。v3 地址里标示的版本现在一定要是 3，否则有人可以发出同一个地址的多个变体，日后用来分辨是哪一位用户访问（bug 41497）。
 - OpenSSL 升至 3.5.10，NoScript 升至 13.6.40.1984，Android 版的 Zstandard 升到 1.6.0。发布文件的签名子密钥维持 `022DA248432D2A0E0F54E65E316C1FACD62D07D9`，已用 16.0.4 的 `sha256sums-signed-build.txt.asc` 核对。
 

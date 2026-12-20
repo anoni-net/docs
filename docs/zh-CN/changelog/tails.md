@@ -42,7 +42,7 @@ Tails 官方只区分紧急发布与排程发布，中间那一层是社区志�
 - Tor Browser 升至 16.0.4，基础更新到 153.9.0esr，Mozilla 的 ESR 153.9 公告列了 103 个 CVE（见 [Tor 更新日志](./tor.md)）。Tor 客户端升至 0.4.9.18，带两个 TROVE 编号。
 - 内核升到 6.12.121，涵盖 Debian 12 月 7 日的内核安全公告（DSA-6688-1）。LibreOffice 从 25.2.3 升到 26.8.3。
 - Persistent Storage 快满的时候会弹出警告。Persistent Storage 设置里的「其他软件」（Additional Software）改名为「Debian 软件包」（Debian Packages），「应用程序」（Applications）一节改名为「内置应用的数据」（Data from Included Apps）。
-- 这一版在部分电脑上无法启动，12 月 17 日的 7.19.1 修好了（见上一则）。7.17.1 暂时移除的 uBlock Origin，7.19 的公告仍然没有提到是否加回来。
+- 7.19 在部分电脑上无法启动，12 月 17 日的 7.19.1 修好了（见上一则）。7.17.1 暂时移除的 uBlock Origin，7.19 的公告仍然没有提到是否加回来。
 - 可从 Tails 7.0 以后版本自动升级。全新安装会清除既有的 Persistent Storage。
 
 ## Tails 7.18

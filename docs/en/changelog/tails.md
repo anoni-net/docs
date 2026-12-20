@@ -42,7 +42,7 @@ The Tails project only distinguishes emergency from scheduled releases. The midd
 - Tor Browser moves to 16.0.4, rebased on 153.9.0esr; Mozilla's ESR 153.9 advisory lists 103 CVEs (see the [Tor changelog](./tor.md)). The Tor client moves to 0.4.9.18, which carries two TROVE identifiers.
 - The kernel moves to 6.12.121, covering Debian's kernel security advisory of 7 December (DSA-6688-1). LibreOffice moves from 25.2.3 to 26.8.3.
 - A warning now appears when Persistent Storage is almost full. In the Persistent Storage settings, "Additional Software" is renamed "Debian Packages", and the "Applications" section is renamed "Data from Included Apps".
-- This release fails to start on some computers, which 7.19.1 fixed on 17 December (see the entry above). The 7.19 announcement still does not say whether uBlock Origin, temporarily removed in 7.17.1, is back.
+- 7.19 fails to start on some computers, which 7.19.1 fixed on 17 December (see the entry above). The 7.19 announcement still does not say whether uBlock Origin, temporarily removed in 7.17.1, is back.
 - Automatic upgrades are available from Tails 7.0 or later. A fresh install wipes any existing Persistent Storage.
 
 ## Tails 7.18
