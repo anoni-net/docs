@@ -24,6 +24,27 @@ A compromise on Tails means something different from a compromise on an ordinary
 
 The Tails project only distinguishes emergency from scheduled releases. The middle tier is a judgement community volunteers add after reading each advisory. Where the call is unclear, we round up.
 
+## Tails 7.19.1
+
+> 2026-12-17 · [Upstream announcement](https://tails.net/news/version_7.19.1/){target="_blank"} · [Known vulnerabilities in 7.19](https://tails.net/security/known_security_vulnerabilities_in_7.19/){target="_blank"}
+
+- <span class="urg-tag urg-tag--now">Now</span>An emergency release fixing several security vulnerabilities in the Linux kernel, and also fixing 7.19 failing to start on some computers. Tails also published a known-vulnerabilities notice for 7.19 asking users to upgrade as soon as possible. Upstream does not mention active exploitation.
+- The kernel moves to 6.12.122, covering Debian's kernel security advisory of 16 December (DSA-6716-1). The Tails announcement does not list which vulnerabilities were fixed.
+- On some computers that previously worked, 7.19 stops after the Boot Loader menu and cannot continue (issue 22014). If you are stuck on 7.19, try starting on another computer or on different USB ports in turn, then upgrade automatically to 7.19.1; if none of that works, do a manual upgrade.
+- From this release, Tails refuses to start if the ISO image (the version meant for DVDs and virtual machines) was written to a USB stick, which happens most often when writing with Rufus. Install on a USB stick with the USB image.
+- Automatic upgrades are available from Tails 7.0 or later. A fresh install wipes any existing Persistent Storage.
+
+## Tails 7.19
+
+> 2026-12-08 · [Upstream announcement](https://tails.net/news/version_7.19/){target="_blank"} · [Known vulnerabilities in 7.18](https://tails.net/security/known_security_vulnerabilities_in_7.18/){target="_blank"}
+
+- <span class="urg-tag urg-tag--soon">Soon</span>A scheduled release that brings in Tor Browser security updates. Tails also published a known-vulnerabilities notice for 7.18 asking users to upgrade as soon as possible. Upstream does not mention active exploitation.
+- Tor Browser moves to 16.0.4, rebased on 153.9.0esr; Mozilla's ESR 153.9 advisory lists 103 CVEs (see the [Tor changelog](./tor.md)). The Tor client moves to 0.4.9.18, which carries two TROVE identifiers.
+- The kernel moves to 6.12.121, covering Debian's kernel security advisory of 7 December (DSA-6688-1). LibreOffice moves from 25.2.3 to 26.8.3.
+- A warning now appears when Persistent Storage is almost full. In the Persistent Storage settings, "Additional Software" is renamed "Debian Packages", and the "Applications" section is renamed "Data from Included Apps".
+- This release fails to start on some computers, which 7.19.1 fixed on 17 December (see the entry above). The 7.19 announcement still does not say whether uBlock Origin, temporarily removed in 7.17.1, is back.
+- Automatic upgrades are available from Tails 7.0 or later. A fresh install wipes any existing Persistent Storage.
+
 ## Tails 7.18
 
 > 2026-11-24 · [Upstream announcement](https://tails.net/news/version_7.18/){target="_blank"} · [Known vulnerabilities in 7.17.1](https://tails.net/security/known_security_vulnerabilities_in_7.17.1/){target="_blank"}

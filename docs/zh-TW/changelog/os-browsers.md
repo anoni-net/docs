@@ -1,6 +1,6 @@
 ---
 title: 作業系統與瀏覽器的已遭利用漏洞
-description: iOS、macOS、Windows、Android 與 Chrome 已遭實際利用的漏洞整理，只收上游標注已被利用或進了 CISA 已知遭利用漏洞目錄的項目，寫明影響哪些版本、要更新到哪一版。
+description: iOS、macOS、Windows、Android、Chrome 與 Firefox 已遭實際利用的漏洞整理，只收上游標注已被利用或進了 CISA 已知遭利用漏洞目錄的項目，寫明影響哪些版本、要更新到哪一版。
 icon: material/shield-alert-outline
 digest:
   name: 作業系統與瀏覽器
@@ -81,6 +81,20 @@ Android 裝置的實際修補等級由手機廠決定，跟 Google 公告的日�
 
 iPhone 與 iPad 上的 Chrome 與 Firefox 用的是 Apple 的 WebKit 引擎，修補跟著系統更新走。Edge、Brave 這類以 Chromium 為基底的瀏覽器要等各自的更新。
 
+## Windows 2026 年 12 月
+
+> 2026-12-08 · [MSRC](https://msrc.microsoft.com/update-guide){target="_blank"} · [IIS 緊急更新的說明](https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519){target="_blank"}
+
+- <span class="urg-tag urg-tag--now">立刻</span>兩個影響桌面版的漏洞先後進了 CISA 的已知遭利用漏洞目錄（KEV），一個在 12 月 8 日的例行更新修掉，另一個在 12 月 10 日以額外的緊急更新（out-of-band）修補。兩個都要裝完更新、重新開機才生效。
+- CVE-2026-145705：HTTP.sys 的越界讀取。HTTP.sys 是 Windows 內建、替各種服務接收 HTTP 請求的核心元件，攻擊者不需要登入，送出特製的 HTTP 請求就能讀到高權限行程的記憶體內容，CVSS 7.5。12 月 8 日發布時微軟標為沒有被利用，12 月 16 日修訂資料，寫明已經掌握可靠的利用證據，CISA 同一天收進 KEV。資料裡的 Exploited 欄位到 12 月 19 日仍是 No，只看那個欄位會漏掉它。
+- HTTP.sys 那一項影響 Windows 10 的 1809、21H2、22H2，Windows 11 的 24H2、25H2、26H1、26H2，以及 Windows Server 2019 以後，裝了 12 月例行更新就已經涵蓋。
+- CVE-2026-105519：IIS（Internet Information Services，Windows 內建的網頁伺服器）的路徑解析錯誤。攻擊者不需要登入、也不需要使用者操作，送出特製的請求就可能繞過網站的存取限制，最嚴重可以遠端執行程式碼，CVSS 8.1。成立的條件是網站用了 ASP.NET 的表單驗證（Forms authentication）或以網址設定的授權。微軟在 12 月 10 日發布時就標為已被利用、已公開揭露，CISA 同一天收進 KEV。
+- Windows 10 與 11 都在 IIS 那一項的範圍內，但 IIS 預設沒有安裝，一般個人電腦多半沒有開。在自己電腦上架網站或做 ASP.NET 開發的人要優先處理，Visual Studio 2017 以後的幾個版本也列在受影響產品裡。緊急更新是累積更新，還沒裝 12 月例行更新的人裝這一個就同時涵蓋兩者，只需重新開機一次。
+- 同月另有三項標為已被利用，但都在伺服器或雲端，依本頁判準不另外列出。ASP.NET 動態編譯的 .NET Framework 漏洞（CVE-2026-142748）從 12 月 9 日起有攻擊證據，CISA 註記已被用在勒索軟體攻擊。另外兩項是 Exchange Server 的 Outlook 網頁版跨站腳本（CVE-2026-145693）與 Azure API Management（CVE-2026-139934）。管理 ASP.NET 網站或 Exchange 的人要另外處理。
+- 以微軟 12 月 19 日修訂的資料計算，12 月有 3763 個 CVE，385 個被評為 Critical（以相異 CVE 計），受影響產品列了 Windows 的有 811 個。總數裡 Azure Linux 佔 1752 個、Edge 佔 666 個，12 月 9 日以後首次登錄的 1255 個也幾乎都在這兩條產品線。
+- 不需要登入、從網路就能觸發的 CVSS 9.8 有四個打得到桌面版，Kerberos（CVE-2026-132566）、QUIC（CVE-2026-135352）、OLE（CVE-2026-135353）與 OpenSSH for Windows（CVE-2026-125570）。OLE 那一個被微軟評為較可能被利用，應用程式處理特製的檔案就會觸發。OpenSSH 那一個只影響有開 OpenSSH 伺服器的電腦。四個都沒有標為已被利用，跟著平常的更新節奏裝上即可。
+- 公開揭露、還沒有被利用的有朗讀程式（Narrator）的提權（CVE-2026-135312）。實際接觸到電腦的人可以在鎖定畫面用朗讀程式繞過登入限制，前提是裝置提供 Microsoft 帳號登入的選項。
+
 ## Chrome 2026 年 11 月
 
 > 2026-11-23 · [Chrome Releases](https://chromereleases.googleblog.com/2026/11/){target="_blank"}
@@ -152,6 +166,7 @@ iPhone 與 iPad 上的 Chrome 與 Firefox 用的是 Apple 的 WebKit 引擎，�
 - 需要靠近裝置的攻擊也有幾項，Wi-Fi 一個在無線電範圍內就能損毀行程記憶體（CVE-2026-113909），AccessorySetupKit 一個讓惡意 app 未經同意取用藍牙，Accounts 一個讓取得信任配對裝置的攻擊者讀寫任意檔案（CVE-2026-112612）。27.2 另有 Thread（智慧家庭裝置用的網路協定）一個鄰近的攻擊者可以製造惡意流量、加入 Thread 網路的問題。
 - 兩份清單仍然不是包含關係，26.7.2 有 15 個沒有出現在 27.2 的清單裡，其中 13 個 Apple 在同一天補進 9 月的 27 公告，代表 27 推出時就已經修好。
 - 上面的數字是初版的。Apple 在 11 月 20 日修訂這兩份公告，27.2 從 163 個增加到 172 個、26.7.2 從 134 個增加到 138 個。兩條線都補進了 Storage 一個 app 可以取得 root 權限的問題（CVE-2026-112487），以及 AVEVideoEncoder 一個使用者可以造成任意程式碼執行的問題（CVE-2026-114025）。修訂後 26.7.2 沒有出現在 27.2 清單裡的變成 16 個，其中 13 個在 27 的公告裡。修訂後的公告仍然沒有標注任何一項已被實際利用，已經裝了 27.2 或 26.7.2 以後版本的人不需要再做什麼。
+- Apple 在 12 月 14 日再修訂一次，27.2 增加到 206 個、26.7.2 增加到 155 個。補進的項目以 ImageIO 最多，處理惡意圖片可能損毀或洩漏行程記憶體，27.2 補了 8 個、26.7.2 補了 3 個。27.2 另補進 Kernel 兩個 app 可能損毀或寫入核心記憶體的問題（CVE-2026-112549、CVE-2026-112694）。這次修訂同樣沒有標注任何一項已被實際利用，已經裝了 27.2 或 26.7.2 以後版本的人不需要再做什麼。
 - 10 月 23 日另有只給 iPhone Duo 的 27.1，Apple 註記那一版沒有公布任何 CVE 項目。
 
 ## Windows 2026 年 10 月
