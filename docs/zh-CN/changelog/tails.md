@@ -24,6 +24,27 @@ Tails 上的漏洞后果跟一般操作系统不同。取得管理员权限等�
 
 Tails 官方只区分紧急发布与排程发布，中间那一层是社区志愿者读完公告后补的判断。判断不确定时以较高一级为准。
 
+## Tails 7.19.1
+
+> 2026-12-17 · [上游公告](https://tails.net/news/version_7.19.1/){target="_blank"} · [7.19 已知漏洞公告](https://tails.net/security/known_security_vulnerabilities_in_7.19/){target="_blank"}
+
+- <span class="urg-tag urg-tag--now">立刻</span>紧急发布，修补 Linux 内核的多个安全漏洞，同时修好 7.19 在部分电脑上无法启动的问题。Tails 另外发了一份 7.19 的已知漏洞公告，要求尽快升级。上游没有提到已被实际利用。
+- 内核升到 6.12.122，涵盖 Debian 12 月 16 日的内核安全公告（DSA-6716-1）。Tails 的公告没有列出修了哪些漏洞。
+- 7.19 在部分过去能正常使用的电脑上，启动停在启动菜单（Boot Loader）之后就无法继续（issue 22014）。卡在 7.19 的人可以换一台电脑、或轮流试不同的 USB 端口启动，再自动升级到 7.19.1，都不行的话改用手动升级。
+- 用 ISO 镜像文件（给 DVD 与虚拟机用的版本）写进 U 盘的 Tails，这一版起会拒绝启动，用 Rufus 写入时特别容易遇到。U 盘要用 USB 镜像文件安装。
+- 可从 Tails 7.0 以后版本自动升级。全新安装会清除既有的 Persistent Storage。
+
+## Tails 7.19
+
+> 2026-12-08 · [上游公告](https://tails.net/news/version_7.19/){target="_blank"} · [7.18 已知漏洞公告](https://tails.net/security/known_security_vulnerabilities_in_7.18/){target="_blank"}
+
+- <span class="urg-tag urg-tag--soon">尽快</span>例行排程版本，带进 Tor Browser 的安全更新。Tails 另外发了一份 7.18 的已知漏洞公告，要求尽快升级。上游没有提到已被实际利用。
+- Tor Browser 升至 16.0.4，基础更新到 153.9.0esr，Mozilla 的 ESR 153.9 公告列了 103 个 CVE（见 [Tor 更新日志](./tor.md)）。Tor 客户端升至 0.4.9.18，带两个 TROVE 编号。
+- 内核升到 6.12.121，涵盖 Debian 12 月 7 日的内核安全公告（DSA-6688-1）。LibreOffice 从 25.2.3 升到 26.8.3。
+- Persistent Storage 快满的时候会弹出警告。Persistent Storage 设置里的「其他软件」（Additional Software）改名为「Debian 软件包」（Debian Packages），「应用程序」（Applications）一节改名为「内置应用的数据」（Data from Included Apps）。
+- 7.19 在部分电脑上无法启动，12 月 17 日的 7.19.1 修好了（见上一则）。7.17.1 暂时移除的 uBlock Origin，7.19 的公告仍然没有提到是否加回来。
+- 可从 Tails 7.0 以后版本自动升级。全新安装会清除既有的 Persistent Storage。
+
 ## Tails 7.18
 
 > 2026-11-24 · [上游公告](https://tails.net/news/version_7.18/){target="_blank"} · [7.17.1 已知漏洞公告](https://tails.net/security/known_security_vulnerabilities_in_7.17.1/){target="_blank"}

@@ -1,6 +1,6 @@
 ---
 title: Actively Exploited Flaws in Operating Systems and Browsers
-description: Vulnerabilities in iOS, macOS, Windows, Android, and Chrome that are being exploited in the wild. Only items the vendor flags as exploited or that CISA has added to its Known Exploited Vulnerabilities catalog, with the affected versions and the version to update to.
+description: Vulnerabilities in iOS, macOS, Windows, Android, Chrome, and Firefox that are being exploited in the wild. Only items the vendor flags as exploited or that CISA has added to its Known Exploited Vulnerabilities catalog, with the affected versions and the version to update to.
 icon: material/shield-alert-outline
 digest:
   name: Operating systems and browsers
@@ -81,6 +81,20 @@ Both browsers download updates in the background, but an update only takes effec
 
 Chrome and Firefox on iPhone and iPad use Apple's WebKit engine, so their fixes arrive with system updates. Chromium-based browsers such as Edge and Brave need their own updates.
 
+## Windows December 2026
+
+> 2026-12-08 · [MSRC](https://msrc.microsoft.com/update-guide){target="_blank"} · [IIS out-of-band update guidance](https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519){target="_blank"}
+
+- <span class="urg-tag urg-tag--now">Now</span>Two flaws affecting desktop editions were added to CISA's Known Exploited Vulnerabilities catalogue (KEV) in turn. One was fixed in the regular update on 8 December, and the other was patched by an additional out-of-band update on 10 December. Both take effect only after the update is installed and the computer restarts.
+- CVE-2026-145705: an out-of-bounds read in HTTP.sys. HTTP.sys is the kernel component built into Windows that receives HTTP requests on behalf of various services; an attacker who is not logged in can send a crafted HTTP request and read memory belonging to a high-privilege process, CVSS 7.5. When it was released on 8 December Microsoft marked it as not exploited, then on 16 December revised the data to state it had reliable evidence of exploitation, and CISA added it to KEV the same day. The Exploited field in the data still read No as of 19 December, so anyone checking only that field will miss it.
+- The HTTP.sys flaw affects Windows 10 1809, 21H2 and 22H2, Windows 11 24H2, 25H2, 26H1 and 26H2, and Windows Server 2019 and later. Installing the December regular update already covers it.
+- CVE-2026-105519: a path parsing error in IIS (Internet Information Services, the web server built into Windows). Without logging in or any user interaction, an attacker sending a crafted request may bypass a site's access restrictions, and at worst execute code remotely, CVSS 8.1. It applies when the site uses ASP.NET Forms authentication or URL-based authorization. Microsoft marked it as exploited and publicly disclosed when it was released on 10 December, and CISA added it to KEV the same day.
+- Windows 10 and 11 are both in scope for the IIS flaw, but IIS is not installed by default and most personal computers do not have it turned on. People who host websites or do ASP.NET development on their own computers should deal with it first, and several versions of Visual Studio 2017 and later are also listed as affected products. The out-of-band update is cumulative, so anyone who has not yet installed the December regular update can install this one to cover both, with a single restart.
+- Three more items this month are flagged as exploited, but all are on servers or in the cloud, so under this page's criteria they are not listed separately. A .NET Framework flaw in ASP.NET dynamic compilation (CVE-2026-142748) has had evidence of attacks since 9 December, and CISA notes it has been used in ransomware attacks. The other two are a cross-site scripting flaw in Outlook on the web for Exchange Server (CVE-2026-145693) and one in Azure API Management (CVE-2026-139934). Anyone managing ASP.NET sites or Exchange needs to handle these separately.
+- Counted against Microsoft's 19 December revision, December has 3,763 CVEs, 385 rated Critical (counting distinct CVEs), and 811 list Windows among the affected products. Of the total, Azure Linux accounts for 1,752 and Edge for 666, and nearly all of the 1,255 first registered on or after 9 December also fall in those two product lines.
+- Four CVSS 9.8 flaws reachable over the network without logging in can hit desktop editions: Kerberos (CVE-2026-132566), QUIC (CVE-2026-135352), OLE (CVE-2026-135353) and OpenSSH for Windows (CVE-2026-125570). Microsoft rates the OLE one as Exploitation More Likely; it triggers when an application processes a crafted file. The OpenSSH one only affects computers running the OpenSSH server. None of the four is flagged as exploited, so install them on your normal update schedule.
+- Publicly disclosed but not yet exploited is a privilege escalation in Narrator (CVE-2026-135312). Someone with physical access to the computer can use Narrator on the lock screen to bypass sign-in restrictions, provided the device offers a Microsoft account sign-in option.
+
 ## Chrome November 2026
 
 > 2026-11-23 · [Chrome Releases](https://chromereleases.googleblog.com/2026/11/){target="_blank"}
@@ -152,6 +166,7 @@ Chrome and Firefox on iPhone and iPad use Apple's WebKit engine, so their fixes 
 - Several fixes cover attacks that need physical proximity. A Wi-Fi issue lets an attacker in radio range corrupt process memory (CVE-2026-113909), an AccessorySetupKit issue lets a malicious app access Bluetooth without consent, and an Accounts issue lets an attacker with physical access to a trust-paired device read and write arbitrary files (CVE-2026-112612). 27.2 also fixes a Thread issue (Thread is a network protocol used by smart home devices) that lets a nearby attacker craft malicious traffic to join a Thread network.
 - The two lists are still not a simple subset. 15 CVEs in 26.7.2 do not appear in the 27.2 list, and Apple added 13 of them to the September iOS 27 advisory the same day, meaning 27 already had those fixes when it shipped.
 - The figures above are from the first version. Apple revised both advisories on 20 November: 27.2 went from 163 to 172 CVEs and 26.7.2 from 134 to 138. Both lines gained a Storage issue that lets an app gain root privileges (CVE-2026-112487) and an AVEVideoEncoder issue that lets a user cause arbitrary code execution (CVE-2026-114025). After the revision, 16 CVEs in 26.7.2 are not in the 27.2 list, 13 of which appear in the 27 advisory. The revised advisories still flag nothing as actively exploited, and if you already run 27.2 or 26.7.2 or later there is nothing more to do.
+- Apple revised them again on 14 December, bringing 27.2 to 206 CVEs and 26.7.2 to 155. ImageIO accounts for most of the additions, where processing a malicious image may corrupt or leak process memory: 8 added to 27.2 and 3 to 26.7.2. 27.2 also gained two Kernel issues that may let an app corrupt or write kernel memory (CVE-2026-112549, CVE-2026-112694). This revision likewise flags nothing as actively exploited, and if you already run 27.2 or 26.7.2 or later there is nothing more to do.
 - On 23 October Apple also released 27.1 for the iPhone Duo only, and Apple noted that it published no CVE entries for it.
 
 ## Windows October 2026

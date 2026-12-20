@@ -1,6 +1,6 @@
 ---
 title: Tor 更新日誌
-description: Tor Browser、Tor daemon、Onion 服務與 Tor Project 周邊工具版本與重大發布的中文重點整理，從上游 release notes 翻譯而成，方便台灣讀者掌握關鍵變更與安全修補。
+description: Tor Browser 穩定版與 Alpha 測試通道各版本的中文重點整理，從上游 release notes 摘譯，寫明每一版帶進的 Firefox 安全修補與內建 tor 的變更。
 icon: simple/torbrowser
 digest:
   name: Tor Browser
@@ -9,14 +9,43 @@ digest:
 
 # :simple-torbrowser: Tor 更新日誌
 
-[Tor Browser](../tools/what-is-tor.md)、Tor daemon、Onion 服務的版本發布整理，從上游 release notes 條列摘譯。新版本永遠在最上面。本頁同時收錄穩定版與 Alpha 測試通道，Alpha 條目會在標題標注。
+[Tor Browser](../tools/what-is-tor.md) 的版本發布整理，從上游 release notes 條列摘譯。新版本永遠在最上面。本頁同時收錄穩定版與 Alpha 測試通道，Alpha 條目會在標題標注。
 
 ## 兩個發布通道
 
 - <span class="chan-tag chan-tag--stable">穩定版</span>一般使用者用這個，版本號形如 16.0、15.0.26。
 - <span class="chan-tag chan-tag--alpha">Alpha</span>僅供測試，可能含影響可用性、安全與隱私的錯誤，版本號帶 a（例如 16.0a10）。需要強匿名保護的人不要用。
 
-Alpha 從 16.0a6（2026 年 5 月）起改以 Firefox beta 為基底，逐版小步 rebase。追的那條 beta 線在 7 月成為新的 Firefox ESR 153，所以 16.0a9 之後的版號標示又回到 esr，那是同一條線的延續，不是換回舊基底。穩定版幾乎每次發布都帶 Firefox 或 tor daemon 的安全修補，看到新版就更新即可。Firefox 從 2026 年 9 月起改為兩週發布一次，Tor Browser 跟著改，穩定版的更新會比過去更密。
+Alpha 從 16.0a6（2026 年 5 月）起改以 Firefox beta 為基底，逐版小步 rebase。追的那條 beta 線在 7 月成為新的 Firefox ESR 153，所以 16.0a9 之後的版號標示又回到 esr，那是同一條線的延續，不是換回舊基底。穩定版幾乎每次發布都帶 Firefox 或 tor daemon 的安全修補，看到新版就更新即可。12 月起的 17.0 系列 Alpha 改以 Firefox 開發中的版本為基底，17.0a1 是 156.0a1，17.0a2 換到 158.0a1。Firefox 從 2026 年 9 月起改為兩週發布一次，Tor Browser 跟著改，穩定版的更新會比過去更密。
+
+## Tor Browser 17.0a2（Alpha 測試通道）
+
+> 2026-12-16 · [上游公告](https://blog.torproject.org/new-alpha-release-tor-browser-170a2/){target="_blank"}
+
+- <span class="chan-tag chan-tag--alpha">Alpha</span>Alpha 通道僅供測試，一般使用者請繼續用穩定版（16.x）。
+- Firefox 基底換到 158.0a1，Android 版的 GeckoView 同步（公告開頭的提醒沿用上一版的文字寫成 156.0a1，變更清單與內文寫的是 158.0a1）。公告同樣提醒，這個基底不是 Firefox 最新的版本，含有上游已經修掉的安全問題。
+- Android 版第一次有電路顯示，而且已經畫得出多路徑（conflux）電路（tor-browser#44637），設計還沒定案。為了控制安裝檔的大小，Android 版沒有內建 GeoIP 資料庫，暫時顯示不出中繼所在的地區，Tor Project 正在規劃連上 Tor 網路之後再經由 Tor 下載。
+- 安裝檔大小也影響了功能取捨。換到 158.0a1 之後 Android 版大了 2 MB 以上，超過 Google Play 的 100 MB 上限（tor-browser-build#41968），Tor Project 在建置時直接關掉 WebGPU（tor-browser#45581），光這一項就讓主程式庫小了 3.4 MB。WebGPU 容易被拿來做瀏覽器指紋，16.0 穩定版已經停用，公告寫明之後也不太可能開啟。Android 版的建置另外關掉了中繼功能（tor-browser-build#41970）。
+- 內建的 tor 升到 0.4.9.18，OpenSSL 升至 3.5.10，NoScript 升至 13.6.40.90201984，Go 工具鏈升到 1.27.5。發布檔的簽章子金鑰維持 `022DA248432D2A0E0F54E65E316C1FACD62D07D9`，已用 17.0a2 的 `sha256sums-signed-build.txt.asc` 核對。
+
+## Tor Browser 16.0.4
+
+> 2026-12-08 · [上游公告](https://blog.torproject.org/new-release-tor-browser-1604/){target="_blank"}
+
+- <span class="chan-tag chan-tag--stable">穩定版</span>主要帶進 Firefox 的安全修補，桌面版與 Android 版都更新到這一版。基底換到 153.9.0esr（tor-browser#45542），Android 版的 GeckoView 同步，另外從 Firefox 162 backport 安全修補（tor-browser#45549）。Mozilla 12 月 8 日的 ESR 153.9 公告列了 103 個 CVE，High 68 個、Moderate 24 個、Low 11 個。Mozilla 沒有標注任何一項已被實際利用，Tor Project 的公告也沒有提到。
+- 內建的 tor 升到 12 月 2 日的 0.4.9.18，帶兩個 TROVE 編號，都在建置與加密設定這一層。TROVE-2026-074 是 tor 搭配 OpenSSL 4.x 時，指定的金鑰交換群組會整組被捨棄、改用 OpenSSL 的預設清單，這個問題只發生在 OpenSSL 4.x，Tor Browser 內建的是 OpenSSL 3.5。TROVE-2026-076 是用舊版 autoconf 產生的建置腳本可能誤判，編譯時沒有套用 `-fPIE` 這類強化選項，Linux 版的建置環境跟著改用 autoconf 2.70（tor-browser-build#41951）。
+- 同一版 tor 對用戶端另有一項 onion 位址的修正。v3 位址裡標示的版本現在一定要是 3，否則有人可以發出同一個位址的多個變體，日後用來分辨是哪一位使用者造訪（bug 41497）。
+- OpenSSL 升至 3.5.10，NoScript 升至 13.6.40.1984，Android 版的 Zstandard 升到 1.6.0。發布檔的簽章子金鑰維持 `022DA248432D2A0E0F54E65E316C1FACD62D07D9`，已用 16.0.4 的 `sha256sums-signed-build.txt.asc` 核對。
+
+## Tor Browser 17.0a1（Alpha 測試通道）
+
+> 2026-12-02 · [上游公告](https://blog.torproject.org/new-alpha-release-tor-browser-170a1/){target="_blank"}
+
+- <span class="chan-tag chan-tag--alpha">Alpha</span>Alpha 通道僅供測試，一般使用者請繼續用穩定版（16.x）。17.0 系列的第一個 Alpha，距離上一個 Alpha 16.0a14 隔了一個半月。
+- Firefox 基底換到 156.0a1，Android 版的 GeckoView 同步。公告寫明 156.0a1 不是 Firefox 最新的版本，含有上游已經修掉的已知錯誤，其中也有安全問題。Tor Project 選擇先發這個過渡版本，及早找出功能退化，同時讓新的開發進度可以開始測試。
+- 桌面版有三項跟隱私相關的調整。16.0 新增的「視窗標題一律顯示 Tor Browser」在這個 Alpha 改成預設開啟（tor-browser#45213），tor 控制埠的 cookie 驗證不再預設開啟（tor-browser-build#40999），網頁提供 onion 版本時，網址列的提示不必等整頁載入完才出現（tor-browser#40100）。
+- 內建的橋接清單改從 Tor Project 的橋接發放系統 rdsys 取得（tor-browser-build#41895）。Android 版關掉 Firefox 內建的 IP 保護功能（tor-browser#45365），並啟用新的整合式網站資訊面板（tor-browser#45181）。
+- 內建的 tor 是 0.4.9.17，NoScript 升至 13.6.38.91001984，zlib 升到 1.4，Go 工具鏈升到 1.27.4。發布檔的簽章子金鑰維持 `022DA248432D2A0E0F54E65E316C1FACD62D07D9`，已用 17.0a1 的 `sha256sums-signed-build.txt.asc` 核對。
 
 ## Tor Browser 16.0.3
 

@@ -1,6 +1,6 @@
 ---
 title: Tor Changelog
-description: English summaries of Tor Browser, Tor daemon, and Onion service releases translated from upstream changelogs, with notes on security fixes and censorship circumvention improvements.
+description: English summaries of each Tor Browser release on the stable and alpha channels, condensed from upstream release notes, noting the Firefox security fixes and bundled tor changes each version brings in.
 icon: simple/torbrowser
 digest:
   name: Tor Browser
@@ -9,14 +9,43 @@ digest:
 
 # :simple-torbrowser: Tor Changelog
 
-Tor Browser, Tor daemon, and Onion service release summaries. Newest at the top. Each entry links back to the full translation.
+[Tor Browser](../tools/what-is-tor.md) release summaries, condensed point by point from the upstream release notes. Newest at the top. This page covers both the stable and alpha channels, with alpha entries marked in the heading.
 
 ## Two release channels
 
 - <span class="chan-tag chan-tag--stable">Stable</span>What regular users should run, versioned like 16.0 or 15.0.26.
 - <span class="chan-tag chan-tag--alpha">Alpha</span>Testing only. It may contain bugs affecting usability, security, and privacy, and is versioned with an a (16.0a10, for example). Do not use it if you need strong anonymity.
 
-Since 16.0a6 (May 2026) the alpha channel has been based on Firefox betas, rebasing in small steps. The beta line it follows became the new Firefox ESR 153 in July, which is why entries from 16.0a9 onward carry esr version numbers again: same line, not a return to the old base. Stable releases almost always carry Firefox or tor daemon security fixes, so install them as they appear. Firefox moved to a two-week release cadence in September 2026 and Tor Browser follows, so stable updates now arrive more often than before.
+Since 16.0a6 (May 2026) the alpha channel has been based on Firefox betas, rebasing in small steps. The beta line it follows became the new Firefox ESR 153 in July, which is why entries from 16.0a9 onward carry esr version numbers again: same line, not a return to the old base. Stable releases almost always carry Firefox or tor daemon security fixes, so install them as they appear. From December the 17.0 alpha series is based on Firefox development builds: 17.0a1 is on 156.0a1 and 17.0a2 moves to 158.0a1. Firefox moved to a two-week release cadence in September 2026 and Tor Browser follows, so stable updates now arrive more often than before.
+
+## Tor Browser 17.0a2 (alpha)
+
+> 2026-12-16 · [Upstream announcement](https://blog.torproject.org/new-alpha-release-tor-browser-170a2/){target="_blank"}
+
+- <span class="chan-tag chan-tag--alpha">Alpha</span>The alpha channel is for testing only. Most people should stay on the stable release (16.x).
+- The Firefox base moves to 158.0a1, and GeckoView on Android follows (the reminder at the top of the announcement reuses the previous release's text and says 156.0a1, while the change list and body say 158.0a1). The announcement again warns that this base is not the latest Firefox and contains security issues already fixed upstream.
+- Android gets a circuit display for the first time, and it can already draw multipath (conflux) circuits (tor-browser#44637), though the design is not final. To keep the package size down, the Android build ships without a GeoIP database, so it cannot yet show where relays are located; the Tor Project is planning to download it over Tor once connected.
+- Package size also drove a feature trade-off. Moving to 158.0a1 made the Android build more than 2 MB larger, exceeding Google Play's 100 MB limit (tor-browser-build#41968), so the Tor Project disabled WebGPU at build time (tor-browser#45581), which alone shrank the main library by 3.4 MB. WebGPU is easily used for browser fingerprinting and was already disabled in 16.0 stable; the announcement states it is unlikely to be enabled later. The Android build also disables the relay feature (tor-browser-build#41970).
+- The bundled tor moves to 0.4.9.18, OpenSSL to 3.5.10, NoScript to 13.6.40.90201984 and the Go toolchain to 1.27.5. The signing subkey for release files remains `022DA248432D2A0E0F54E65E316C1FACD62D07D9`, checked against the 17.0a2 `sha256sums-signed-build.txt.asc`.
+
+## Tor Browser 16.0.4
+
+> 2026-12-08 · [Upstream announcement](https://blog.torproject.org/new-release-tor-browser-1604/){target="_blank"}
+
+- <span class="chan-tag chan-tag--stable">Stable</span>Mainly brings in Firefox security fixes, and both desktop and Android move to this release. The base moves to 153.9.0esr (tor-browser#45542), GeckoView on Android is updated to match, and security fixes are backported from Firefox 162 (tor-browser#45549). Mozilla's ESR 153.9 advisory of 8 December lists 103 CVEs, 68 High, 24 Moderate and 11 Low. Mozilla does not flag any of them as actively exploited, and the Tor Project's announcement does not mention exploitation either.
+- The bundled tor moves to 0.4.9.18 from 2 December, which carries two TROVE identifiers, both in the build and cryptographic configuration layer. TROVE-2026-074: when tor is built against OpenSSL 4.x, the specified key exchange groups are dropped as a whole and OpenSSL's default list is used instead. The problem only occurs with OpenSSL 4.x, and Tor Browser bundles OpenSSL 3.5. TROVE-2026-076: build scripts generated with an old autoconf could misdetect the toolchain and skip hardening flags such as `-fPIE` at compile time, so the Linux build environment moves to autoconf 2.70 (tor-browser-build#41951).
+- The same tor release also has an onion address fix for clients. The version marked in a v3 address must now be 3; otherwise someone could publish several variants of the same address and later use them to tell which user is visiting (bug 41497).
+- OpenSSL moves to 3.5.10, NoScript to 13.6.40.1984, and Zstandard on Android to 1.6.0. The signing subkey for release files remains `022DA248432D2A0E0F54E65E316C1FACD62D07D9`, checked against the 16.0.4 `sha256sums-signed-build.txt.asc`.
+
+## Tor Browser 17.0a1 (alpha)
+
+> 2026-12-02 · [Upstream announcement](https://blog.torproject.org/new-alpha-release-tor-browser-170a1/){target="_blank"}
+
+- <span class="chan-tag chan-tag--alpha">Alpha</span>The alpha channel is for testing only. Most people should stay on the stable release (16.x). This is the first alpha in the 17.0 series, a month and a half after the previous alpha, 16.0a14.
+- The Firefox base moves to 156.0a1, and GeckoView on Android follows. The announcement states that 156.0a1 is not the latest Firefox and contains known bugs already fixed upstream, including security issues. The Tor Project chose to ship this interim release to catch regressions early and let testing of new development work begin.
+- Desktop gets three privacy-related changes. The "always show Tor Browser as the window title" option added in 16.0 is now on by default in this alpha (tor-browser#45213), cookie authentication for the tor control port is no longer on by default (tor-browser-build#40999), and when a page offers an onion version, the address bar prompt no longer waits for the whole page to finish loading (tor-browser#40100).
+- The built-in bridge list now comes from rdsys, the Tor Project's bridge distribution system (tor-browser-build#41895). On Android, Firefox's built-in IP protection feature is turned off (tor-browser#45365), and the new integrated site information panel is enabled (tor-browser#45181).
+- The bundled tor is 0.4.9.17, NoScript moves to 13.6.38.91001984, zlib to 1.4 and the Go toolchain to 1.27.4. The signing subkey for release files remains `022DA248432D2A0E0F54E65E316C1FACD62D07D9`, checked against the 17.0a1 `sha256sums-signed-build.txt.asc`.
 
 ## Tor Browser 16.0.3
 
