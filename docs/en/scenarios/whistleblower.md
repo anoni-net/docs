@@ -12,7 +12,7 @@ This page covers the whistleblower's own side. The journalist's side, receiving 
 
 ## Where the law stands
 
-Taiwan's Public Interest Whistleblower Protection Act came into force in July 2025. It covers the public sector, state-owned enterprises, and government-controlled entities, and only named disclosures enter the protection process. Going to legislators, the media, or civil society groups requires reporting to your own agency or a designated receiving agency first, and waiting until it has not confirmed acceptance within 20 days or not reported the investigation result within six months. Public sector employees can follow its procedure. Employees of purely private companies are outside it and should speak to a lawyer familiar with labour and trade secrets law before acting. Fully anonymous disclosure falls outside the Act, which leaves the technical preparation below as the only protection.
+Taiwan's Public Interest Whistleblower Protection Act came into force in July 2025. It covers employees of the public sector, state-owned enterprises, and government-controlled entities, as well as contractors providing paid services to them and the contractors' employees, and only named disclosures enter the protection process. The surer route to protection is to report to a designated receiving body first (your own agency, prosecutors, the Control Yuan, an ethics unit, and others). If it has not confirmed acceptance within 20 days or reported the investigation result within six months, and a follow-up gets no response within 10 days, you can then go to legislators, registered media companies, or registered public-interest groups. Going to them first is also possible, but protection then depends on the case being passed to a receiving body and the disclosure being found true. Employees of purely private companies are outside it and should speak to a lawyer familiar with labour and trade secrets law before acting. Fully anonymous disclosure falls outside the Act, which leaves the technical preparation below as the only protection.
 
 The conditions for protection, the tiers of disclosure channels, and the gaps in the regime are set out on the community site's [Taiwan's Whistleblower Protection Act, from a Technical Angle](https://anoni.net/en/join/privacy-guide/whistleblower/){target="_blank"}.
 
@@ -45,7 +45,7 @@ Each has a boundary (see [Threat modeling](../basics/threat-model.md)). SecureDr
 
 ## Before
 
-- **Establish which protections apply to you**: public sector employees in Taiwan follow the Public Interest Whistleblower Protection Act. Private sector employees need a lawyer familiar with labour law and trade secrets law
+- **Establish which protections apply to you**: public sector employees and government contractors in Taiwan follow the Public Interest Whistleblower Protection Act. Private sector employees need a lawyer familiar with labour law and trade secrets law
 - **Separate work and personal devices**: do no related research on the corporate network, corporate equipment, or corporate accounts, including looking up the law, searching for a journalist's contact details, or downloading anonymity tools
 - **Build an external channel**: a personal device, ideally a newly purchased disposable phone, on a home network or an assessed public Wi-Fi, with Tor and Tails
 - **Leave no trail of deliberation**: do not discuss it on corporate messaging, do not tell colleagues, do not post in groups connected to the disclosure
