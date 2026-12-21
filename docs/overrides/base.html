@@ -21,14 +21,14 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       {% if page.meta and page.meta.description %}
-        <meta name="description" content="{{ page.meta.description }}">
+        <meta name="description" content="{{ page.meta.description | e }}">
       {% elif config.site_description %}
-        <meta name="description" content="{{ config.site_description }}">
+        <meta name="description" content="{{ config.site_description | e }}">
       {% endif %}
       {% if page.meta and page.meta.author %}
-        <meta name="author" content="{{ page.meta.author }}">
+        <meta name="author" content="{{ page.meta.author | e }}">
       {% elif config.site_author %}
-        <meta name="author" content="{{ config.site_author }}">
+        <meta name="author" content="{{ config.site_author | e }}">
       {% endif %}
       {% if page.canonical_url %}
         <link rel="canonical" href="{{ page.canonical_url }}">
