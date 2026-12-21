@@ -161,16 +161,16 @@ definitions:
   # 底下兩個給 meta 標籤用，補空白的版本只給畫面，標籤要原文
   - &meta_title >-
     {%- if not page.is_homepage -%}
-      {{ page.meta.get("title", page.title) }} - {{ config.extra.title_suffix or config.site_name }}
+      {{ page.meta.get("title", page.title) | e }} - {{ (config.extra.title_suffix or config.site_name) | e }}
     {%- else -%}
-      {{ config.site_name }}
+      {{ config.site_name | e }}
     {%- endif -%}
 
   - &meta_description >-
     {%- if layout.description -%}
-      {{ layout.description }}
+      {{ layout.description | e }}
     {%- else -%}
-      {{ page.meta.get("description", config.site_description) | x }}
+      {{ page.meta.get("description", config.site_description) | x | e }}
     {%- endif -%}
 
   # 頁面圖示。front matter 沒寫就退回 hexagon-multiple-outline，logo 就是從
