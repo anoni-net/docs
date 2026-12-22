@@ -1,12 +1,12 @@
 ---
 title: How to choose encrypted DNS, and how to check it actually works
-description: Typing 1.1.1.1 into Wi-Fi settings does not guarantee encrypted DNS — it swaps which server answers while the query usually still goes out in plaintext. DoH, DoT and DoQ; how to judge a resolver operator; what each platform's field accepts; which defaults silently fall back to plaintext; and how to test.
+description: Typing 1.1.1.1 into Wi-Fi settings does not guarantee encrypted DNS — it swaps which server answers while the query may still go out in plaintext. DoH, DoT and DoQ; how to judge a resolver operator; what each platform's field accepts; which defaults silently fall back to plaintext; and how to test.
 icon: material/dns
 ---
 
 # :material-dns: How to choose encrypted DNS, and how to check it actually works
 
-Filling `1.1.1.1` into the DNS field of your phone's Wi-Fi settings is, for many people, the first privacy setting they ever change. In most cases it swaps which server answers you. The query still leaves your device in plaintext, and every device along the path still reads the full domain name. The exception is Apple devices on iOS 16 or macOS 13 and later: if that resolver advertises its encrypted endpoints through DDR (Discovery of Designated Resolvers), the system upgrades automatically[^ddr]. Cloudflare's `1.1.1.1` does advertise them, so according to Apple a recent iPhone or Mac set to it will upgrade; Quad9 and Quad101 did not when tested, so their IPs still mean plaintext.
+Filling `1.1.1.1` into the DNS field of your phone's Wi-Fi settings is, for many people, the first privacy setting they ever change. It swaps which server answers you. Whether the query is encrypted depends on what your system and that resolver both support. When they do not match up, the query still leaves your device in plaintext, and every device along the path still reads the full domain name. Private DNS on Android 9 and later defaults to automatic mode, which upgrades to encryption if the resolver supports DoT[^android-dot]. iOS 16 and macOS 13 and later upgrade only if the resolver advertises its encrypted endpoints through DDR (Discovery of Designated Resolvers)[^ddr]; when tested in December 2026, Cloudflare and Quad9 did and Quad101 did not. Whether an IP alone gets you encryption depends on those conditions, so it is no guarantee.
 
 Whether you should do this at all depends on what you are solving. To stop your ISP seeing which domains you look up, encrypted DNS works, at the price of handing that record to a different company. To get around blocking, first find out which layer the blocking sits at. To become anonymous, this is the wrong tool — it does not hide your IP from anything you connect to.
 
@@ -122,7 +122,7 @@ The shape the field accepts decides whether you configured encryption or plainte
 | **Firefox** | A resolver plus a resolution mode | Mode `2` falls back to the native resolver when resolution fails; mode `3` uses encryption only[^mozilla-trr] |
 | **Chrome** | Current provider or a custom provider | Automatic mode reverts to unencrypted on trouble; a custom provider does not fall back[^chrome-dns] |
 
-**Windows is the exception to "an IP means plaintext"**: Windows 11 maps the IP to an encrypted endpoint through its built-in table or a template you enter; Windows 10 has no such setting. **iOS has no built-in encrypted DNS field at all**, so typing an IP into Wi-Fi settings does not guarantee encryption; it upgrades only when that resolver publishes DDR records[^ddr] (`1.1.1.1` does, Quad9 and Quad101 did not when tested), and cellular is not covered in any case. **Many settings fall back silently**: Windows with fallback to plaintext on, Firefox mode `2` and Chrome's automatic mode all do, while Android's hostname mode is the unusual one that fails closed instead.
+**Windows is the exception to "an IP means plaintext"**: Windows 11 maps the IP to an encrypted endpoint through its built-in table or a template you enter; Windows 10 has no such setting. **iOS has no built-in encrypted DNS field at all**, so typing an IP into Wi-Fi settings does not guarantee encryption; it upgrades only when that resolver publishes DDR records[^ddr] (when tested, Cloudflare and Quad9 did and Quad101 did not), and cellular is not covered in any case. **Many settings fall back silently**: Windows with fallback to plaintext on, Firefox mode `2` and Chrome's automatic mode all do, while Android's hostname mode is the unusual one that fails closed instead.
 
 Firefox also has a mechanism by which a network can signal it to disable encrypted DNS through a particular query response; the diagnostic codes call it the canary heuristic[^firefox-trr-skip]. Enterprise networks use it, and the cost is that your browser may drop back to plaintext without your knowing.
 
@@ -134,7 +134,7 @@ Against the table above: a hostname, a URL, or an IP decides whether it is encry
 
 ### Look at which layer you changed
 
-System and browser settings are independent — a browser with DoH on leaves every other app on the system resolver. The home router and DHCP are a third layer, and putting `9.9.9.9` into a router gives zero encryption, because most consumer routers will not do DoT or DoH on your behalf and the LAN hop to the router was never encrypted anyway. Covering a whole home or office means confirming that the device itself supports an encrypted upstream.
+System and browser settings are independent — a browser with DoH on leaves every other app on the system resolver. The home router and DHCP are a third layer, and putting `9.9.9.9` into a router gives zero encryption for the queries it forwards, because most consumer routers will not do DoT or DoH on your behalf and the LAN hop to the router was never encrypted anyway. Covering a whole home or office means confirming that the device itself supports an encrypted upstream.
 
 ### Test it once
 
@@ -166,7 +166,7 @@ It has no non-filtering variant, and the published scope covers phishing, malwar
 
 Retention also runs longer than the overseas two: the stated policy is to keep only minimal query data, with temporary records held up to 30 days covering source and destination IPs, ports, query types, domain names, timestamps and response data, while what is kept long-term is a sample stripped of personal information[^quad101-privacy]. Set against Cloudflare's commitment to delete within 25 hours for `1.1.1.1`, that is the gap.
 
-The encrypted endpoints are not published: the site states DoH and DoT are supported without giving a hostname or a URL[^quad101-terms]. By this page's own logic, entering only the IP `101.101.101.101` yields plaintext queries. Tested in December 2026, it publishes no DDR records, so newer Apple systems will not upgrade automatically. The same tests found working DoH and DoT endpoints, but TWNIC has not published them, so they are not listed here; check with TWNIC before relying on encryption.
+The encrypted endpoints are not published: the site states DoH and DoT are supported without giving a hostname or a URL[^quad101-terms]. By this page's own logic, entering only the IP `101.101.101.101` does not guarantee encryption. Tested in December 2026, it publishes no DDR records, so Apple systems will not upgrade automatically and the queries stay in plaintext. Android's automatic Private DNS mode does not rely on DDR and upgrades if the resolver supports DoT[^android-dot]. The same tests found working DoH and DoT endpoints, but TWNIC has not published them, so they are not listed here; check with TWNIC before relying on encryption.
 
 Choosing Quad101 means keeping the data in Taiwan with a local institution, at the price of accepting a filtering set that includes legal compliance and a longer retention window than the overseas two. There is no single right answer to that trade, but it is not the same kind of product as the other two in the table, and it is worth knowing where the difference sits before choosing.
 
