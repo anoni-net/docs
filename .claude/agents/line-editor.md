@@ -1,7 +1,7 @@
 ---
 name: line-editor
 description: 文字潤稿。檢查語句通順、用詞精準、語氣一致，以及中英兩版是否對得上。審稿時使用。
-tools: Read, Grep, Glob
+tools: Read, Grep, Glob, WebFetch
 model: sonnet
 ---
 
