@@ -179,7 +179,7 @@ The wordlist is CC-BY-4.0, so anyone can print it and hand it out. When the comm
 
 <div class="grid cards" markdown>
 
-- [:material-hand-heart-outline: How to Contribute](../community/how-to-contribute.md)
+- [:material-hand-heart-outline: Take part](https://anoni.net/en/join/){target="_blank"}
 - [:material-translate-variant: Localization and Translation](https://anoni.net/en/join/i18n/){target="_blank"}
 - [:material-calendar-star: Activity](https://anoni.net/en/events/){target="_blank"}
 

@@ -135,7 +135,6 @@ nav:
       - changelog/onionshare.md
       - changelog/os-browsers.md
       - changelog/messaging.md
-      - upstream-translations.md
   # The community's own pages (about, how to take part, self-hosted services, the 2026
   # tracks, events) moved to the anoni.net top level in 2026-10, see
   # toomore/anoni-net-ws#397. Only a link to it stays here. Reference pages moved to
@@ -427,6 +426,10 @@ plugins:
         'community/contributor-handbook.md': 'https://anoni.net/en/join/contributor-handbook/'
         'community/i18n.md': 'https://anoni.net/en/join/i18n/'
         'community/become-anoni.md': 'https://anoni.net/en/join/become-anoni/'
+        # The English contribution guide merged into the handbook, and the note on upstream
+        # translations came out with the blog, 2026-12
+        'community/how-to-contribute.md': 'https://anoni.net/en/join/contributor-handbook/'
+        'upstream-translations.md': 'https://anoni.net/en/articles/'
         'community/skill-level.md': 'https://anoni.net/en/join/skill-level/'
         'community/zh-hant-naming.md': 'https://anoni.net/en/about/zh-hant-naming/'
         'start/developer.md': 'https://anoni.net/en/join/'
