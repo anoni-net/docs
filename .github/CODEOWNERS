@@ -14,13 +14,11 @@
 # 安全/OPSEC 核心（zh-TW 為來源語言）→ 維護者技術審核
 /docs/zh-TW/tools/                   @anoni-net/maintainers
 /docs/zh-TW/scenarios/               @anoni-net/maintainers
-/docs/zh-TW/advanced/                @anoni-net/maintainers
 /docs/zh-TW/guides/                  @anoni-net/maintainers
 /docs/zh-TW/help/                    @anoni-net/maintainers
 
 # 治理與社群規範
 /CODE_OF_CONDUCT.md                  @anoni-net/maintainers
-/docs/zh-TW/community/governance.md  @anoni-net/maintainers
 
 # 待補（範例，補上實際帳號或團隊後取消註解）：
 # /docs/zh-CN/                       @anoni-net/translation-reviewers

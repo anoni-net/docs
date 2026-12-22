@@ -447,6 +447,7 @@
 	#Mac
 	#Windows-2026-年-10-月
 	#Windows-2026-年-11-月
+	#Windows-2026-年-12-月
 	#Windows-2026-年-4-月
 	#Windows-2026-年-8-月
 	#Windows-2026-年-9-月
@@ -474,6 +475,8 @@
 	#Tails-717
 	#Tails-7171
 	#Tails-718
+	#Tails-719
+	#Tails-7191
 	#Tails-76
 	#Tails-771
 	#Tails-772
@@ -505,6 +508,7 @@
 	#Tor-Browser-160
 	#Tor-Browser-1601
 	#Tor-Browser-1603
+	#Tor-Browser-1604
 	#Tor-Browser-160a10Alpha-測試通道
 	#Tor-Browser-160a11Alpha-測試通道
 	#Tor-Browser-160a12Alpha-測試通道
@@ -514,6 +518,8 @@
 	#Tor-Browser-160a7Alpha-測試通道
 	#Tor-Browser-160a8Alpha-測試通道
 	#Tor-Browser-160a9Alpha-測試通道
+	#Tor-Browser-170a1Alpha-測試通道
+	#Tor-Browser-170a2Alpha-測試通道
 	#Tor-更新日誌
 	#兩個發布通道
 /changelog/windows/ -> /changelog/os-browsers/
@@ -945,6 +951,7 @@
 	#Mac
 	#Windows-April-2026
 	#Windows-August-2026
+	#Windows-December-2026
 	#Windows-November-2026
 	#Windows-October-2026
 	#Windows-September-2026
@@ -971,6 +978,8 @@
 	#Tails-717
 	#Tails-7171
 	#Tails-718
+	#Tails-719
+	#Tails-7191
 	#Tails-76
 	#Tails-78
 	#Tails-781
@@ -994,6 +1003,7 @@
 	#Tor-Browser-160
 	#Tor-Browser-1601
 	#Tor-Browser-1603
+	#Tor-Browser-1604
 	#Tor-Browser-160a10-alpha
 	#Tor-Browser-160a11-alpha
 	#Tor-Browser-160a12-alpha
@@ -1002,6 +1012,8 @@
 	#Tor-Browser-160a7-alpha
 	#Tor-Browser-160a8-alpha
 	#Tor-Browser-160a9-alpha
+	#Tor-Browser-170a1-alpha
+	#Tor-Browser-170a2-alpha
 	#Tor-Changelog
 	#Two-release-channels
 /en/changelog/windows/ -> /en/changelog/os-browsers/
@@ -1014,15 +1026,7 @@
 /en/community/campus-tor-relay-sop/ -> https://anoni.net/en/join/relay-on-campus/sop/
 /en/community/contributor-handbook/ -> https://anoni.net/en/join/contributor-handbook/
 /en/community/governance/ -> https://anoni.net/en/about/governance/
-/en/community/how-to-contribute/
-	#Discuss-first
-	#How-to-Contribute
-	#Licensing-and-attribution
-	#The-GitHub-flow
-	#Types-of-contribution-at-a-glance
-	#What-a-good-pull-request-looks-like
-	#What-makes-a-change-easy-to-accept
-	#When-youre-unsure
+/en/community/how-to-contribute/ -> https://anoni.net/en/join/contributor-handbook/
 /en/community/i18n/ -> https://anoni.net/en/join/i18n/
 /en/community/onionoo-mcp/ -> https://anoni.net/en/projects/onionoo-mcp/
 /en/community/ooni-blocking-determination/ -> https://anoni.net/en/projects/asn-coverage/ooni-blocking-determination/
@@ -1943,11 +1947,7 @@
 	#What-Tor-is-good-for-and-what-it-is-not
 	#What-this-looks-like-across-the-region
 /en/tor-snowflake/ -> https://anoni.net/en/join/tor-snowflake/
-/en/upstream-translations/
-	#If-you-read-Chinese
-	#Upstream-Posts-We-Translate
-	#What-the-English-edition-does-carry
-	#Where-to-read-them
+/en/upstream-translations/ -> https://anoni.net/en/articles/
 /en/utils/
 	#After-you-receive
 	#Available-now
@@ -4074,6 +4074,7 @@
 	#Mac
 	#Windows-2026-年-10-月
 	#Windows-2026-年-11-月
+	#Windows-2026-年-12-月
 	#Windows-2026-年-4-月
 	#Windows-2026-年-8-月
 	#Windows-2026-年-9-月
@@ -4103,6 +4104,8 @@
 	#Tails-717
 	#Tails-7171
 	#Tails-718
+	#Tails-719
+	#Tails-7191
 	#Tails-76
 	#Tails-78
 	#Tails-781
@@ -4127,6 +4130,7 @@
 	#Tor-Browser-160
 	#Tor-Browser-1601
 	#Tor-Browser-1603
+	#Tor-Browser-1604
 	#Tor-Browser-160a10Alpha-测试通道
 	#Tor-Browser-160a11Alpha-测试通道
 	#Tor-Browser-160a12Alpha-测试通道
@@ -4135,6 +4139,8 @@
 	#Tor-Browser-160a7Alpha-测试通道
 	#Tor-Browser-160a8Alpha-测试通道
 	#Tor-Browser-160a9Alpha-测试通道
+	#Tor-Browser-170a1Alpha-测试通道
+	#Tor-Browser-170a2Alpha-测试通道
 	#Tor-更新日志
 	#两个发布通道
 /zh-cn/changelog/windows/ -> /zh-cn/changelog/os-browsers/

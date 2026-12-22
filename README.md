@@ -29,13 +29,13 @@ anoni-net-docs/
 
 | 分區 | 內容 |
 |------|------|
-| 指南 | 概念、工具、場景三組。工具依「連線層」、「環境層」、「觀測層」、「日常隱私基本功」分類。外部研究報告與指引的中譯 2026-11 搬到社群首頁的[報告與指引中譯](https://anoni.net/library/) |
-| 在地脈絡 | 台灣的觀測資料與法規制度（個資法、VASP、揭弊者保護） |
+| 指南 | 概念、工具、場景三組。工具依「連線層」、「環境層」、「日常隱私基本功」分類。外部研究報告與指引的中譯 2026-11 搬到社群首頁的[報告與指引中譯](https://anoni.net/library/) |
 | 小工具 | 在瀏覽器內執行的隱私工具：威脅模型盤點、密語產生、QR code 產生與讀取、metadata 清除、網址清理、隱形字元偵測、瀏覽器指紋示範 |
 | 互動與呈現 | 洋蔥路由與會合點的動畫，以及 Tor 中繼地球儀 |
-| 資訊更新 | 部落格與 Tor Browser、Tails、OnionShare、通訊軟體、作業系統與瀏覽器的軟體更新日誌 |
-| 社群 | 參與方式、翻譯流程、貢獻者百科、架設中繼與 onion 服務、讀懂觀測資料 |
-| 關於我們 | 專案介紹、聯絡方式、離線內容管理 |
+| 資訊更新 | Tor Browser、Tails、OnionShare、通訊軟體的更新日誌，以及作業系統與瀏覽器已遭利用的漏洞 |
+| 關於文件站 | 文件站介紹、目前的閱讀方式、離線內容管理 |
+
+法規與制度分析、技術文章、觀測資料的說明、架設中繼與 onion 服務，以及翻譯流程與貢獻者百科，2026 年 10 月到 12 月陸續搬到[社群首頁](https://anoni.net/)。
 
 **技術特點：**
 
@@ -145,7 +145,7 @@ workflow 執行完，clearnet 與 onion 兩份產物就上線。沒有自動把 
 - **想提新主題、補在地案例，或推薦來源** → 用[內容提案](https://github.com/anoni-net/docs/issues/new?template=content.yml)或[來源建議](https://github.com/anoni-net/docs/issues/new?template=source-suggestion.yml) Issue。
 - **想參與推廣、活動或維運** → 到 Matrix [社群 Public Space](https://matrix.to/#/#community:im.anoni.net) 打聲招呼。
 
-工具操作與安全情境類內容（tools、scenarios、advanced）由維護者技術審核才合併，其餘內容輕量審核。寫作風格的單一來源是社群首頁的[寫作風格規範](https://anoni.net/join/writing-style/)，檔名、PR 流程與翻譯規範見[貢獻者百科](https://anoni.net/join/contributor-handbook/)，送 PR 前可先執行 `tools/docs_style_lint.py` 自檢。完整入門見[如何參與與認領主題](https://anoni.net/join/)。流程、分支與 CI、授權見 [CONTRIBUTING.md](./CONTRIBUTING.md)，互動規範見[行為準則](./CODE_OF_CONDUCT.md)。
+工具操作與安全情境類內容（tools、scenarios）由維護者技術審核才合併，其餘內容輕量審核。寫作風格的單一來源是社群首頁的[寫作風格規範](https://anoni.net/join/writing-style/)，檔名、PR 流程與翻譯規範見[貢獻者百科](https://anoni.net/join/contributor-handbook/)，送 PR 前可先執行 `tools/docs_style_lint.py` 自檢。完整入門見[如何參與與認領主題](https://anoni.net/join/)。流程、分支與 CI、授權見 [CONTRIBUTING.md](./CONTRIBUTING.md)，互動規範見[行為準則](./CODE_OF_CONDUCT.md)。
 
 **找人**：Matrix [Public Space](https://matrix.to/#/#community:im.anoni.net)（帳號申請來信 whisper@anoni.net）、[GitHub Discussions](https://github.com/anoni-net/docs/discussions)、加密共筆 [Cryptpad](https://cryptpad.anoni.net/)。
 
@@ -200,13 +200,13 @@ A multilingual site built on [MkDocs Material](https://squidfunk.github.io/mkdoc
 
 | Section | Content |
 |---------|---------|
-| Guides | Concepts, tools, and scenarios. Tools are grouped by connection layer, environment layer, measurement layer, and everyday privacy basics. Translations of external research reports and guidance moved to [Translated Reports and Guidance](https://anoni.net/en/library/) on the community homepage in 2026-11 |
-| Local Context | Taiwan-specific measurement data and regulation (PDPA, VASP, whistleblower protection) |
+| Guides | Concepts, tools, and scenarios. Tools are grouped by connection layer, environment layer, and everyday privacy basics. Translations of external research reports and guidance moved to [Translated Reports and Guidance](https://anoni.net/en/library/) on the community homepage in 2026-11 |
 | Utilities | Privacy tools that run entirely in the browser: threat-model inventory, passphrase generator, QR code generator and reader, metadata stripper, URL cleaner, invisible-character detector, browser fingerprint demo |
 | Interactive | Onion routing and rendezvous animations, plus the Tor relay globe |
 | Updates | Changelogs for Tor Browser, Tails, OnionShare, messaging apps, and exploited flaws in operating systems and browsers |
-| Community | How to participate, translation workflow, contributor handbook, running relays and onion services, reading measurement data |
-| About | Project introduction, contact, offline content manager |
+| About the Docs | Introduction to the docs site, how you are reading it, offline content manager |
+
+Regulatory analysis, technical articles, notes on reading measurement data, guides to running relays and onion services, the translation workflow and the contributor handbook moved to the [community homepage](https://anoni.net/en/) between October and December 2026.
 
 **Technical features:**
 
@@ -316,7 +316,7 @@ We welcome contributions of all kinds. Pick your starting point:
 - **Propose a topic, add a local case, or suggest a source** → use the [content](https://github.com/anoni-net/docs/issues/new?template=content.yml) or [source](https://github.com/anoni-net/docs/issues/new?template=source-suggestion.yml) issue forms.
 - **Help with outreach, events, or ops** → say hi in the Matrix [community Public Space](https://matrix.to/#/#community:im.anoni.net).
 
-Tool and operational-security content (tools, scenarios, advanced) is reviewed by maintainers before merge; everything else is lighter. The single source of truth for writing style is the [writing style](https://anoni.net/en/join/writing-style/) page on the community site, file naming and the PR process are in the [contributor handbook](https://anoni.net/en/join/contributor-handbook/), and `tools/docs_style_lint.py` is available for a local self-check. See [CONTRIBUTING.md](./CONTRIBUTING.md) for workflow, branches, CI, and licensing, and the [Code of Conduct](./CODE_OF_CONDUCT.md). Reach us via Matrix Public Space (account requests: whisper@anoni.net), [GitHub Discussions](https://github.com/anoni-net/docs/discussions), or [Cryptpad](https://cryptpad.anoni.net/).
+Tool and operational-security content (tools, scenarios) is reviewed by maintainers before merge; everything else is lighter. The single source of truth for writing style is the [writing style](https://anoni.net/en/join/writing-style/) page on the community site, file naming and the PR process are in the [contributor handbook](https://anoni.net/en/join/contributor-handbook/), and `tools/docs_style_lint.py` is available for a local self-check. See [CONTRIBUTING.md](./CONTRIBUTING.md) for workflow, branches, CI, and licensing, and the [Code of Conduct](./CODE_OF_CONDUCT.md). Reach us via Matrix Public Space (account requests: whisper@anoni.net), [GitHub Discussions](https://github.com/anoni-net/docs/discussions), or [Cryptpad](https://cryptpad.anoni.net/).
 
 ## 📝 License
 

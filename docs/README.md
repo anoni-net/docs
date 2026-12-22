@@ -1,21 +1,23 @@
 # 匿名網路社群文件 | anoni.net Docs
 
-> 本目錄為 anoni.net 多語系文件網站，推廣與翻譯 Tor、Tails、OONI 等匿名網路與觀測工具。
+> 本目錄為 anoni.net 多語系文件網站，寫給非技術讀者的個人隱私手冊，可以離線閱讀。
 
-此為 MkDocs 驅動的文件子專案，提供繁體中文、簡體中文與英文三種語言版本。
+此為 MkDocs 驅動的文件子專案，提供正體中文、簡體中文與英文三種語言版本。
 
 ## 主要內容
 
-- Tor、Tails、OONI 教學與翻譯文件
-- 社群活動資訊與工作坊內容
-- 網路審查觀測報告
-- 參與專案的指南
+- 指南：概念、工具與場景
+- 小工具：在瀏覽器內執行的隱私工具
+- 互動與呈現：洋蔥路由動畫與 Tor 中繼地球儀
+- 資訊更新：軟體更新日誌
+
+活動資訊、技術文章與參與專案的指南在[社群首頁](https://anoni.net/)。
 
 ## 技術特點
 
 - 多語系：zh-TW / zh-CN / en
 - 主題：[MkDocs Material](https://squidfunk.github.io/mkdocs-material/)
-- 部落格、RSS、Vega-Lite 圖表
+- 更新日誌的 RSS、Vega-Lite 圖表
 - 社群分享卡：`layouts/anoni.yml`，三語系共用的自訂版型
 - 三種部署：標準網站、IPFS、Tor Onion
 
