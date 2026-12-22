@@ -1,7 +1,7 @@
 ---
 name: target-reader
 description: 目標讀者。以不熟主題的讀者角度，指出哪裡讀不懂、哪裡沒被說服。審稿時使用。
-tools: Read, Grep, Glob
+tools: Read, Grep, Glob, WebFetch
 model: sonnet
 ---
 

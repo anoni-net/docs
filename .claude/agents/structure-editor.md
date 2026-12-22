@@ -1,7 +1,7 @@
 ---
 name: structure-editor
 description: 結構審查。檢查論證主線、段落順序與銜接。審稿時使用。
-tools: Read, Grep, Glob
+tools: Read, Grep, Glob, WebFetch
 model: sonnet
 ---
 
