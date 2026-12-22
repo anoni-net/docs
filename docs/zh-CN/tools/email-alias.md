@@ -66,8 +66,8 @@ icon: material/email-multiple-outline
 | 服务 | 免费额度 | 付费方案 | 加密转发 | 运营者与管辖地 |
 |---|---|---|---|---|
 | [DuckDuckGo Email Protection](https://duckduckgo.com/email/){target="_blank"} | 不限数量，地址在 `@duck.com` | 没有付费方案 | 没有，改以不保存信件与标头的声明代替[^ddg-privacy] | DuckDuckGo，美国 |
-| [SimpleLogin](https://simplelogin.io/){target="_blank"} | 10 个别名、1 个收件信箱 | 每年 36 美元，解锁无限别名、自有域名、catch-all[^sl-pricing] | 付费方案支持 PGP | Proton，瑞士 |
-| [addy.io](https://addy.io/){target="_blank"} | 10 个别名、每月 10 MB 转发流量 | Lite 每月 1 美元、Pro 每月 3 美元 | 所有方案都支持[^addy-faq] | 准据法英格兰与威尔士，服务器在荷兰[^addy-legal] |
+| [SimpleLogin](https://simplelogin.io/){target="_blank"} | 10 个别名、1 个收件信箱 | 解锁无限别名、自有域名、catch-all[^sl-pricing] | 付费方案支持 PGP | Proton，瑞士 |
+| [addy.io](https://addy.io/){target="_blank"} | 10 个别名、每月 10 MB 转发流量 | 分 Lite 与 Pro 两级，额度见官网 | 所有方案都支持[^addy-faq] | 准据法英格兰与威尔士，服务器在荷兰[^addy-legal] |
 | [Firefox Relay](https://relay.firefox.com/){target="_blank"} | 5 个遮罩地址 | 分两级，低阶给无限遮罩与自定子域名，高阶再加号码遮罩。供应范围 34 个国家与地区，不含台湾[^relay] | 没有 | Mozilla，美国 |
 | Apple Hide My Email | 没有，需要 iCloud+ 订阅 | 随 iCloud+ 提供[^apple-hme] | 没有 | Apple，美国 |
 
@@ -119,7 +119,7 @@ catch-all 对还没被使用的地址一律照收，机器人随机猜测的地�
 
 改用转发之后，二十家服务各自只留下你的一个别名，转发商的记录里有全部二十家、每封信什么时候到、以及没有加密时的信件内容。信任的总量没有变少，换了受托对象。
 
-要压缩转发商看得到的范围，有几种做法。addy.io 全方案与 SimpleLogin 付费方案支持用你自己的 PGP 公钥加密转发内容，转发商就读不到内文。前提是你已经有一组自己的 PGP 密钥对并且保管得住私钥，站上目前还没有产生密钥的教学，没有密钥的话这条路等于关着，改从司法管辖地与服务商的留存政策去挑，门槛低很多。收发双方、时间与信件大小仍然留在转发商手上，[Metadata 是什么](../basics/metadata.md) 描述的外围信息照样完整。DuckDuckGo 的说明页写的是连标头都不保存，你信不信任那份声明是另一回事。自建 addy.io 把受托对象换成你自己，代价写在前面那一节。
+要压缩转发商看得到的范围，有几种做法。addy.io 全方案与 SimpleLogin 付费方案支持用你自己的 PGP 公钥加密转发内容，转发商就读不到内文。前提是你已经有一组自己的 PGP 密钥对并且保管得住私钥（新建密钥的步骤见 [PGP 加密邮件入门](./pgp.md)）。不想管理密钥的话，改从司法管辖地与服务商的留存政策去挑，门槛低很多。收发双方、时间与信件大小仍然留在转发商手上，[Metadata 是什么](../basics/metadata.md) 描述的外围信息照样完整。DuckDuckGo 的说明页写的是连标头都不保存，你信不信任那份声明是另一回事。自建 addy.io 把受托对象换成你自己，代价写在前面那一节。
 
 受托对象落在哪个司法管辖地也要算进去，前面表格最后一栏就是这一项。对手要透过司法途径向转发商调数据时，走哪一国的程序、需要多久、你会不会被告知，都取决于受托对象落在哪一国。
 

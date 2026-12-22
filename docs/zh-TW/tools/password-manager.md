@@ -56,7 +56,7 @@ icon: material/key-variant
 
 ### 雲端同步：Bitwarden
 
-[Bitwarden](https://bitwarden.com/){target="_blank"} 是開源密碼管理器，廠商提供雲端儲存與同步，端對端加密由廠商實作。免費版功能齊全（無限項目、無限裝置、無限平台），Premium 每年 19.80 美元（2026 年 1 月調漲，實際以官網為準），加上 TOTP 整合、進階報告、優先支援。
+[Bitwarden](https://bitwarden.com/){target="_blank"} 是開源密碼管理器，廠商提供雲端儲存與同步，端對端加密由廠商實作。免費版功能齊全（無限項目、無限裝置、無限平台），付費的 Premium 加上 TOTP 整合、進階報告、優先支援。
 
 技術上，Bitwarden 有公開的第三方安全 audit，原始碼開放。如果你不信任 Bitwarden 公司本身，可以自架 [Vaultwarden](https://github.com/dani-garcia/vaultwarden){target="_blank"}（社群重寫的相容後端），客戶端不變。
 
@@ -66,7 +66,7 @@ icon: material/key-variant
 
 ### 商業整合：1Password
 
-[1Password](https://1password.com/){target="_blank"} 是付費服務（個人每年約 48 美元，2026 年 3 月調漲，實際以官網為準），在 UX 與額外功能上做得最完整。Watchtower 主動監控你的密碼是否出現在外洩資料庫、是否使用弱密碼、哪些服務該開 2FA 還沒開。家庭與團隊計畫成熟，多人共享部分項目方便。
+[1Password](https://1password.com/){target="_blank"} 是付費服務，在 UX 與額外功能上做得最完整。Watchtower 主動監控你的密碼是否出現在外洩資料庫、是否使用弱密碼、哪些服務該開 2FA 還沒開。家庭與團隊計畫成熟，多人共享部分項目方便。
 
 各家的家庭方案通常讓每位成員各有私人金庫，水電、串流這類共用帳號再另外共享。家庭帳號的管理者可能有辦法復原成員的密碼，等於能看到內容，加入之前要確認自己在一定程度上信任管理者[^ssd-pm]。
 
