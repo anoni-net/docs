@@ -235,16 +235,11 @@
 	#一般人做得到的一件事_1
 	#中國境內與香港
 	#人臉辨識
-	#例行化的每日產出
-	#依可被施力的弱點側寫個人
 	#做不到
-	#做不到_1
 	#做得到
 	#做得到_1
 	#做得到_2
-	#做得到_3
 	#公開來源的情報建檔
-	#公開活動的前期場地情報
 	#向商業端取得資料
 	#哪個措施擋得住哪一層
 	#商用間諜軟體
@@ -256,7 +251,6 @@
 	#從行為推論你沒有說出口的屬性
 	#怎麼讀這頁
 	#我怎麼知道自己有沒有被盯上
-	#把一個人散在各平台的公開活動收攏成檔案
 	#把不同-app不同裝置上的你串起來
 	#接下來
 	#本頁會過期
@@ -269,7 +263,6 @@
 	#調取通聯紀錄
 	#通聯紀錄
 	#邊界在哪
-	#邊界在哪_1
 	#關掉定位之後仍然知道你大概在哪
 	#電信商
 /basics/threat-model/
@@ -764,11 +757,7 @@
 	#Open-source-intelligence-profiling
 	#Other-jurisdictions
 	#Platforms-advertisers-and-data-brokers
-	#Produce-advance-venue-intelligence-for-lawful-public-events
-	#Profile-people-by-the-pressure-points-that-can-be-used-on-them
-	#Pull-one-persons-public-activity-across-platforms-into-a-single-file
 	#Retrieving-communication-records
-	#Run-as-routine-daily-output
 	#States-and-law-enforcement
 	#Telecom-carriers
 	#The-one-thing-an-ordinary-person-can-do
@@ -777,14 +766,11 @@
 	#What-it-can-do
 	#What-it-can-do_1
 	#What-it-can-do_2
-	#What-it-can-do_3
 	#What-it-cannot-do
-	#What-it-cannot-do_1
 	#What-surveillance-can-actually-do
 	#What-there-is-no-evidence-for
 	#What-there-is-no-evidence-for_1
 	#Where-the-boundary-sits
-	#Where-the-boundary-sits_1
 	#Where-to-go-from-here
 	#Which-measure-stops-which-layer
 	#Why-most-people-are-not-on-the-list
@@ -1674,7 +1660,6 @@
 	#Reducing-dependence-on-Google
 	#Related-concepts
 	#Shrinking-the-attack-surface
-	#Since-Android-17-Google-has-tightened-AOSP-and-Pixel-data
 	#What-it-does-not-solve-and-the-line-at-anonymity
 	#What-the-core-design-protects
 	#What-this-looks-like-in-the-Asia-Pacific
@@ -3002,7 +2987,6 @@
 	#過不過濾
 	#過濾型-resolver-的兩面
 /tools/grapheneos/
-	#Android-17-之後Google-收緊-AOSP-與-Pixel-資料的開放程度
 	#GrapheneOS高度隱私的行動作業系統
 	#一同瞭解
 	#下一步可參與的專案
@@ -3864,16 +3848,11 @@
 	#为什么多数人不在名单上
 	#人脸识别
 	#从行为推论你没有说出口的属性
-	#例行化的每日产出
-	#依可被施力的弱点侧写个人
 	#做不到
-	#做不到_1
 	#做得到
 	#做得到_1
 	#做得到_2
-	#做得到_3
 	#公开来源的情报建档
-	#公开活动的前期场地情报
 	#关掉定位之后仍然知道你大概在哪
 	#其他法域
 	#几个常见误解
@@ -3886,7 +3865,6 @@
 	#平台广告与数据掮客
 	#怎么读这页
 	#我怎么知道自己有没有被盯上
-	#把一个人散在各平台的公开活动收拢成档案
 	#把不同-app不同设备上的你串起来
 	#接下来
 	#本页会过期
@@ -3898,7 +3876,6 @@
 	#绕过端对端加密的设备关联
 	#调取通联记录
 	#边界在哪
-	#边界在哪_1
 	#通联记录
 /zh-cn/basics/threat-model/
 	#一个操作流程把三题写成一份小清单
@@ -4911,7 +4888,6 @@
 	#过滤型-resolver-的两面
 	#逐一对过官方文档的四家
 /zh-cn/tools/grapheneos/
-	#Android-17-之后Google-收紧-AOSP-与-Pixel-数据的开放程度
 	#GrapheneOS高度隐私的行动作业系统
 	#一同了解
 	#下一步可参与的项目

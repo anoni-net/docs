@@ -1,6 +1,6 @@
 ---
 title: What surveillance can actually do
-description: A layer-by-layer account of what platforms, telecoms, states, and commercial spyware can and cannot currently do, each claim dated and sourced, with "no evidence for" kept separate from "can do".
+description: A layer-by-layer account of what platforms, telecoms, states, commercial spyware, and open-source profiling can and cannot currently do, each claim dated and sourced, with "no evidence for" kept separate from "can do".
 icon: material/cctv
 ---
 
@@ -106,9 +106,7 @@ Warrant thresholds govern requests to carriers and platforms. The data brokers i
 
 End-to-end encryption puts message content beyond the reach of conventional interception. The alternative route is to attach an investigator's computer to the target account as a second device. WhatsApp, Telegram, and Threema offer web clients; Signal ships a desktop app. Linking a new device is ordinary product functionality. Confirmation codes can be obtained by physically handling an unlocked phone, by tricking the target into scanning a QR code, or by intercepting a code delivered over SMS. Once the link is established, subsequent messages sync across, and most clients also push the existing message archive. The encryption itself is never broken.
 
-Germany has the fullest public record. In January 2020, during a witness interview, officers of the Federal Criminal Police Office (Bundeskriminalamt, BKA) covertly activated WhatsApp Web on phones that a couple had voluntarily handed over so that messages from their daughter could be reviewed[^bgh2020]. In a separate case in March 2022, police attached themselves to a suspect's Telegram account and copied roughly four months of prior conversation before he cut the link a few hours later[^bgh2026]. The Customs Criminal Office (Zollkriminalamt, ZKA) piloted the method from late 2023 and moved it into permanent operation in August 2025[^zka].
-
-The legal boundary was drawn by the Federal Court of Justice (Bundesgerichtshof, BGH) in January 2026. The court held that covertly attaching to an account is source telecommunications surveillance (Quellen-Telekommunikationsüberwachung), that only content generated after the moment of judicial authorization may be collected, and that retrieving older messages exceeds the warrant — grounds on which it set aside part of the conviction[^bgh2026].
+Germany has cases on the public record. Police covertly activated WhatsApp Web on phones that witnesses had voluntarily handed over[^bgh2020], and in another case attached themselves to a suspect's Telegram account and copied roughly four months of prior conversation[^bgh2026].
 
 Taiwan has no comparable public record, and the Communication Security and Surveillance Act contains no provision addressing device linking. The reason to include it here is the route it exposes: warrant thresholds govern what agencies may request from carriers and platforms, and say nothing about an agency using a vendor's own feature to open its own door into an account. There is exactly one thing to do at the user end — review the account's linked-device list regularly and remove anything you do not recognize[^bfvbsi].
 
@@ -154,33 +152,9 @@ Cost and reach run in opposite directions across the four layers above. This one
 
 Anthropic's September 2026 abuse report documented several clusters of banned accounts whose work was turning public speech, social posts, and event information into individual dossiers, daily briefings, and target lists, for government customers or for internal use inside an agency[^anthropic2026]. That output used to require a full analyst team. In the documented cases a single operator sustained it with a templated workflow, the model handling translation, summarization, drafting, and formatting.
 
-### What it can do
+Collection covers the major Chinese and international social platforms. The resulting files hold details such as date of birth and social accounts, profile people by pressure points like money trouble or family separation, and even set out assembly points and routes for lawful events overseas.
 
-#### Pull one person's public activity across platforms into a single file
-
-Collection spans WeChat, Xiaohongshu, Douyin, and Weibo alongside LinkedIn, Instagram, Threads, X, and Facebook, reported on a daily cycle. Dossier fields include date of birth, place of birth, emigration date, and social accounts (report pp. 91-92).
-
-#### Profile people by the pressure points that can be used on them
-
-One case converted bulk-extracted group chats into structured data, profiling people for economic pressure, family separation, and ideological disillusionment, and specifically flagging targets whose relatives remain in Xinjiang (pp. 86-89).
-
-#### Produce advance venue intelligence for lawful public events
-
-Accounts tied to a municipal security bureau requested assembly points, routes, and end points for events overseas, among them a democracy march in Vancouver and screening sessions at the Oslo Freedom Forum, all of them lawful and public (pp. 93-97). The corresponding preparation is in [activists and protest digital safety](../scenarios/activist.md).
-
-#### Run as routine daily output
-
-Another case ingested 15 to 30 foreign news articles a day, scored them for political sensitivity, and produced briefings written for officials, with monitoring categories that include Taiwanese political activity and Taiwanese media coverage (pp. 98-101).
-
-### What it cannot do
-
-This layer does not compromise devices and does not read end-to-end encrypted content. The collection stage described in the report ran on separate infrastructure with no model involved, and that capability belongs to the layers above.
-
-Being written into a file and being acted on are different things. The summonses and "control" measures in the report were aimed at citizens inside mainland China. For someone outside that jurisdiction, being recorded is usually followed by listing and continued tracking (pp. 93-97).
-
-### Where the boundary sits
-
-Anthropic sees only what passed through its own models, so equivalent activity elsewhere is out of scope. Attribution and confidence levels are Anthropic's own judgments, and several cases carry a low or medium confidence marker in the report. Page-by-page notes and the report's own limits are in [our summary of it](https://anoni.net/en/articles/anthropic-threat-report-taiwan/){target="_blank"}.
+This layer does not compromise devices and does not read end-to-end encrypted content. Being written into a file is not the same as being acted on, and for someone outside mainland China it is usually followed by listing and continued tracking. Attribution is Anthropic's own judgment; page references and confidence levels for each case are in [our summary of the report](https://anoni.net/en/articles/anthropic-threat-report-taiwan/){target="_blank"}.
 
 ### The one thing an ordinary person can do
 
@@ -227,9 +201,9 @@ Both capability and law keep moving, and the facial-recognition legislative trac
 - [How phones are tracked and monitored](./phone-surveillance.md) — cell towers, fake base stations, Wi-Fi, and apps, seen from the phone itself
 - [Networks mistaken for anonymity](mistaken-for-anonymity.md) — changing tools does not by itself reduce the number of observers
 - [VPN risks and how to choose one](../tools/vpn-guide.md) — what the VPN row in the table above does and does not buy you
-- [Four cases in Anthropic's September 2026 threat report involve Taiwan](https://anoni.net/en/articles/anthropic-threat-report-taiwan/){target="_blank"} — an operation outside the four layers on this page: open-source profiling whose labor cost has dropped to what a single operator can sustain
+- [Four cases in Anthropic's September 2026 threat report involve Taiwan](https://anoni.net/en/articles/anthropic-threat-report-taiwan/){target="_blank"} — case details and page references for the fifth layer
 
-[^anthropic2026]: [Detecting and countering misuse of AI: September 2026](https://www.anthropic.com/threat-intelligence-report-september-2026){target="_blank"} — Anthropic, 10 September 2026. 154 pages, covering abuse cases detected and disrupted between December 2025 and August 2026. Page numbers in this section refer to the report PDF. Attribution and confidence levels are Anthropic's own. Verified 2026-09.
+[^anthropic2026]: [Detecting and countering misuse of AI: September 2026](https://www.anthropic.com/threat-intelligence-report-september-2026){target="_blank"} — Anthropic, 10 September 2026. 154 pages, covering abuse cases detected and disrupted between December 2025 and August 2026. Attribution and confidence levels are Anthropic's own. Verified 2026-09.
 
 [^markup]: [From "Heavy Purchasers" of Pregnancy Tests to the Depression-Prone: We Found 650,000 Ways Advertisers Label You](https://themarkup.org/privacy/2023/06/08/from-heavy-purchasers-of-pregnancy-tests-to-the-depression-prone-we-found-650000-ways-advertisers-label-you){target="_blank"} — The Markup, 8 June 2023. The reporting is based on the audience-segment list of the ad exchange Xandr, drawn from close to a hundred data suppliers. Segment names are quoted as they appear in that list. Verified 2026-08.
 
@@ -254,7 +228,5 @@ Both capability and law keep moving, and the facial-recognition legislative trac
 [^bgh2020]: [BGH, Beschluss vom 9. Juli 2020 – 2 BGs 468/20](https://www.bundesgerichtshof.de/SharedDocs/Entscheidungen/DE/UebrigeSenate/ErmRi/2020/2_BGs_468-20.pdf?__blob=publicationFile){target="_blank"} — investigating judge at Germany's Federal Court of Justice (in German). The decision records the interview of 12 January 2020. The two people who handed over their phones were witnesses, and the accused was their daughter. Verified 2026-09.
 
 [^bgh2026]: [BGH, Beschluss vom 20. Januar 2026 – 3 StR 495/25](https://www.bundesgerichtshof.de/SharedDocs/Entscheidungen/DE/Strafsenate/3_StS/2025/3_StR_495-25.pdf?__blob=publicationFile){target="_blank"} — Third Criminal Panel of Germany's Federal Court of Justice, on appeal from the Regional Court of Aurich (in German). The account was attached late on 30 March 2022, and the copied range runs from 26 November 2021 to 30 March 2022. The parts set aside cover two counts, the aggregate sentence, and part of the confiscation order. Verified 2026-09.
-
-[^zka]: [Messenger-Überwachung: Immer mehr Polizei überwacht Messenger wie WhatsApp](https://netzpolitik.org/2026/messenger-ueberwachung-immer-mehr-polizei-ueberwacht-messenger-wie-whatsapp/){target="_blank"} — netzpolitik.org, 2 September 2026 (in German), publishing the full text of a Customs Criminal Office internal directive dated 20 February 2026. The pilot began in late 2023 and entered permanent operation on 1 August 2025. Both the ZKA and the BKA declined to say how often the method is used, citing classification. Verified 2026-09.
 
 [^bfvbsi]: [Gemeinsamer Sicherheitshinweis 01/2026: Phishing über Messengerdienste](https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/202602_BfV_BSI.pdf?__blob=publicationFile){target="_blank"} — Germany's Federal Office for the Protection of the Constitution and Federal Office for Information Security, 6 February 2026 (in German). Recommends reviewing an account's linked devices regularly and removing unknown ones immediately, and notes that an attacker linked to a Signal account gains access to the last 45 days of message content. Verified 2026-09.

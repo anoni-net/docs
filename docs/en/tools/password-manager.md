@@ -62,7 +62,7 @@ Suits: people who want to control storage themselves, Tails users, anyone avoidi
 
 ### Bitwarden syncs through the vendor's cloud
 
-[Bitwarden](https://bitwarden.com/){target="_blank"} is an open source password manager where the vendor provides storage and synchronization, with end-to-end encryption implemented by the vendor. The free tier is complete (unlimited items, devices, and platforms), and Premium adds TOTP integration, advanced reports, and priority support at US$19.80 a year as of the January 2026 price change, with the current figure on their site.
+[Bitwarden](https://bitwarden.com/){target="_blank"} is an open source password manager where the vendor provides storage and synchronization, with end-to-end encryption implemented by the vendor. The free tier is complete (unlimited items, devices, and platforms), and the paid Premium tier adds TOTP integration, advanced reports, and priority support.
 
 Bitwarden has published third-party security audits and its source is open. If you do not trust the company itself, [Vaultwarden](https://github.com/dani-garcia/vaultwarden){target="_blank"}, a community-written compatible backend, self-hosts with the same clients.
 
@@ -72,7 +72,7 @@ Suits: people across several devices and platforms who accept vendor dependence.
 
 ### 1Password sells the integrated experience
 
-[1Password](https://1password.com/){target="_blank"} is a paid service at roughly US$48 a year for an individual as of the March 2026 price change, with the most complete user experience and extra features. Watchtower actively monitors whether your passwords appear in breach databases, which are weak, and which services support two-factor you have not enabled. Family and team plans are mature, and sharing a subset of items with several people is straightforward.
+[1Password](https://1password.com/){target="_blank"} is a paid service with the most complete user experience and extra features. Watchtower actively monitors whether your passwords appear in breach databases, which are weak, and which services support two-factor you have not enabled. Family and team plans are mature, and sharing a subset of items with several people is straightforward.
 
 Family plans from password managers typically give each member a private vault and let you share accounts such as utilities or streaming when needed. The manager of a family account may be able to recover, and therefore reveal, a member's passwords, so join only if you trust that person to some extent[^ssd-pm].
 
