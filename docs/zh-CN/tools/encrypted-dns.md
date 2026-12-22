@@ -6,7 +6,7 @@ icon: material/dns
 
 # :material-dns: 加密 DNS 怎么选、怎么确认真的生效
 
-在手机的 Wi-Fi 设置里把 DNS 那一栏填成 `1.1.1.1`，是很多人做过的第一个隐私设置。这个动作换掉的是回答你的那台服务器，查询有没有加密，要看系统与那家 resolver 能不能配合。配合不上时，查询仍然以明文送出去，路径上的设备照样读得到你问过哪些域名。Android 9 起的私人 DNS 默认是自动模式，resolver 支持 DoT 就升级成加密[^android-dot]。iOS 16 与 macOS 13 起，则是 resolver 用 DDR（Discovery of Designated Resolvers）公布了自己的加密端点，系统才会自动改走加密[^ddr]，2026 年 12 月实测 Cloudflare 与 Quad9 有公布，Quad101 没有。只填 IP 能不能加密取决于这些条件，不能当成保证。
+在手机的 Wi-Fi 设置里把 DNS 那一栏填成 `1.1.1.1`，是很多人做过的第一个隐私设置。这个动作换掉的是回答你的那台服务器，查询有没有加密，要看系统与那家 resolver 能不能配合。配合不上时，查询仍然以明文送出去，路径上的设备照样读得到你问过哪些域名。Android 9 起的私人 DNS 默认是自动模式，resolver 支持 DoT 就升级成加密[^android-dot]。iOS 16 与 macOS 13 起，则是 resolver 用 DDR（Discovery of Designated Resolvers）公布了自己的加密端点，系统才可能自动改走加密[^ddr]，2026 年 12 月实测 Cloudflare 与 Quad9 有公布，Quad101 没有。DNS 地址是内网 IP（例如家用路由器的 `192.168.x.x`）时，DDR 不适用[^ddr]。只填 IP 能不能加密取决于这些条件，不能当成保证。
 
 要不要做这件事，看你想解决什么，想让运营商看不到你查询过哪些域名，加密 DNS 有效，代价是换一家业者保管这批记录。想绕过封锁，需先确认封锁在哪一层。想匿名，加密 DNS 做不到，理由写在 [常被误认为匿名的网络](../basics/mistaken-for-anonymity.md)。
 
@@ -14,10 +14,10 @@ icon: material/dns
 
 !!! tip "时间有限的话，先看这几点"
 
-    - 加密 DNS 要指定一个主机名称或网址。多数平台的一般 DNS 栏位只收 IP，填进去不保证加密。Windows 11 是例外，开了 DoH 之后会用内建清单或你自己填的模板加密
+    - 要确保加密，就指定主机名称或网址。多数平台的一般 DNS 栏位只收 IP，填进去不保证加密。Windows 11 也是填 IP，但可以另外开启 DoH
     - 加密之后，看得到你查询的人从运营商换成 resolver 业者，人数变少，没有归零
     - 挑 resolver 就是挑一个你愿意信任的记录保管者，看司法管辖、记录政策、有没有独立审计、过不过滤
-    - **设置显示已开启不代表正在加密**：Windows 打开退回明文的选项时、Firefox 模式 `2`、Chrome 的自动模式，都会在失败时退回明文，而且不通知你
+    - **设置显示已开启不代表正在加密**：Windows 打开退回明文的选项时、Firefox 模式 `2`、Chrome 的自动模式，都会在失败时退回明文，而且通常不会通知你
     - 系统层与浏览器层是两份设置，只改一边，另一边维持原状
     - 设完一定要实测，看你自己填了什么是检查不出静默退回的
 
@@ -49,15 +49,15 @@ DoH 常被说成抗封锁能力最好，这句话要限缩。它挡住的只有�
 
 ### 司法管辖在哪
 
-业者能被谁用法律手段要求交出数据或配合封锁，取决于它在哪里注册、服务器放在哪。这一项有真实案例可看，Quad9 这几年在欧洲多次面对要求它封锁域名的诉讼，德国 Sony Music 那件打到 2023 年 12 月有了对它有利的结果，2024 年 12 月法国的 Canal+ 在巴黎法院取得判决，Quad9 依判决封锁了对方指定的网站，而且因为不区分用户所在地，是对所有用户一起封锁[^quad9-press]。之后体育赛事版权方 beIN 也在法国要求它封锁域名，法院支持对方、Quad9 被处罚款，它在 2026 年 11 月 24 日停止对法国用户提供服务，从法国送来的查询一律拒绝[^quad9-france]。注册在瑞士并不等于免疫于其他国家的法院命令。
+业者能被谁用法律手段要求交出数据或配合封锁，取决于它在哪里注册、服务器放在哪。这一项有真实案例可看，Quad9 这几年在欧洲多次面对要求它封锁域名的诉讼，德国 Sony Music 那件打到 2023 年 12 月有了对它有利的结果，2024 年 12 月法国的 Canal+ 在巴黎法院取得判决，Quad9 当时依判决封锁了对方指定的网站，而且因为不区分用户所在地，是对所有用户一起封锁[^quad9-press]。之后体育赛事版权方 beIN 也在法国要求它封锁域名，法院支持对方、Quad9 被处罚款，它在 2026 年 11 月 24 日停止对法国用户提供服务，依 IP 的地理位置拒绝查询，官方也承认这种判断不精确，会误挡也会漏掉[^quad9-france]。Cloudflare 同样因为法院的封锁命令，宣布 2027 年 1 月 9 日起停止在比利时提供 `1.1.1.1`[^cf-belgium]。注册在瑞士并不等于免疫于其他国家的法院命令。
 
 ### 记录什么、留多久
 
-承诺的细节比「我们不记录」这句话重要，Cloudflare 对 `1.1.1.1` 的承诺包含不贩售或分享使用者个人数据、不用于投放广告，使用者的 IP 地址不会写进长期存储（non-volatile storage），相关记录在 25 小时内删除[^cf-privacy]。
+承诺的细节比「我们不记录」这句话重要，Cloudflare 对 `1.1.1.1` 的承诺包含不贩售或分享使用者个人数据、不用于投放广告，使用者的 IP 地址不会写进长期存储（non-volatile storage），相关记录在 25 小时内删除。例外是随机抽样的网络数据包，最多占全部流量的 0.05%，只用于网络排错与防御拒绝服务攻击[^cf-privacy]。
 
 ### 有没有独立审计
 
-自己说跟第三方查过是两件事，Cloudflare 表示已委托四大会计师事务所之一审计并公开报告[^cf-privacy]。这类报告查核的是某个时点宣称的做法，不是持续保证。
+自己说跟第三方查过是两件事，Cloudflare 表示已委托四大会计师事务所之一审计并公开报告[^cf-privacy]。这类报告查核的是过去某段期间的做法，不是持续保证。
 
 ### 过不过滤
 
@@ -65,9 +65,9 @@ DoH 常被说成抗封锁能力最好，这句话要限缩。它挡住的只有�
 
 ### 过滤型 resolver 的两面
 
-过滤型 resolver 对被挡的域名返回一个不通的地址，或者回应域名不存在，Cloudflare 会回 `0.0.0.0`[^cf-ip]，Quad9 则回应域名不存在（NXDOMAIN）[^quad9-faq]。这确实挡得住一部分恶意域名，对家庭与小型组织是低成本的防护。它跟 DNS 层审查是同一个技术动作，差别在这个动作由谁决定，姊妹页 [常被误认为匿名的网络](../basics/mistaken-for-anonymity.md) 对这一层有完整讨论。
+过滤型 resolver 对被挡的域名返回一个不通的地址、回应域名不存在，或者导向公告页面。Cloudflare 会回 `0.0.0.0`[^cf-ip]，Quad9 回应域名不存在（NXDOMAIN）[^quad9-faq]，Quad101 的条款写明会导向公告页面[^quad101-terms]。这确实挡得住一部分恶意域名，对家庭与小型组织是低成本的防护。它跟 DNS 层审查是同一个技术动作，差别在这个动作由谁决定，姊妹页 [常被误认为匿名的网络](../basics/mistaken-for-anonymity.md) 对这一层有完整讨论。
 
-完整的封锁清单与分类方法通常不公开，你不会事先知道哪些域名被归进去，遇到误挡时只能从「这个网站怎么连不上」开始查。另一个代价落在测量上，执行 OONI Probe 时被过滤掉的域名会被记成异常，来源是你自己的 resolver，跟当地网络无关。
+完整的封锁清单与分类方法通常不公开，你不会事先知道哪些域名被归进去，遇到误挡时多半得从「这个网站怎么连不上」开始查。Quad9 的官网可以逐一查询某个域名有没有被挡[^quad9-privacy]。另一个代价落在测量上，执行 OONI Probe 时被过滤掉的域名会被记成异常，来源是你自己的 resolver，跟当地网络无关。
 
 家里有需要保护的成员时，过滤型 resolver 是合理选择，同一台设备若还要拿来判断网络有没有被封锁，测量前需先关闭。
 
@@ -80,9 +80,9 @@ DoH 常被说成抗封锁能力最好，这句话要限缩。它挡住的只有�
 
 | 服务 | 司法管辖 | 记录政策 | 独立审计 | 不过滤的地址与端点 | 过滤选项 |
 |---|---|---|---|---|---|
-| **Cloudflare** | 美国 | 不写进长期存储，25 小时内删除[^cf-privacy] | 有，四大之一[^cf-privacy] | `1.1.1.1`、`1.0.0.1`、`2606:4700:4700::1111` | `1.1.1.2` 挡恶意软件、`1.1.1.3` 再加挡成人内容。加密端点 `security.cloudflare-dns.com`、`family.cloudflare-dns.com`[^cf-families] |
-| **Quad9** | 瑞士，基金会设于苏黎世。曾在德国、法国被诉要求封锁域名[^quad9-press]，2026 年 11 月起停止对法国提供服务[^quad9-france] | 不收集、不记录用户 IP，IP 只在内存中留到处理完该笔查询，保留的是统计计数，最细到 IPv4 /24、IPv6 /56 网段与所属的 ASN（网络运营商编号）[^quad9-privacy] | 未于本次查证的页面载明 | `9.9.9.10`、`149.112.112.10`、`dns10.quad9.net`、`https://dns10.quad9.net/dns-query` | `9.9.9.9`（默认地址）挡恶意软件、`9.9.9.11` 再加 ECS[^quad9]。2026 年 6 月 15 日起每个地址都验证 DNSSEC，`9.9.9.10` 也包括在内[^quad9-dnssec] |
-| **Quad101** | 台湾，由 TWNIC 营运 | 临时性记录最长保留 30 天，内容含来源与目的 IP、查询域名与时间[^quad101-privacy] | 未于本次查证的页面载明 | 没有不过滤的选项。`101.101.101.101`、`101.102.103.104`、`2001:de4::101`、`2001:de4::102`，官网说明支持 DoH 与 DoT 但未公布端点[^quad101] | 默认过滤钓鱼、恶意软件、僵尸网络 C&C，以及「违反适用法令之内容域名」[^quad101-terms] |
+| **Cloudflare** | 美国。2027 年 1 月 9 日起停止在比利时提供服务[^cf-belgium] | 用户 IP 不写进长期存储（随机抽样的数据包除外），记录 25 小时内删除[^cf-privacy] | 有，四大之一[^cf-privacy] | `1.1.1.1`、`1.0.0.1`、`2606:4700:4700::1111` | `1.1.1.2` 挡恶意软件、`1.1.1.3` 再加挡成人内容。加密端点 `security.cloudflare-dns.com`、`family.cloudflare-dns.com`[^cf-families] |
+| **Quad9** | 瑞士，基金会设于苏黎世。曾在德国、法国被诉要求封锁域名[^quad9-press]，2026 年 11 月起停止对法国提供服务[^quad9-france] | 一般情况下不收集、不记录用户 IP，只在内存中留到送出回复或连接关闭，疑似攻击时适用另一份政策。保留的统计可能包含被查询的域名与次数，来源最细到 IPv4 /24、IPv6 /56 网段与所属的 ASN（网络运营商编号）[^quad9-privacy] | 未于本次查证的页面载明 | `9.9.9.10`、`149.112.112.10`、`dns10.quad9.net`、`https://dns10.quad9.net/dns-query` | `9.9.9.9`（默认地址）挡恶意软件、`9.9.9.11` 再加 ECS[^quad9]。2026 年 6 月 15 日起每个地址都验证 DNSSEC，`9.9.9.10` 也包括在内[^quad9-dnssec] |
+| **Quad101** | 台湾，由 TWNIC 营运 | 临时性记录最长保留 30 天，因法律义务或配合事件调查可延长，内容含来源与目的 IP、查询域名与时间[^quad101-privacy] | 未于本次查证的页面载明 | 没有不过滤的选项。`101.101.101.101`、`101.102.103.104`、`2001:de4::101`、`2001:de4::102`，官网说明支持 DoH 与 DoT 但未公布端点[^quad101] | 默认过滤钓鱼、恶意软件、僵尸网络 C&C，以及「违反适用法令之内容域名」[^quad101-terms] |
 
 这张表有两个容易误解的地方。第一，Quad9 对外主打的 `9.9.9.9` 是**有过滤**的那一组，不想要过滤需改用 `9.9.9.10`，默认值跟 Cloudflare 刚好相反。第二，Quad9 的 `9.9.9.11` 多出来的 ECS（EDNS Client Subnet）会把你 IP 地址的一段前缀附在查询里送给权威服务器，用途是让 CDN 选近一点的节点，代价是原本只有 resolver 知道的来源信息，上游也拿得到一部分，以隐私而言那是减项。
 
@@ -94,7 +94,7 @@ Quad101 是这几家里唯一的台湾在地选项，细节见下面的在地脉
 
 你的查询直接以自己的 IP 送到各家权威服务器，你成为网络上唯一发出这批查询的来源。用公共 resolver 时你的查询混在几百万人里面，自架把这层混杂拿掉了。
 
-更关键的是，**递归解析对外送出的查询绝大多数仍然走明文第 53 端口**。权威服务器普遍不支持加密传输，RIPE Labs 2026 年的测量里，权威服务器支持加密查询的域名不到 1%[^adox]，所以自架之后，你的运营商重新看得到你要查的每一个域名，只是对象从一台 resolver 换成众多权威服务器。如果你的威胁模型里最在意的是运营商，自架递归 resolver 的暴露反而比用一家可信业者的 DoH 更差。
+更关键的是，**递归解析对外送出的查询绝大多数仍然走明文第 53 端口**。权威服务器普遍不支持加密传输，RIPE Labs 2026 年的测量里，权威服务器支持加密查询的域名不到 1%[^adox]，所以自架之后，你的运营商重新看得到你要查的绝大多数域名，只是对象从一台 resolver 换成众多权威服务器。如果你的威胁模型里最在意的是运营商，自架递归 resolver 的暴露反而比用一家可信业者的 DoH 更差。
 
 要判断哪一种合适，先看 [威胁模型如何建立](../basics/threat-model.md)。想要不信任单一业者又不让运营商看到，该找的方向是上面提过的 ODoH 这类设计，不是自架递归解析。
 
@@ -104,41 +104,41 @@ Quad101 是这几家里唯一的台湾在地选项，细节见下面的在地脉
 
 加密 DNS 遮住的只有域名查询那一段。你接着建立 TLS 连接时，握手中的 SNI（Server Name Indication，在 TLS 握手里以明文带出目标域名的字段）仍然带着域名，路径上的人从那里一样读得到。就算 SNI 被解决，你连上的目的 IP 地址仍然在数据包里。
 
-Encrypted Client Hello（ECH）是为 SNI 这一段设计的，2026 年 3 月定稿为 `RFC 9849`[^ech]。站上对它的评估写在 [Metadata 是什么，为什么重要](../basics/metadata.md)，它需要服务器端支持，也可能被中间设备阻挡，还不能假设每条连接的 SNI 都被保护。反过来说，ECH 要生效需要先取得服务器公布的设置，而那份设置是透过 DNS 取得的，所以加密 DNS 是 ECH 的前提之一，两者是搭配关系，规格本身也写明 ECH 要搭配加密 DNS 才是有效的隐私保护[^ech]。
+Encrypted Client Hello（ECH）是为 SNI 这一段设计的，2026 年 3 月定稿为 `RFC 9849`[^ech]。站上对它的评估写在 [Metadata 是什么，为什么重要](../basics/metadata.md)，它需要服务器端支持，也可能被中间设备阻挡，还不能假设每条连接的 SNI 都被保护。反过来说，ECH 要生效需要先取得服务器公布的设置，而那份设置通常通过 DNS 取得，所以加密 DNS 是 ECH 的前提之一，两者是搭配关系，规格本身也写明 ECH 要搭配加密 DNS 才是有效的隐私保护[^ech]。
 
 Tor Browser 不使用系统的 DNS 设置。Tor 的 SOCKS 接口直接收主机名称，由 Tor 网络内部完成解析，规格给的理由是客户端自己查 DNS 的话，DNS 服务器就会知道它想连到哪些地址[^tor-socks]。为了 Tor 调整系统 DNS 没有效果，Tor Browser 的流量本来就不经过那份设置，同一台设备上其他 App 才受影响。这句话只对 Tor Browser 成立，Orbot 的 VPN 模式、Tails、Whonix 的解析路径各不相同，要照各自的文档确认。
 
 ## 各平台填什么、失败时会如何
 
-栏位收什么形状，决定你设出来的是加密还是明文。失败时会不会退回，决定你能不能相信那个「已开启」的显示。
+栏位收什么形状，决定你能不能直接指定要加密。失败时会不会退回，决定你能不能相信那个「已开启」的显示。
 
 | 平台 | 加密 DNS 填什么 | 失败时 |
 |---|---|---|
-| **Android 私人 DNS**（指定主机名称） | 主机名称，走 DoT，Android 9 起支持[^android][^google-dot]。Android 11 起，Google、Cloudflare 这类知名业者改走 DoH3[^android-doh3] | 连不到就把网络标记为无法上网，不退回明文[^android-dot] |
+| **Android 私人 DNS**（指定主机名称） | 主机名称，走 DoT，Android 9 起支持[^android][^google-dot]。Android 11 起，Google 与 Cloudflare 在支持名单上，可改走 DoH3[^android-doh3] | 连不到就把网络标记为无法上网，不退回明文[^android-dot] |
 | **Android 私人 DNS**（自动） | 不必填 | 网络的 resolver 支持时才升级为加密，不支持则维持明文[^android-dot] |
-| **iOS** | 内建 Wi-Fi 设置的 DNS 栏位只收 IP，也套用不到移动网络。要加密得装业者的 App 或配置描述文件[^cf-ios]，描述文件用的 DNSSettings 格式自 iOS 27 起被 Apple 标为弃用，改用新的声明式配置[^apple-dns] | 依所装的 App 而定 |
-| **macOS** | 网络设置的 DNS 栏位同样填 IP，加密要另外处理[^cf-macos] | 依做法而定 |
-| **Windows** | 填 IP，再从 DoH 选单开启加密，Windows 10 的设置画面没有这个选单[^win11-dns]。Windows 11 中，IP 在内建已知清单里可以用自动模板，不在清单里就选手动模板，自己填 DoH 网址[^win11-dns] | 打开「退回明文」（Fallback to plaintext）时，DoH 送不出去就改用明文[^win11-dns]，微软的 Windows Server 文档明白写着这种情况不会给你任何通知[^ms-doh] |
+| **iOS** | 内建 Wi-Fi 设置的 DNS 栏位只收 IP，也套用不到移动网络，resolver 有公布 DDR 时才可能自动升级[^ddr]。要确保加密得装业者的 App 或配置描述文件[^cf-ios]，描述文件用的 DNSSettings 格式自 iOS 27 起被 Apple 标为弃用，改用新的声明式配置[^apple-dns] | 依所装的 App 而定。只填 IP 而没有升级成功时，维持明文 |
+| **macOS** | 网络设置的 DNS 栏位同样填 IP，也要 resolver 有公布 DDR 才可能自动升级[^ddr]，要确保加密得另外处理[^cf-macos] | 依做法而定。只填 IP 而没有升级成功时，维持明文 |
+| **Windows** | 填 IP，再从 DoH 菜单开启加密，Windows 10 的设置画面没有这个菜单[^win11-dns]。Windows 11 的自动模板会用默认的设置或试着自动发现，手动模板则是自己填 DoH 网址[^win11-dns] | 打开「退回明文」（Fallback to plaintext）时，DoH 送不出去就改用明文[^win11-dns]，微软的 Windows Server 文档明白写着这种情况不会给你任何通知[^ms-doh] |
 | **Firefox** | 选 resolver 并设置解析模式 | 模式 `2` 解析失败时退回系统原生的解析器，模式 `3` 只用加密不退回[^mozilla-trr] |
 | **Chrome** | 选现有供应商或自订供应商 | 自动模式遇到问题会改用未加密，选了自订供应商就不会退回[^chrome-dns] |
 
-**Windows 是「填 IP 就不是加密」这条通则的例外**，Windows 11 靠内建对照表或你自己填的模板把 IP 换成加密端点，Windows 10 没有这个设置。**iOS 没有内建的加密 DNS 栏位**，在 Wi-Fi 设置里填 IP 不保证加密，只有那家 resolver 公布了 DDR 记录才会自动升级[^ddr]（实测 Cloudflare 与 Quad9 有，Quad101 没有），而且移动网络完全没被涵盖。**很多设置会静默退回明文**，Windows 打开退回明文时、Firefox 模式 `2`、Chrome 自动模式都是，Android 指定主机名称的严格模式反而是少数失败就直接断掉的做法。
+**Windows 11 填 IP 也能指定加密**，靠的是 DoH 菜单的自动模板或你自己填的模板，Windows 10 没有这个设置。**iOS 没有内建的加密 DNS 栏位**，在 Wi-Fi 设置里填 IP 不保证加密，只有那家 resolver 公布了 DDR 记录才可能自动升级[^ddr]（实测 Cloudflare 与 Quad9 有，Quad101 没有），而且移动网络完全没被涵盖。**很多设置会静默退回明文**，Windows 打开退回明文时、Firefox 模式 `2`、Chrome 自动模式都是，Android 指定主机名称的严格模式反而是少数失败就直接断掉的做法。
 
-Firefox 另外有一个机制，网络可以透过一个特定的查询回应让它自行停用加密 DNS，官方的诊断代码里称为 canary heuristic[^firefox-trr-skip]。企业网络会用到它，代价是你的浏览器可能在你不知情的状况下退回明文。
+Firefox 另外有一个机制，网络可以透过一个特定的查询回应让它自行停用加密 DNS，官方的诊断代码里称为 canary heuristic[^firefox-trr-skip]。企业网络会用到它，代价是你的浏览器可能在你不知情的状况下退回明文。这只影响由 Firefox 默认替你开启的情况，你自己改过模式或提供商，这项检测就会停用[^mozilla-trr]。
 
 ## 怎么确认你设对了
 
 ### 看你填进去的是什么形状
 
-对照上一张表，你填的栏位收的是主机名称、网址、还是 IP，决定了它是不是加密。Windows 是例外，看的是 DoH 有没有开启、退回明文有没有关掉。
+对照上一张表，看你填的栏位收的是主机名称、网址、还是 IP。填主机名称或网址是直接指定加密，只填 IP 则不保证。Windows 11 看的是 DoH 有没有开启、退回明文有没有关掉。
 
 ### 看你改的是哪一层
 
-系统设置与浏览器设置各自独立，浏览器开了 DoH，其他 App 的查询仍然走系统设置。家用路由器与 DHCP 是第三层，在路由器上填 `9.9.9.9`，由路由器代为转发的查询得到的是零加密，因为多数消费级路由器不会替你做 DoT 或 DoH，而且内网到路由器那一段本来就是明文。要涵盖整个家或整间办公室，得确认那台设备自己支持加密上游。
+系统设置与浏览器设置各自独立，浏览器开了 DoH，其他 App 的查询仍然走系统设置。家用路由器与 DHCP 是第三层，在路由器上填 `9.9.9.9`，由路由器代为转发的查询多半没有加密，因为多数消费级路由器不会替你做 DoT 或 DoH，而且内网到路由器那一段本来就是明文。要涵盖整个家或整间办公室，得确认那台设备自己支持加密上游。
 
 ### 实测一次
 
-前两项查的是你填了什么，查不出静默退回、浏览器另有一份正在运作、或某个 App 硬写死了 resolver。Cloudflare 与 Quad9 都有检测方法，各自只认得自家服务。Cloudflare 的 [one.one.one.one/help](https://one.one.one.one/help){target="_blank"} 会列出你是否正在用 `1.1.1.1`、有没有走 DoH 或 DoT。Quad9 的 [on.quad9.net](https://on.quad9.net/){target="_blank"} 只回答你有没有在用 Quad9，要看加密得查 `proto.on.quad9.net` 的 TXT 记录，例如在 Windows PowerShell 执行 `Resolve-DnsName -Type TXT proto.on.quad9.net`，回 `doh` 代表走 DoH[^quad9-win11]。要看的是报告的 resolver 跟加密状态，是否等于你设的那一家。在你平常用的浏览器与其他 App 环境下各测一次，两边结果可能不同。
+前两项查的是你填了什么，查不出静默退回、浏览器另有一份正在运作、或某个 App 硬写死了 resolver。Cloudflare 与 Quad9 都有检测方法，各自只能确认自家服务的加密状态。Cloudflare 的 [one.one.one.one/help](https://one.one.one.one/help){target="_blank"} 会列出你是否正在用 `1.1.1.1`、有没有走 DoH 或 DoT。Quad9 的 [on.quad9.net](https://on.quad9.net/){target="_blank"} 只回答你有没有在用 Quad9，要看加密得查 `proto.on.quad9.net` 的 TXT 记录，例如在 Windows PowerShell 执行 `Resolve-DnsName -Type TXT proto.on.quad9.net`，回 `doh` 代表走 DoH[^quad9-win11]。要看的是报告的 resolver 跟加密状态，是否等于你设的那一家。在你平常用的浏览器与其他 App 环境下各测一次，两边结果可能不同。
 
 ## 什么时候会失效
 
@@ -158,21 +158,21 @@ DoT 的第 853 端口很容易被挡掉。DoH 混在 HTTPS 里比较难用端口
 
 台湾读者换掉 DNS 的常见动机是解析比较快，或者某些域名在运营商的 resolver 上连不到。第二个动机要看封锁发生在哪一层，DNS 层的封锁换 resolver 有用，IP 或 SNI 层的封锁换谁回答你都连不上。
 
-换掉之前值得知道你会一并失去什么，中华电信 HiNet 宽带版的色情守门员（官方说明改用非 HiNet 的 DNS 就无法过滤[^hinet-filter]），以及依《诈欺犯罪危害防制条例》第 42 条由目的事业主管机关或司法警察机关下令、TWNIC 以 DNS RPZ 执行的停止解析[^fraud-law][^twnic-rpz]，都是在 DNS 这一层运作的，社区首页的 [什么是 OONI](https://anoni.net/zh-cn/projects/asn-coverage/what-is-ooni/){target="_blank"} 对这些机制与它们在观测数据里的样子有完整说明。换到境外 resolver 之后这几层一起失效，换来的是查询不被运营商看到，失去的是那些封锁原本挡下的钓鱼与诈骗域名。家里有长辈或小孩的话，这个取舍要自己衡量，过滤型 resolver 是一个折衷。
+换掉之前值得知道你会一并失去什么，中华电信 HiNet 宽带版的色情守门员（申请租用才有，官方说明改用非 HiNet 的 DNS 就无法过滤[^hinet-filter]），以及依《诈欺犯罪危害防制条例》第 42 条由目的事业主管机关或司法警察机关下令、TWNIC 以 DNS RPZ 执行的停止解析[^fraud-law][^twnic-rpz]，都是在 DNS 这一层运作的，社区首页的 [什么是 OONI](https://anoni.net/zh-cn/projects/asn-coverage/what-is-ooni/){target="_blank"} 对这些机制与它们在观测数据里的样子有完整说明。换到境外 resolver 之后这几层一起失效，失去的是那些封锁原本挡下的诈骗域名与不当内容。同时用了加密，才换得到查询不被运营商看到。家里有长辈或小孩的话，这个取舍要自己衡量，过滤型 resolver 是一个折衷。
 
-想留在台湾境内的话，TWNIC 营运的 Quad101 是目前唯一的公共选项，地址 `101.101.101.101` 与 `101.102.103.104`，启用 DNSSEC 验证[^quad101]。用这页的四项准则看它，有三件事应先了解。
+想用台湾机构运营的公共 resolver，可以考虑 TWNIC 的 Quad101，地址 `101.101.101.101` 与 `101.102.103.104`，启用 DNSSEC 验证[^quad101]。用这页的四项准则看它，有三件事应先了解。
 
-它没有不过滤的版本，官网列出的过滤范围除了钓鱼、恶意软件、僵尸网络 C&C 这三类，还有一类是「违反适用法令之内容域名」[^quad101-terms]，这一类比前三类宽得多，而且跟其他家一样没有公布清单，你无法事先知道涵盖哪些域名。要拿它来判断网络有没有被干扰，或者要执行 OONI Probe，这个性质会直接影响结果。
+它没有不过滤的版本，官网列出的过滤范围除了钓鱼、恶意软件、僵尸网络 C&C 这三类，还有一类是「违反适用法令之内容域名」[^quad101-terms]，这一类比前三类宽得多，而且没有公布清单，你无法事先知道涵盖哪些域名。要拿它来判断网络有没有被干扰，或者要执行 OONI Probe，这个性质会直接影响结果。
 
-记录保留期间也长于境外那两家，官方说明是仅保留最低限度的查询数据，临时性记录最长 30 天，内容包含来源与目的 IP、端口、查询类型、域名、时间戳与回应数据，长期保留的则是排除个人信息的抽样[^quad101-privacy]。对照 Cloudflare 对 `1.1.1.1` 承诺的 25 小时内删除，差距在这里。
+记录保留期间也长于境外那两家，官方说明是仅保留最低限度的查询数据，临时性记录最长 30 天，因法律义务或配合事件调查可延长，内容包含来源与目的 IP、端口、查询类型、域名、时间戳与回应数据，长期保留的则是排除个人信息的抽样[^quad101-privacy]。对照 Cloudflare 对 `1.1.1.1` 承诺的 25 小时内删除，差距在这里。
 
-加密端点则没有公布，官网说明支持 DoH 与 DoT，却没有给出主机名称或网址[^quad101-terms]。照这页前面的逻辑，只填 `101.101.101.101` 这个 IP 不保证加密。2026 年 12 月实测，它没有公布 DDR 记录，Apple 系统不会自动升级，查询仍是明文。Android 私人 DNS 的自动模式不看 DDR，resolver 支持 DoT 就会升级[^android-dot]。同月实测另有可用的 DoH 与 DoT 端点，但 TWNIC 没有公开，这里不列出，想用加密请先向 TWNIC 确认。
+加密端点则没有列在官网上，官网说明支持 DoH 与 DoT，却没有给出主机名称或网址[^quad101-terms]。照这页前面的逻辑，只填 `101.101.101.101` 这个 IP 不保证加密。2026 年 12 月实测，它没有公布 DDR 记录，Apple 系统不会自动升级，查询仍是明文。Android 私人 DNS 的自动模式则是 resolver 支持 DoT 就会升级[^android-dot]。同月实测另有可用的 DoH 与 DoT 端点，但现在的官网没有列出，这里也不列，想用加密请先向 TWNIC 确认。
 
-选 Quad101 等于把数据留在台湾、交给本地机构保管，代价是接受一组包含法令遵循在内的过滤，以及长于境外那两家的记录保留期间。这个取舍没有标准答案，但它跟表上另外两家不是同一种产品，选之前先知道差在哪里。
+选 Quad101 等于把记录交给台湾的机构保管，官网说海外也设有服务节点[^quad101]，没有承诺数据只留在境内。代价是接受一组包含法令遵循在内的过滤，以及长于境外那两家的记录保留期间。这个取舍没有标准答案，但它跟表上另外两家不是同一种产品，选之前先知道差在哪里。
 
 执行 OONI Probe 的人要特别留意。依 `ts-017` 规格，网络连接测试（Web Connectivity）先用系统 resolver 解析域名，再跟测试辅助服务器解出来的结果比对，地址或 ASN 对得上才算一致[^ooni-wc]。
 
-设备上任何第三方 resolver 都会影响结果，而且方向不同。过滤型 resolver 让被挡的域名解到 `0.0.0.0` 或回应域名不存在，测量看起来像当地网络遭到干扰，那是假阳性，至少会有人去查。不过滤的境外加密 resolver 更麻烦，它会直接绕过运营商层真正的封锁，测量显示一切正常，没有人会发现漏掉了什么。社区长期在整理 [ASN 多样性与台湾的观测缺口](https://anoni.net/zh-cn/projects/asn-coverage/asn-diversity/){target="_blank"}，测量的目标就是台湾本地网络的 DNS 行为，所以测量时请使用该网络 DHCP 发下来的 resolver，关掉所有第三方加密 DNS，不分过不过滤。
+设备上任何第三方 resolver 都会影响结果，而且方向不同。过滤型 resolver 让被挡的域名解到 `0.0.0.0`、公告页面的地址，或回应域名不存在，测量看起来像当地网络遭到干扰，那是假阳性，至少会有人去查。不过滤的境外加密 resolver 更麻烦，它会直接绕过运营商在 DNS 层真正的封锁，测量可能显示一切正常，很难发现漏掉了什么。社区长期在整理 [ASN 多样性与台湾的观测缺口](https://anoni.net/zh-cn/projects/asn-coverage/asn-diversity/){target="_blank"}，测量的目标就是台湾本地网络的 DNS 行为，所以测量时请使用该网络 DHCP 发下来的 resolver，关掉所有第三方加密 DNS，不分过不过滤。
 
 三个容易漏掉的地方：手机的 Android 私人 DNS 是全系统设置，跨 Wi-Fi 与移动网络都生效。家里的 Pi-hole 或 AdGuard Home 会让设备上明明没设置却已经被过滤。笔电整理干净了不代表手机也是。
 
@@ -180,7 +180,7 @@ DoT 的第 853 端口很容易被挡掉。DoH 混在 HTTPS 里比较难用端口
 
 设置完成后依这三题确认一遍，三题都答得出来才算设好。
 
-1. 我填的栏位收的是主机名称或网址吗（Windows 例外，看 DoH 有没有开、退回明文有没有关）
+1. 我填的栏位收的是主机名称或网址吗（只填 IP 不保证加密，Windows 11 看 DoH 有没有开、退回明文有没有关）
 2. 系统、浏览器、路由器这三层我都确认过了吗
 3. 检测页报告的 resolver 与加密状态，跟我设的那一家对得上吗
 
@@ -190,11 +190,11 @@ DoT 的第 853 端口很容易被挡掉。DoH 混在 HTTPS 里比较难用端口
 
 ??? question "用运营商的 DNS 是不是最糟的选项"
 
-    不一定。运营商本来就看得到你连上的每一个目的 IP，换掉 DNS 并不会让它看不到你去了哪里，只是少看到域名这一份。换到境外 resolver 等于多一个原本看不到你的对象开始看得到，先想清楚你比较不希望被谁掌握。
+    不一定。运营商本来就看得到你连上的每一个目的 IP，换掉 DNS 并不会让它看不到你去了哪里。改用加密 DNS，它少看到的是 DNS 查询这一份，连接的 SNI 多半仍带着域名。换到境外 resolver 等于多一个原本看不到你的对象开始看得到，先想清楚你比较不希望被谁掌握。
 
 ??? question "加密 DNS 与 VPN 同时启用会如何"
 
-    通常由 VPN 决定。多数 VPN 客户端会接管整台设备的 DNS，把查询送进隧道交给它自己的 resolver，你另外设的加密 DNS 可能完全不生效。例外是浏览器自己开的 DoH 与 Android 私人 DNS，它们可能绕过 VPN 的 DNS，Mullvad 的 Android 说明就要用户先关掉这两项[^mullvad-android]。这本身不算坏事，因为查询已经在隧道里，但你信任的对象变成 VPN 业者。要确认实际状况，用上面那几个检测页在 VPN 开启时测一次，看它报告的是谁。VPN 的取舍见 [VPN 的风险与选择](./vpn-guide.md)。
+    通常由 VPN 决定。多数 VPN 客户端会接管整台设备的 DNS，把查询送进隧道交给它自己的 resolver，你另外设的加密 DNS 可能完全不生效。这本身不算坏事，因为查询已经在隧道里，但你信任的对象变成 VPN 业者。例外是浏览器自己开的 DoH 与 Android 私人 DNS，它们可能绕过 VPN 的 DNS，这时看得到查询的仍是你另外设的那家业者。Mullvad 的 Android 说明就写明，想用它 App 里的 DNS 设置要先关掉这两项[^mullvad-android]。要确认实际状况，用上面那几个检测页在 VPN 开启时测一次，看它报告的是谁。VPN 的取舍见 [VPN 的风险与选择](./vpn-guide.md)。
 
 ??? question "设了会不会变慢"
 
@@ -202,11 +202,11 @@ DoT 的第 853 端口很容易被挡掉。DoH 混在 HTTPS 里比较难用端口
 
 ??? question "组织要统一换，该怎么部署"
 
-    先决定改在哪一层，改在每台设备上最可靠但要逐台管，用移动设备管理（MDM）推配置描述文件可以解掉这个问题。改在路由器最为简便，前提是那台设备自己支持加密上游，否则对外那段仍是明文。另外要处理内部域名的解析，正解是条件转送或分割解析，让内部域名走内部 DNS、其余走加密上游。备援也要想清楚，填第二家等于把查询分给两家业者，隐私承诺直接打折。
+    先决定改在哪一层，改在每台设备上最可靠但要逐台管，用移动设备管理（MDM）统一推送设置可以省下这道工，Apple 的 DNSSettings 描述文件经 MDM 安装时只套用到受管理的 Wi-Fi 网络[^apple-dns]。改在路由器最为简便，前提是那台设备自己支持加密上游，否则对外那段仍是明文。另外要处理内部域名的解析，正解是条件转送或分割解析，让内部域名走内部 DNS、其余走加密上游。备援也要想清楚，填第二家等于把查询分给两家业者，隐私承诺直接打折。
 
 ??? question "免费的 resolver 为什么免费"
 
-    各家的位置不同，Cloudflare 是基础设施业者，顺带取得网络效能的测量数据，匿名化的记录也依研究合作协议提供给 APNIC[^cf-privacy]。Quad9 是瑞士的非营利基金会，靠捐款与赞助营运。Mullvad 原本把 resolver 当成付费 VPN 的附带服务公开提供，2026 年 11 月关掉，改为出资赞助 Quad9。直接看它的记录政策与资金来源，不要以收不收费作为判断依据。
+    各家的位置不同，Cloudflare 是基础设施业者，顺带取得网络效能的测量数据，匿名化的记录也依研究合作协议开放 APNIC 有限度查询[^cf-privacy]。Quad9 是瑞士的非营利基金会，靠捐款与赞助运营，不含个人数据的汇总数据有时也会收费授权[^quad9-privacy]。Mullvad 本业是付费 VPN，原本也免费公开提供 resolver，2026 年 11 月关掉，改为出资赞助 Quad9。直接看它的记录政策与资金来源，不要以收不收费作为判断依据。
 
 ??? question "DNSSEC 跟加密 DNS 是同一件事吗"
 
@@ -235,6 +235,7 @@ DoT 的第 853 端口很容易被挡掉。DoH 混在 HTTPS 里比较难用端口
 [^cf-ip]: [1.1.1.1 IP addresses](https://developers.cloudflare.com/1.1.1.1/ip-addresses/){target="_blank"} 与 [1.1.1.1 Setup](https://developers.cloudflare.com/1.1.1.1/setup/){target="_blank"} - Cloudflare 开发者文档，`0.0.0.0` 的说明在后者。
 [^cf-families]: [1.1.1.1 Setup](https://developers.cloudflare.com/1.1.1.1/setup/){target="_blank"} - Cloudflare 开发者文档，for Families 的 DoH 与 DoT 端点在此页。
 [^cf-privacy]: [1.1.1.1 Public DNS Resolver privacy](https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/){target="_blank"} - Cloudflare 开发者文档。
+[^cf-belgium]: [Cloudflare's forced withdrawal of 1.1.1.1 from Belgium](https://blog.cloudflare.com/1111-withdrawal-from-belgium/){target="_blank"} - Cloudflare 官方博客（2026-12-10），停止日期与法院命令的说明在此页。
 [^cf-ios]: [Set up 1.1.1.1 on iOS](https://developers.cloudflare.com/1.1.1.1/setup/ios/){target="_blank"} - Cloudflare 开发者文档，手动设置只提供 IP 地址，加密需另装 App。
 [^cf-macos]: [Set up 1.1.1.1 on macOS](https://developers.cloudflare.com/1.1.1.1/setup/macos/){target="_blank"} - Cloudflare 开发者文档。
 [^quad9]: [Service Addresses and Features](https://quad9.net/service/service-addresses-and-features/){target="_blank"} - Quad9 官方站。
@@ -242,7 +243,7 @@ DoT 的第 853 端口很容易被挡掉。DoH 混在 HTTPS 里比较难用端口
 [^quad9-privacy]: [Data and Privacy Policy](https://quad9.net/privacy/policy/){target="_blank"} - Quad9 官方隐私政策（1.1 版，2026-06-24 发布），IP 地址的处理方式在第 1.0 与 2.1 节。
 [^quad9-dnssec]: [Quad9 Enables DNSSEC on All Service Endpoints](https://quad9.net/news/blog/quad9-enables-dnssec-on-all-service-endpoints/){target="_blank"} - Quad9 官方博客（2026-04-09），`9.9.9.10` 自 2026-06-15 起启用 DNSSEC 验证的说明在此页。
 [^mullvad]: [Shutting down our public encrypted DNS servers and sponsoring Quad9 instead](https://mullvad.net/en/blog/2026/9/3/shutting-down-our-public-encrypted-dns-servers-and-sponsoring-quad9-instead/){target="_blank"} - Mullvad 官方博客（2026-09-03），停止日期与改用 Quad9 的说明在此页。
-[^android]: [Change your Android device's Private DNS settings](https://support.google.com/android/answer/9089903){target="_blank"} - Google 支持文档。
+[^android]: [Manage advanced network settings on your Android phone](https://support.google.com/android/answer/9654714){target="_blank"} - Google 支持文档。
 [^android-dot]: [DNS over TLS support in Android P](https://android-developers.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html){target="_blank"} - Android Developers Blog，自动升级与指定主机名称两种模式的差别在此页。
 [^google-dot]: [DNS-over-TLS](https://developers.google.com/speed/public-dns/docs/dns-over-tls){target="_blank"} - Google Public DNS 文档，Android 9 起支持 DoT 的说明在此页。
 [^ms-doh]: [Secure DNS Client over HTTPS (DoH)](https://learn.microsoft.com/en-us/windows-server/networking/dns/doh-client-support){target="_blank"} - Microsoft Learn（Windows Server 2022 文档），已知 DoH 服务器清单、三种加密设置与不通知的说明在此页。
