@@ -1,6 +1,6 @@
 ---
 title: 监控现在做得到什么
-description: 按平台、电信商、国家与执法、商用间谍软件四层盘点各自的能力边界，每一条标出证据与查证日期，并把「做得到」与「目前没有证据」分开。
+description: 按平台、电信商、国家与执法、商用间谍软件、公开来源建档五层盘点各自的能力边界，每一条标出证据与查证日期，并把「做得到」与「目前没有证据」分开。
 icon: material/cctv
 ---
 
@@ -106,9 +106,7 @@ IP 地址、连过的 Wi-Fi 名称、基站都能推得出概略位置。关掉 
 
 端对端加密让传统监听取不到内容，另一条路径是把侦查机关的电脑当成第二台设备连上目标账号。WhatsApp、Telegram 与 Threema 有网页版，Signal 有桌面版，关联新设备是这些软件的正常功能。取得确认码的途径包含实体接触已解锁的手机、诱骗目标扫 QR code，或拦截以短信发送的验证码。连上之后后续消息会同步过去，多数客户端还会一并送出既有的消息存档。加密本身没有被破解。
 
-德国有完整的公开记录。联邦刑事警察局（Bundeskriminalamt，BKA）在 2020 年 1 月的一场证人询问里，趁一对父母自愿交出手机查看与女儿对话的机会，暗中启用了 WhatsApp Web[^bgh2020]。2022 年 3 月的另一案，警方接上嫌疑人的 Telegram 账号，在对方数小时后切断之前，已经备份约四个月的既往对话[^bgh2026]。海关刑事局（Zollkriminalamt，ZKA）自 2023 年底试点，2025 年 8 月转为常态编制的侦查工具[^zka]。
-
-法律界线在 2026 年 1 月由德国联邦最高法院（Bundesgerichtshof，BGH）划出。法院认定暗中接上账号属于源头电信监察（Quellen-Telekommunikationsüberwachung），可取得的范围限于法院裁定时点之后产生的内容，回溯既往消息超出授权，该案因此撤销部分原判[^bgh2026]。
+德国有公开的案例。警方曾趁证人自愿交出手机查看对话时暗中启用 WhatsApp Web[^bgh2020]，也曾接上嫌疑人的 Telegram 账号，备份约四个月的既往对话[^bgh2026]。
 
 台湾没有对应的公开记录，通讯保障及监察法也没有针对设备关联的专门条文。列在这里的理由是它划出一条容易被漏掉的路径：调取票与通讯监察书管的是向电信商与平台调数据，管不到侦查机关直接用业者提供的功能替自己开一个账号入口。用户这一端能做的只有一项，定期检查账号的已关联设备清单，移除不认得的项目[^bfvbsi]。
 
@@ -154,33 +152,9 @@ iPhone 的锁定模式与 Android 的进阶保护模式会关掉一批常被利�
 
 2026 年 9 月 Anthropic 发布的滥用检测报告里，有几组账号因为这类作业被封禁，内容是把公开发言、社交媒体帖文与活动信息整理成个人档案、每日简报与名单，供政府客户或机关内部使用[^anthropic2026]。过去这种产出需要一整个分析团队，报告记录的案例由一名操作者配一套模板化流程维持，模型负责翻译、摘要、草拟与排版。
 
-### 做得到
+收集的来源涵盖中国与国际的主要社交平台。产出的档案包含个人的出生日期与社交账号，也依经济压力、家庭离散这类弱点建立侧写，甚至整理境外合法集会的集合点与路线。
 
-#### 把一个人散在各平台的公开活动收拢成档案
-
-收集范围涵盖微信、小红书、抖音、微博，以及 LinkedIn、Instagram、Threads、X 与 Facebook，以每日为周期回报。档案的栏位包含出生日期、出生地、移民日期与社交账号（报告第 91 到 92 页）。
-
-#### 依可被施力的弱点侧写个人
-
-其中一个案例把批次撷取的群组对话转成结构化数据，为经济压力、家庭离散与意识形态幻灭的人建立侧写，并特别指认家人仍留在新疆的目标（第 86 到 89 页）。
-
-#### 公开活动的前期场地情报
-
-与市级安全机关有关的账号要求产出境外活动的集合点、路线与终点，对象包含温哥华的一场民主游行与奥斯陆自由论坛的放映场次，活动本身合法公开（第 93 到 97 页）。对应的准备工作见 [社运行动者的数字准备](../scenarios/activist.md) 的活动公开信息的披露节奏一节。
-
-#### 例行化的每日产出
-
-另一个案例每天吃进 15 到 30 篇以上的外国报导，依政治敏感度评分，产出供官员阅读的简报，监控类目包含台湾的政治活动与台湾媒体的报导（第 98 到 101 页）。
-
-### 做不到
-
-这一层本身不入侵设备，也读不到端对端加密的内容。报告里的收集阶段用的是与模型无关的另一套基础设施，那部分的能力属于前面几层。
-
-被写进档案与被实际处置是两件事。报告里约谈与控制的对象是中国境内的公民，人在境外被记录下来，下一步通常是列入名单与持续追踪（第 93 到 97 页）。
-
-### 边界在哪
-
-Anthropic 掌握的只有经过自家模型的那一侧，其他模型上的同类活动不在涵盖范围内。案例的归因与信心等级由 Anthropic 自行判定，其中数项在报告里标为低信心或中等信心。逐段的页码对照与报告本身的限制，见 [Anthropic 九月威胁报告写到台湾的四个段落](https://anoni.net/zh-cn/articles/anthropic-threat-report-taiwan/){target="_blank"}。
+这一层不入侵设备，也读不到端对端加密的内容。被写进档案不等于会被处置，人在境外被记录下来，下一步通常是列入名单与持续追踪。案例的归因由 Anthropic 自行判定，各案的页码与信心等级见 [Anthropic 九月威胁报告写到台湾的四个段落](https://anoni.net/zh-cn/articles/anthropic-threat-report-taiwan/){target="_blank"}。
 
 ### 一般人做得到的一件事
 
@@ -226,9 +200,9 @@ Anthropic 掌握的只有经过自家模型的那一侧，其他模型上的同�
 - [Metadata 是什么，为什么重要](./metadata.md)：为什么通联记录常常比内容更有价值
 - [手机的位置追踪与监控手法](./phone-surveillance.md)：从手机本身看基站、伪基站、Wi-Fi 与 App 的追踪
 - [常被误认为匿名的网络](mistaken-for-anonymity.md)：换工具不等于减少观察者
-- [Anthropic 九月威胁报告写到台湾的四个段落](https://anoni.net/zh-cn/articles/anthropic-threat-report-taiwan/){target="_blank"}：本页四层之外的一种作业，材料全来自公开来源的情报建档，人力成本已降到单一操作者可维持
+- [Anthropic 九月威胁报告写到台湾的四个段落](https://anoni.net/zh-cn/articles/anthropic-threat-report-taiwan/){target="_blank"}：第五层的案例细节与页码对照
 
-[^anthropic2026]: [Detecting and countering misuse of AI: September 2026](https://www.anthropic.com/threat-intelligence-report-september-2026){target="_blank"} - Anthropic，2026 年 9 月 10 日，全文 154 页，记录 2025 年 12 月至 2026 年 8 月之间检测并中止的滥用案例。本节的页码对应该报告的 PDF 全文。归因与信心等级由 Anthropic 自行判定。查证日期 2026-09。
+[^anthropic2026]: [Detecting and countering misuse of AI: September 2026](https://www.anthropic.com/threat-intelligence-report-september-2026){target="_blank"} - Anthropic，2026 年 9 月 10 日，全文 154 页，记录 2025 年 12 月至 2026 年 8 月之间检测并中止的滥用案例。归因与信心等级由 Anthropic 自行判定。查证日期 2026-09。
 
 [^markup]: [From "Heavy Purchasers" of Pregnancy Tests to the Depression-Prone: We Found 650,000 Ways Advertisers Label You](https://themarkup.org/privacy/2023/06/08/from-heavy-purchasers-of-pregnancy-tests-to-the-depression-prone-we-found-650000-ways-advertisers-label-you){target="_blank"} - The Markup，2023 年 6 月 8 日。报导依据的是广告交易平台 Xandr 的受众分类清单，数据供应者近百家。文中引用的分类名称为该清单原文的中译。查证日期 2026-08。
 
@@ -253,7 +227,5 @@ Anthropic 掌握的只有经过自家模型的那一侧，其他模型上的同�
 [^bgh2020]: [BGH, Beschluss vom 9. Juli 2020 – 2 BGs 468/20](https://www.bundesgerichtshof.de/SharedDocs/Entscheidungen/DE/UebrigeSenate/ErmRi/2020/2_BGs_468-20.pdf?__blob=publicationFile){target="_blank"} - 德国联邦最高法院侦查法官。裁定书记载 2020 年 1 月 12 日的询问经过，交出手机的两人法律身份是证人，被告是其女儿。查证日期 2026-09。
 
 [^bgh2026]: [BGH, Beschluss vom 20. Januar 2026 – 3 StR 495/25](https://www.bundesgerichtshof.de/SharedDocs/Entscheidungen/DE/Strafsenate/3_StS/2025/3_StR_495-25.pdf?__blob=publicationFile){target="_blank"} - 德国联邦最高法院第三刑事庭，原审为 Aurich 地方法院。接上账号的时间是 2022 年 3 月 30 日深夜，备份范围为 2021 年 11 月 26 日至 2022 年 3 月 30 日。撤销的部分包含两项犯行、总刑期与部分没收。查证日期 2026-09。
-
-[^zka]: [Messenger-Überwachung: Immer mehr Polizei überwacht Messenger wie WhatsApp](https://netzpolitik.org/2026/messenger-ueberwachung-immer-mehr-polizei-ueberwacht-messenger-wie-whatsapp/){target="_blank"} - netzpolitik.org，2026 年 9 月 2 日，内含德国海关刑事局 2026 年 2 月 20 日内部处分的全文。试点起于 2023 年底，2025 年 8 月 1 日转入正式编制。该局与联邦刑事警察局对实际使用次数均以机密为由未答复。查证日期 2026-09。
 
 [^bfvbsi]: [Gemeinsamer Sicherheitshinweis 01/2026: Phishing über Messengerdienste](https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/202602_BfV_BSI.pdf?__blob=publicationFile){target="_blank"} - 德国联邦宪法保卫局与联邦信息安全局，2026 年 2 月 6 日。建议定期检查账号的已关联设备并立即移除不明设备，文中记载攻击者接上 Signal 账号后可取得最近 45 天的消息内容。查证日期 2026-09。

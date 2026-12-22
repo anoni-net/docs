@@ -57,20 +57,12 @@ The hardware requirements are strict and listed in the official [FAQ](https://gr
 
 Google Pixel is effectively the only consumer phone line meeting all of these. Pixel shipped the Titan M2 secure element from the sixth generation through the Pixel 10 series, with the Pixel 11 series moving to Titan M3. Generations 3 through 5 carried the original Titan M. This is the root of trust for key protection and hardware attestation.
 
-There is an irony worth naming: GrapheneOS runs only on Google's own hardware while the thing it addresses is Google services' reach into the phone. Every policy change Google makes to Pixel and Android lands directly on GrapheneOS, and since Android 17 the tightening has accelerated.
-
-## Since Android 17, Google has tightened AOSP and Pixel data
-
-From 2025, Google raised the cost of third-party system development in two steps. In March 2025 it moved Android development to an internal branch, publishing source to AOSP only at release, so the development process is no longer publicly traceable. It remains open source, and the intermediate evolution is no longer visible from outside. Then with the Android 16 release in June 2025, it stopped publishing Pixel device trees, the configuration describing a model's hardware so the system can drive it, leaving third-party developers to reconstruct them.
-
-GrapheneOS still completed its port on 16 June 2026, the day Android 17 was released, so the resilience holds. It has also started looking beyond Pixel, announcing a long-term partnership with Motorola in March 2026, the first hardware option outside the Pixel line. The project has said support is targeted at 2027 hardware, since no 2026 Motorola device meets its requirements. Specific models remain unannounced.
-
-The other pressure is attestation, where apps check in the background whether the phone is in a manufacturer-approved state. Google's Play Integrity treats unofficial systems as failing, which leads some banking and enterprise apps to refuse to run on GrapheneOS even though it is more secure than the stock system.
+There is an irony worth naming: GrapheneOS runs only on Google's own hardware while the thing it addresses is Google services' reach into the phone. Every policy change Google makes to Pixel and Android lands directly on GrapheneOS. Since Android 16, for example, Google no longer publishes Pixel device trees, the configuration that lets a system drive a given model, so third-party developers have to reconstruct them.
 
 ## What this looks like in the Asia-Pacific
 
 - **Getting the hardware**: Pixel is sold officially in Taiwan through the Google Store and local carriers, and availability across the rest of the region varies considerably, with parallel imports still the route in several markets. Check the official [FAQ](https://grapheneos.org/faq){target="_blank"} that the model is supported before buying, and with a used device confirm the bootloader is not permanently locked, which carrier-contract phones commonly are and which cannot be undone
-- **App lockout in practice**: banking, government, and enterprise verification apps increasingly use attestation, so some will refuse to run. For anyone whose phone is their primary internet device, the move is worth planning around a list of daily-essential apps first
+- **App lockout in practice**: banking, government, and enterprise verification apps increasingly use attestation, a background check that the phone is in a manufacturer-approved state, so some will refuse to run. For anyone whose phone is their primary internet device, the move is worth planning around a list of daily-essential apps first
 - **Sideloading restrictions are approaching**: Google is introducing a developer verification requirement for sideloaded applications, announced in August 2025 and enforced through a Play services component on certified devices running Android 7 or later rather than through any single OS version. Requirements take effect on 30 September 2026 in Brazil, Indonesia, Singapore, and Thailand, expanding globally in 2027. Two of the four first-wave countries are in this region, and while Taiwan is not among them, policies like this tend to widen to neighbouring markets
 - All three point at the same question: who decides what system runs on a phone you bought, and what you may install on it. GrapheneOS keeps an option open outside the manufacturer's system
 
