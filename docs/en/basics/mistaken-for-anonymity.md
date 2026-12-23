@@ -31,7 +31,7 @@ VPNs are not in the table because they have their own page, [VPN: risks and how 
 
 Each time you open a website, your device first asks a DNS server (a resolver, which translates domain names into IP addresses) where that site is. By default the question is not encrypted, so the Wi-Fi operator, your telecom provider, and any equipment along the way can read which domains you looked up. Encrypted DNS encrypts the lookup between your device and the DNS server, usually through DoH (DNS over HTTPS) or DoT (DNS over TLS).
 
-To turn it on, you enter a hostname or URL in the encrypted DNS setting of your operating system or browser, for example Cloudflare's `security.cloudflare-dns.com`[^cf-families]. Typing an IP address into a Wi-Fi setting or a router only changes which server answers you. The lookup is still unencrypted, and people on the path can still read which domains you asked about.
+To turn it on, you enter a hostname or URL in the encrypted DNS setting of your operating system or browser, for example Cloudflare's `security.cloudflare-dns.com`[^cf-families]. Typing an IP address into a Wi-Fi setting or a router changes which server answers you; it does not guarantee encryption. Without encryption, people on the path can still read which domains you asked about.
 
 Once encrypted, the DNS provider still receives every lookup and knows who asked. Moving from your telecom provider to Cloudflare or Google changes who keeps those records. The IP address of the site you then connect to is not hidden either, so whoever provides your connection still knows which server you reached, and the SNI field at the start of the connection usually shows the site name as well (see [metadata, and why it matters](metadata.md)). Which provider to pick and how to set it up on each platform is in [how to choose encrypted DNS, and how to check it actually works](../tools/encrypted-dns.md).
 
@@ -96,7 +96,7 @@ The third is the easiest to answer and the most often skipped. A project's FAQ o
 
 ??? question "How do I know my DNS queries are actually encrypted?"
 
-    Check whether you entered a hostname or an IP address. Most platforms' ordinary DNS fields accept only an IP address, which means plaintext, with Windows the exception. What each platform's field accepts, whether it silently falls back to plaintext when encryption fails, and how to test it afterwards are in [the encrypted DNS guide](../tools/encrypted-dns.md).
+    Check whether you entered a hostname or an IP address. Most platforms' ordinary DNS fields accept only an IP address, which does not guarantee encryption. What each platform's field accepts, whether it silently falls back to plaintext when encryption fails, and how to test it afterwards are in [the encrypted DNS guide](../tools/encrypted-dns.md).
 
 ??? question "Why isn't a VPN on the table?"
 
