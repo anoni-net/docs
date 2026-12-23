@@ -123,7 +123,19 @@ social:
 
 底圖也走同一個選項。`background_image` 的路徑相對於執行 mkdocs 的目錄，也就是 `docs/`，寫成 `zh-TW/assets/images/xxx.png` 這種形式，檔案找不到時建置會失敗。只填底圖的話，底色自動變成 80% 的 cyan-900 遮罩，白字在任何一張圖上都讀得到。想要原圖直出就多填一行 `background_color: transparent`，代價是淺色的圖會讓標題與頁尾網址消失。
 
-整張圖要自己做的場合（活動主視覺、互動區）走另一種寫法，front matter 填 `og.enabled: true` 與 `og.image`，文件站的模板會改用指定的圖片，並跳過自動產生的那一張。COSCUP 活動頁與互動區目前就是這樣做。
+整張圖要自己做的場合（活動主視覺、互動區）走另一種寫法，front matter 要同時寫 `og` 與 `social.cards: false`：
+
+```yaml
+social:
+  cards: false
+og:
+  enabled: true
+  image: https://assets.anoni.net/games/tor-network.png
+  image_width: 2560
+  image_height: 1440
+```
+
+`og.enabled` 讓模板輸出指定圖片的標籤，`social.cards: false` 關掉自動產生的那一張。只寫 `og.enabled` 時兩組標籤都會輸出，社群平台不一定採用指定的圖片。互動區的四頁目前就是這樣做。
 
 ## 貢獻技術圖示
 
