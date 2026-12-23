@@ -199,7 +199,7 @@ definitions:
 
 # Meta 標籤。內容與外掛預設版型一致，換版型不會動到 og 與 twitter 的值。
 # front matter 寫了 og.enabled 的頁面由 overrides/main.html 自己出標籤，
-# 那些頁面會跳過這一段。
+# 要同時寫 social.cards: false 才會跳過這一段，只寫 og.enabled 會輸出兩組標籤。
 tags:
   og:type: website
   og:title: *meta_title
