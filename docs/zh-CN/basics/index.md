@@ -22,7 +22,7 @@ icon: material/school-outline
 - [Metadata 是什么，为什么重要](./metadata.md)：通话没被监听，为什么还是会被知道你联系了谁。
 - [社交平台怎么收集你的数据](./platform-tracking.md)：平台实际取得哪些数据、精准广告怎么算出来的、「手机在偷听我说话」的感觉从哪里来，以及境内平台另有的一套。
 - [浏览器指纹是什么，为什么很难摆脱](./browser-fingerprinting.md)：cookie 删得掉，指纹删不掉，各家浏览器现在各自做到哪里。
-- [监控现在做得到什么](./surveillance-capability.md)：按平台、电信、国家、商用间谍软件四层盘点能力边界，每一条标出证据与日期。
+- [监控现在做得到什么](./surveillance-capability.md)：按平台、电信、国家、商用间谍软件、公开来源建档五层盘点能力边界，每一条标出证据与日期。
 - [手机的位置追踪与监控手法](./phone-surveillance.md)：基站、伪基站、Wi-Fi 与蓝牙、App 与广告标识符如何定位你，加上传感器、生物识别、一次性手机与手机被扣押时的取证。
 - [网络封锁的手法与绕过方式](./network-censorship.md)：封锁发生在哪里、DNS、IP、域名与协议封锁的运作方式、如何用 OONI Probe 确认，以及加密 DNS、VPN、Tor 与通讯软件的 Proxy 各自挡得住哪一种封锁。
 - [怎么维持多个网络身分](./multiple-identities.md)：要几层身分、每层的工具边界、被反查的途径，以及长期维持与收尾。
