@@ -2,7 +2,7 @@ docs_dir: !ENV [DOCS_DIR, "zh-TW"]
 site_name: !ENV [SITE_NAME, "匿名網路社群 anoni.net/Docs"]
 site_url: !ENV [SITE_URL, "https://anoni.net/docs/"]
 site_description:
-  !ENV [SITE_DESC, "推廣與翻譯匿名網路 Tor, Tails 與 OONI 觀測工具"]
+  !ENV [SITE_DESC, "A personal privacy handbook with steps you can follow for your phone, accounts and browsing, written with the Sinophone Asia-Pacific in mind."]
 site_author: anoni.net Volunteer
 repo_url: https://github.com/anoni-net/docs
 repo_name: anoni-net/docs
