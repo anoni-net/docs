@@ -115,10 +115,10 @@ Tor 本身的介紹見[什麼是 Tor](./what-is-tor.md)。
 
 === "一般網路"
 
-    文件站的近期公告：
+    社群動態，包含社群公告與文件站的更新：
 
     ```
-    https://anoni.net/docs/feed_rss_created.xml
+    https://anoni.net/updates/feed.xml
     ```
 
     軟體更新日誌的全部條目：
@@ -151,10 +151,10 @@ Tor 本身的介紹見[什麼是 Tor](./what-is-tor.md)。
 
 === "Tor（onion）"
 
-    文件站的近期公告：
+    社群動態，包含社群公告與文件站的更新：
 
     ```
-    http://docs.anoninetru5tflukgfaehun7q6khowgmymcff3gtk5oyesqazhmfxtyd.onion/feed_rss_created.xml
+    http://anoninetru5tflukgfaehun7q6khowgmymcff3gtk5oyesqazhmfxtyd.onion/updates/feed.xml
     ```
 
     軟體更新日誌的全部條目：

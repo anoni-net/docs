@@ -6,7 +6,7 @@ icon: material/book-information-variant
 
 # :material-book-information-variant: 關於文件站
 
-文件站寫給剛開始接觸匿名網路與隱私的人，讀者不需要先知道 Tor、.onion 是什麼。內容從概念、工具到不同處境的準備，寫成讀完就能照著做的步驟，也追蹤台灣的網路觀測與相關法規。內容由匿名網路社群 anoni.net 的成員撰寫與維護，原始檔與修改紀錄都公開在 [GitHub](https://github.com/anoni-net/docs){target="_blank"}。
+文件站寫給剛開始接觸匿名網路與隱私的人，讀者不需要先知道 Tor、.onion 是什麼。內容從概念、工具到不同處境的準備，寫成讀完就能照著做的步驟。內容由匿名網路社群 anoni.net 的成員撰寫與維護，原始檔與修改紀錄都公開在 [GitHub](https://github.com/anoni-net/docs){target="_blank"}。
 
 整站可以存進手機或電腦，網路受限或斷線時照樣能讀，做法見[離線閱讀](../offline.md)。
 
@@ -21,7 +21,7 @@ icon: material/book-information-variant
 | 分類 | 內容 |
 |---|---|
 | [開始](../start/index.md) | 依身分整理的起步路徑，從公民團體、媒體到一般讀者 |
-| [指南](../guides/index.md) | 概念、工具、場景三個層次由淺到深，另有外部研究報告的中譯 |
+| [指南](../guides/index.md) | 概念、工具、場景三個層次由淺到深 |
 | [小工具](../utils/index.md) | 在瀏覽器裡執行的工具，資料不會上傳 |
 | [軟體更新日誌](../changelog/index.md) | 匿名網路工具與常用作業系統的版本更新 |
 

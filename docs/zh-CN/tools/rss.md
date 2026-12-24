@@ -117,10 +117,10 @@ Tor 本身的介绍见[什么是 Tor](./what-is-tor.md)。
 
 === "一般网络"
 
-    文档站的近期公告：
+    社区动态，包含社区公告与文档站的更新：
 
     ```
-    https://anoni.net/docs/zh-cn/feed_rss_created.xml
+    https://anoni.net/zh-cn/updates/feed.xml
     ```
 
     软件更新日志的全部条目：
@@ -153,10 +153,10 @@ Tor 本身的介绍见[什么是 Tor](./what-is-tor.md)。
 
 === "Tor（onion）"
 
-    文档站的近期公告：
+    社区动态，包含社区公告与文档站的更新：
 
     ```
-    http://docs.anoninetru5tflukgfaehun7q6khowgmymcff3gtk5oyesqazhmfxtyd.onion/zh-cn/feed_rss_created.xml
+    http://anoninetru5tflukgfaehun7q6khowgmymcff3gtk5oyesqazhmfxtyd.onion/zh-cn/updates/feed.xml
     ```
 
     软件更新日志的全部条目：

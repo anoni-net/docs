@@ -6,7 +6,7 @@ icon: material/book-information-variant
 
 # :material-book-information-variant: About the Docs
 
-The anoni.net Docs are written for people just starting out with anonymity networks and privacy, and assume no prior knowledge of what Tor or .onion is. The pages run from concepts and tools to preparing for specific situations, written as steps a reader can follow, and track network measurement and regulation in Taiwan and the wider Sinophone Asia-Pacific. Members of the anoni.net community write and maintain the pages, and the source and full edit history are public on [GitHub](https://github.com/anoni-net/docs){target="_blank"}.
+The anoni.net Docs are written for people just starting out with anonymity networks and privacy, and assume no prior knowledge of what Tor or .onion is. The pages run from concepts and tools to preparing for specific situations, written as steps a reader can follow. Members of the anoni.net community write and maintain the pages, and the source and full edit history are public on [GitHub](https://github.com/anoni-net/docs){target="_blank"}.
 
 The whole site can be saved to a phone or computer and read when the network is restricted or down; see [offline reading](../offline.md).
 
@@ -21,7 +21,7 @@ Where a page goes depends on who it is written for. Anything that assumes the re
 | Section | What is in it |
 |---|---|
 | [Start](../start/index.md) | Starting paths by role, from civil society and newsrooms to everyday readers |
-| [Guides](../guides/index.md) | Concepts, tools and scenarios, from basic to in-depth, plus translated research reports |
+| [Guides](../guides/index.md) | Concepts, tools and scenarios, from basic to in-depth |
 | [Utilities](../utils/index.md) | Tools that run in your browser and never upload your data |
 | [Software Changelog](../changelog/index.md) | Release updates for anonymity tools and common operating systems |
 

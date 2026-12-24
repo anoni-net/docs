@@ -6,7 +6,7 @@ icon: material/book-information-variant
 
 # :material-book-information-variant: 关于文档站
 
-文档站写给刚开始接触匿名网络与隐私的人，读者不需要先知道 Tor、.onion 是什么。内容从概念、工具到不同处境的准备，写成读完就能照着做的步骤，也追踪台湾的网络观测与相关法规。内容由匿名网络社区 anoni.net 的成员撰写与维护，源文件与修改记录都公开在 [GitHub](https://github.com/anoni-net/docs){target="_blank"}。
+文档站写给刚开始接触匿名网络与隐私的人，读者不需要先知道 Tor、.onion 是什么。内容从概念、工具到不同处境的准备，写成读完就能照着做的步骤。内容由匿名网络社区 anoni.net 的成员撰写与维护，源文件与修改记录都公开在 [GitHub](https://github.com/anoni-net/docs){target="_blank"}。
 
 整站可以存进手机或电脑，网络受限或断线时照样能读，做法见[离线阅读](../offline.md)。
 
@@ -21,7 +21,7 @@ icon: material/book-information-variant
 | 分类 | 内容 |
 |---|---|
 | [开始](../start/index.md) | 按身份整理的起步路径，从公民团体、媒体到一般读者 |
-| [指南](../guides/index.md) | 概念、工具、场景三个层次由浅到深，另有外部研究报告的中译 |
+| [指南](../guides/index.md) | 概念、工具、场景三个层次由浅到深 |
 | [小工具](../utils/index.md) | 在浏览器里运行的工具，数据不会上传 |
 | [软件更新日志](../changelog/index.md) | 匿名网络工具与常用操作系统的版本更新 |
 
