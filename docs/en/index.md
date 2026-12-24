@@ -1,140 +1,121 @@
 ---
 title: Home
-description: Plain-language guides to anonymity networks and privacy for people just starting out, with no prior knowledge of Tor needed, written with the context of the Sinophone Asia-Pacific built in. The whole site can be saved for offline reading.
+description: A personal privacy handbook with steps you can follow for your phone, accounts and browsing, written with the Sinophone Asia-Pacific in mind. Includes guides by situation, in-browser tools and emergency help, and can be saved for offline reading.
 icon: material/home-circle
 hide:
   - navigation
   - toc
 ---
 
-# <img src="./assets/images/logo-tonal.svg" alt="anoni.net logo" class="hero-icon"> anoni.net Docs
+# <img src="./assets/images/logo-tonal.svg" alt="" class="hero-icon"> Personal Privacy Handbook { #anoninet-Docs }
 
-> Plain-language guides to anonymity networks and privacy for people just starting out, with the context of the Sinophone (Chinese-speaking) Asia-Pacific built in. You do not need to know what Tor or .onion is, and the whole site can be saved to your phone for reading offline.
+<p class="home-lede" markdown>Steps you can follow for your phone, your accounts and your browsing, with no technical background needed. Written and maintained by the [anoni.net community](https://anoni.net/en/){target="_blank"}.</p>
 
-[:material-sign-direction: Start by role](./start/index.md){ .md-button .md-button--primary }
+[:material-check-circle-outline: Do these four today](./scenarios/everyday-baseline.md#Do-these-four-today){ .md-button .md-button--primary }
+[Find a path by role](./start/index.md){ .md-button }
 
-[:material-wifi-off: Offline reading](./offline.md) · [:material-email-fast-outline: Newsletter](https://anoni.net/en/contact/){target="_blank"} · [:material-chat-processing-outline: Matrix](https://anoni.net/en/join/#Joining-the-discussion){ target="_blank" rel="noopener" } · [:material-rss-box:{ .rss-icon } RSS](https://anoni.net/en/updates/feed.xml){target="_blank"}
+<div class="home-urgent" markdown>
 
-These docs are maintained by the [anoni.net community](https://anoni.net/en/){target="_blank"}. See [About](https://anoni.net/en/about/){target="_blank"} for who we are.
+:material-lifebuoy: **Needs action now**
 
-## :material-compass-outline: Purpose and audience { #Why-this-site-exists }
-
-The guides are written for readers who are new to anonymity tools, by people working inside the region, and cover Mainland China, Hong Kong & Macau, Singapore, Malaysia, Taiwan, and the Sinophone diaspora. You do not need to know what Tor is before you start.
-
-For general digital safety guidance written for a global audience, well-established English resources include [EFF Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"}, [Privacy Guides](https://www.privacyguides.org/){target="_blank"}, and the [Tor Project Support Portal](https://support.torproject.org/){target="_blank"}, and we link to them rather than duplicating them. What we add is the regional layer those sites are not set up to produce: how a tool behaves in Mainland China versus Taiwan, and what a local statute changes about the threat model. Our introductions to Tor, Tails, OONI, and CryptPad are written with that context built in rather than as generic explainers.
-
-Researchers, journalists and organisations looking for our measurement work will find Tor Relay Watch and OONI Coverage, along with the guides to running relays and onion services, on the [community site](https://anoni.net/en/projects/){target="_blank"}. Ways to work with us are on [Working with organizations](https://anoni.net/en/about/partners/){target="_blank"}.
-
-## :material-rocket-launch-outline: Starting points { #Four-ways-to-use-this-site }
-
-If one of civil society, a newsroom, independent journalism, open-source development, or general reading describes you, [start by role](./start/index.md) has a reading path for each. To pick a topic directly, start from the three below.
-
-<div class="grid cards" markdown>
-
-- :material-check-circle-outline:{ .lg .middle style="color: var(--brand-cyan-500);" } **What to change first**
-
-    ---
-
-    For readers who want to know which settings to change today, without reading the theory first. One page is enough to get started.
-
-    [:octicons-arrow-right-24: What an ordinary person should actually do](./scenarios/everyday-baseline.md)
-
-- :material-book-open-variant:{ .lg .middle style="color: var(--brand-cyan-500);" } **The basic terms**
-
-    ---
-
-    How anonymity differs from privacy, what metadata gives away, and how to think about a threat model. The vocabulary to start from if all of this is new.
-
-    [:octicons-arrow-right-24: Concepts](./basics/index.md)
-
-- :material-tools:{ .lg .middle style="color: var(--brand-cyan-500);" } **Choosing a tool**
-
-    ---
-
-    Tor, Tails, VPNs, messaging apps and password managers, with what each is for, where it falls short, and the threats it fits.
-
-    [:octicons-arrow-right-24: Tools](./tools/index.md)
+[Money sent to a scam](./help/index.md#Money-has-already-gone-to-a-scam)
+[Account compromised](./help/index.md#account-compromise)
+[Device lost or stolen](./help/index.md#Lost-or-stolen-device)
+[Stalking](./help/index.md#Stalking-and-online-harassment)
+[Personal data exposed](./help/index.md#Personal-data-exposed-or-published-doxxing)
+[Helplines where you are](./help/index.md#Finding-the-equivalent-where-you-are)
 
 </div>
 
-## :material-bullhorn-outline: Community news { #Recent-updates }
+## Common situations { #Four-ways-to-use-this-site }
 
-Announcements, events and site updates are posted in [Community updates](https://anoni.net/en/updates/){target="_blank"} on the community homepage. Translations and articles from this site's former blog are now in [Articles](https://anoni.net/en/articles/){target="_blank"} on the community homepage.
+<div class="home-list" markdown>
 
-## :material-map-outline: Regional coverage { #What-we-observe }
-
-<span id="Where-we-work-from"></span><span id="What-we-follow-closely"></span><span id="What-we-keep-an-eye-on"></span><span id="Cutting-across-the-above"></span>Our depth varies by jurisdiction, and the pages say so. Taiwan, where we are based, is the only place we write about from first-hand experience, and most of the regulatory writing on this site is specific to it. Mainland China, Hong Kong and Macau are followed through public sources and contacts in the diaspora. Singapore and Malaysia come in where a scenario needs them, and the diaspora and cross-border travel run through all of the above. Passages that rely on second-hand material are marked on the page. For the wider frame, see [Networked freedom in the Asia-Pacific](https://anoni.net/en/about/internet-freedom/){target="_blank"} on the community site.
-
-## :material-account-switch-outline: The same tools, different situations
-
-How a tool is used changes a lot with the situation it is used in. These guides start from a specific person and a specific risk, which makes it easier to work out what you need to protect.
-
-<div class="grid cards" markdown>
-
-- :material-shield-account-outline:{ .lg .middle style="color: var(--cat-privacy);" } **What an ordinary person should actually do**
-
-    ---
-
-    No particular exposure, just no wish to be profiled by platforms and ad networks. Starts with the changes that cost the least.
-
-    [:octicons-arrow-right-24: Everyday baseline](./scenarios/everyday-baseline.md)
-
-- :material-newspaper-variant-outline:{ .lg .middle style="color: var(--cat-privacy);" } **Journalists and source protection**
-
-    ---
-
-    Every stage from first contact to publication can leave something that correlates back to a source. Covers contact, receiving files, and what happens after the story runs.
-
-    [:octicons-arrow-right-24: Source protection](./scenarios/journalist.md)
-
-- :material-bag-suitcase-outline:{ .lg .middle style="color: var(--cat-privacy);" } **Device minimization and border crossings**
-
-    ---
-
-    Device inspection at the border, local networks you cannot trust, and cleaning up after you return. Written jurisdiction by jurisdiction across Asia.
-
-    [:octicons-arrow-right-24: Crossing borders](./scenarios/asia-travel.md)
-
-- :material-hand-coin-outline:{ .lg .middle style="color: var(--cat-payments);" } **Choosing a donation channel**
-
-    ---
-
-    Supporting a sensitive cause without leaving a money trail: pick cash, a prepaid card, or a privacy coin by who you need to stay out of view of.
-
-    [:octicons-arrow-right-24: Anonymous donations](./basics/payments-anonymity.md#Choosing-a-channel-when-you-donate)
+- [:material-cellphone-cog: <span>**Phone privacy settings**<small>Numbered steps for iPhone and Android, about thirty minutes</small></span>](./tools/phone-privacy-settings.md)
+- [:material-key-variant: <span>**Too many passwords, or one reused**<small>Getting started with a password manager and two-factor login</small></span>](./tools/password-manager.md)
+- [:material-hook: <span>**A suspicious link or message**<small>Spotting fake login pages, and what to do if you typed a password</small></span>](./tools/phishing.md)
+- [:material-account-eye-outline: <span>**Staying hidden from coworkers or an ex**<small>Settings on LINE, Facebook, Instagram and Threads</small></span>](./tools/social-media-settings.md)
+- [:material-map-marker-radius-outline: <span>**An unknown tracker in your bag**<small>Finding AirTags and similar trackers, with safety first</small></span>](./tools/bluetooth-tracker.md)
+- [:material-web-off: <span>**A site that may be blocked**<small>Where the block happens and the ways around it</small></span>](./basics/network-censorship.md)
+- [:material-robot-outline: <span>**Pasting work into an AI service**<small>Where the text goes and what to strip out first</small></span>](./tools/ai-privacy.md)
+- [:material-cellphone-remove: <span>**Selling or giving away a device**<small>Full-disk encryption and erasing it beforehand</small></span>](./tools/device-encryption.md)
 
 </div>
 
-Seven more cover activists, election observers, domestic violence survivors, LGBTQ+ readers, speaking online from Singapore and Malaysia, and posting on mainland Chinese platforms. See [Scenarios](./scenarios/index.md).
+## Your situation { #The-same-tools-different-situations }
 
-## :material-gamepad-variant-outline: Hands-on tools { #Try-it-hands-on }
+<div class="home-groups" markdown>
 
-<div class="grid cards" markdown>
+- **Your work or activism**
 
-- :material-cube-outline:{ .lg .middle style="color: var(--brand-cyan-500);" } **Interactive**
+    [Journalists](./scenarios/journalist.md)
+    [Whistleblowers](./scenarios/whistleblower.md)
+    [Activists](./scenarios/activist.md)
+    [Election observers](./scenarios/election-observer.md)
 
-    ---
+- **Your life**
 
-    Tor explained through 3D visuals and playable pieces. Walk a three-hop circuit yourself and watch where two streams meet at a rendezvous point.
+    [Parents and youth](./scenarios/parents-youth.md)
+    [Students](./scenarios/students.md)
+    [LGBTQ+ readers](./scenarios/lgbtq.md)
+    [Domestic violence survivors](./scenarios/domestic-violence.md)
 
-    [:octicons-arrow-right-24: Play](./games/index.md)
+- **Travel and shutdowns**
 
-- :material-tools:{ .lg .middle style="color: var(--brand-cyan-500);" } **Utilities**
+    [Crossing borders](./scenarios/asia-travel.md)
+    [Phone numbers and data abroad](./scenarios/travel-connectivity.md)
+    [Network shutdowns](./scenarios/shutdown.md)
 
-    ---
+- **Speaking online**
 
-    Small tools that run entirely in your browser and send nothing anywhere. Strip metadata from images, generate a passphrase, check what your connection leaks.
-
-    [:octicons-arrow-right-24: Use them](./utils/index.md)
+    [Mainland Chinese platforms](./scenarios/mainland-speech.md)
+    [Singapore and Malaysia](./scenarios/singapore-malaysia-speech.md)
 
 </div>
 
-## :material-wifi-off: Offline reading { #Works-without-a-network }
+## Tools in your browser { #Try-it-hands-on }
 
-The whole site can be stored on a phone or computer. Open it once in an ordinary browser and pick a reading language, and the core chapters download in the background, so the pages still open when the connection is gone. To carry the entire site, choose which pages to keep, or install it as an app with its own icon, follow the three steps on [Offline reading](./offline.md) and check the result in airplane mode. Tor Browser and the onion and IPFS editions do not offer this, for privacy reasons.
+These run in your browser, and your files and text never leave your device.
 
-[:material-wifi-off: Offline reading](./offline.md){ .md-button .md-button--primary }
+<div class="home-list home-list--3" markdown>
 
----
+- [:material-checkbox-marked-outline: <span>**My checklist**<small>Keep track of what you have done</small></span>](./utils/checklist.md)
+- [:material-image-remove-outline: <span>**Strip file metadata**<small>Location and device details in photos</small></span>](./utils/strip-metadata.md)
+- [:material-marker: <span>**Redact a screenshot**<small>Cover names, numbers and faces</small></span>](./utils/redact.md)
+- [:material-link-variant-remove: <span>**Clean a URL**<small>Drop tracking parameters before sharing</small></span>](./utils/clean-url.md)
+- [:material-dice-multiple-outline: <span>**Generate a passphrase**<small>Strong and still easy to remember</small></span>](./utils/passphrase.md)
+- [:material-toolbox-outline: <span>**All utilities**<small>Encryption, QR codes, connection checks</small></span>](./utils/index.md)
 
-For a compromised account, money already sent to a scam, a lost device, stalking, or a sudden loss of connectivity, [Emergency Help](./help/index.md) collects what to do first. The helpline numbers on that page are Taiwanese, and it points to the equivalents elsewhere. It does not replace professional help.
+</div>
+
+## Going deeper
+
+<div class="home-list home-list--3" markdown>
+
+- [:material-school-outline: <span>**Concepts**<small>Anonymity and privacy, threat models, metadata</small></span>](./basics/index.md)
+- [:material-incognito: <span>**Tools**<small>What Tor, Tails, VPNs and messaging apps can and cannot do</small></span>](./tools/index.md)
+- [:material-cube-outline: <span>**Interactive**<small>See how Tor works in 3D visuals and games</small></span>](./games/index.md)
+
+</div>
+
+## Offline and updates { #Works-without-a-network }
+
+<div class="home-list home-list--3" markdown>
+
+- [:material-wifi-off: <span>**Offline reading**<small>Save the whole site to your phone for when the network is down</small></span>](./offline.md)
+- [:material-update: <span>**Software to update now**<small>Flaws already being exploited, and the fixed versions</small></span>](./changelog/index.md#Needs-action)
+- [:material-email-fast-outline: <span>**Newsletter**<small>Privacy and anonymity news from the community</small></span>](https://anoni.net/en/contact/){target="_blank"}
+
+</div>
+
+## Who this is for { #Why-this-site-exists }
+
+These pages are written for readers in Taiwan, Mainland China, Hong Kong, Macau, Singapore and Malaysia, and for the Chinese-speaking diaspora. For guidance written for a global audience, see [EFF Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"} and [Privacy Guides](https://www.privacyguides.org/){target="_blank"}.
+
+## Regional coverage { #What-we-observe }
+
+<span id="Where-we-work-from"></span><span id="What-we-follow-closely"></span><span id="What-we-keep-an-eye-on"></span><span id="Cutting-across-the-above"></span>Taiwan is the only place we write about from first-hand experience. Everything else rests on public sources and contacts, and pages say so where they rely on second-hand material.
+
+## Community news { #Recent-updates }
+
+Announcements and events are in [Community updates](https://anoni.net/en/updates/){target="_blank"} ([:material-rss-box:{ .rss-icon } RSS](https://anoni.net/en/updates/feed.xml){target="_blank"}). To talk to us or report a mistake, join us on [Matrix](https://anoni.net/en/join/#Joining-the-discussion){target="_blank"}.

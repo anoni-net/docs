@@ -12,6 +12,7 @@
 	#換個處境看看
 	#沒有網路也能讀
 	#近期公告
+	#進一步瞭解
 /404.html
 /about/
 	#三個語系
@@ -553,6 +554,7 @@
 /contact/ -> https://anoni.net/contact/
 /en/
 	#Four-ways-to-use-this-site
+	#Going-deeper
 	#Recent-updates
 	#The-same-tools-different-situations
 	#Try-it-hands-on
@@ -3624,6 +3626,7 @@
 	#换个处境看看
 	#没有网络也能读
 	#近期公告
+	#进一步了解
 /zh-cn/404.html
 /zh-cn/about/
 	#三个语言版本

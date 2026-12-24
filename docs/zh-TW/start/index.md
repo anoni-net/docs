@@ -1,7 +1,7 @@
 ---
 title: 從你的身分開始
 subtitle: 依身分挑一條閱讀路徑
-description: 依照公民團體、新聞媒體、獨立記者、開源科技開發者、一般大眾五種身分，各給一條起步的閱讀路徑。每條路徑都指向站上既有的文章，分成二十分鐘與一週兩種深度。
+description: 依照一般大眾、公民團體、新聞媒體、獨立記者、開源科技開發者五種身分，各給一條起步的閱讀路徑。每條路徑都指向站上既有的文章，分成二十分鐘與一週兩種深度。
 icon: material/sign-direction
 # 公民團體、新聞媒體、獨立記者三條路徑 2026-12 併進本頁（toomore/anoni-net-ws#544），
 # 各自一個 ## 小節。hooks/offline_index.py 依這份清單從小節裡的連結解析出「把一條
@@ -25,6 +25,14 @@ offline_paths:
 ## 五個入口
 
 <div class="grid cards" markdown>
+
+- :material-account-outline:{ .lg .middle style="color: var(--cat-privacy);" } **一般大眾**
+
+    ---
+
+    沒有特殊處境，只是不想被平台與廣告商過度側寫。從最低成本的調整開始，其他四種身分同樣要做到。
+
+    [:octicons-arrow-right-24: 一般大眾的起步路徑](./everyone.md)
 
 - :material-account-group:{ .lg .middle style="color: var(--brand-cyan-500);" } **公民團體**
 
@@ -57,14 +65,6 @@ offline_paths:
     會架伺服器、會寫程式、會處理資料、會寫文件的人。架設節點、觀測資料分析、校園提案、文件與翻譯，四條可以認領的線。
 
     [:octicons-arrow-right-24: 開發者的參與路徑](https://anoni.net/join/){target="_blank"}
-
-- :material-account-outline:{ .lg .middle style="color: var(--cat-privacy);" } **一般大眾**
-
-    ---
-
-    沒有特殊處境，只是不想被平台與廣告商過度側寫。從最低成本的調整開始，其他四種身分同樣要做到。
-
-    [:octicons-arrow-right-24: 一般大眾的起步路徑](./everyone.md)
 
 </div>
 
