@@ -2,7 +2,7 @@ docs_dir: !ENV [DOCS_DIR, "zh-CN"]
 site_name: !ENV [SITE_NAME, "匿名网络社区 anoni.net/Docs"]
 site_url: !ENV [SITE_URL, "https://anoni.net/docs/zh-cn/"]
 site_description:
-  !ENV [SITE_DESC, "推广与翻译匿名网络 Tor、Tails 与 OONI 观测工具"]
+  !ENV [SITE_DESC, "个人隐私手册，从手机、账号到上网记录，整理成可以照着做的步骤，整站可以离线阅读。"]
 site_author: anoni.net Volunteer
 repo_url: https://github.com/anoni-net/docs
 repo_name: 匿名网络社区文件

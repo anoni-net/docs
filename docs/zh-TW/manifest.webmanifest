@@ -2,7 +2,7 @@
   "name": "匿名網路社群 anoni.net/Docs",
   "id": "/docs/",
   "short_name": "anoni.net Docs",
-  "description": "推廣與翻譯匿名網路 Tor, Tails 與 OONI 觀測工具",
+  "description": "個人隱私手冊，從手機、帳號到上網紀錄，整理成可以照著做的步驟，整站可以離線閱讀。",
   "lang": "zh-TW",
   "start_url": ".",
   "scope": ".",

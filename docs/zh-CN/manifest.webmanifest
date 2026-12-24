@@ -2,7 +2,7 @@
   "name": "匿名网络社区 anoni.net/Docs",
   "id": "/docs/zh-cn/",
   "short_name": "anoni.net Docs",
-  "description": "匿名网络、Tor、Tails、OONI、网络自由、网络审查、ASNs 观测范围、检测列表、本地推广与翻译",
+  "description": "个人隐私手册，从手机、账号到上网记录，整理成可以照着做的步骤，整站可以离线阅读。",
   "lang": "zh-CN",
   "start_url": ".",
   "scope": "..",
