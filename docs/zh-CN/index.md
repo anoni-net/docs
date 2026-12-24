@@ -1,6 +1,6 @@
 ---
 title: 首页
-description: 给刚开始接触匿名网络与隐私的人的中文文档，不需要先知道 Tor 是什么。整理概念、工具与各种处境的准备，也追踪华语地区的网络观测与在地脉络，整站可以存进设备离线阅读。
+description: 给刚开始接触匿名网络与隐私的人的中文文档，不需要先知道 Tor 是什么。整理概念、工具与各种处境的准备，整站可以存进设备离线阅读。
 icon: material/home-circle
 hide:
   - navigation
@@ -13,7 +13,7 @@ hide:
 
 [:material-sign-direction: 从你的身分开始](./start/index.md){ .md-button .md-button--primary }
 
-[:material-wifi-off: 离线阅读](./offline.md) · [:material-email-fast-outline: 订阅电子报](https://anoni.net/zh-cn/contact/){target="_blank"} · [:material-chat-processing-outline: Matrix](https://anoni.net/zh-cn/join/#加入讨论){ target="_blank" rel="noopener" } · [:material-rss-box:{ .rss-icon } RSS](https://anoni.net/docs/zh-cn/feed_rss_created.xml)
+[:material-wifi-off: 离线阅读](./offline.md) · [:material-email-fast-outline: 订阅电子报](https://anoni.net/zh-cn/contact/){target="_blank"} · [:material-chat-processing-outline: Matrix](https://anoni.net/zh-cn/join/#加入讨论){ target="_blank" rel="noopener" } · [:material-rss-box:{ .rss-icon } RSS](https://anoni.net/zh-cn/updates/feed.xml){target="_blank"}
 
 文档由[匿名网络社区 anoni.net](https://anoni.net/){target="_blank"} 维护，社区的介绍见[关于我们](https://anoni.net/zh-cn/about/){target="_blank"}，2026 年的三个主题与参与方式见[社区参与](https://anoni.net/zh-cn/join/){target="_blank"}。
 
@@ -43,7 +43,7 @@ hide:
 
     ---
 
-    Tor、Tails、OONI、通讯软件、密码管理。每个工具的用途、限制与适用的威胁模型。
+    Tor、Tails、VPN、通讯软件、密码管理。每个工具的用途、限制与适用的威胁模型。
 
     [:octicons-arrow-right-24: 工具](./tools/index.md)
 

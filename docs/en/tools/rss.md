@@ -135,10 +135,10 @@ The bot's operator knows what your team subscribes to and can post in your chann
     https://anoni.net/news/zh-cn/feed.xml
     ```
 
-    Docs site announcements:
+    Community updates, including announcements and changes to the docs:
 
     ```
-    https://anoni.net/docs/en/feed_rss_created.xml
+    https://anoni.net/en/updates/feed.xml
     ```
 
     Software changelog, every entry:
@@ -171,10 +171,10 @@ The bot's operator knows what your team subscribes to and can post in your chann
     http://news.anoninetru5tflukgfaehun7q6khowgmymcff3gtk5oyesqazhmfxtyd.onion/zh-cn/feed.xml
     ```
 
-    Docs site announcements:
+    Community updates, including announcements and changes to the docs:
 
     ```
-    http://docs.anoninetru5tflukgfaehun7q6khowgmymcff3gtk5oyesqazhmfxtyd.onion/en/feed_rss_created.xml
+    http://anoninetru5tflukgfaehun7q6khowgmymcff3gtk5oyesqazhmfxtyd.onion/en/updates/feed.xml
     ```
 
     Software changelog, every entry:

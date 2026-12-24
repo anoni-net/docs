@@ -18,7 +18,7 @@ offline_paths:
 
 # :material-sign-direction: Start by role
 
-This site has over two hundred pages, and it is hard to tell on a first visit which ones apply to you. This page gives each role one starting path: three pages for a twenty-minute pass, roughly ten more for a week. The civil society, newsroom, and independent journalist paths are on this page, the general reader path has a page of its own, and the developer card leads to the community site's Take part page, which splits into four routes by what you already have.
+This site has a lot of pages, and it is hard to tell on a first visit which ones apply to you. This page gives each role one starting path: three pages for a twenty-minute pass, roughly ten more for a week. The civil society, newsroom, and independent journalist paths are on this page, the general reader path has a page of its own, and the developer card leads to the community site's Take part page, which splits into four routes by what you already have.
 
 Every link points at a page that already exists here. Nothing in these paths is new material.
 

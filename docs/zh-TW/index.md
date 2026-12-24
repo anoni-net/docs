@@ -1,6 +1,6 @@
 ---
 title: 首頁
-description: 給剛開始接觸匿名網路與隱私的人的正體中文文件，不需要先知道 Tor 是什麼。整理概念、工具與各種處境的準備，也追蹤台灣的網路觀測與法規，整站可以存進裝置離線閱讀。
+description: 給剛開始接觸匿名網路與隱私的人的正體中文文件，不需要先知道 Tor 是什麼。整理概念、工具與各種處境的準備，整站可以存進裝置離線閱讀。
 icon: material/home-circle
 hide:
   - navigation
@@ -13,7 +13,7 @@ hide:
 
 [:material-sign-direction: 從你的身分開始](./start/index.md){ .md-button .md-button--primary }
 
-[:material-wifi-off: 離線閱讀](./offline.md) · [:material-email-fast-outline: 訂閱電子報](https://anoni.net/contact/){target="_blank"} · [:material-chat-processing-outline: Matrix](https://anoni.net/join/#加入討論){ target="_blank" rel="noopener" } · [:material-rss-box:{ .rss-icon } RSS](https://anoni.net/docs/feed_rss_created.xml)
+[:material-wifi-off: 離線閱讀](./offline.md) · [:material-email-fast-outline: 訂閱電子報](https://anoni.net/contact/){target="_blank"} · [:material-chat-processing-outline: Matrix](https://anoni.net/join/#加入討論){ target="_blank" rel="noopener" } · [:material-rss-box:{ .rss-icon } RSS](https://anoni.net/updates/feed.xml){target="_blank"}
 
 文件由[匿名網路社群 anoni.net](https://anoni.net/){target="_blank"} 維護，社群的介紹見[關於我們](https://anoni.net/about/){target="_blank"}，2026 年的三個主題與參與方式見[社群參與](https://anoni.net/join/){target="_blank"}。
 
@@ -43,7 +43,7 @@ hide:
 
     ---
 
-    Tor、Tails、OONI、通訊軟體、密碼管理。每個工具的用途、限制與適用的威脅模型。
+    Tor、Tails、VPN、通訊軟體、密碼管理。每個工具的用途、限制與適用的威脅模型。
 
     [:octicons-arrow-right-24: 工具](./tools/index.md)
 
