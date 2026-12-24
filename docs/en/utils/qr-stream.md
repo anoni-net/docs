@@ -59,7 +59,7 @@ The rest of the page leans on these, so they are worth fixing first, otherwise t
 
 This channel is slow. It carries roughly one to three KB per second. Slowness is the price of the approach, so look at the numbers before deciding to use it.
 
-The table below uses the "medium" setting. Data per frame comes in small, medium, large and extra large, medium being the default, and [the full comparison is further down](#What-the-two-controls-actually-change). For now, what it can carry:
+The table below uses the "medium" setting. Data per frame comes in small, medium, large, extra large and maximum, medium being the default, and [the full comparison is further down](#What-the-two-controls-actually-change). For now, what it can carry:
 
 | What you are sending | Rough size | Frames | One full pass |
 |---|---|---|---|
@@ -138,7 +138,7 @@ The default "medium" is fine, and this table is for anyone who wants to know why
 
 "Maximum" is the largest a QR code can hold, 2944 bytes a frame. It needs the other camera to capture at 1080p, held close, square on, with decent light. When the conditions fall short it gives no error, it simply collects nothing, and the answer is to drop down a setting.
 
-The top two settings drop to the lower error correction level (L), which fits 28% more data into the same number of modules. What that costs is half the reflection the code can absorb, [measured below](#Why-a-frame-holds-so-little).
+Large, extra large and maximum drop to the lower error correction level (L), which fits 28% more data into the same number of modules. The cost is less tolerance for reflection, [measured in the technical article](https://anoni.net/en/articles/qr-stream-format/#Glare-and-error-correction){target="_blank"}.
 
 "Extra large" needs the conditions to be right: a larger screen on the sending side, decent light, the camera held close, and no lamp reflecting off the glass. When conditions are ordinary, use "medium", which holds up across devices and absorbs reflection.
 
@@ -250,73 +250,16 @@ Keeping every radio off carries a further benefit. There is no connection betwee
 
 ---
 
+<!-- 舊錨點：2026-12 給實作者的規格搬到社群首頁的技術文章，保留給外部連結 -->
+<a id="Why-a-frame-holds-so-little"></a>
+<a id="The-ceiling-is-version-40-and-what-held-it-back-was-our-own-code"></a>
+<a id="The-lower-two-settings-use-M-the-upper-two-use-L"></a>
+<a id="Every-frame-still-ends-with-a-CRC"></a>
+<a id="There-is-no-fountain-code"></a>
+
 ## For anyone implementing the other side
 
-What follows is the wire specification, for anyone writing their own implementation. Ordinary use does not need any of it, so feel free to skip to [whose code this uses](#Whose-code-this-uses).
-
-Crossing a deliberately unbridged gap with a screen and a lens is called air-gapped transfer. A hardware wallet carrying transaction data into an offline machine to be signed, then carrying the signature back out, is doing exactly what this page does.
-
-Every frame is raw bytes in QR byte mode. QR codes offer several ways of packing data, and byte mode is the one that accepts arbitrary bytes, so archives and signature files travel just as well as text.
-
-| Offset | Size | Field |
-|---|---|---|
-| 0 | 1 | `0xA1`, magic and version |
-| 1-2 | 2 | sessionId, used to notice the other side switching files |
-| 3-4 | 2 | total frame count, frame `0` included |
-| 5-6 | 2 | this frame's number |
-| 7 on | variable | payload |
-| last 2 | 2 | CRC-16/CCITT-FALSE over every byte before it |
-
-A mismatch in either sessionId or the total frame count makes the receiving side discard everything it has collected and start over, saying so on screen. Both ends of this tool do that, so users have nothing to worry about here.
-
-What matters if you are writing the other end is the consequence of skipping that check: frames from two different files mixed together reassemble into something nobody ever sent, and if the sending side attached no checksum the recipient never finds out.
-
-Frame `0` carries JSON: `n` filename, `s` original size, `c` bytes actually sent (omitted when uncompressed), `h` SHA-256 of the original, `z` whether deflate-raw compression was applied. Frames from `1` onward concatenate in numerical order to give the file.
-
-### Why a frame holds so little
-
-The specification tops out at version 40 with level L: 2953 bytes. The largest setting here is 988, a third of that. Two reasons, both measured.
-
-#### The ceiling is version 40, and what held it back was our own code
-
-What decides it is how many pixels one module occupies in the other camera's captured image, and a decoder needs about three to tell one module from the next. This tool used to shrink the camera frame to 1280 wide before decoding, which left version 40 with four pixels a module. It measured as undecodable, so the ceiling sat at version 25.
-
-That 1280 was this page's own choice, not the camera's limit. Decoding at the camera's native resolution instead, measured in a real browser against a 1080p frame:
-
-| Version | Modules | Bytes per frame | Decoded at 1280 | Decoded at 1920 |
-|---|---|---|---|---|
-| 25 | 117 × 117 | 1264 | five of five | five of five |
-| 30 | 137 × 137 | 1723 | five of five | five of five |
-| 35 | 157 × 157 | 2294 | none | five of five |
-| 40 | 177 × 177 | 2944 | none | five of five |
-
-So the ceiling is now the specification's own. The cost is that a 1920 frame takes around seventy milliseconds to decode against forty at 1280, nearly halving the scan rate. The tool starts at 1280 and steps up only after a run of failures, so low-density streams stay on the fast path and only the frames that need the resolution pay for it.
-
-Version 40 therefore requires the other camera to capture at 1080p. Devices that cannot will collect nothing at all on the "maximum" setting, and the fix is to drop down one.
-
-#### The lower two settings use M, the upper two use L
-
-The same measurement shows L and M decoding identically once resolution runs short: the failure is that the whole code becomes unreadable, which error correction cannot address. What it does protect against is localised damage, such as the blown-out patch where a ceiling light reflects off the glass:
-
-| Level | Bytes at version 25 | 5% blown out | 10% blown out | 15% blown out |
-|---|---|---|---|---|
-| L | 1264 | readable | fails | fails |
-| M | 988 | readable | readable | fails |
-| Q | 706 | readable | readable | mostly readable |
-
-Moving from M to L at the same version leaves the module count untouched and adds 28% more data. In resolution terms it is free, and what it spends is the margin against reflection.
-
-So the four settings split into two halves. The upper two use L: reaching for them means asking for speed, and they already need good conditions to work at all. The lower two keep M, because they are where you retreat to when nothing is being read, and a fallback should not itself be fragile. A reflection covering a tenth of the code is routine indoors, which is exactly the band where L dies and M survives.
-
-The script behind these numbers is `tools/measure_qrstream_density.mjs` and can be re-run. It models defocus, sensor noise and reflection, but not moiré, perspective distortion or hand shake, so the figures are optimistic and real conditions are only worse. That is why the defaults keep a margin.
-
-### Every frame still ends with a CRC
-
-A CRC is a short check value confirming the frame was read correctly from start to finish. The QR layer already makes a mis-read unlikely, so this looks redundant, but the failure mode it removes is worth two bytes. Without it, one bad frame surfaces only when the whole set is in and the SHA-256 disagrees, by which point there is no way to tell which frame went wrong and the only option is to start over. With it, the bad frame is dropped on the spot and picked up again next pass.
-
-### There is no fountain code
-
-The coupon collector problem above has a purpose-built answer: a fountain code, where receiving enough frames reconstructs the file regardless of which ones arrived. It is not implemented here, because that format cannot be worked through by hand, and part of the point of this page is that anyone can check what it does.
+The byte layout of each frame, how the five settings got their capacity and error correction levels, and the resolution and glare measurements are in [stream format and capacity trade-offs](https://anoni.net/en/articles/qr-stream-format/){target="_blank"} on the community site. Read it if you want to write the other end or check what this tool does. Ordinary use does not need it.
 
 ## How it connects to my preparation checklist
 
