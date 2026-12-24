@@ -2,9 +2,9 @@
 export DISABLE_MKDOCS_2_WARNING=true
 export NO_MKDOCS_2_WARNING=true
 export DOCS_DIR='en'
-export SITE_NAME='anoni.net Docs — Sinophone Asia-Pacific Networked Freedom Observatory'
+export SITE_NAME='anoni.net Docs — Personal Privacy Handbook'
 export SITE_URL='https://anoni.net/docs/en/'
-export SITE_DESC='Taiwan-anchored volunteer observatory tracking networked freedom across the Sinophone Asia-Pacific region — OONI measurements, Tor relay monitoring, and on-the-ground community context.'
+export SITE_DESC='A personal privacy handbook with steps you can follow for your phone, accounts and browsing, written with the Sinophone Asia-Pacific in mind.'
 export NAV_START='Start'
 export NAV_GUIDES='Guides'
 export NAV_BASICS='Concepts'
