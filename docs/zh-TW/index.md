@@ -108,4 +108,6 @@ hide:
 
 </div>
 
-<p class="home-foot" markdown><span id="近期公告"></span>社群的公告與活動見[社群動態](https://anoni.net/updates/){target="_blank"}（[:material-rss-box:{ .rss-icon } RSS](https://anoni.net/updates/feed.xml){target="_blank"}），想討論或回報錯誤，到 [Matrix](https://anoni.net/join/#加入討論){target="_blank"}。</p>
+## 社群消息 { #近期公告 }
+
+社群的公告與活動見[社群動態](https://anoni.net/updates/){target="_blank"}（[:material-rss-box:{ .rss-icon } RSS](https://anoni.net/updates/feed.xml){target="_blank"}），想討論或回報錯誤，到 [Matrix](https://anoni.net/join/#加入討論){target="_blank"}。

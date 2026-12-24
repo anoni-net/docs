@@ -1,7 +1,7 @@
 ---
 title: Start by role
 subtitle: Reading paths by role
-description: Five reading paths, one for each role we most often work with — civil society, newsrooms, independent journalists, open-source developers, and general readers. Each path points at pages that already exist on this site.
+description: Five reading paths, one for each role we most often work with — general readers, civil society, newsrooms, independent journalists, and open-source developers. Each path points at pages that already exist on this site.
 icon: material/sign-direction
 # 公民團體、新聞媒體、獨立記者三條路徑 2026-12 併進本頁（toomore/anoni-net-ws#544），
 # 各自一個 ## 小節。hooks/offline_index.py 依這份清單從小節裡的連結解析出「把一條
@@ -24,13 +24,21 @@ Every link points at a page that already exists here. Nothing in these paths is 
 
 !!! info "What this site adds, and what it does not"
 
-    For general digital-safety how-to written for a global audience, [EFF Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"} and [Privacy Guides](https://www.privacyguides.org/){target="_blank"} are well-established and we link to them rather than duplicating them. What the paths below add is the regional layer: how a tool behaves across the Sinophone Asia-Pacific, what a local statute changes about your threat model, and measurement from inside the region.
+    For general digital-safety how-to written for a global audience, [EFF Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"} and [Privacy Guides](https://www.privacyguides.org/){target="_blank"} are well-established and we link to them rather than duplicating them. What the paths below add is the regional layer: how a tool behaves across the Sinophone Asia-Pacific and what a local statute changes about your threat model.
 
-    Regulatory pages are Taiwan-specific unless stated otherwise — Taiwan is the only jurisdiction where this community has first-hand standing. Treat them as worked examples and check your own jurisdiction.
+    Legal details in these pages are Taiwan-specific unless stated otherwise. Taiwan is the only jurisdiction where this community has first-hand standing. Treat them as worked examples and check your own jurisdiction.
 
 ## Five entry points
 
 <div class="grid cards" markdown>
+
+- :material-account-outline:{ .lg .middle style="color: var(--cat-privacy);" } **General readers**
+
+    ---
+
+    No specific adversary, you would just rather not be profiled by platforms and ad networks. Starts with the lowest-cost changes, and is the shared baseline under the other four roles.
+
+    [:octicons-arrow-right-24: General reader path](./everyone.md)
 
 - :material-account-group:{ .lg .middle style="color: var(--brand-cyan-500);" } **Civil society**
 
@@ -63,14 +71,6 @@ Every link points at a page that already exists here. Nothing in these paths is 
     People who run servers, write code, work with data, or write documentation. Running nodes, measurement analysis, campus deployments, and documentation: four lines you can pick up.
 
     [:octicons-arrow-right-24: Developer path](https://anoni.net/en/join/){target="_blank"}
-
-- :material-account-outline:{ .lg .middle style="color: var(--cat-privacy);" } **General readers**
-
-    ---
-
-    No specific adversary, you would just rather not be profiled by platforms and ad networks. Starts with the lowest-cost changes, and is the shared baseline under the other four roles.
-
-    [:octicons-arrow-right-24: General reader path](./everyone.md)
 
 </div>
 
