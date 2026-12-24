@@ -23,7 +23,7 @@ digest:
 
 # :material-shield-alert-outline: 操作系统与浏览器的已遭利用漏洞
 
-手机、电脑与浏览器每个月都有上百个安全修补，绝大多数跟着自动更新装上即可，逐版追踪对一般读者帮助不大。本页只收已经有人在利用的漏洞，也就是上游在公告里标注已被实际利用，或被美国 CISA 收入已知遭利用漏洞目录（KEV）的项目，每一条都是<span class="urg-tag urg-tag--now">立刻</span>，看到就当天更新。Windows 只收影响桌面版的月份，被利用的漏洞只在 SharePoint、Exchange 这类服务器产品，或在 Microsoft Defender 这种自动更新的组件上，那个月就不收。新的条目永远在最上面。
+手机、电脑与浏览器每个月都有上百个安全修补，绝大多数跟着自动更新装上即可，逐版追踪对一般读者帮助不大。本页只收已经有人在利用的漏洞，也就是上游在公告里标注已被实际利用，或被美国 CISA 收入已知遭利用漏洞目录（KEV）的项目，每一条都是<span class="urg-tag urg-tag--now">立刻</span>，看到就当天更新。Windows 只收影响桌面版的月份，被利用的漏洞只在 SharePoint、Exchange 这类服务器产品，或在 Microsoft Defender 这种自动更新的组件上，那个月就不收。新的条目永远在最上面，每个系统只留最近两则，更新是累积的，装到最新版就覆盖先前的修补。更早的条目可以在 [GitHub 的修改记录](https://github.com/anoni-net/docs/commits/main/docs/zh-CN/changelog/os-browsers.md){target="_blank"}查到。
 
 读者要做的是打开自动更新，看到更新提示就尽快安装，装完重新启动。各设备的设置方式整理在[一般人平常该做到什么](../scenarios/everyday-baseline.md)。Tor Browser 的版本另外整理在 [Tor 更新日志](./tor.md)。
 
@@ -65,7 +65,7 @@ Apple 同时维护最新版与前两代，安全修补三条线都发，但只�
 | Tahoe | 26.x | 前一代，安全修补跟上 |
 | Sequoia | 15.x | 再前一代，收到的修补数量最少 |
 
-2026 年 9 月 14 日 Golden Gate 27 推出，三条线整个往后推一格。Sonoma 14.x 系统本身最后一次收到修补是 8 月 6 日的 14.8.9，Apple 的安全更新页没有列出停止维护的日期，还在 Sonoma 的 Mac 不能指望再收到系统修补。硬件太旧升不上最新线的话，留在 Tahoe 或 Sequoia 仍然收得到安全修补。
+2026 年 9 月 14 日 Golden Gate 27 推出，三条线整个往后推一格。Sonoma 14.x 之后只在 12 月 21 日收到 14.8.10，修补一个证书验证的问题，中间几轮都没有对应版本。Apple 的安全更新页没有列出停止维护的日期，还在 Sonoma 的 Mac 不能指望每一轮都收到系统修补。硬件太旧升不上最新线的话，留在 Tahoe 或 Sequoia 仍然收得到安全修补。
 
 ### Android
 
@@ -80,6 +80,16 @@ Android 设备的实际补丁级别由手机厂决定，跟 Google 公告的日�
 两个浏览器都会在后台下载更新，但要重新启动浏览器才会生效。长时间不关浏览器的人，可能早就下载了新版却一直在运行旧版。Chrome 在地址栏输入 `chrome://settings/help` 可以查看版本，Firefox 在菜单的「帮助」里点「关于 Firefox」。
 
 iPhone 与 iPad 上的 Chrome 与 Firefox 用的是 Apple 的 WebKit 引擎，修补跟着系统更新走。Edge、Brave 这类以 Chromium 为基础的浏览器要等各自的更新。
+
+## iOS 27.3.1
+
+> 2026-12-21 · [27.3.1 公告](https://support.apple.com/en-us/150281){target="_blank"} · [CISA 的已知遭利用漏洞目录](https://www.cisa.gov/known-exploited-vulnerabilities-catalog){target="_blank"}
+
+- <span class="urg-tag urg-tag--now">立刻</span>iPhone 11 以后的机型，以及「先查自己的版本」里列在 27.x 线的 iPad，今天就更新到 27.3.1。MobileBackup（负责备份的组件）在处理恶意制作的 SQLite 数据库时，可能导致任意代码执行（CVE-2026-145459）。Apple 在公告里写，这个问题可能已被用在针对特定人士、极为精密的攻击，对象是 iOS 27.3 之前的版本。CISA 在 12 月 22 日收入 KEV。
+- 报告这个漏洞的人来自 OpenAI 与公民实验室（The Citizen Lab），后者长期研究锁定记者与社运参与者的间谍软件。身份可能被锁定的人，更新之后另外开启锁定模式，位置写在本页的[先查自己的版本](#先查自己的版本)。
+- 27.3.1 另外修了两个问题，Apple 没有标注已被利用。boringssl 的证书验证问题，让位于网络特权位置的攻击者可能拦截网络流量（CVE-2026-114015）。WebKit 的问题让网站在 Private Relay 开启时仍可能取得用户的 IP 地址（CVE-2026-145443）。
+- 同一天的 iPadOS 26.7.5 与 iOS 18.7.13 只列出 boringssl 那一项，Apple 没有说明这两条线是否受 MobileBackup 的漏洞影响。iPhone 11 以后的机型还停在 iOS 26 的话，要升到 27.3.1 才有这项修补。
+- macOS 在同一天也有更新，公告里没有已被利用的项目，按自动更新安装即可。
 
 ## Windows 2026 年 12 月
 
@@ -153,35 +163,6 @@ iPhone 与 iPad 上的 Chrome 与 Firefox 用的是 Apple 的 WebKit 引擎，�
 - iMessage 群组有两个问题，远程攻击者可能加入群组并收到群组里的信息（CVE-2026-113961），新加入群组的人可能读到加入之前的信息（CVE-2026-113960）。在 Mac 上用信息应用参与 iMessage 群组的人，iPhone 与 Mac 都要更新。
 - 11 月 9 日的安全更新发布页没有 Safari 的项目。Sonoma 14.x 这一轮仍然没有对应版本。iPhone 与 iPad 的对应版本见上一条，iOS 27.2.1 比 Golden Gate 27.2.1 多一个 App Intents 的项目。
 
-## iOS 27.2、26.7.2、18.7.11
-
-> 2026-10-26 · [27.2 公告](https://support.apple.com/en-us/149230){target="_blank"} · [26.7.2 公告](https://support.apple.com/en-us/149227){target="_blank"} · [18.7.11 公告](https://support.apple.com/en-us/149225){target="_blank"}
-
-- <span class="urg-tag urg-tag--now">立刻</span>还在 18.x 线的机型今天就更新。iPhone XS、XS Max、XR 与 iPad 7 收到 18.7.11，补上 9 月 28 日 26.7.1 修复的 CoreGraphics 越界写入（CVE-2026-86950）。Apple 在公告里附上同一段说明，这个问题可能已被用于针对特定人士、极为精密的攻击，对象是 iOS 27 之前的版本。CISA 也已在 9 月 29 日收入 KEV。
-- 18.7.11 跟 26.7.1 隔了 28 天，旧机上的同一个漏洞在这段期间没有修补。另外两项是 CoreMedia 让恶意应用未经允许使用摄像头（CVE-2026-86990），以及 Audio 让应用泄露敏感的用户信息（CVE-2026-65339），Apple 没有标注这两项已被实际利用。
-- 27.x 与 26.x 线没有已被利用的项目，27.2 补 163 个 CVE、26.7.2 补 134 个，Apple 没有标注任何一项已被实际利用。
-- WebKit 是最需要留意的一组，27.2 有 30 个 WebKit 相关的 CVE，其中 8 个处理恶意网页内容可能导致任意代码执行，26.7.2 有 24 个、其中 7 个。27.2 另有一个 WebKit Process Model 的问题，远程攻击者可能逃出网页内容的沙箱（CVE-2026-113897）。两条线都修复了一个网站可以使用锁定模式应该拦下的媒体格式（CVE-2026-113952），开了锁定模式的人更新之后才能拦下。
-- App Store 有一个两条线都有的问题，远程攻击者可能逃出网页内容的沙箱（CVE-2026-112690）。Kernel 在 27.2 有 15 个、26.7.2 有 14 个，多数是应用造成系统异常终止或内核内存损坏，这一轮没有以内核权限执行代码的项目。
-- 追踪类的修补两条线相同，MobileGestalt 与 Power Management 各有一个应用可以对用户做指纹识别，Maps 有一个应用可以查出你装了哪些其他应用。绕过隐私偏好的项目 27.2 有 4 个、26.7.2 有 3 个，落在 Accounts、Kernel、Photos Storage 与 Spotlight，Spotlight 那一个只在 27.2。
-- 需要靠近设备的攻击也有几项，Wi-Fi 一个在无线电范围内就能损坏进程内存（CVE-2026-113909），AccessorySetupKit 一个让恶意应用未经同意使用蓝牙，Accounts 一个让取得信任配对设备的攻击者读写任意文件（CVE-2026-112612）。27.2 另有 Thread（智能家居设备用的网络协议）一个邻近的攻击者可以制造恶意流量、加入 Thread 网络的问题。
-- 两份清单仍然不是包含关系，26.7.2 有 15 个没有出现在 27.2 的清单里，其中 13 个 Apple 在同一天补进 9 月的 27 公告，代表 27 推出时就已经修好。
-- 上面的数字是初版的。Apple 在 11 月 20 日修订这两份公告，27.2 从 163 个增加到 172 个、26.7.2 从 134 个增加到 138 个。两条线都补进了 Storage 一个 app 可以取得 root 权限的问题（CVE-2026-112487），以及 AVEVideoEncoder 一个用户可以造成任意代码执行的问题（CVE-2026-114025）。修订后 26.7.2 没有出现在 27.2 清单里的变成 16 个，其中 13 个在 27 的公告里。修订后的公告仍然没有标注任何一项已被实际利用，已经装了 27.2 或 26.7.2 以后版本的人不需要再做什么。
-- Apple 在 12 月 14 日再修订一次，27.2 增加到 206 个、26.7.2 增加到 155 个。补进的项目以 ImageIO 最多，处理恶意图片可能损坏或泄露进程内存，27.2 补了 8 个、26.7.2 补了 3 个。27.2 另补进 Kernel 两个应用可能损坏或写入内核内存的问题（CVE-2026-112549、CVE-2026-112694）。这次修订同样没有标注任何一项已被实际利用，已经装了 27.2 或 26.7.2 以后版本的人不需要再做什么。
-- 10 月 23 日另有只给 iPhone Duo 的 27.1，Apple 注明那一版没有公布任何 CVE 项目。
-
-## Windows 2026 年 10 月
-
-> 2026-10-13 · [MSRC](https://msrc.microsoft.com/update-guide){target="_blank"}
-
-- <span class="urg-tag urg-tag--now">立刻</span>截至 10 月 21 日有 2575 个 CVE（Windows 本体 1171 个），206 个被评为 Critical，一个标为已被实际利用，打得到桌面版。CISA 在发布当天就把它收入 KEV。
-- CVE-2026-96951：Windows Shell 的安全功能绕过，可以绕过网络标记（Mark of the Web）。从网上下载或从邮件、即时消息收到的文件，Windows 会加上这个标记，打开时弹出警告或改用受保护的视图。攻击者通过邮件或即时消息发送特制的文件，用户点开链接或附件就会触发，那一层警告不会出现。微软在数据里标的是已检测到利用行为，CVSS 8.8。
-- 影响范围从 Windows 10 的 1607、1809、21H2、22H2 到 Windows 11 的 23H2、24H2、25H2、26H1、26H2，以及 Windows Server 2012 R2 以后。它拿掉的是打开文件前的那一层警告，9 月那两个则是取得权限之后的提权。收到不明来源的文件就点开，是这类攻击最常见的起点。
-- Windows 本体的 1171 个比 9 月的 729 个又多了一截，几乎都在 10 月 13 日发布当天就登记，之后只多了 3 个。最多的四个组件是 DNS Server 52 个、Windows Kernel 46 个、Windows Installer 38 个与 Win32k 36 个。Windows 本体的 Critical 有 42 个，DHCP Server 的 5 个远程执行代码与 VBS Enclave 的 5 个提权最集中。
-- 另外两个是公开披露、还没有被利用的。.NET Framework 的 CVE-2026-108398 可以绕过 Windows Defender 应用程序控制（WDAC），需要已经登录的本地攻击者。CVE-2026-92707 是 .NET 的 SignalR 用的 MessagePack 包拒绝服务，跟一般桌面用户关系不大。
-- 总数 2575 个里，Azure Linux 占 868 个、Edge 占 255 个。发布当天的总数是 1758 个，之后增加的几乎都落在这两条产品线。
-- 10 月 29 日再查一次，总数增加到 3327 个、Critical 231 个。10 月 21 日之后补进的 742 个里，Edge 占 451 个、Azure Linux 占 284 个，其余 7 个分散在其他产品，Windows 本体没有增加。已被利用的仍只有 CVE-2026-96951。
-- 11 月 11 日以微软 11 月 7 日修订的数据再数一次，总数 3491 个、Critical 238 个。新增的 7 个 Critical 都在 10 月 31 日登记，Azure Linux 3 个、Edge 4 个。Windows 本体没有新增项目，只有 14 个项目更新了致谢名单，已被利用的仍只有 CVE-2026-96951。
-
 ## Chrome 2026 年 9 月
 
 > 2026-09-29 · [Chrome Releases](https://chromereleases.googleblog.com/2026/09/){target="_blank"}
@@ -193,18 +174,6 @@ iPhone 与 iPad 上的 Chrome 与 Firefox 用的是 Apple 的 WebKit 引擎，�
 - 9 月 29 日的 154.0.8037.92 修复了 32 个安全问题，Critical 1 个，是 ANGLE（把网页的图形指令转成各平台绘图接口的转译层）的缓冲区溢出（CVE-2026-102331）。Google 没有标注这一版有已被利用的漏洞。
 - 这个月七次稳定版更新共修复了 466 个安全问题，Critical 24 个。9 月 8 日的 153 与 22 日的 154 两个大版本就占了 338 个。
 
-## iOS 26.7.1、iPadOS 26.7.1（同日另有 27.0.1）
-
-> 2026-09-28 · [26.7.1 公告](https://support.apple.com/en-us/149226){target="_blank"} · [安全更新发布页](https://support.apple.com/en-us/100100){target="_blank"}
-
-- <span class="urg-tag urg-tag--now">立刻</span>只修复一个漏洞，CoreGraphics 的越界写入（CVE-2026-86950），处理恶意制作的文件可能导致任意代码执行。Apple 的公告写明，他们收到报告，这个问题可能已被用于针对特定人士、极为精密的攻击，对象是 iOS 27 之前的版本。CISA 在 9 月 29 日把它收入 KEV。
-- CoreGraphics 是系统绘制图形与处理 PDF 的组件，许多应用打开图片与文档时都会经过它。触发条件是处理一个恶意制作的文件，Apple 没有说明文件如何送到设备上。
-- 还在 26.x 的人今天就更新到 26.7.1。iPad Pro 12.9 英寸三代、11 英寸一代、Air 3、iPad 8 与 mini 5 升不上 27，只能装这一版。
-- 已经在 27 的人照常更新到 27.0.1。Apple 在发布页注明 27.0.1 没有公布任何 CVE 条目，9 月 14 日的 27 公告里也没有这个 CVE，26.7.1 公告对 27 的说法只有攻击发生在 27 之前的版本。
-- Apple 描述的对象是特定人士。长期可能被锁定的人更新之外，也开启锁定模式（见本页开头的「iPhone 与 iPad」），公告没有说明锁定模式能否挡下这个漏洞。
-- 18.x 线这一轮没有更新。公告写的范围是 iOS 27 之前的版本，字面上涵盖 18.x，Apple 却没有为那条线发布修补，也没有说明它是否受影响。还在 18.x 的机型最新仍是 8 月 17 日的 18.7.10。10 月 26 日的 18.7.11 补上了这个修补（见 iOS 27.2 那一条）。
-- 同日另有 macOS Tahoe 26.7.1 与 Sequoia 15.8.1 修复同一个漏洞，见下一条。
-
 ## macOS Tahoe 26.7.1、Sequoia 15.8.1（同日另有 Golden Gate 27.0.1）
 
 > 2026-09-28 · [Tahoe 26.7.1 公告](https://support.apple.com/en-us/149228){target="_blank"} · [Sequoia 15.8.1 公告](https://support.apple.com/en-us/149229){target="_blank"}
@@ -212,22 +181,8 @@ iPhone 与 iPad 上的 Chrome 与 Firefox 用的是 Apple 的 WebKit 引擎，�
 - <span class="urg-tag urg-tag--now">立刻</span>两条旧线各修复一个漏洞，都是 CoreGraphics 的越界写入（CVE-2026-86950），处理恶意制作的文件可能导致任意代码执行。CISA 在 9 月 29 日把它收入 KEV，收录范围写明包含 macOS。
 - 两份 macOS 公告附的利用说明跟 iOS 那份相同，写的是 iOS 27 之前的版本可能已被用于针对特定人士、极为精密的攻击。Mac 上有没有出现攻击，公告没有交代。同一个组件、同一个 CVE，又进了 CISA 的目录，依本页判准列为立刻。
 - 还在 Tahoe 或 Sequoia 的人今天就更新。Golden Gate 27.0.1 同日发布，Apple 注明那一版没有公布任何 CVE 条目，9 月 14 日的 Golden Gate 27 公告里也没有这个 CVE。
-- Sonoma 14.x 这一轮同样没有对应版本，系统本身最后一次修补仍是 8 月 6 日的 14.8.9（见本页开头的「Mac」）。
-- iPhone 与 iPad 的对应版本见上一条。
-
-## Windows 2026 年 9 月
-
-> 2026-09-08 · [MSRC](https://msrc.microsoft.com/update-guide){target="_blank"}
-
-- <span class="urg-tag urg-tag--now">立刻</span>截至 9 月 23 日有 2001 个 CVE（Windows 本体 729 个），159 个被评为 Critical，两个标为已被实际利用，两个都打得到桌面版。
-- 9 月 11 日初次整理时是 1206 个、Critical 119 个，9 月 17 日是 1713 个、137 个。十二天内微软补进 795 个，Windows 本体只多了 3 个，17 日之后就没有再变，增加的几乎都落在其他产品线（Azure Linux 现在占 718 个）。已被利用的仍是下面两个，影响范围与 CVSS 分数也没有变。
-- CVE-2026-81963：Windows Update Stack 提权，影响 Windows 11 的 23H2、24H2、25H2、26H1 与 Windows Server 2025。微软在数据里标的是已检测到利用行为。
-- CVE-2026-85880：Windows ALPC（高级本地过程调用，系统组件之间互相调用的机制）提权，影响 Windows 10 的 1607、1809、21H2、22H2 与 Windows Server 2012 以后。
-- 两个合起来，从 Windows 10 1607 到 Windows 11 26H1 的桌面版都在范围内。两个都是提权，CVSS 都是 7.8，都需要先在机器上取得执行机会，配合浏览器或文档的漏洞就构成完整的接管。
-- Windows 本体的 729 个是这半年最高的一次，同样以 9 月 23 日的数据重数，8 月是 253 个、7 月是 439 个。数量集中在少数组件上：Windows Biometric Service 64 个、DHCP Server 36 个、NTFS 29 个、Win32k 23 个。
-- 对用 Tor Browser 的人来说，这个月两个被利用的都是提权，操作系统被取得权限之后，上面运行的匿名工具保护不了你。
-- 9 月 25 日 CISA 另外把 8 月修复的 CVE-2026-65660 收入 KEV。这是 SharePoint 的代码注入，影响 SharePoint Enterprise Server 2016、2019 与 Subscription Edition，CVSS 8.8，只打得到服务器，桌面用户不受影响。微软在 8 月那份数据的修订记录里补了一句「As of 9/25/2026, Microsoft had reliable evidence of observed attacks」，已被利用的字段却仍是 No，只看那个字段的话会漏掉。管理 SharePoint 的人要确认 8 月的更新已经装上。
-- 10 月 28 日微软又修订一次，总数增加到 2988 个、Critical 183 个。9 月 23 日之后补进的 977 个里，Azure Linux 占 640 个、Edge 占 145 个，另有 192 个没有列出受影响的产品，Windows 本体没有增加。标为已被实际利用的仍是本则开头那两个。
+- Sonoma 14.x 这一轮同样没有对应版本，目前的状况见本页开头的「Mac」。
+- iPhone 与 iPad 的对应版本是同一天的 iOS 26.7.1 与 iPadOS 26.7.1，之后的版本都已覆盖。
 
 ## Android 2026 年 9 月
 
@@ -242,25 +197,6 @@ iPhone 与 iPad 上的 Chrome 与 Firefox 用的是 Apple 的 WebKit 引擎，�
 - 芯片厂那一侧集中在 Imagination Technologies 25 个与 MediaTek 21 个，都评为 High。
 - GrapheneOS 这一侧，到 9 月 10 日那版为止提前修好的 CVE 已经涵盖 Google 排定在 2026 年 10 月到 2027 年 3 月公告的内容。显示的补丁级别在 10 月 2 日那版提高到 2026-09-05。
 
-## Windows 2026 年 8 月
-
-> 2026-08-11 · [MSRC](https://msrc.microsoft.com/update-guide){target="_blank"}
-
-- <span class="urg-tag urg-tag--now">立刻</span>1506 个 CVE（Windows 本体 248 个），134 个被评为 Critical，一个标为已被实际利用。
-- CVE-2026-68820：WinSock 的辅助功能驱动程序（Ancillary Function Driver）提权。影响 Windows 10 1607 以后的桌面版与 Windows Server 2012 以后，范围一路涵盖到现行版本，还在用旧机的人不要以为与自己无关。
-- 提权类漏洞的典型用法是接在别的漏洞后面，先从浏览器或文档取得执行机会，再用它取得系统权限。单独看它需要本机执行条件，串起来就是完整的接管。
-- 8 月 18 日 CISA 另外把 4 月修复的 CVE-2026-33824 收入 KEV，代表它已被实际利用。这是 Windows IKE 服务扩展组件（处理 IPsec 密钥交换的系统服务）的重复释放漏洞，未经身份验证的攻击者可以通过网络远程执行代码，CVSS 9.8，影响 Windows 10 1607 到 Windows 11 26H1 的桌面版与 Windows Server 2016 以后。4 月之后装过任何一次每月更新的电脑都已覆盖，还停在 3 月以前的要立刻更新。
-- 这个月修复的 SharePoint 漏洞 CVE-2026-65660 在 9 月 25 日被收入 KEV，写在 Windows 2026 年 9 月那一条。
-
-## macOS Tahoe 26.6.1、Sequoia 15.7.9、Sonoma 14.8.9
-
-> 2026-08-06 · [26.6.1 公告](https://support.apple.com/en-us/148170){target="_blank"} · [15.7.9 公告](https://support.apple.com/en-us/148171){target="_blank"} · [14.8.9 公告](https://support.apple.com/en-us/148172){target="_blank"}
-
-- <span class="urg-tag urg-tag--now">立刻</span>三条线同时发，各自只修一个问题。单一修补动用三条线，代表 Apple 认为不能等到下次排程。Apple 没有标注任何一项已被实际利用。
-- CVE-2026-65400：同一网络上的攻击者可以在没有有效凭证的情况下通过屏幕共享（Screen Sharing）的验证。成因是验证流程的状态管理问题。
-- CISA 在 8 月 18 日把 CVE-2026-65400 收入 KEV，代表它已被实际利用，按本页判断标准列为立刻。
-- 有开启屏幕共享的人优先处理。系统设置里的「通用」、「共享」可以确认自己有没有开，平常用不到就关掉，那是最直接的处理方式。
-
 ## Android 2026 年 6 月
 
 > 补丁级别 2026-06-01 与 2026-06-05 · [Google 公告](https://source.android.com/docs/security/bulletin/2026/2026-06-01){target="_blank"} · [GrapheneOS 发布页](https://grapheneos.org/releases){target="_blank"}
@@ -270,13 +206,3 @@ iPhone 与 iPad 上的 Chrome 与 Firefox 用的是 Apple 的 WebKit 引擎，�
 - 组件分布的前五大类：System 37 个、Framework 30 个、Qualcomm 闭源组件 19 个、Unisoc 16 个、MediaTek 11 个。其余散在 Kernel、Imagination 与 Qualcomm 非闭源组件。
 - 类型分布：提权 40 个、拒绝服务 21 个、信息泄露 6 个、远程执行代码 1 个。提权占最多是 Android 的常态，攻击链通常先取得执行机会，再靠提权升到系统权限。
 - 6 月 18 日的 2026-06-05 级别随 Android 17 一起发布。
-
-## Windows 2026 年 4 月
-
-> 2026-04-14 · [MSRC](https://msrc.microsoft.com/update-guide){target="_blank"}
-
-- <span class="urg-tag urg-tag--now">立刻</span>682 个 CVE（Windows 本体 139 个），32 个被评为 Critical，两个标为已被实际利用。
-- CVE-2026-32202：Windows Shell 的伪冒漏洞，影响 Windows 10 1607 以后的桌面版与 Windows Server 2012 以后。Shell 是文件资源管理器与快捷方式处理的那一层，伪冒类问题让恶意文件在界面上看起来像正常的东西。
-- 另一个是 SharePoint Server 的伪冒漏洞，只影响服务器。
-- 同月修复的 CVE-2026-33824（Windows IKE 服务扩展组件的远程代码执行）当时没有标为已被利用，8 月 18 日被 CISA 收入 KEV，细节见 Windows 2026 年 8 月那一条。
-- 另外，4 月 13 日 CISA 把 2025 年 11 月就修复的 CVE-2025-60710 收入 KEV，并标注已知被用于勒索软件攻击。这是 Windows 任务宿主进程（Host Process for Windows Tasks）的链接跟随漏洞，已经能在电脑上执行程序的攻击者可以借此提权，影响 Windows 11 24H2、25H2 与 Windows Server 2025，微软当时评为 Important。2025 年 11 月之后装过任何一次每月更新的电脑都已覆盖。

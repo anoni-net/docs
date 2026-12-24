@@ -435,18 +435,12 @@
 	#Chrome-2026-年-9-月
 	#Chrome-與-Firefox
 	#Mac
-	#Windows-2026-年-10-月
 	#Windows-2026-年-11-月
 	#Windows-2026-年-12-月
-	#Windows-2026-年-4-月
-	#Windows-2026-年-8-月
-	#Windows-2026-年-9-月
-	#iOS-2671iPadOS-2671同日另有-2701
 	#iOS-2721267318712
-	#iOS-272267218711
+	#iOS-2731
 	#iPhone-與-iPad
 	#macOS-Golden-Gate-2721Tahoe-2673Sequoia-1583
-	#macOS-Tahoe-2661Sequoia-1579Sonoma-1489
 	#macOS-Tahoe-2671Sequoia-1581同日另有-Golden-Gate-2701
 	#作業系統與瀏覽器的已遭利用漏洞
 	#先查自己的版本
@@ -930,18 +924,12 @@
 	#Chrome-September-2026
 	#Chrome-and-Firefox
 	#Mac
-	#Windows-April-2026
-	#Windows-August-2026
 	#Windows-December-2026
 	#Windows-November-2026
-	#Windows-October-2026
-	#Windows-September-2026
-	#iOS-2671-iPadOS-2671-2701-shipped-the-same-day
-	#iOS-272-2672-18711
 	#iOS-2721-2673-18712
+	#iOS-2731
 	#iPhone-and-iPad
 	#macOS-Golden-Gate-2721-Tahoe-2673-Sequoia-1583
-	#macOS-Tahoe-2661-Sequoia-1579-Sonoma-1489
 	#macOS-Tahoe-2671-Sequoia-1581-Golden-Gate-2701-shipped-the-same-day
 /en/changelog/tails/
 	#How-we-rate-urgency
@@ -4042,18 +4030,12 @@
 	#Chrome-2026-年-9-月
 	#Chrome-与-Firefox
 	#Mac
-	#Windows-2026-年-10-月
 	#Windows-2026-年-11-月
 	#Windows-2026-年-12-月
-	#Windows-2026-年-4-月
-	#Windows-2026-年-8-月
-	#Windows-2026-年-9-月
-	#iOS-2671iPadOS-2671同日另有-2701
 	#iOS-2721267318712
-	#iOS-272267218711
+	#iOS-2731
 	#iPhone-与-iPad
 	#macOS-Golden-Gate-2721Tahoe-2673Sequoia-1583
-	#macOS-Tahoe-2661Sequoia-1579Sonoma-1489
 	#macOS-Tahoe-2671Sequoia-1581同日另有-Golden-Gate-2701
 	#先查自己的版本
 	#操作系统与浏览器的已遭利用漏洞
