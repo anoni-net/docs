@@ -2140,7 +2140,6 @@
 	#Whose-code-does-the-decoding
 	#Works-offline
 /en/utils/qr-stream/
-	#Every-frame-still-ends-with-a-CRC
 	#First-see-what-it-is-good-for
 	#For-anyone-implementing-the-other-side
 	#How-does-this-compare-to-a-USB-stick
@@ -2152,11 +2151,8 @@
 	#On-the-Wi-Fi-side
 	#Printing-it-on-paper
 	#QR-code-frame-stream
-	#The-ceiling-is-version-40-and-what-held-it-back-was-our-own-code
 	#The-codes-are-printed-as-vectors
 	#The-limit-is-120-codes
-	#The-lower-two-settings-use-M-the-upper-two-use-L
-	#There-is-no-fountain-code
 	#Two-words
 	#What-is-left-on-the-devices-afterwards
 	#What-is-printed-is-not-encrypted-either
@@ -2165,7 +2161,6 @@
 	#When-the-other-side-cannot-read-the-codes
 	#When-you-would-reach-for-this
 	#Whose-code-this-uses
-	#Why-a-frame-holds-so-little
 	#Why-it-looks-stalled-partway-through
 	#Why-there-is-no-Wi-Fi-or-Bluetooth-version
 	#Works-offline
@@ -3517,7 +3512,6 @@
 /utils/qr-stream/
 	#QR-code-影格串流
 	#Wi-Fi-那邊
-	#上限是規格的版本-40而卡住它的曾經是我們自己
 	#不想給相機權限的話
 	#什麼時候用得上
 	#傳過去的東西是攤在螢幕上的
@@ -3528,13 +3522,9 @@
 	#印出來的東西一樣沒有加密
 	#印成紙本
 	#它是怎麼做到的
-	#容錯度低兩檔用-M高兩檔用-L
 	#對面讀不到的時候
 	#張數的上限是-120-張
 	#怎麼用
-	#每一張最後還是加了一個-CRC
-	#沒有做噴泉碼
-	#為什麼一張只裝得下這麼少
 	#為什麼收到一半好像卡住了
 	#為什麼沒有-Wi-Fi-或藍牙版本
 	#用了誰的程式
@@ -5417,11 +5407,9 @@
 /zh-cn/utils/qr-stream/
 	#QR-code-影格串流
 	#Wi-Fi-那边
-	#上限是规格的版本-40而卡住它的曾经是我们自己
 	#不想给摄像头权限的话
 	#两个名词
 	#两个调整钮在调什么
-	#为什么一张只装得下这么少
 	#为什么收到一半好像卡住了
 	#为什么没有-Wi-Fi-或蓝牙版本
 	#什么时候用得上
@@ -5431,12 +5419,9 @@
 	#印出来的是矢量图
 	#印成纸质
 	#它是怎么做到的
-	#容错度低两档用-M高两档用-L
 	#对面读不到的时候
 	#张数的上限是-120-张
 	#怎么用
-	#每一张最后还是加了一个-CRC
-	#没有做喷泉码
 	#用了谁的程序
 	#用完之后设备上留下什么
 	#离线可用
