@@ -58,6 +58,12 @@ on:
       - "docs/overrides/partials/**"
       - "docs/overrides_cn/main.html"
       - "docs/overrides_en/main.html"
+      # test_meta_attr_escape.py 掃 docs/overrides*/ 底下每個 .html 與 layouts/anoni.yml 的 meta 區塊，
+      # 整個目錄納入，新增的模板不必記得回來加路徑
+      - "docs/overrides/**"
+      - "docs/overrides_cn/**"
+      - "docs/overrides_en/**"
+      - "docs/layouts/**"
       - "docs/hooks/**"
       - ".github/workflows/tools-tests.yml"
 
@@ -276,6 +282,10 @@ jobs:
       # 這一支會自己跳過那一項。
       - name: 網址合約
         run: python3 tools/test_check_url_contract.py
+
+      # meta 標籤的值插進 content="..." 時都要帶 `| e`。標題含雙引號時屬性會在第一個 " 結束（#661）
+      - name: meta 屬性跳脫
+        run: python3 tools/test_meta_attr_escape.py
 
       # onion 位址換掉而漏改其中一處，症狀是建置成功、CI 全綠、產物看起來正常，
       # 壞掉的只有讀者點下去那一刻，而 onion 讀者多半沒有第二條路可走。
