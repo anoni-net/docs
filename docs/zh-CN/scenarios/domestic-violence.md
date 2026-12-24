@@ -152,8 +152,8 @@ icon: material/shield-account-outline
 ### 台湾
 
 - **`113` 保护专线**：卫生福利部全国通报专线，匿名咨询、社工转介，提供多语服务（含英语、越南语、印尼语、泰语、日语），无法使用语音者可用短信[^7]
-- **保护令申请**：透过警察、社政、地方法院家事庭。依 [家庭暴力防治法第 16 条](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050071&flno=16){target="_blank"}，法院认被害人有受家暴急迫危险者，应于 4 小时内以书面核发紧急保护令[^8]
-- **跟踪骚扰防制法**（2022 施行）：对不受欢迎的接近、跟监、骚扰电话、寄送物品有刑事追诉依据[^9]
+- **保护令申请**：通常保护令与暂时保护令可以由本人向地方法院家事庭申请。紧急保护令依[第 12 条](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050071){target="_blank"}由检察官、警察机关或直辖市、县市主管机关申请，本人不能直接向法院提出，要先联系警察或 `113`。依 [家庭暴力防治法第 16 条](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050071&flno=16){target="_blank"}，法院认被害人有受家暴急迫危险者，应于 4 小时内以书面核发紧急保护令[^8]
+- **跟踪骚扰防制法**（2022 施行）：对反复或持续、与性或性别有关的跟踪、接近、骚扰电话、寄送物品有刑事追诉依据[^9]。对方是家人、现任或前任伴侣时，保护令依《家庭暴力防治法》申请
 - **现代妇女基金会**：[https://www.38.org.tw/](https://www.38.org.tw/){target="_blank"}
 - **妇女救援基金会**：[https://www.twrf.org.tw/](https://www.twrf.org.tw/){target="_blank"}
 - **励馨基金会**：[https://www.goh.org.tw/](https://www.goh.org.tw/){target="_blank"}

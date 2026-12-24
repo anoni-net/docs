@@ -468,6 +468,17 @@ check(/mesh\.renderOrder = -2/.test(atlas), '淡出中的那一份排在新的�
 check(html.includes('id="btn-hex"'), 'index.html 有六角層的開關');
 check(/id="btn-hex"[^>]*hidden/.test(html), '沒開參數時那顆開關是收起來的');
 
+// 離線時要開得起來。sw.js 的 GAME_APPS 漏收一份檔案，線上完全正常，只有斷網的人
+// 會遇到。hexgrid.js 漏收過：atlas.js 靜態 import 它，離線時整顆地球沒有任何資料。
+// 所以整個目錄逐檔對照，新增檔案忘了補就會紅。
+const sw = fs.readFileSync(path.join(PLAY, '../../../sw.js'), 'utf8');
+const games = sw.slice(sw.indexOf('const GAME_APPS = ['), sw.indexOf('];', sw.indexOf('const GAME_APPS = [')));
+const NOT_PRECACHED = new Set(['bathymetry.json']);   // 刻意不放，理由在 sw.js 的 GAME_APPS 上方
+const files = fs.readdirSync(PLAY).filter((f) => /\.(js|json|html)$/.test(f) && !NOT_PRECACHED.has(f));
+const missing = files.filter((f) => !games.includes(`"games/tor-network/play/${f}"`));
+check(files.length > 0 && !missing.length,
+      `地球儀的 ${files.length} 個檔案都在 sw.js 的預快取清單裡${missing.length ? '，漏了 ' + missing.join('、') : ''}`);
+
 for (const m of ok) console.log(`  ok   ${m}`);
 if (fail.length) {
   console.error('');
