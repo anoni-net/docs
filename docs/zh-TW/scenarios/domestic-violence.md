@@ -131,8 +131,8 @@ icon: material/shield-account-outline
 ### 台灣的求助管道與法律
 
 - **`113` 保護專線**：衛生福利部的全國 24 小時專線，涵蓋家庭暴力、性侵害與性騷擾。提供匿名諮詢與社工轉介，並有多語服務（含英語、越南語、印尼語、泰語、日語），電話與線上聊天皆可，無法使用語音者可用簡訊[^7]
-- **緊急保護令**：依 [家庭暴力防治法](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050071&flno=16){target="_blank"} 第 16 條，法院認被害人有受家暴急迫危險者，應於 4 小時內以書面核發緊急保護令[^8]。透過警察、社政或地方法院家事庭提出
-- **跟蹤騷擾防制法**：2022 年 6 月 1 日施行，對反覆的跟監、守候、騷擾通訊等行為提供刑事追訴依據，含以電子方式為之者[^9]
+- **緊急保護令**：依 [家庭暴力防治法](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050071&flno=16){target="_blank"} 第 16 條，法院認被害人有受家暴急迫危險者，應於 4 小時內以書面核發緊急保護令[^8]。[第 12 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050071){target="_blank"}規定由檢察官、警察機關或直轄市、縣市主管機關聲請，本人不能直接向法院提出，要先聯絡警察或 `113`。通常保護令與暫時保護令可以由本人向地方法院家事庭聲請
+- **跟蹤騷擾防制法**：2022 年 6 月 1 日施行，對反覆或持續、與性或性別有關的跟監、守候、騷擾通訊等行為提供刑事追訴依據，含以電子方式為之者[^9]。對方是家人、現任或前任伴侶時，保護令依《家庭暴力防治法》聲請
 - **現代婦女基金會**：[https://www.38.org.tw/](https://www.38.org.tw/){target="_blank"}
 - **婦女救援基金會**：[https://www.twrf.org.tw/](https://www.twrf.org.tw/){target="_blank"}
 - **勵馨基金會**：[https://www.goh.org.tw/](https://www.goh.org.tw/){target="_blank"}

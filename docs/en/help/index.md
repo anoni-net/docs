@@ -119,7 +119,7 @@ The same Act contains provisions most people do not know about and worth asking 
 
 ### Getting help
 
-In Taiwan, `113` provides consultation and assessment and can refer you to social workers. Ordinary and temporary protective orders can be applied for by the person at risk, through the family court. An **emergency** protective order works differently: under the Domestic Violence Prevention Act only a prosecutor, the police, or the municipal competent authority can apply for one, so the route to it is through the police rather than the court directly, and the court has to issue it within four hours of receiving the application. The Stalking and Harassment Prevention Act, in force since 2022, provides a basis for criminal prosecution of unwanted approaches, following, harassing calls, and unsolicited deliveries.
+In Taiwan, `113` provides consultation and assessment and can refer you to social workers. Ordinary and temporary protective orders can be applied for by the person at risk, through the family court. An **emergency** protective order works differently: under the Domestic Violence Prevention Act only a prosecutor, the police, or the municipal competent authority can apply for one, so the route to it is through the police rather than the court directly, and the court has to issue it within four hours of receiving the application. The [Stalking and Harassment Prevention Act](https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=D0080211){target="_blank"}, in force since 2022, covers repeated or continuous unwanted approaches, following, harassing calls, and deliveries that relate to sex or gender. After you report to the police you can ask them to issue a written warning, and if the person does it again within two years of that warning, you can apply to the court for a protective order. When the person is a family member or a current or former partner, the protective order goes through the Domestic Violence Prevention Act instead.
 
 Local support organizations in Taiwan include the [Modern Women's Foundation](https://www.38.org.tw/){target="_blank"}, the [Garden of Hope Foundation](https://www.goh.org.tw/){target="_blank"}, and the [Taipei Women's Rescue Foundation](https://www.twrf.org.tw/){target="_blank"}, alongside each municipality's domestic violence and sexual assault prevention centre.
 
@@ -129,7 +129,7 @@ Elsewhere, the equivalent is your jurisdiction's national domestic violence line
 
 - Switch social media to friends-only or private
 - Remove location tags and metadata from photos, and strip new photos before uploading
-- Turn off location sharing in mapping and find-my applications
+- Look at location sharing in mapping and find-my applications, but don't turn it off yet. If the other person can already see your location, they may be notified the moment you stop sharing, so talk through the timing with a helpline or the police first. The order to check things in is under [checking for monitoring without alerting the abuser](../scenarios/domestic-violence.md#Checking-for-monitoring-without-alerting-the-abuser)
 - Further reading: [digital preparation for domestic violence survivors](../scenarios/domestic-violence.md) and [what metadata is](../basics/metadata.md)
 
 ## Domestic or intimate partner violence
