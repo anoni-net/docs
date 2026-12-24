@@ -1336,3 +1336,32 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
 [data-md-color-scheme="slate"] .md-typeset .setting-panel__state--default,
 [data-md-color-scheme="slate"] .md-typeset .setting-panel figcaption { color: #90a4ae; }
 [data-md-color-scheme="slate"] .md-typeset .setting-panel__state--default { border-color: rgba(144,164,174,.45); }
+
+/* ==========================================================================
+   首頁 .home-*（手冊入口）。整列都是連結，手機上一列一項，寬螢幕兩欄或三欄
+   ========================================================================== */
+.md-typeset .home-lede { font-size: 0.95rem; line-height: 1.7; max-width: 38rem; margin-top: 0; }
+.md-typeset .home-urgent {
+  margin: 1.4rem 0 0; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--accent-emergency); border-left-width: 4px; border-radius: 0.2rem;
+}
+.md-typeset .home-urgent p { margin: 0; }
+.md-typeset .home-urgent .twemoji { color: var(--accent-emergency); }
+.md-typeset .home-urgent p + p, .md-typeset .home-groups li p + p { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+.md-typeset .home-urgent p + p a, .md-typeset .home-groups li p + p a { padding: 0.35rem 0; text-decoration: underline; text-underline-offset: 0.2em; }
+.md-typeset .home-list ul, .md-typeset .home-groups ul {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.6rem; list-style: none; margin: 0; padding: 0;
+}
+.md-typeset .home-list ul li, .md-typeset .home-groups ul li { margin: 0; border-top: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset .home-list--3 ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.md-typeset .home-list li a { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.6rem; align-items: center; padding: 0.6rem 0.2rem; }
+.md-typeset .home-list li a:hover { background: var(--md-default-fg-color--lightest); }
+.md-typeset .home-list li a > .twemoji { font-size: 1.15rem; line-height: 1; }
+.md-typeset .home-list li a strong { display: block; }
+.md-typeset .home-list li a small { display: block; font-size: 0.7rem; line-height: 1.5; opacity: 1; color: var(--md-default-fg-color--light); }
+.md-typeset .home-groups li { padding: 0.6rem 0.2rem; }
+.md-typeset .home-groups li p { margin: 0; }
+.md-typeset .home-foot { margin-top: 2rem; }
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .home-list ul, .md-typeset .home-list--3 ul, .md-typeset .home-groups ul { grid-template-columns: minmax(0, 1fr); }
+}
