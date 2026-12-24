@@ -82,7 +82,7 @@ Pierre Laperdrix 替 Tor Project 寫的指紋介紹文章引用 Eckersley 的說
 | Tor Browser | 一般使用即生效 | 一致化 |
 | Brave | 一般視窗即生效 | 隨機化為主，部分欄位一致化 |
 | Safari | 分兩層，指紋腳本封鎖在一般瀏覽預設開啟，雜訊注入預設限無痕視窗 | 腳本封鎖加上雜訊注入與限制回報 |
-| Firefox | 無痕視窗與嚴格模式預設開啟 | 腳本封鎖加上限制回報 |
+| Firefox | 無痕視窗與嚴格模式預設開啟，標準模式自 `151` 版起限制部分資訊 | 腳本封鎖加上限制回報 |
 | Chrome | 一般視窗沒有內建防護 | 無 |
 
 **Tor Browser** 的一致化做得最徹底，防護對所有使用者一律生效。代價是要接受固定的視窗尺寸與較慢的連線，換來的是連線層的匿名，其他瀏覽器都沒有提供。
@@ -91,7 +91,7 @@ Pierre Laperdrix 替 Tor Project 寫的指紋介紹文章引用 Eckersley 的說
 
 **Safari** 的防護分兩層。`17.0` 起的進階指紋防護對 canvas、WebGL 讀回與 WebAudio 注入少量雜訊，預設只在無痕視窗開啟，設定裡可以套用到一般瀏覽[^webkit]。`26.0` 起另外加了一層指紋腳本封鎖，擋掉已知的指紋腳本讀取螢幕尺寸、處理器核心數、語音清單、Apple Pay 能力、WebAudio 讀回與 2D canvas，也擋它們寫入長效儲存。Apple 工程師說明這一層屬於智慧型防追蹤的一部分，由「防止跨網站追蹤」這個設定控制，而該設定在一般瀏覽本來就預設開啟[^webkit26]。
 
-**Firefox** 在 `145` 版補上第二階段防護。已知的指紋腳本沿用加強型追蹤保護（Enhanced Tracking Protection）的清單封鎖，未列名的則改用限制 API 輸出的方式處理，兩項都在無痕視窗與加強型追蹤保護的嚴格模式預設開啟。Mozilla 的公告寫著被判定為唯一的使用者比例因此接近減半，全域預設開啟仍在進行中[^mozilla]。另外一個開關 `privacy.resistFingerprinting` 沿用 Tor Browser 的一致化路線，預設關閉，需要自行到 `about:config` 開啟。
+**Firefox** 在 `145` 版補上第二階段防護。已知的指紋腳本沿用加強型追蹤保護（Enhanced Tracking Protection）的清單封鎖，未列名的則改用限制 API 輸出的方式處理，兩項都在無痕視窗與加強型追蹤保護的嚴格模式預設開啟。Mozilla 的公告寫著被判定為唯一的使用者比例因此接近減半[^mozilla]。2026 年 5 月的 `151` 版起，一般瀏覽用的標準模式也會限制網站取得的裝置與瀏覽器資訊，能被常見手法辨識為唯一的使用者平均減少約 14%，macOS 約 49%[^firefox151]。另外一個開關 `privacy.resistFingerprinting` 沿用 Tor Browser 的一致化路線，預設關閉，需要自行到 `about:config` 開啟。
 
 **Chrome** 的一般視窗沒有針對指紋的內建防護。無痕視窗有 IP Protection，2025 年 7 月起推送，遮蔽的是第三方情境下的 IP 位址，處理範圍不含裝置指紋[^ipprotection]。2019 年啟動的 Privacy Sandbox 把指紋識別列為要解決的問題，到 2025 年 4 月計畫收束為止，沒有推出針對指紋的防護措施[^register]。
 
@@ -162,6 +162,7 @@ EFF 的 [Cover Your Tracks](https://coveryourtracks.eff.org/){target="_blank"} �
 [^webkit]: [Private Browsing 2.0](https://webkit.org/blog/15697/private-browsing-2-0/){target="_blank"} - WebKit Blog，2024 年 7 月 16 日。Safari `17.0` 起的進階指紋防護、雜訊注入範圍與螢幕尺寸對齊的說明出自此文。
 [^webkit26]: [WebKit Features in Safari 26.0](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/){target="_blank"} - WebKit Blog，2025 年 9 月 15 日。指紋腳本封鎖擋下的 API 清單出自此文，該層屬於智慧型防追蹤、由「防止跨網站追蹤」控制的說明來自 Apple 工程師的公開回覆，見 [Safari 26 advanced fingerprinting protection](https://lapcatsoftware.com/articles/2025/9/4.html){target="_blank"} 的追查紀錄。查證日 2026-08-18。
 [^mozilla]: [Firefox expands fingerprint protections: advancing towards a more private web](https://blog.mozilla.org/en/firefox/fingerprinting-protections/){target="_blank"} - The Mozilla Blog，2025 年 11 月 10 日。Firefox `145` 的兩層防護、預設開啟的範圍與唯一比例接近減半的數字出自此文。
+[^firefox151]: [Firefox 151.0 Release Notes](https://www.firefox.com/en-US/firefox/151.0/releasenotes/){target="_blank"} - Mozilla，2026 年 5 月 19 日。
 [^ipprotection]: [IP Protection](https://github.com/GoogleChrome/ip-protection/blob/main/README.md){target="_blank"} - GoogleChrome/ip-protection，說明文件。適用範圍限無痕視窗、遮蔽第三方情境下的 IP 位址，不處理裝置指紋。查證日 2026-08-18。
 [^register]: [Google Chrome lacks browser fingerprinting defenses](https://www.theregister.com/security/2026/04/16/google-chrome-lacks-browser-fingerprinting-defenses/5229136){target="_blank"} - The Register，2026 年 4 月 16 日。Privacy Sandbox 未推出指紋防護的說法引自隱私顧問 Alexander Hanff，Google 未對報導回應。
 [^policy]: [Google to lift fingerprinting restrictions amid privacy concerns](https://ppc.land/google-to-lift-fingerprinting-restrictions-amid-privacy-concerns/){target="_blank"} - PPC Land，2024 年 12 月。政策公告日 2024-12-18、生效日 2025-02-16，原政策中「Google doesn't allow fingerprinting」條款被移除的分析另見 [Lukasz Olejnik 的說明](https://blog.lukaszolejnik.com/biggest-privacy-erosion-in-10-years-on-googles-policy-change-towards-fingerprinting/){target="_blank"}。

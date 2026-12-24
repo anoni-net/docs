@@ -22,7 +22,7 @@ iOS 上没有官方版本。Apple 要求 iOS 上所有浏览器都用 WebKit 渲
 | App 名称 | Tor Browser for Android | Onion Browser |
 | 流量走 Tor | 是 | 是 |
 | 指纹抗性 | 接近桌面版 | 做不到，受 WebKit 限制 |
-| 系统需求 | Android 5.0 以上 | 依 App Store 标示 |
+| 系统需求 | Android 8.0 以上 | 依 App Store 标示 |
 
 两边的共同点是流量都真的走 Tor，所以要打开一个 `.onion` 地址，Android 与 iOS 都做得到。差别在你能不能同时抵抗指纹追踪。
 
@@ -102,7 +102,7 @@ Onion Browser 在 App Store 上架，开源，贡献者包含 Mike Tigas、Benja
 </div>
 
 [^1]: [Can I run Tor Browser on an iOS device?](https://support.torproject.org/tormobile/tormobile-3/){target="_blank"} - Tor Project Support。原文写着 Apple requires browsers on iOS to use something called Webkit, which prevents Onion Browser from having the same privacy protections as Tor Browser。
-[^2]: [Tor Browser for Android](https://support.torproject.org/mobile-tor/){target="_blank"} - Tor Project Support。原文列出 the Play Store, F-Droid, the Tor Project website and GetTor，系统需求是 Android 5.0 以上。
+[^2]: [Tor Browser for Android](https://support.torproject.org/mobile-tor/){target="_blank"} - Tor Project Support。原文列出 the Play Store, F-Droid, the Tor Project website and GetTor，系统需求是 Android 8.0 以上。
 [^3]: [How do I install Tor Browser for Android from F-Droid?](https://support.torproject.org/tormobile/tormobile-7/){target="_blank"} - Tor Project Support，含加入 Guardian Project 仓库的完整流程。
 [^4]: [How can I verify Tor Browser's signature?](https://support.torproject.org/tbb/how-to-verify-signature/){target="_blank"} - Tor Project Support，该页只涵盖 Windows、macOS 与 GNU/Linux。
 [^webkit-leak]: [Apple WebKit privacy leaks impact Tor, Psylo, and iCloud Private Relay](https://cyberinsider.com/apple-webkit-privacy-leaks-impact-tor-psylo-and-icloud-private-relay/){target="_blank"} - CyberInsider，2026-08-05。

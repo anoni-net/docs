@@ -63,7 +63,7 @@ Tor Browser 提供兩種身分切換，效果不同：
 何時用哪個：
 
 - 跨身分操作之前用 **New Identity**。剛逛完 A 帳號要切去 B 帳號時，必須完整切換，否則 cookies 與瀏覽器狀態會把兩個身分連起來。瀏覽器以外還要顧的分層設定見 [怎麼維持多個網路身分](../basics/multiple-identities.md)。
-- 單一網站連不上、CAPTCHA 不停跳、想換出口國家的時候用 **New Circuit**。保留登入，只換中間與出口節點。
+- 單一網站連不上、CAPTCHA 不停跳的時候用 **New Circuit**。保留登入，只換中間與出口節點。
 
 Tor Browser 預設啟用 First Party Isolation，每個分頁的 cookies、cache、storage 都依網域隔離，跨站追蹤難度提高。
 
@@ -85,7 +85,7 @@ Tor Browser 預設啟用 First Party Isolation，每個分頁的 cookies、cache
 
 - 確認出口國家。某些網站根據 IP 提供不同地區內容，影片可能有地區鎖
 - 發現連線異常。出口節點若在某網站封鎖的國家（例如出口在中國連歐洲新聞媒體），網站可能拒絕服務
-- 排解 CAPTCHA 無限循環。看到出口國家後，用 New Circuit 換到別的國家試試
+- 排解 CAPTCHA 無限循環。看到出口國家後，用 New Circuit 換一條線路試試，出口由 Tor 隨機挑選，不能指定國家
 
 <figure markdown="span">
     <a href="https://assets.anoni.net/docs/tb-circuit-display.png" target="_blank">

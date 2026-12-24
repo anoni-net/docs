@@ -101,7 +101,7 @@ Apple 的 Passwords 預設就有端對端加密，Google 密碼管理工具預�
 
 社群建議：高敏感帳號（Email、銀行、雲端服務）用獨立 app，其他可以同金庫圖方便。
 
-簡訊 2FA 在台灣的銀行、政府服務還是常態，但 SIM swap 攻擊在台近年也常見，只要服務支援 TOTP 一律改 TOTP。TOTP 的 recovery codes（救援碼）要跟主密碼分開存，不要一起放在金庫裡，否則金庫一掉就全部都掉。
+簡訊 2FA 在台灣的銀行、政府服務還是常態，但 SIM swap 攻擊在台近年也常見，只要服務支援 TOTP 一律改 TOTP。TOTP 的 recovery codes（救援碼）要跟主密碼分開存，不要一起放在金庫裡，否則金庫一掉就全部都掉。印出來或抄在紙上，收在抽屜或保險箱。
 
 <figure markdown="span">
     <a href="https://assets.anoni.net/docs/pm-bitwarden-totp.png" target="_blank">
@@ -182,7 +182,7 @@ Tails 使用者：把 `.kdbx` 存進 Persistent Storage 並另外備份到加密
 
 台灣、香港有幾個跟密碼管理器相關的特殊情境，國際指南通常不會提：
 
-- **簡訊 2FA 是常態但不安全**：銀行（網銀、信用卡 OTP）、政府服務（自然人憑證、健保署）多半依賴簡訊。能改 TOTP 的服務（Google、Microsoft、PChome、蝦皮、各家交易所）一律改，並把 recovery codes 存進金庫
+- **簡訊 2FA 是常態但不安全**：銀行（網銀、信用卡 OTP）、政府服務（自然人憑證、健保署）多半依賴簡訊。能改 TOTP 的服務（Google、Microsoft、PChome、蝦皮、各家交易所）一律改，recovery codes 印出來另外收，不放進金庫
 - **SIM swap 在台近年常見**：跟電信業者設定「號碼異動需臨櫃 + 雙重驗證」，避免攻擊者打客服就能把門號移走
 - **雙證件帳號**：自然人憑證、行動自然人憑證、健保卡的 PIN 與恢復碼存進金庫，但**主密碼仍要跟這些 PIN 分開**
 - **Apple ID 在台等同關鍵帳號**：很多服務（電商、串流、訂閱制 app）透過 Sign in with Apple 登入，Apple ID 失守會連帶失去多個服務。Apple ID 本身務必開 2FA、設 Recovery Contacts
@@ -190,7 +190,7 @@ Tails 使用者：把 `.kdbx` 存進 Persistent Storage 並另外備份到加密
 
 香港的對應情境：
 
-- **政府與銀行服務的 2FA**：HKID、iAM Smart（政府數位身分）與網銀多用簡訊 OTP，SIM swap 同樣存在，能改 TOTP 的服務就改，recovery codes 存進金庫。
+- **政府與銀行服務的 2FA**：HKID、iAM Smart（政府數位身分）與網銀多用簡訊 OTP，SIM swap 同樣存在，能改 TOTP 的服務就改，recovery codes 印出來另外收，不放進金庫。
 - **Apple ID 一樣是關鍵帳號**：Sign in with Apple 綁定多個服務的邏輯在香港一樣成立，務必開 2FA 與 Recovery Contacts。
 
 ## 本頁的來源與核對

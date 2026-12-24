@@ -110,7 +110,7 @@ See [anonymous donation channels for advocacy organizations](https://anoni.net/e
 
 ### Three pages for your first twenty minutes {#civil-society-20min}
 
-1. [Threat model checklist](../utils/threat-model.md): three questions, and it flags mismatches in your answers, such as naming a state-level adversary while budgeting the lowest possible effort. What you type stays in the browser tab and is gone on reload
+1. [Threat model checklist](../utils/threat-model.md): three questions, and it flags mismatches in your answers, such as naming a state-level adversary while budgeting the lowest possible effort. What you type is not saved by default and is gone on reload; to keep it, store it encrypted on your device with a passkey
 2. [Activists and protest digital safety](../scenarios/activist.md): before, during, and after mobilization, usable as a shared baseline for everyone in the organization
 3. [Secure messaging compared](../tools/messaging-comparison.md): read before deciding what the organization uses internally and externally
 
@@ -264,7 +264,7 @@ See [device minimization and border crossings in Asia](../scenarios/asia-travel.
 ### Three pages for your first twenty minutes {#independent-journalist-20min}
 
 1. [Journalists and source protection](../scenarios/journalist.md): first contact through publication, read once end to end for the overall shape
-2. [Threat model checklist](../utils/threat-model.md): three questions, and it flags mismatches such as naming a state-level adversary while budgeting the lowest possible effort. What you type stays in the browser tab and is gone on reload
+2. [Threat model checklist](../utils/threat-model.md): three questions, and it flags mismatches such as naming a state-level adversary while budgeting the lowest possible effort. What you type is not saved by default and is gone on reload; to keep it, store it encrypted on your device with a passkey
 3. [Maintaining multiple online identities](../basics/multiple-identities.md): one person sustaining several identities does it through rules rather than tools
 
 ### Building the foundation over a week {#independent-journalist-week}

@@ -77,7 +77,7 @@ icon: material/share-circle
 開放一個上傳介面，產生 `.onion` 網址。投件人用 Tor Browser 開啟網址、上傳檔案，你在本機收到。
 
 - **適用**：記者公開的隱蔽收件箱、組織徵集匿名投稿、危機通報窗口。
-- **限制**：要長時間掛在線上，建議搭配獨立硬體（不是日常電腦）。`scenarios/journalist.md` 提到的「自架收件箱」就是這個模式。
+- **限制**：要長時間掛在線上，建議搭配獨立硬體（不是日常電腦）。記者頁的[公開的安全收件管道](../scenarios/journalist.md#公開的安全收件管道)裡，自架收件箱用的就是這個模式。
 
 ### Host a Website（暫時架站）
 
@@ -119,7 +119,7 @@ icon: material/share-circle
 
 ??? question "對方完全沒用過 Tor，怎麼引導？"
 
-    把 [Tor Browser 進階設定](./tor-browser-advanced.md) 的入門段落連結傳給對方，請對方先安裝 Tor Browser，再開你的 `.onion` 網址。如果對方拒絕安裝 Tor，改用 [send.anoni.net](https://send.anoni.net/){target="_blank"} 或 PGP 加密郵件。
+    請對方先從 [Tor Project 官網](https://www.torproject.org/zh-TW/download/){target="_blank"}安裝 Tor Browser，再開你的 `.onion` 網址。如果對方拒絕安裝 Tor，改用 [send.anoni.net](https://send.anoni.net/){target="_blank"} 或 PGP 加密郵件。
 
 ??? question "怎麼確認對方取得的是正確網址、沒被替換？"
 

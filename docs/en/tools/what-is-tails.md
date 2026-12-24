@@ -119,7 +119,7 @@ A Tails USB can be made from Windows, macOS, or Linux, with step-by-step instruc
 
     Tails may not run on:
 
-    - Older computers with less than 2 GB of memory
+    - Older computers with less than 3 GB of memory
     - Machines whose graphics cards lack good Linux support, where Nvidia and AMD Radeon commonly cause problems
 
     The current [known issues](https://tails.net/support/known_issues/index.en.html){target="_blank"} list has more.
@@ -167,7 +167,7 @@ The defaults that come with it: applications attempting to bypass Tor are blocke
 
 ??? question "How often does Tails update?"
 
-    Roughly every four weeks[^2]. Updating regularly matters, since each release carries security fixes for Debian, Tor, and the browser. The built-in updater prompts you when connected. Major version upgrades sometimes require downloading a fresh image and rebuilding the USB.
+    Usually every two weeks[^2]. Updating regularly matters, since each release carries security fixes for Debian, Tor, and the browser. The built-in updater prompts you when connected. Major version upgrades sometimes require downloading a fresh image and rebuilding the USB.
 
 ## Next steps
 
@@ -194,4 +194,4 @@ Follow the [Tails installation guide](https://tails.net/install/index.en.html){t
 </div>
 
 [^1]: [Illustrations from tails.net](https://tails.net/){target="_blank"}
-[^2]: [Tails release schedule](https://tails.net/contribute/release_schedule/){target="_blank"}, which follows Firefox releases at roughly four-week intervals.
+[^2]: [Tails release schedule](https://tails.net/contribute/release_schedule/){target="_blank"}, which follows Firefox releases usually every two weeks, with extra emergency releases for serious vulnerabilities.

@@ -68,7 +68,7 @@ All four run on your own device and upload nothing.
 
 ## What to take with you
 
-- [Threat model checklist](../utils/threat-model.md): three questions and you will know where your effort belongs. Answers are never stored and are gone on reload
+- [Threat model checklist](../utils/threat-model.md): three questions and you will know where your effort belongs. Answers are not saved by default; to keep them, store them encrypted on your device with a passkey
 - The tools section works offline, see [offline reading](../offline.md)
 - Come talk in the [public Matrix room](https://anoni.net/en/services/){target="_blank"}
 

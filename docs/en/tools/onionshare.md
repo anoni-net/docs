@@ -117,7 +117,7 @@ The decision:
 
 ??? question "The other person has never used Tor. How do I guide them?"
 
-    Send them the introductory section of [Tor Browser advanced settings](./tor-browser-advanced.md), have them install Tor Browser, then open your `.onion` address. If they will not install Tor, use [send.anoni.net](https://send.anoni.net/){target="_blank"} or PGP-encrypted email instead.
+    Have them install Tor Browser from the [Tor Project website](https://www.torproject.org/download/){target="_blank"}, then open your `.onion` address. If they will not install Tor, use [send.anoni.net](https://send.anoni.net/){target="_blank"} or PGP-encrypted email instead.
 
 ??? question "How do I confirm they got the right address and it was not substituted?"
 

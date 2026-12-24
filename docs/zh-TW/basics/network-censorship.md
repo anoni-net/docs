@@ -25,7 +25,7 @@ icon: material/wall-fire
 - **區域網路**：學校、公司、咖啡店的 Wi-Fi，管理者可以過濾或記錄你連到哪裡、搜尋了哪些關鍵字
 - **網路服務業者（ISP）**：許多國家的政府要求業者過濾，業者也可能把過濾當成服務賣給家庭與公司
 
-台灣也有業者層級的封鎖，對象是詐騙網站。依《詐欺犯罪危害防制條例》第 42 條，主管機關可以命令網路業者對涉詐網站「停止解析」或「限制接取」[^xhs]。數位發展部的參考程序由 TWNIC 協調各家業者以 DNS RPZ（讓業者的 DNS 伺服器對清單上的網域不回應）執行，觸發條件限定法院裁定或合法的行政命令，程序文件也記載了誤擋 Instagram、wordpress.com 這類案例[^moda-rpz]。2025 年 12 月，刑事警察局依同一條對小紅書實施停止解析與限制接取[^xhs]。
+台灣也有業者層級的封鎖，對象是詐騙網站。依《詐欺犯罪危害防制條例》第 42 條，主管機關可以命令網路業者對涉詐網站「停止解析」或「限制接取」[^xhs]。數位發展部的參考程序由 TWNIC 協調各家業者以 DNS RPZ（讓業者的 DNS 伺服器對清單上的網域不回應）執行，觸發條件限定法院裁定或合法的行政命令，程序文件也記載了誤擋 Instagram、wordpress.com 這類案例[^moda-rpz]。2025 年 12 月，刑事警察局依同一條對小紅書實施停止解析與限制接取[^xhs]，原定一年，2026 年 12 月到期後續行[^xhs-extend]。
 
 ## 封鎖的手法
 
@@ -123,6 +123,7 @@ Signal 或 WhatsApp 被封鎖時，可以透過 Proxy 連線。訊息仍然是�
 [^ssd-cens]: [How to: Understand and Circumvent Network Censorship](https://ssd.eff.org/module/understanding-and-circumventing-network-censorship){target="_blank"} - EFF Surveillance Self-Defense，審閱日 2024-02-01。
 [^moda-rpz]: [運用 DNS RPZ 自律機制停止解析違法網站處理參考程序](https://www-api.moda.gov.tw/File/Get/moda/zh-tw/Qv1tZuiNEVfsLIl){target="_blank"} - 數位發展部，2025-01。
 [^xhs]: [小紅書遭依法中止連線 刑事局說明啟動處置原因](https://udn.com/news/story/124671/9185901){target="_blank"} - 聯合新聞網，2025-12-06。
+[^xhs-extend]: [Chinese Social Media App Xiaohongshu Blocked Indefinitely Amid Fraud Concerns](https://www.taiwanplus.com/news/taiwan-news/taiwan-china-relations/261201006/chinese-social-media-app-xiaohongshu-blocked-indefinitely-amid-fraud-concerns){target="_blank"} - TaiwanPlus，2026 年 12 月。
 [^chrome-ech]: [Encrypted Client Hello (ECH)](https://chromestatus.com/feature/6196703843581952){target="_blank"} - Chrome Platform Status。Firefox 見 [Firefox 119 release notes](https://www.mozilla.org/en-US/firefox/119.0/releasenotes/){target="_blank"}。
 [^cf-ech]: [Encrypted Client Hello](https://developers.cloudflare.com/ssl/edge-certificates/ech/){target="_blank"} - Cloudflare Docs。
 [^foci-ech]: [Encrypted Client Hello (ECH) in Censorship Circumvention](https://petsymposium.org/foci/2025/foci-2025-0016.php){target="_blank"} - Niere et al., FOCI 2025。

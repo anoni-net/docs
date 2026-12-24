@@ -77,7 +77,7 @@ icon: material/share-circle
 开放一个上传接口，产生 `.onion` 网址。投件人用 Tor Browser 开启网址、上传文件，你在本机收到。
 
 - **适用**：记者公开的隐蔽收件箱、组织征集匿名投稿、危机通报窗口。
-- **限制**：要长时间挂在线上，建议搭配独立硬件（不是日常电脑）。`scenarios/journalist.md` 提到的「自架收件箱」就是这个模式。
+- **限制**：要长时间挂在线上，建议搭配独立硬件（不是日常电脑）。记者页的[公开的安全收件管道](../scenarios/journalist.md#公开的安全收件管道)里，自架收件箱用的就是这个模式。
 
 ### Host a Website（暂时架站）
 
@@ -119,7 +119,7 @@ icon: material/share-circle
 
 ??? question "对方完全没用过 Tor，怎么引导？"
 
-    给对方 [Tor Browser 进阶设定](./tor-browser-advanced.md) 的入门段落，请对方先安装 Tor Browser、再开你的 `.onion` 网址。如果对方拒绝安装 Tor，改用 [send.anoni.net](https://send.anoni.net/){target="_blank"} 或 PGP 加密邮件。
+    请对方先从 [Tor Project 官网](https://www.torproject.org/zh-CN/download/){target="_blank"}安装 Tor Browser，再开你的 `.onion` 网址。如果对方拒绝安装 Tor，改用 [send.anoni.net](https://send.anoni.net/){target="_blank"} 或 PGP 加密邮件。
 
 ??? question "怎么确认对方取得的是正确网址、没被替换？"
 
