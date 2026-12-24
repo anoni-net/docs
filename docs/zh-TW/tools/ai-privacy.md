@@ -37,7 +37,7 @@ icon: material/robot-happy-outline
 
 ### 暫時對話與私密模式的保留期間
 
-有些聊天機器人提供「暫時對話」、「無痕」或「私密」模式，供應商承諾不拿這些對話訓練模型，有對話紀錄功能的服務也不會把它們留在紀錄裡。對話仍然會保存一段時間，依 SSD 審閱當時（2026-08-05）的說法，Gemini 的暫時對話保留 72 小時，ChatGPT 與 Claude 各保留 30 天[^ssd-ai]。期間會隨條款調整，使用前到各家的說明頁確認當下的數字。資料仍然存在供應商的伺服器上，用私密模式送出的內容也不要當成私密的。
+有些聊天機器人提供「暫時對話」、「無痕」或「私密」模式，供應商承諾不拿這些對話訓練模型，有對話紀錄功能的服務也不會把它們留在紀錄裡。對話仍然會保存一段時間，Gemini 的臨時對話在帳戶中保留約兩個月（2026-12-24 查閱 Google 的說明頁）[^google]，ChatGPT 與 Claude 依 SSD 審閱當時（2026-08-05）的說法各保留 30 天[^ssd-ai]。期間會隨條款調整，使用前到各家的說明頁確認當下的數字。資料仍然存在供應商的伺服器上，用私密模式送出的內容也不要當成私密的。
 
 ### 分享出去的對話連結
 
@@ -234,5 +234,5 @@ AI 服務的條款與設定介面變動很快，本頁的查證日是 2026 年 8
 [^cn-genai]: [Interim Measures for the Management of Generative Artificial Intelligence Services](https://www.chinalawtranslate.com/en/generative-ai-interim/){target="_blank"} - China Law Translate 的法規英譯。2023 年 8 月 15 日施行，網信辦會同六部門發布，含實名驗證、輸入與輸出紀錄留存、具輿論屬性服務的安全評估與演算法備案。查證日 2026-08。
 [^openai]: [How your data is used to improve model performance](https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/){target="_blank"} - OpenAI。說明消費者服務與商業服務（ChatGPT Team、Enterprise、API）在訓練使用上的差別，以及資料控制設定的位置。查證日 2026-08。
 [^anthropic]: [Anthropic Privacy Center](https://privacy.anthropic.com/){target="_blank"} - Anthropic。商業服務不使用輸入與輸出訓練模型，消費者服務由使用者選擇。選擇提供後，去識別化內容在訓練管線中最長保留五年。查證日 2026-08。
-[^google]: [Gemini Apps Privacy Hub](https://support.google.com/gemini/answer/13594961){target="_blank"} - Google。說明人工審查的範圍與帳號脫鉤處理，以及被人工審查過的對話最長保留三年、不隨活動刪除而移除。查證日 2026-08。
+[^google]: [Gemini Apps Privacy Hub](https://support.google.com/gemini/answer/13594961){target="_blank"} - Google。說明人工審查的範圍與帳號脫鉤處理，以及被人工審查過的對話最長保留三年、不隨活動刪除而移除，臨時對話則保留約兩個月。查證日 2026-12。
 [^ssd-ai]: [Privacy Considerations with AI Tools](https://ssd.eff.org/module/privacy-considerations-with-ai-tools){target="_blank"} - EFF Surveillance Self-Defense，審閱日 2026-08-05。
