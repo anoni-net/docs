@@ -116,20 +116,16 @@
 	#通訊類
 	#高成本特定情境下值得
 /basics/mistaken-for-anonymity/
-	#DN42
 	#I2P
 	#I2P-與-Tor-的取捨
 	#IPFS
-	#Yggdrasil
 	#一同瞭解
 	#下一步可參與的專案
 	#五個系統與-Tor-的對照表
 	#判斷工具的四個提問
 	#加密-DNS
-	#台灣的在地脈絡
 	#常被誤認為匿名的網路
 	#常見問題
-	#過濾型-DNS-服務
 /basics/multiple-identities/
 	#Username-重複
 	#一次交叉登入就前功盡棄
@@ -654,9 +650,7 @@
 	#Where-to-go-from-here
 /en/basics/mistaken-for-anonymity/
 	#Common-questions
-	#DN42
 	#Encrypted-DNS
-	#Filtering-DNS-services
 	#Five-systems-compared-with-Tor
 	#Four-questions-for-judging-a-tool
 	#I2P
@@ -666,7 +660,6 @@
 	#Regional-context
 	#Related-concepts
 	#Where-to-go-next
-	#Yggdrasil
 /en/basics/multiple-identities/
 	#A-quarterly-self-check
 	#Common-misconceptions
@@ -3731,20 +3724,16 @@
 	#通讯类
 	#高成本特定情境下值得
 /zh-cn/basics/mistaken-for-anonymity/
-	#DN42
 	#I2P
 	#I2P-与-Tor-的取舍
 	#IPFS
-	#Yggdrasil
 	#一同了解
 	#下一步可参与的项目
 	#五个系统与-Tor-的对照表
 	#判断工具的四个提问
 	#加密-DNS
-	#台湾的在地脉络
 	#常被误认为匿名的网络
 	#常见问题
-	#过滤型-DNS-服务
 /zh-cn/basics/multiple-identities/
 	#Username-重复
 	#一次交叉登录就前功尽弃

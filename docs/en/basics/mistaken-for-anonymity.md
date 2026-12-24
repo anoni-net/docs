@@ -10,6 +10,10 @@ Changing the DNS setting on your phone, putting a website on IPFS, joining a vol
 
 Encryption stops others reading the content. Anonymity stops others linking an activity to you as a person. They are different protections, and [anonymity, privacy, pseudonymity, and confidentiality](anonymity-vs-privacy.md) explains the difference. This page compares each project against the design goals written in its own documentation. Yggdrasil's FAQ has an entry titled "Is Yggdrasil anonymous?" and the first word of the answer is No[^ygg-faq]. The others do not say so outright, and the people who can see you are still there.
 
+<!-- 舊錨點：2026-12 這幾節併進對照表與加密 DNS 專頁，保留給外部連結 -->
+<a id="Yggdrasil"></a>
+<a id="DN42"></a>
+
 ## Five systems compared with Tor
 
 Tor sits in the last row as the point of comparison ([what is Tor](../tools/what-is-tor.md) explains how it works).
@@ -18,8 +22,8 @@ Tor sits in the last row as the point of comparison ([what is Tor](../tools/what
 |---|---|---|---|---|---|
 | **Encrypted DNS** (DoH/DoT) | Looking up domains without people on the path reading them | ❌ | Partly | ❌ | The DNS provider you chose, your internet provider |
 | **IPFS** | Fetching files by their content, hard to take down | ❌ | ❌ | ❌ | Nodes you exchange data with, anyone querying the public index |
-| **Yggdrasil** | An encrypted experimental network | ❌ | ❌ | ❌ | Nodes directly connected to you, devices on the same local network |
-| **DN42** | Practising network routing | ❌ | ❌ | ❌ | Nodes directly connected to you, anyone reading the public registry |
+| **Yggdrasil** | An encrypted experimental network, mostly for connecting networks in different places[^ygg-about] | ❌ | ❌ | ❌ | Nodes directly connected to you, devices on the same local network[^ygg-faq] |
+| **DN42** | Practising network routing[^dn42-home] | ❌ | ❌ | ❌ | Nodes directly connected to you, anyone reading the public registry, which holds your name and email[^dn42-start] |
 | **I2P** | Anonymous communication inside the network | ✅ | ✅ | ✅ | Your internet provider can tell you are using I2P |
 | **Tor** | Anonymous connections and getting around blocking | ✅ | ✅ | ✅ | Your internet provider, the exit relay |
 
@@ -27,21 +31,14 @@ The dividing line is the "Anonymity is a design goal" column. The documentation 
 
 VPNs are not in the table because they have their own page, [VPN: risks and how to choose](../tools/vpn-guide.md). It reaches the same conclusion: a VPN only changes who can see your traffic.
 
+<!-- 舊錨點：2026-12 這幾節併進對照表與加密 DNS 專頁，保留給外部連結 -->
+<a id="Filtering-DNS-services"></a>
+
 ## Encrypted DNS
 
-Each time you open a website, your device first asks a DNS server (a resolver, which translates domain names into IP addresses) where that site is. By default the question is not encrypted, so the Wi-Fi operator, your telecom provider, and any equipment along the way can read which domains you looked up. Encrypted DNS encrypts the lookup between your device and the DNS server, usually through DoH (DNS over HTTPS) or DoT (DNS over TLS).
+Encrypted DNS encrypts the lookup between your device and the DNS server, which translates domain names into IP addresses. The Wi-Fi operator and equipment along the way can no longer read which domains you looked up. The DNS provider still receives every lookup and knows who asked, so moving from your telecom provider to Cloudflare or Google changes who keeps those records. Whoever provides your connection still sees which server you connect to next.
 
-To turn it on, you enter a hostname or URL in the encrypted DNS setting of your operating system or browser, for example Cloudflare's `security.cloudflare-dns.com`[^cf-families]. Typing an IP address into a Wi-Fi setting or a router changes which server answers you; it does not guarantee encryption. Without encryption, people on the path can still read which domains you asked about.
-
-Once encrypted, the DNS provider still receives every lookup and knows who asked. Moving from your telecom provider to Cloudflare or Google changes who keeps those records. The IP address of the site you then connect to is not hidden either, so whoever provides your connection still knows which server you reached, and the SNI field at the start of the connection usually shows the site name as well (see [metadata, and why it matters](metadata.md)). Which provider to pick and how to set it up on each platform is in [how to choose encrypted DNS, and how to check it actually works](../tools/encrypted-dns.md).
-
-### Filtering DNS services
-
-Alongside the unfiltered `1.1.1.1`, Cloudflare offers `1.1.1.2` (blocking malware) and `1.1.1.3` (also blocking adult content). Domains judged malicious get `0.0.0.0` back instead of their real address[^cf-families], so the device connects to nothing and the site looks unreachable.
-
-Returning a false answer so the connection fails is exactly how DNS-layer censorship works. The technique is the same, and what differs is who decides. You chose the filtering and can switch back to `1.1.1.1` at any time, but the full blocklist and how domains are classified are not published, so you cannot know in advance which domains will be blocked.
-
-Keep this in mind if you run OONI Probe (an app that measures internet censorship). A domain blocked by a filtering DNS service looks like local network blocking in the measurement data, when the cause is your own device's setting. What to change before measuring is also in [the encrypted DNS guide](../tools/encrypted-dns.md).
+Choosing a provider, setting it up on each platform, the trade-offs of filtering DNS, and checking that lookups are really encrypted are covered in [how to choose encrypted DNS, and how to check it actually works](../tools/encrypted-dns.md).
 
 ## IPFS
 
@@ -52,14 +49,6 @@ When you run your own IPFS node, it publishes its identifier (the PeerID) and th
 Most people run no node and simply open a public gateway URL (a gateway turns IPFS content into an ordinary web page). Nothing about you appears on the DHT, and the gateway operator sees your IP address together with every CID you request. The decentralized part ends up back with a single operator.
 
 IPFS encrypts only the transfer. The file itself is not encrypted, so anyone with the CID can download and read it. The documented mitigations are encrypting sensitive content yourself or running a private IPFS network, but the lookups and connections you make while downloading still carry your IP address. To hand someone a file anonymously, [OnionShare](../tools/onionshare.md) is built for that purpose and is far safer than assembling something yourself on IPFS.
-
-## Yggdrasil
-
-Yggdrasil is an encrypted experimental network running on top of the existing internet. Each node derives a fixed IPv6 address from a key it generates itself, and the network is mostly used to connect networks in different places[^ygg-about]. According to its FAQ, providing anonymity is not a goal of the project: nodes directly connected to you can see your IP address and may use it to work out your location or identity. Connections set up automatically on the same local network usually expose your device's MAC address (the hardware number of its network card)[^ygg-faq].
-
-## DN42
-
-DN42 is an experimental network where people practise network routing (BGP, for example, the protocol networks use to tell each other which addresses they can reach), and a misconfiguration inside it does not affect the real internet[^dn42-home]. Joining means entering a name or handle and an email address in a public registry, and the documentation carries a warning that you must assume anything you provide will be made public and cannot be fully removed[^dn42-start]. Participants also arrange connections one to one with other named members, so the design runs in the opposite direction from anonymity.
 
 ## I2P
 
@@ -75,11 +64,7 @@ This page does not cover installation. Each project's own documentation is the p
 
 ## Regional context
 
-The most common reason people in Taiwan change their DNS settings is faster lookups, or a domain that will not resolve on a telecom provider's DNS. Both are reasonable, but switching DNS only helps against blocking at the DNS layer. Where the blocking happens at the IP or SNI layer, no DNS provider will get you through.
-
-The picture differs across the region. In Mainland China, DNS tampering is one layer among several, so encrypted DNS alone changes little when IP blocking and TLS interference operate alongside it. In Hong Kong, network-level filtering exists but is narrow: OONI has recorded a small number of sites blocked by DNS tampering across several operators, so a DNS change can matter for those sites while the broader pressure is legal. In Taiwan, the DNS-layer blocking that exists targets fraud domains through the response policy zone mechanism rather than political content, so choosing a DNS provider is closer to a privacy decision than a way around censorship.
-
-What DNS-layer protections you give up by switching, and how to set up a device before running OONI Probe, are in [the encrypted DNS guide](../tools/encrypted-dns.md). The [ASN Diversity and Gaps in Taiwan's OONI Coverage](https://anoni.net/en/projects/asn-coverage/asn-diversity/){target="_blank"} work the community maintains depends on those measurements.
+What encrypted DNS achieves depends on how blocking is done where you are. In Mainland China, DNS tampering is one layer among several, so encrypted DNS alone changes little when IP blocking and TLS interference operate alongside it. In Hong Kong, network-level filtering exists but is narrow: OONI has recorded a small number of sites blocked by DNS tampering across several operators, so a DNS change can matter for those sites while the broader pressure is legal. In Taiwan, the DNS-layer blocking that exists targets fraud domains through the response policy zone mechanism rather than political content, so choosing a DNS provider is closer to a privacy decision than a way around censorship.
 
 ## Four questions for judging a tool
 
@@ -93,10 +78,6 @@ When a tool claims to protect your privacy, the columns of the table above becom
 The third is the easiest to answer and the most often skipped. A project's FAQ or design documentation usually says so outright, and both Yggdrasil and DN42 volunteer the warning. If the answer to either of the first two is yes, the tool protects content or speed, and has nothing to do with your identity. The answer people most often miss on the fourth is that one observer replaced another and the count did not go down. Take these four through [threat modeling](threat-model.md) and you can decide whether a tool fits your situation.
 
 ## Common questions
-
-??? question "How do I know my DNS queries are actually encrypted?"
-
-    Check whether you entered a hostname or an IP address. Most platforms' ordinary DNS fields accept only an IP address, which does not guarantee encryption. What each platform's field accepts, whether it silently falls back to plaintext when encryption fails, and how to test it afterwards are in [the encrypted DNS guide](../tools/encrypted-dns.md).
 
 ??? question "Why isn't a VPN on the table?"
 
@@ -135,7 +116,6 @@ The third is the easiest to answer and the most often skipped. A project's FAQ o
 [^ygg-about]: [About Yggdrasil](https://yggdrasil-network.github.io/about.html){target="_blank"}.
 [^dn42-home]: [DN42 Home](https://dn42.dev/Home){target="_blank"}, the DN42 wiki.
 [^dn42-start]: [DN42 Getting Started](https://dn42.dev/howto/Getting-Started){target="_blank"}, with the registry publicity warning in the data privacy section under Create person objects.
-[^cf-families]: [1.1.1.1 Setup](https://developers.cloudflare.com/1.1.1.1/setup/){target="_blank"}, Cloudflare developer documentation, covering both the `0.0.0.0` behaviour and the DoH and DoT endpoints.
 [^ipfs-privacy]: [Privacy and Encryption](https://docs.ipfs.tech/concepts/privacy-and-encryption/){target="_blank"}, IPFS documentation.
 [^i2p-intro]: [Intro to I2P](https://i2p.net/en/docs/overview/intro){target="_blank"}.
 [^i2p-comparison]: [I2P Compared to Tor](https://i2p.net/en/docs/overview/comparison){target="_blank"}, the source for the router and user figures.
