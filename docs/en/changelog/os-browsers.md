@@ -23,7 +23,7 @@ digest:
 
 # :material-shield-alert-outline: Actively Exploited Flaws in Operating Systems and Browsers
 
-Phones, computers, and browsers get hundreds of security fixes every month. Almost all of them install fine through automatic updates, and following every release adds little for most readers. This page lists only flaws that someone is already exploiting: items the vendor flags as exploited in its advisory, or that the US CISA has added to its Known Exploited Vulnerabilities (KEV) catalog. Every entry is rated <span class="urg-tag urg-tag--now">Now</span>, so update the same day you see it. For Windows, only months with an exploited flaw that affects the desktop are listed. Months where the exploited flaws are only in server products such as SharePoint or Exchange, or in components that update automatically such as Microsoft Defender, are left out. The newest entry is always at the top.
+Phones, computers, and browsers get hundreds of security fixes every month. Almost all of them install fine through automatic updates, and following every release adds little for most readers. This page lists only flaws that someone is already exploiting: items the vendor flags as exploited in its advisory, or that the US CISA has added to its Known Exploited Vulnerabilities (KEV) catalog. Every entry is rated <span class="urg-tag urg-tag--now">Now</span>, so update the same day you see it. For Windows, only months with an exploited flaw that affects the desktop are listed. Months where the exploited flaws are only in server products such as SharePoint or Exchange, or in components that update automatically such as Microsoft Defender, are left out. The newest entry is always at the top, and only the two most recent entries per system are kept. Updates are cumulative, so installing the latest version covers earlier fixes. Older entries are in the [GitHub history](https://github.com/anoni-net/docs/commits/main/docs/en/changelog/os-browsers.md){target="_blank"}.
 
 What you need to do is turn on automatic updates, install updates as soon as you are prompted, and restart afterwards. How to set that up on each device is covered in [What an ordinary person should actually do](../scenarios/everyday-baseline.md). Tor Browser releases are tracked separately in the [Tor Changelog](./tor.md).
 
@@ -65,7 +65,7 @@ Apple maintains the current release plus the two before it. Security fixes ship 
 | Tahoe | 26.x | Previous, security fixes keep pace |
 | Sequoia | 15.x | Two back, receives the fewest fixes |
 
-Golden Gate 27 arrived on 14 September 2026 and pushed every line back a step. Sonoma 14.x last received operating system fixes in 14.8.9 on 6 August. Apple's security releases page lists no end-of-support date, so a Mac still on Sonoma should not count on further system fixes. If your hardware cannot run the current line, staying on Tahoe or Sequoia still gets you security fixes.
+Golden Gate 27 arrived on 14 September 2026 and pushed every line back a step. Since then Sonoma 14.x has received only 14.8.10, on 21 December, fixing one certificate validation issue, with no matching release in the rounds between. Apple's security releases page lists no end-of-support date, so a Mac still on Sonoma should not count on getting system fixes every round. If your hardware cannot run the current line, staying on Tahoe or Sequoia still gets you security fixes.
 
 ### Android
 
@@ -80,6 +80,16 @@ The patch level a device actually runs is decided by its manufacturer, which is 
 Both browsers download updates in the background, but an update only takes effect after the browser restarts. Anyone who keeps their browser open for days may have the new version downloaded while still running the old one. In Chrome, type `chrome://settings/help` into the address bar to see the version; in Firefox, open "Help" in the menu and choose "About Firefox".
 
 Chrome and Firefox on iPhone and iPad use Apple's WebKit engine, so their fixes arrive with system updates. Chromium-based browsers such as Edge and Brave need their own updates.
+
+## iOS 27.3.1
+
+> 2026-12-21 · [27.3.1 advisory](https://support.apple.com/en-us/150281){target="_blank"} · [CISA Known Exploited Vulnerabilities catalogue](https://www.cisa.gov/known-exploited-vulnerabilities-catalog){target="_blank"}
+
+- <span class="urg-tag urg-tag--now">Now</span>iPhone 11 and later, and the iPads on the 27.x line in "Check your own version first", should update to 27.3.1 today. When MobileBackup, the component that handles backups, processes a maliciously crafted SQLite database, it may lead to arbitrary code execution (CVE-2026-145459). Apple's advisory says the issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3. CISA added it to KEV on 22 December.
+- The flaw was reported by researchers at OpenAI and The Citizen Lab, which has long studied spyware aimed at journalists and activists. If you may be a target, turn on Lockdown Mode after updating; [Check your own version first](#Check-your-own-version-first) says where it is.
+- 27.3.1 also fixes two issues Apple does not flag as exploited. A certificate validation issue in boringssl could let an attacker in a privileged network position intercept network traffic (CVE-2026-114015), and a WebKit issue could let a website determine your IP address with Private Relay turned on (CVE-2026-145443).
+- iPadOS 26.7.5 and iOS 18.7.13, released the same day, list only the boringssl fix, and Apple does not say whether those lines are affected by the MobileBackup flaw. An iPhone 11 or later still on iOS 26 has to move to 27.3.1 to get that fix.
+- macOS also had updates the same day. Their advisories flag nothing as exploited, so installing them through automatic updates is enough.
 
 ## Windows December 2026
 
@@ -153,35 +163,6 @@ Chrome and Firefox on iPhone and iPad use Apple's WebKit engine, so their fixes 
 - There are two iMessage group issues. A remote attacker may be able to join a group and receive its messages (CVE-2026-113961), and someone newly added to a group may be able to read messages sent before they joined (CVE-2026-113960). If you take part in iMessage groups through the Messages app on a Mac, update both your iPhone and your Mac.
 - Apple's security releases page has no Safari entry for 9 November, and Sonoma 14.x again has no matching release this round. The corresponding iPhone and iPad releases are in the previous entry; iOS 27.2.1 has one more item than Golden Gate 27.2.1, in App Intents.
 
-## iOS 27.2, 26.7.2, 18.7.11
-
-> 2026-10-26 · [27.2 advisory](https://support.apple.com/en-us/149230){target="_blank"} · [26.7.2 advisory](https://support.apple.com/en-us/149227){target="_blank"} · [18.7.11 advisory](https://support.apple.com/en-us/149225){target="_blank"}
-
-- <span class="urg-tag urg-tag--now">Now</span>Devices still on the 18.x line should update today. The iPhone XS, XS Max, XR and iPad 7 receive 18.7.11, which brings the CoreGraphics out-of-bounds write (CVE-2026-86950) fixed in 26.7.1 on 28 September. Apple attaches the same note to this advisory: the issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27. CISA added it to KEV on 29 September.
-- 18.7.11 arrives 28 days after 26.7.1, and older devices went without a fix for the same flaw in the meantime. The other two items are a CoreMedia issue letting a malicious app access the camera without permission (CVE-2026-86990) and an Audio issue letting an app leak sensitive user information (CVE-2026-65339). Apple does not flag either as actively exploited.
-- The 27.x and 26.x lines have no exploited items. 27.2 fixes 163 CVEs and 26.7.2 fixes 134, and Apple does not flag any item as actively exploited.
-- WebKit is the group to watch. 27.2 has 30 WebKit-related CVEs, 8 of which could lead to arbitrary code execution when processing malicious web content; 26.7.2 has 24, 7 of them of that kind. 27.2 also fixes a WebKit Process Model issue that may let a remote attacker break out of the web content sandbox (CVE-2026-113897). Both lines fix a website being able to use a media format that Lockdown Mode should restrict (CVE-2026-113952), so people relying on Lockdown Mode only get that protection after updating.
-- An App Store issue on both lines may let a remote attacker break out of the web content sandbox (CVE-2026-112690). Kernel accounts for 15 CVEs in 27.2 and 14 in 26.7.2, mostly apps causing unexpected system termination or kernel memory corruption; none this round allow code execution with kernel privileges.
-- The tracking-related fixes are the same on both lines. MobileGestalt and Power Management each have an issue letting an app fingerprint the user, and Maps has one letting an app identify which other apps you have installed. Privacy preference bypasses number 4 in 27.2 and 3 in 26.7.2, in Accounts, Kernel, Photos Storage and Spotlight; the Spotlight one is only in 27.2.
-- Several fixes cover attacks that need physical proximity. A Wi-Fi issue lets an attacker in radio range corrupt process memory (CVE-2026-113909), an AccessorySetupKit issue lets a malicious app access Bluetooth without consent, and an Accounts issue lets an attacker with physical access to a trust-paired device read and write arbitrary files (CVE-2026-112612). 27.2 also fixes a Thread issue (Thread is a network protocol used by smart home devices) that lets a nearby attacker craft malicious traffic to join a Thread network.
-- The two lists are still not a simple subset. 15 CVEs in 26.7.2 do not appear in the 27.2 list, and Apple added 13 of them to the September iOS 27 advisory the same day, meaning 27 already had those fixes when it shipped.
-- The figures above are from the first version. Apple revised both advisories on 20 November: 27.2 went from 163 to 172 CVEs and 26.7.2 from 134 to 138. Both lines gained a Storage issue that lets an app gain root privileges (CVE-2026-112487) and an AVEVideoEncoder issue that lets a user cause arbitrary code execution (CVE-2026-114025). After the revision, 16 CVEs in 26.7.2 are not in the 27.2 list, 13 of which appear in the 27 advisory. The revised advisories still flag nothing as actively exploited, and if you already run 27.2 or 26.7.2 or later there is nothing more to do.
-- Apple revised them again on 14 December, bringing 27.2 to 206 CVEs and 26.7.2 to 155. ImageIO accounts for most of the additions, where processing a malicious image may corrupt or leak process memory: 8 added to 27.2 and 3 to 26.7.2. 27.2 also gained two Kernel issues that may let an app corrupt or write kernel memory (CVE-2026-112549, CVE-2026-112694). This revision likewise flags nothing as actively exploited, and if you already run 27.2 or 26.7.2 or later there is nothing more to do.
-- On 23 October Apple also released 27.1 for the iPhone Duo only, and Apple noted that it published no CVE entries for it.
-
-## Windows October 2026
-
-> 2026-10-13 · [MSRC](https://msrc.microsoft.com/update-guide){target="_blank"}
-
-- <span class="urg-tag urg-tag--now">Now</span>As of 21 October, 2,575 CVEs (1,171 in Windows itself), 206 rated Critical, one flagged as actively exploited, and it reaches desktop machines. CISA added it to KEV on release day.
-- CVE-2026-96951: a security feature bypass in Windows Shell that gets around the Mark of the Web. Windows attaches this mark to files downloaded from the internet or received by email or instant message, and shows a warning or opens them in Protected View. An attacker sends a crafted file by email or instant message, and when the user opens the link or attachment, that warning never appears. Microsoft's data marks it as exploitation detected, CVSS 8.8.
-- Affected versions run from Windows 10 1607, 1809, 21H2 and 22H2 through Windows 11 23H2, 24H2, 25H2, 26H1 and 26H2, plus Windows Server 2012 R2 and later. It removes the warning layer before a file is opened, whereas September's two were privilege escalations after access was gained. Opening a file from an unknown sender is the most common starting point for this kind of attack.
-- The 1,171 in Windows itself are another step up from September's 729, and nearly all were listed on release day, 13 October, with only 3 added since. The four largest components are DNS Server with 52, Windows Kernel 46, Windows Installer 38 and Win32k 36. Windows itself has 42 Critical, most concentrated in 5 remote code execution flaws in DHCP Server and 5 privilege escalations in VBS Enclave.
-- Two more were publicly disclosed but not exploited. CVE-2026-108398 in .NET Framework can bypass Windows Defender Application Control (WDAC) and requires a local attacker who is already logged in. CVE-2026-92707 is a denial of service in the MessagePack package used by .NET's SignalR, of little concern to ordinary desktop users.
-- Of the 2,575 total, Azure Linux accounts for 868 and Edge for 255. The release-day total was 1,758, and nearly all the growth since falls in those two product lines.
-- Rechecked on 29 October, the total has grown to 3,327 with 231 rated Critical. Of the 742 added after 21 October, Edge accounts for 451 and Azure Linux for 284, with the remaining 7 spread across other products; Windows itself gained none. CVE-2026-96951 remains the only one marked exploited.
-- Recounted on 11 November against Microsoft's 7 November revision, the total stands at 3,491 with 238 rated Critical. The 7 new Critical entries were all registered on 31 October, 3 in Azure Linux and 4 in Edge. Windows itself gained no new entries; 14 entries only had their acknowledgements updated, and CVE-2026-96951 remains the only one marked exploited.
-
 ## Chrome September 2026
 
 > 2026-09-29 · [Chrome Releases](https://chromereleases.googleblog.com/2026/09/){target="_blank"}
@@ -193,18 +174,6 @@ Chrome and Firefox on iPhone and iPad use Apple's WebKit engine, so their fixes 
 - 154.0.8037.92 on 29 September fixed 32 security issues, one of them Critical: a buffer overflow in ANGLE (CVE-2026-102331), the layer that translates web graphics calls into each platform's native graphics API. Google does not flag anything in this release as exploited.
 - Seven stable updates this month fixed 466 security issues in total, 24 of them Critical. The two major versions, 153 on 8 September and 154 on 22 September, account for 338.
 
-## iOS 26.7.1, iPadOS 26.7.1 (27.0.1 shipped the same day)
-
-> 2026-09-28 · [26.7.1 advisory](https://support.apple.com/en-us/149226){target="_blank"} · [Security releases page](https://support.apple.com/en-us/100100){target="_blank"}
-
-- <span class="urg-tag urg-tag--now">Now</span>A single fix: an out-of-bounds write in CoreGraphics (CVE-2026-86950), where processing a maliciously crafted file may lead to arbitrary code execution. Apple's advisory states it is aware of a report that the issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27. CISA added it to KEV on 29 September.
-- CoreGraphics is the system component that draws graphics and renders PDFs, and many apps pass through it when opening images and documents. The trigger is processing one maliciously crafted file; Apple does not say how that file reaches the device.
-- If you are still on 26.x, update to 26.7.1 today. The iPad Pro 12.9-inch 3rd generation, iPad Pro 11-inch 1st generation, iPad Air 3, iPad 8 and iPad mini 5 cannot move to 27, so this release is their only option.
-- If you are already on 27, update to 27.0.1 as usual. Apple's releases page notes that 27.0.1 has no published CVE entries, the 14 September advisory for 27 does not list this CVE, and the only thing the 26.7.1 advisory says about 27 is that the attacks targeted earlier versions.
-- Apple describes the targets as specific individuals. If you are likely to be targeted over the long term, turn on Lockdown Mode (see "iPhone and iPad" at the top of this page) in addition to updating; the advisory does not say whether Lockdown Mode blocks this flaw.
-- The 18.x line got no update this round. The advisory's wording, versions of iOS before iOS 27, literally covers 18.x, yet Apple has released no fix for that line and does not say whether it is affected. Devices still on 18.x remain on 18.7.10 from 17 August. 18.7.11 on 26 October brought this fix (see the iOS 27.2 entry).
-- macOS Tahoe 26.7.1 and Sequoia 15.8.1 fix the same flaw on the same day; see the next entry.
-
 ## macOS Tahoe 26.7.1, Sequoia 15.8.1 (Golden Gate 27.0.1 shipped the same day)
 
 > 2026-09-28 · [Tahoe 26.7.1 advisory](https://support.apple.com/en-us/149228){target="_blank"} · [Sequoia 15.8.1 advisory](https://support.apple.com/en-us/149229){target="_blank"}
@@ -212,22 +181,8 @@ Chrome and Firefox on iPhone and iPad use Apple's WebKit engine, so their fixes 
 - <span class="urg-tag urg-tag--now">Now</span>Each of the two older lines gets one fix, the same out-of-bounds write in CoreGraphics (CVE-2026-86950), where processing a maliciously crafted file may lead to arbitrary code execution. CISA added it to KEV on 29 September, and its entry explicitly covers macOS.
 - Both macOS advisories carry the same exploitation note as the iOS one: the issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27. The advisories do not say whether attacks have been seen on the Mac. It is the same component and the same CVE, and it is in the CISA catalog, so under this page's criteria it rates Now.
 - If you are on Tahoe or Sequoia, update today. Golden Gate 27.0.1 shipped the same day, and Apple notes it has no published CVE entries; the 14 September advisory for Golden Gate 27 does not list this CVE either.
-- Sonoma 14.x again got no matching release; its last operating system fixes remain 14.8.9 from 6 August (see "Mac" at the top of this page).
-- The matching iPhone and iPad releases are in the previous entry.
-
-## Windows September 2026
-
-> 2026-09-08 · [MSRC](https://msrc.microsoft.com/update-guide){target="_blank"}
-
-- <span class="urg-tag urg-tag--now">Now</span>As of 23 September, 2,001 CVEs (729 in Windows itself), 159 rated Critical, two flagged as actively exploited, and both reach desktop machines.
-- The first count on 11 September was 1,206 with 119 Critical, and 17 September's was 1,713 with 137. Microsoft added 795 in twelve days, only 3 of them in Windows itself and none after the 17th, so nearly all the growth sits in other product lines (Azure Linux now accounts for 718). The two exploited flaws are unchanged, and so are their affected versions and CVSS scores.
-- CVE-2026-81963: privilege escalation in the Windows Update Stack, affecting Windows 11 23H2, 24H2, 25H2 and 26H1 plus Windows Server 2025. Microsoft's data marks it as exploitation detected.
-- CVE-2026-85880: privilege escalation in Windows Advanced Local Procedure Call (ALPC, the mechanism system components use to call each other), affecting Windows 10 1607, 1809, 21H2 and 22H2 plus Windows Server 2012 and later.
-- Together they cover desktop Windows from 10 1607 through 11 26H1, so no supported desktop version sits outside the range. Both are privilege escalations scoring CVSS 7.8, both need code running on the machine first, and paired with a browser or document flaw either one completes a takeover.
-- The 729 CVEs in Windows itself are the highest of the past six months; recounting from the same 23 September data, August has 253 and July 439. They cluster in a handful of components: Windows Biometric Service 64, DHCP Server 36, NTFS 29, Win32k 23.
-- For anyone running Tor Browser, both exploited flaws this month are privilege escalations: once the operating system is owned, the anonymity tools running on it cannot protect you.
-- On 25 September CISA also added CVE-2026-65660, fixed in August, to KEV. It is a code injection flaw in SharePoint affecting SharePoint Enterprise Server 2016, 2019 and Subscription Edition, CVSS 8.8, reachable only on servers; desktop users are unaffected. Microsoft added the line "As of 9/25/2026, Microsoft had reliable evidence of observed attacks" to the revision history of its August entry, yet the exploited field still reads No, so anyone checking only that field would miss it. Anyone running SharePoint should confirm the August update is installed.
-- Microsoft revised the data again on 28 October, bringing the total to 2,988 with 183 rated Critical. Of the 977 added after 23 September, Azure Linux accounts for 640 and Edge for 145, and another 192 list no affected product; Windows itself gained none. The two marked as actively exploited are still the two at the top of this entry.
+- Sonoma 14.x again got no matching release; see "Mac" at the top of this page for where it stands now.
+- The matching iPhone and iPad releases are iOS 26.7.1 and iPadOS 26.7.1 from the same day, and every later version includes the fix.
 
 ## Android September 2026
 
@@ -242,25 +197,6 @@ Chrome and Firefox on iPhone and iPad use Apple's WebKit engine, so their fixes 
 - On the chipset side the volume concentrates in Imagination Technologies (25) and MediaTek (21), all rated High.
 - On the GrapheneOS side, the CVEs patched ahead of schedule as of the 10 September release now cover what Google has slated for the October 2026 through March 2027 bulletins. The listed patch level rose to 2026-09-05 with the 2 October release.
 
-## Windows August 2026
-
-> 2026-08-11 · [MSRC](https://msrc.microsoft.com/update-guide){target="_blank"}
-
-- <span class="urg-tag urg-tag--now">Now</span>1,506 CVEs (248 in Windows itself), 134 rated Critical, one flagged as actively exploited.
-- CVE-2026-68820: privilege escalation in the Ancillary Function Driver for WinSock. It affects desktop Windows 10 1607 and later plus Windows Server 2012 and later, right through to current releases, so do not assume an older machine is out of scope.
-- Privilege escalation flaws are typically chained: something else (a browser, a document) gets code running first, and this takes it to system privileges. On its own it needs local execution, but chained it completes the takeover.
-- On 18 August CISA also added CVE-2026-33824, fixed back in April, to KEV, meaning it has been exploited. It is a double free in the Windows IKE Service Extensions (the system service that handles IPsec key exchange) that lets an unauthenticated attacker execute code remotely over the network, CVSS 9.8, affecting desktop Windows 10 1607 through Windows 11 26H1 and Windows Server 2016 and later. Any machine that has installed a monthly update since April is covered; anything still on March or earlier should update now.
-- CVE-2026-65660, a SharePoint flaw fixed this month, was added to KEV on 25 September; see the Windows September 2026 entry.
-
-## macOS Tahoe 26.6.1, Sequoia 15.7.9, Sonoma 14.8.9
-
-> 2026-08-06 · [26.6.1](https://support.apple.com/en-us/148170){target="_blank"} · [15.7.9](https://support.apple.com/en-us/148171){target="_blank"} · [14.8.9](https://support.apple.com/en-us/148172){target="_blank"}
-
-- <span class="urg-tag urg-tag--now">Now</span>All three lines shipped the same day with a single fix each. Spending three releases on one issue means Apple decided it could not wait for the next scheduled update. Apple flags none of these as actively exploited.
-- CVE-2026-65400: an attacker on your network could authenticate to Screen Sharing without valid credentials. The cause was a state management flaw in the authentication flow.
-- CISA added CVE-2026-65400 to KEV on 18 August, meaning it has been exploited, so under this page's criteria it rates Now.
-- Prioritise this if you have Screen Sharing enabled. System Settings, General, Sharing shows whether it is on, and turning it off when you do not use it is the most direct fix available.
-
 ## Android June 2026
 
 > Patch levels 2026-06-01 and 2026-06-05 · [Google bulletin](https://source.android.com/docs/security/bulletin/2026/2026-06-01){target="_blank"} · [GrapheneOS releases](https://grapheneos.org/releases){target="_blank"}
@@ -270,13 +206,3 @@ Chrome and Firefox on iPhone and iPad use Apple's WebKit engine, so their fixes 
 - The five largest component groups: System 37, Framework 30, Qualcomm closed-source 19, Unisoc 16, MediaTek 11. The remainder sit in Kernel, Imagination, and non-closed-source Qualcomm components.
 - Type split: 40 elevation of privilege, 21 denial of service, 6 information disclosure, 1 remote code execution. Elevation of privilege dominating is normal for Android: an attack chain usually gets code running first, then uses privilege escalation to reach system level.
 - The 2026-06-05 level shipped on 18 June alongside Android 17.
-
-## Windows April 2026
-
-> 2026-04-14 · [MSRC](https://msrc.microsoft.com/update-guide){target="_blank"}
-
-- <span class="urg-tag urg-tag--now">Now</span>682 CVEs (139 in Windows itself), 32 rated Critical, two flagged as actively exploited.
-- CVE-2026-32202: a Windows Shell spoofing flaw affecting desktop Windows 10 1607 and later plus Windows Server 2012 and later. Shell is the layer behind File Explorer and shortcut handling, and spoofing flaws there make a malicious file look like something ordinary on screen.
-- The other is a SharePoint Server spoofing flaw, servers only.
-- CVE-2026-33824 (remote code execution in the Windows IKE Service Extensions), fixed the same month, was not flagged as exploited at the time; CISA added it to KEV on 18 August. See the Windows August 2026 entry.
-- Separately, on 13 April CISA added CVE-2025-60710, fixed back in November 2025, to KEV and marked it as known to be used in ransomware campaigns. It is a link following flaw in the Host Process for Windows Tasks that lets an attacker who can already run code on the machine escalate privileges, affecting Windows 11 24H2 and 25H2 plus Windows Server 2025, and Microsoft rated it Important at the time. Any machine that has installed a monthly update since November 2025 is covered.
