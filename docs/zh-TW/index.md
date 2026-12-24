@@ -1,128 +1,113 @@
 ---
 title: 首頁
-description: 給剛開始接觸匿名網路與隱私的人的正體中文文件，不需要先知道 Tor 是什麼。整理概念、工具與各種處境的準備，整站可以存進裝置離線閱讀。
+description: 寫給一般人的個人隱私手冊，從手機、帳號到上網紀錄，整理成可以照著做的步驟，另有依處境的準備、瀏覽器裡直接用的小工具與緊急求救，整站可以存進手機離線閱讀。
 icon: material/home-circle
 hide:
   - navigation
   - toc
 ---
 
-# <img src="./assets/images/logo-tonal.svg" alt="anoni.net logo" class="hero-icon"> anoni.net 文件
+# <img src="./assets/images/logo-tonal.svg" alt="" class="hero-icon"> 個人隱私手冊 { #anoninet-文件 }
 
-> 給剛開始接觸匿名網路與隱私的人，不需要先知道 Tor 或 .onion 是什麼。從概念、工具到各種處境的準備，讀完就能照著做，整站也可以存進手機，沒有網路時照樣能讀。
+<p class="home-lede" markdown>從手機、帳號到上網紀錄，整理成可以照著做的步驟，不需要技術背景。由[匿名網路社群 anoni.net](https://anoni.net/){target="_blank"} 撰寫與維護。</p>
 
-[:material-sign-direction: 從你的身分開始](./start/index.md){ .md-button .md-button--primary }
+[:material-check-circle-outline: 今天先做這四件事](./scenarios/everyday-baseline.md#今天先做這四件事){ .md-button .md-button--primary }
+[依身分找閱讀路徑](./start/index.md){ .md-button }
 
-[:material-wifi-off: 離線閱讀](./offline.md) · [:material-email-fast-outline: 訂閱電子報](https://anoni.net/contact/){target="_blank"} · [:material-chat-processing-outline: Matrix](https://anoni.net/join/#加入討論){ target="_blank" rel="noopener" } · [:material-rss-box:{ .rss-icon } RSS](https://anoni.net/updates/feed.xml){target="_blank"}
+<div class="home-urgent" markdown>
 
-文件由[匿名網路社群 anoni.net](https://anoni.net/){target="_blank"} 維護，社群的介紹見[關於我們](https://anoni.net/about/){target="_blank"}，2026 年的三個主題與參與方式見[社群參與](https://anoni.net/join/){target="_blank"}。
+:material-lifebuoy: **需要立刻處理**
 
-## :material-rocket-launch-outline: 從這裡開始
-
-知道自己屬於哪一類，[從你的身分開始](./start/index.md)有依身分整理的閱讀路徑。想直接挑主題，從下面三張卡開始。
-
-<div class="grid cards" markdown>
-
-- :material-check-circle-outline:{ .lg .middle style="color: var(--brand-cyan-500);" } **我該先做什麼**
-
-    ---
-
-    不想先讀原理，只想知道現在該調整哪些設定。一篇讀完就能開始操作。
-
-    [:octicons-arrow-right-24: 一般人平常該做到什麼](./scenarios/everyday-baseline.md)
-
-- :material-book-open-variant:{ .lg .middle style="color: var(--brand-cyan-500);" } **這些名詞是什麼**
-
-    ---
-
-    匿名與隱私差在哪、metadata 洩漏什麼、威脅模型怎麼評估。第一次接觸從這裡建立詞彙。
-
-    [:octicons-arrow-right-24: 概念](./basics/index.md)
-
-- :material-tools:{ .lg .middle style="color: var(--brand-cyan-500);" } **我要用哪個工具**
-
-    ---
-
-    Tor、Tails、VPN、通訊軟體、密碼管理。每個工具的用途、限制與適用的威脅模型。
-
-    [:octicons-arrow-right-24: 工具](./tools/index.md)
+[錢匯給詐騙](./help/index.md#錢已經匯給詐騙)
+[帳號被盜](./help/index.md#帳號被盜或被異常登入)
+[裝置遺失](./help/index.md#裝置遺失或被偷)
+[跟蹤騷擾](./help/index.md#跟蹤騷擾與線上騷擾)
+[個資外洩](./help/index.md#個資外洩或被公開Doxxing)
+[全部求助專線](./help/index.md)
 
 </div>
 
-## :material-bullhorn-outline: 社群公告 { #近期公告 }
+## 常見的狀況 { #從這裡開始 }
 
-社群的公告、活動與文件站的更新消息都在社群首頁的[社群動態](https://anoni.net/updates/){target="_blank"}，文件站部落格過去的翻譯與文章收在社群首頁的[技術文章](https://anoni.net/articles/){target="_blank"}。
+<div class="home-list" markdown>
 
-## :material-account-switch-outline: 換個處境看看
-
-同一套工具在不同處境下的用法差很多。這幾篇從具體的人與具體的風險寫起，讀完會比較知道自己需要保護什麼。
-
-<div class="grid cards" markdown>
-
-- :material-shield-account-outline:{ .lg .middle style="color: var(--cat-privacy);" } **一般人平常該做到什麼**
-
-    ---
-
-    沒有特殊處境，只是不想被平台與廣告商過度側寫。從最低成本的調整開始。
-
-    [:octicons-arrow-right-24: 日常基準](./scenarios/everyday-baseline.md)
-
-- :material-newspaper-variant-outline:{ .lg .middle style="color: var(--cat-privacy);" } **記者保護消息來源**
-
-    ---
-
-    採訪到發稿的每一段都可能留下比對得出來的痕跡。從聯繫、收檔案到刊出後的完整流程。
-
-    [:octicons-arrow-right-24: 記者情境](./scenarios/journalist.md)
-
-- :material-bag-suitcase-outline:{ .lg .middle style="color: var(--cat-privacy);" } **出差與研討會的數位準備**
-
-    ---
-
-    入境查驗裝置、當地網路不可信、回國後的清理。東亞與東南亞逐地整理。
-
-    [:octicons-arrow-right-24: 出差準備](./scenarios/asia-travel.md)
-
-- :material-hand-coin-outline:{ .lg .middle style="color: var(--cat-payments);" } **捐款時的通道選擇**
-
-    ---
-
-    支持敏感議題又不想留下金流紀錄，依要躲的對象挑選現金、預付卡或隱私幣。
-
-    [:octicons-arrow-right-24: 匿名捐款](./basics/payments-anonymity.md#捐款時的通道選擇)
+- [:material-cellphone-cog: <span>**手機的隱私設定**<small>照編號調整 iPhone 或 Android，約三十分鐘</small></span>](./tools/phone-privacy-settings.md)
+- [:material-key-variant: <span>**密碼太多、重複使用**<small>密碼管理器與兩步驟驗證如何開始</small></span>](./tools/password-manager.md)
+- [:material-hook: <span>**收到可疑的連結或訊息**<small>假登入頁的辨識，以及輸入密碼之後的處理</small></span>](./tools/phishing.md)
+- [:material-account-eye-outline: <span>**不想被同事或前任找到**<small>LINE、Facebook、Instagram、Threads 的設定</small></span>](./tools/social-media-settings.md)
+- [:material-map-marker-radius-outline: <span>**包包裡有不明的追蹤器**<small>AirTag 這類追蹤器的偵測，找到之後先顧安全</small></span>](./tools/bluetooth-tracker.md)
+- [:material-web-off: <span>**網站打不開，懷疑被封鎖**<small>確認封鎖發生在哪裡，以及各種繞過方式</small></span>](./basics/network-censorship.md)
+- [:material-robot-outline: <span>**把工作內容貼給 AI**<small>貼進去的內容會去哪裡，貼之前可以先處理什麼</small></span>](./tools/ai-privacy.md)
+- [:material-cellphone-remove: <span>**手機或電腦要賣掉、送人**<small>全碟加密與出售前的清除</small></span>](./tools/device-encryption.md)
 
 </div>
 
-還有社運行動者、選舉觀察員、家暴倖存者、LGBTQ+ 與性少數等處境，見 [場景](./scenarios/index.md)。
+## 依你的處境 { #換個處境看看 }
 
-## :material-gamepad-variant-outline: 實際操作看看
+<div class="home-groups" markdown>
 
-<div class="grid cards" markdown>
+- **你的工作或行動**
 
-- :material-cube-outline:{ .lg .middle style="color: var(--brand-cyan-500);" } **互動與呈現**
+    [記者](./scenarios/journalist.md)
+    [揭弊者](./scenarios/whistleblower.md)
+    [社運行動者](./scenarios/activist.md)
+    [選舉觀察員](./scenarios/election-observer.md)
 
-    ---
+- **你的生活處境**
 
-    用 3D 影像與可操作的遊戲理解 Tor。走一遍三跳洋蔥路由，看流量在會合點怎麼相遇。
+    [家長與孩子](./scenarios/parents-youth.md)
+    [學生](./scenarios/students.md)
+    [LGBTQ+ 與性少數](./scenarios/lgbtq.md)
+    [家暴受害者](./scenarios/domestic-violence.md)
 
-    [:octicons-arrow-right-24: 玩玩看](./games/index.md)
+- **出國與斷網**
 
-- :material-tools:{ .lg .middle style="color: var(--brand-cyan-500);" } **小工具**
+    [出差與研討會](./scenarios/asia-travel.md)
+    [出國的門號與連線](./scenarios/travel-connectivity.md)
+    [網路中斷](./scenarios/shutdown.md)
 
-    ---
+- **在當地發言**
 
-    在瀏覽器裡直接執行，不送出任何資料。清除圖片 metadata、產生密語、檢查連線洩漏。
-
-    [:octicons-arrow-right-24: 直接使用](./utils/index.md)
+    [中國大陸的平台](./scenarios/mainland-speech.md)
+    [新加坡與馬來西亞](./scenarios/singapore-malaysia-speech.md)
 
 </div>
 
-## :material-wifi-off: 沒有網路也能讀
+## 直接使用的小工具 { #實際操作看看 }
 
-整個文件站可以存進手機或電腦。用一般瀏覽器開過並選一次閱讀語言，核心章節就會在背景存進裝置，斷網時照樣能打開。要把整站帶著走、挑選要留哪些頁面，或裝成有自己圖示的 App，照[離線閱讀](./offline.md)的三個步驟做，最後用飛航模式確認一次。Tor Browser 與 onion、IPFS 版基於隱私考量不提供這項功能。
+在瀏覽器裡執行，檔案與文字不會離開你的裝置。
 
-[:material-wifi-off: 離線閱讀](./offline.md){ .md-button .md-button--primary }
+<div class="home-list home-list--3" markdown>
 
----
+- [:material-checkbox-marked-outline: <span>**我的準備清單**<small>記下做到哪一步</small></span>](./utils/checklist.md)
+- [:material-image-remove-outline: <span>**清除檔案 metadata**<small>照片裡的座標與裝置資訊</small></span>](./utils/strip-metadata.md)
+- [:material-marker: <span>**截圖遮蔽**<small>遮掉姓名、電話與臉</small></span>](./utils/redact.md)
+- [:material-link-variant-remove: <span>**清理網址**<small>拿掉追蹤參數再轉貼</small></span>](./utils/clean-url.md)
+- [:material-dice-multiple-outline: <span>**產生密語與密碼**<small>好記又夠強的主密碼</small></span>](./utils/passphrase.md)
+- [:material-toolbox-outline: <span>**全部小工具**<small>加密、QR code、連線檢查</small></span>](./utils/index.md)
 
-帳號被盜、錢已經匯給詐騙、裝置遺失、跟蹤騷擾或突然被斷網，[緊急求救](./help/index.md) 整理了台灣的求助專線與現場能做的事。那頁不取代專業協助，情境急迫時請優先撥打頁面上列出的專線。
+</div>
+
+## 進一步瞭解
+
+<div class="home-list home-list--3" markdown>
+
+- [:material-school-outline: <span>**概念**<small>匿名與隱私的差別、威脅模型、metadata</small></span>](./basics/index.md)
+- [:material-incognito: <span>**工具**<small>Tor、Tails、VPN、通訊軟體的用途與限制</small></span>](./tools/index.md)
+- [:material-cube-outline: <span>**互動作品**<small>用 3D 影像與遊戲看 Tor 如何運作</small></span>](./games/index.md)
+
+</div>
+
+## 離線與更新 { #沒有網路也能讀 }
+
+<div class="home-list home-list--3" markdown>
+
+- [:material-wifi-off: <span>**離線閱讀**<small>把整站存進手機，斷網時照樣能打開</small></span>](./offline.md)
+- [:material-update: <span>**現在要更新的軟體**<small>已經有人在利用的漏洞與修補版本</small></span>](./changelog/index.md#現在要處理的)
+- [:material-email-fast-outline: <span>**訂閱電子報**<small>社群寄出的隱私與匿名網路消息</small></span>](https://anoni.net/contact/){target="_blank"}
+
+</div>
+
+## 社群消息 { #近期公告 }
+
+社群的公告與活動見[社群動態](https://anoni.net/updates/){target="_blank"}（[:material-rss-box:{ .rss-icon } RSS](https://anoni.net/updates/feed.xml){target="_blank"}），想討論或回報錯誤，到 [Matrix](https://anoni.net/join/#加入討論){target="_blank"}。
