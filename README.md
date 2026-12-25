@@ -14,7 +14,7 @@ anoni-net-docs/
 
 兩個目錄的授權不同，見下方「授權」一節。
 
-文件站觀測頁用到的兩個工具在 2026-10 拆成獨立的 repo，commit 歷史一併帶過去：
+原本在這個儲存庫裡的兩個觀測工具，2026-10 拆成獨立的 repo，commit 歷史一併帶過去。觀測頁也搬到了社群首頁：
 
 | 工具 | repo | 授權 |
 |------|------|------|
@@ -29,9 +29,9 @@ anoni-net-docs/
 
 | 分區 | 內容 |
 |------|------|
-| 指南 | 概念、工具、場景三組。工具依「連線層」、「環境層」、「日常隱私基本功」分類。外部研究報告與指引的中譯 2026-11 搬到社群首頁的[報告與指引中譯](https://anoni.net/library/) |
-| 小工具 | 在瀏覽器內執行的隱私工具：威脅模型盤點、密語產生、QR code 產生與讀取、metadata 清除、網址清理、隱形字元偵測、瀏覽器指紋示範 |
-| 互動與呈現 | 洋蔥路由與會合點的動畫，以及 Tor 中繼地球儀 |
+| 開始 | 依身分挑一條閱讀路徑 |
+| 指南 | 緊急求救，以及概念、工具、場景三組。工具依「連線層」、「環境層」、「日常隱私基本功」分類。外部研究報告與指引的中譯 2026-11 搬到社群首頁的[報告與指引中譯](https://anoni.net/library/) |
+| 小工具 | 在瀏覽器內執行的隱私工具：威脅模型清單與準備清單、密語產生、本機檔案加密、passkey 鑰匙、QR code 產生與讀取、QR code 影格串流、檔案雜湊比對、PDF 頁面整理、metadata 清除、截圖遮蔽、網址清理、隱形字元偵測，以及「你的瀏覽器透露了什麼」。底下的「互動與呈現」放洋蔥路由與會合點的動畫、Tor 中繼地球儀 |
 | 資訊更新 | Tor Browser、Tails、OnionShare、通訊軟體的更新日誌，以及作業系統與瀏覽器已遭利用的漏洞 |
 | 關於文件站 | 文件站介紹、目前的閱讀方式、離線內容管理 |
 
@@ -114,7 +114,7 @@ node tools/test_sw_offline.mjs
 git push origin origin/main:refs/heads/docs
 ```
 
-workflow 執行完，clearnet 與 onion 兩份產物就上線。沒有自動把 `main` 同步到 `docs` 的機制，屬於刻意設計：要發布哪些內容、什麼時候發布，由人決定。
+workflow 執行完，clearnet 與 onion 兩份產物就上線。IPFS 的產物打包放到 S3，由 [`anoni-net/ipfs-mirror`](https://github.com/anoni-net/ipfs-mirror) 每天發布一次。沒有自動把 `main` 同步到 `docs` 的機制，屬於刻意設計：要發布哪些內容、什麼時候發布，由人決定。
 
 推了 `docs` 也不一定會建置。觸發路徑限定在會改變產物的檔案（`docs/**`、根目錄的 `BECOME_ANONI*.md`、`tools/cf_purge.py` 與 `tools/s3_restore_mtime.py` 及兩者的測試、`.github/workflows/build_docs.yml` 自己）。只動 `tools/` 其他檔案時推 `docs` 不會建置，需要重新建置時從 Actions 頁面用 `workflow_dispatch` 手動觸發。
 
@@ -122,11 +122,13 @@ workflow 執行完，clearnet 與 onion 兩份產物就上線。沒有自動把 
 
 | Workflow | 觸發 | 內容 |
 |----------|------|------|
-| `BuildDocs` | push `docs` 分支、手動 | 建置三語系、處理 Open Graph 圖片、以 `aws s3 sync --delete` 上傳 clearnet 與 onion 產物、由 `cf_purge.py` 清除這次產出網址的 Cloudflare 快取 |
+| `BuildDocs` | push `docs` 分支、手動 | 建置三語系、處理 Open Graph 圖片、以 `aws s3 sync --delete` 上傳 clearnet 與 onion 產物、上傳 IPFS 的打包檔、由 `cf_purge.py` 清除這次產出網址的 Cloudflare 快取 |
 | `docs-style-lint` | PR | 對變更到的 Markdown 與小工具 UI 字串執行編輯標準掃描。error 級擋 merge，warn 級只標 annotation |
 | `invisible-chars` | PR | 全站隱形字元掃描。零寬字元、BOM、Markdown 裡的不斷行空白會擋 merge |
 | `tools-tests` | PR | `tools/` 底下零相依的測試，執行完不到十秒 |
 | `games-checks` | PR | Tor 中繼地球儀的互動與版面檢查（headless Chrome） |
+| `url-contract` | PR | 建置三語系，比對 `tools/data/url_contract.txt`，既有的網址或標題錨點消失時會擋下來 |
+| `changelog-kev` | 每週一、手動 | 把更新日誌跟 CISA 的已遭利用漏洞目錄（KEV）比對，有要補的項目就開或更新一則 issue |
 
 ## 📖 文件與資源
 
@@ -147,7 +149,7 @@ workflow 執行完，clearnet 與 onion 兩份產物就上線。沒有自動把 
 
 工具操作與安全情境類內容（tools、scenarios）由維護者技術審核才合併，其餘內容輕量審核。寫作風格的單一來源是社群首頁的[寫作風格規範](https://anoni.net/join/writing-style/)，檔名、PR 流程與翻譯規範見[貢獻者百科](https://anoni.net/join/contributor-handbook/)，送 PR 前可先執行 `tools/docs_style_lint.py` 自檢。完整入門見[如何參與與認領主題](https://anoni.net/join/)。流程、分支與 CI、授權見 [CONTRIBUTING.md](./CONTRIBUTING.md)，互動規範見[行為準則](./CODE_OF_CONDUCT.md)。
 
-**找人**：Matrix [Public Space](https://matrix.to/#/#community:im.anoni.net)（帳號申請來信 whisper@anoni.net）、[GitHub Discussions](https://github.com/anoni-net/docs/discussions)、加密共筆 [Cryptpad](https://cryptpad.anoni.net/)。
+**找人**：Matrix [Public Space](https://matrix.to/#/#community:im.anoni.net)（帳號申請來信 whisper@anoni.net）、[GitHub Issues](https://github.com/anoni-net/docs/issues)、加密共筆 [Cryptpad](https://cryptpad.anoni.net/)。
 
 ## 📝 授權
 
@@ -171,7 +173,7 @@ workflow 執行完，clearnet 與 onion 兩份產物就上線。沒有自動把 
 
 # anoni.net Documentation
 
-> Promoting and translating Tor, Tails, and OONI measurement tools for anonymous networks
+> A personal privacy handbook with steps you can follow for your phone, accounts and browsing. The whole site can be read offline.
 
 The core documentation system for the "Anonymous Network Community anoni.net". The repository holds two directories: the public multilingual documentation site, and the shared scripts and CI checks that support it.
 
@@ -185,7 +187,7 @@ anoni-net-docs/
 
 The two directories are under different licenses. See the License section below.
 
-The two tools behind the docs site's measurement pages were split into their own repositories in 2026-10, with their commit history:
+The two measurement tools that used to live here were split into their own repositories in 2026-10, with their commit history. The measurement pages have moved to the community homepage as well:
 
 | Tool | Repository | License |
 |------|------------|---------|
@@ -200,9 +202,9 @@ A multilingual site built on [MkDocs Material](https://squidfunk.github.io/mkdoc
 
 | Section | Content |
 |---------|---------|
-| Guides | Concepts, tools, and scenarios. Tools are grouped by connection layer, environment layer, and everyday privacy basics. Translations of external research reports and guidance moved to [Translated Reports and Guidance](https://anoni.net/en/library/) on the community homepage in 2026-11 |
-| Utilities | Privacy tools that run entirely in the browser: threat-model inventory, passphrase generator, QR code generator and reader, metadata stripper, URL cleaner, invisible-character detector, browser fingerprint demo |
-| Interactive | Onion routing and rendezvous animations, plus the Tor relay globe |
+| Start | Reading paths by who you are |
+| Guides | Emergency help, plus concepts, tools, and scenarios. Tools are grouped by connection layer, environment layer, and everyday privacy basics. Translations of external research reports and guidance moved to [Translated Reports and Guidance](https://anoni.net/en/library/) on the community homepage in 2026-11 |
+| Utilities | Privacy tools that run entirely in the browser: threat-model and preparation checklists, passphrase generator, local file encryption, passkeys, QR code generator and reader, QR code frame streaming, file hash comparison, PDF page tools, metadata stripper, screenshot redaction, URL cleaner, invisible-character detector, and a page showing what your browser reveals. The interactive section under it has the onion routing and rendezvous animations and the Tor relay globe |
 | Updates | Changelogs for Tor Browser, Tails, OnionShare, messaging apps, and exploited flaws in operating systems and browsers |
 | About the Docs | Introduction to the docs site, how you are reading it, offline content manager |
 
@@ -285,7 +287,7 @@ node tools/test_sw_offline.mjs
 git push origin origin/main:refs/heads/docs
 ```
 
-Once the workflow finishes, both the clearnet and onion builds are live. There is no automatic sync from `main` to `docs`, by design: a human decides what ships and when.
+Once the workflow finishes, both the clearnet and onion builds are live. The IPFS build is packed onto S3, and [`anoni-net/ipfs-mirror`](https://github.com/anoni-net/ipfs-mirror) publishes it once a day. There is no automatic sync from `main` to `docs`, by design: a human decides what ships and when.
 
 Pushing `docs` does not always trigger a build. The trigger paths are limited to files that change the output (`docs/**`, `BECOME_ANONI*.md` at the repo root, `tools/cf_purge.py` and `tools/s3_restore_mtime.py` with their tests, and `.github/workflows/build_docs.yml` itself). Touching other files under `tools/` will not build; use `workflow_dispatch` from the Actions page when a rebuild is genuinely needed.
 
@@ -293,11 +295,13 @@ Pushing `docs` does not always trigger a build. The trigger paths are limited to
 
 | Workflow | Trigger | Content |
 |----------|---------|---------|
-| `BuildDocs` | push to `docs`, manual | Builds all three locales, processes Open Graph images, uploads clearnet and onion output with `aws s3 sync --delete`, then purges the Cloudflare cache for the produced URLs via `cf_purge.py` |
+| `BuildDocs` | push to `docs`, manual | Builds all three locales, processes Open Graph images, uploads clearnet and onion output with `aws s3 sync --delete`, uploads the IPFS bundle, then purges the Cloudflare cache for the produced URLs via `cf_purge.py` |
 | `docs-style-lint` | PR | Runs the style linter over changed Markdown and utility UI strings. Error-level rules block merge, warn-level rules only annotate |
 | `invisible-chars` | PR | Repository-wide invisible-character scan. Zero-width characters, BOM, and non-breaking spaces in Markdown block merge |
 | `tools-tests` | PR | The dependency-free tests under `tools/`, finishing in under ten seconds |
 | `games-checks` | PR | Interaction and layout checks for the Tor relay globe (headless Chrome) |
+| `url-contract` | PR | Builds all three locales and compares them with `tools/data/url_contract.txt`, failing when an existing URL or heading anchor disappears |
+| `changelog-kev` | Weekly on Monday, manual | Compares the changelogs with CISA's Known Exploited Vulnerabilities catalogue, and opens or updates an issue when something needs adding |
 
 ## 📖 Documentation & Resources
 
@@ -316,7 +320,7 @@ We welcome contributions of all kinds. Pick your starting point:
 - **Propose a topic, add a local case, or suggest a source** → use the [content](https://github.com/anoni-net/docs/issues/new?template=content.yml) or [source](https://github.com/anoni-net/docs/issues/new?template=source-suggestion.yml) issue forms.
 - **Help with outreach, events, or ops** → say hi in the Matrix [community Public Space](https://matrix.to/#/#community:im.anoni.net).
 
-Tool and operational-security content (tools, scenarios) is reviewed by maintainers before merge; everything else is lighter. The single source of truth for writing style is the [writing style](https://anoni.net/en/join/writing-style/) page on the community site, file naming and the PR process are in the [contributor handbook](https://anoni.net/en/join/contributor-handbook/), and `tools/docs_style_lint.py` is available for a local self-check. See [CONTRIBUTING.md](./CONTRIBUTING.md) for workflow, branches, CI, and licensing, and the [Code of Conduct](./CODE_OF_CONDUCT.md). Reach us via Matrix Public Space (account requests: whisper@anoni.net), [GitHub Discussions](https://github.com/anoni-net/docs/discussions), or [Cryptpad](https://cryptpad.anoni.net/).
+Tool and operational-security content (tools, scenarios) is reviewed by maintainers before merge; everything else is lighter. The single source of truth for writing style is the [writing style](https://anoni.net/en/join/writing-style/) page on the community site, file naming and the PR process are in the [contributor handbook](https://anoni.net/en/join/contributor-handbook/), and `tools/docs_style_lint.py` is available for a local self-check. For a full introduction, see [get involved](https://anoni.net/en/join/). See [CONTRIBUTING.md](./CONTRIBUTING.md) for workflow, branches, CI, and licensing, and the [Code of Conduct](./CODE_OF_CONDUCT.md). Reach us via Matrix Public Space (account requests: whisper@anoni.net), [GitHub Issues](https://github.com/anoni-net/docs/issues), or [Cryptpad](https://cryptpad.anoni.net/).
 
 ## 📝 License
 
