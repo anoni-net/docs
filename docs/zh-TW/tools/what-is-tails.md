@@ -119,7 +119,7 @@ Tails 可以從 Windows、macOS、Ubuntu/Linux 製作 USB 開機磁碟，[官方
 
     Tails 或許不能運行在：
 
-    - 記憶體不足 2 GB 的舊電腦上。
+    - 記憶體不足 3 GB 的舊電腦上。
     - 部分新顯示卡未被 Linux 良好支援的機型，特別是 Nvidia 與 AMD Radeon 顯示卡常有相容性問題。
 
     了解更多目前已知的[硬體問題](https://tails.net/support/known_issues/index.en.html){target="_blank"}。
@@ -169,7 +169,7 @@ Tails 內建一系列預設安全的開源工具：
 
 ??? question "Tails 多久更新一次？"
 
-    約四週一個更新週期[^2]。建議定期更新，每次新版會修補 Debian、Tor、瀏覽器的安全更新。Tails 內建的更新工具會在連網時提醒你。重大版本更新有時需要手動下載新版鏡像重做 USB。
+    約兩週一個更新週期[^2]。建議定期更新，每次新版會修補 Debian、Tor、瀏覽器的安全更新。Tails 內建的更新工具會在連網時提醒你。重大版本更新有時需要手動下載新版鏡像重做 USB。
 
 ## 接下來
 
@@ -196,4 +196,4 @@ Tails 內建一系列預設安全的開源工具：
 </div>
 
 [^1]: [圖片來源自 tails.net](https://tails.net/){target="_blank"}
-[^2]: [Tails release schedule](https://tails.net/contribute/release_schedule/){target="_blank"}（官方說明每次跟隨 Firefox 發布、約四週一版）
+[^2]: [Tails release schedule](https://tails.net/contribute/release_schedule/){target="_blank"}（官方說明每次跟隨 Firefox 發布、通常兩週一版，遇到嚴重漏洞會另外加發）

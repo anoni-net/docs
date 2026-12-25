@@ -22,7 +22,7 @@ iOS has no official build. Apple requires every browser on iOS to render with We
 | App | Tor Browser for Android | Onion Browser |
 | Traffic over Tor | Yes | Yes |
 | Fingerprint resistance | Close to desktop | Not achievable under WebKit |
-| Requirements | Android 5.0 or newer | As listed on the App Store |
+| Requirements | Android 8.0 or newer | As listed on the App Store |
 
 Both route traffic over Tor, so opening an `.onion` address works on either. What differs is whether you also resist fingerprinting while you do it.
 
@@ -102,7 +102,7 @@ With the browser installed, the settings themselves are in [Tor Browser advanced
 </div>
 
 [^1]: [Can I run Tor Browser on an iOS device?](https://support.torproject.org/tormobile/tormobile-3/){target="_blank"} — Tor Project Support. "Apple requires browsers on iOS to use something called Webkit, which prevents Onion Browser from having the same privacy protections as Tor Browser."
-[^2]: [Tor Browser for Android](https://support.torproject.org/mobile-tor/){target="_blank"} — Tor Project Support. "Tor Browser for Android is available on the Play Store, F-Droid, the Tor Project website and GetTor", requiring Android 5.0 or newer.
+[^2]: [Tor Browser for Android](https://support.torproject.org/mobile-tor/){target="_blank"} — Tor Project Support. "Tor Browser for Android is available on the Play Store, F-Droid, the Tor Project website and GetTor", requiring Android 8.0 or newer.
 [^3]: [How do I install Tor Browser for Android from F-Droid?](https://support.torproject.org/tormobile/tormobile-7/){target="_blank"} — Tor Project Support, including the step of adding the Guardian Project repository.
 [^4]: [How can I verify Tor Browser's signature?](https://support.torproject.org/tbb/how-to-verify-signature/){target="_blank"} — Tor Project Support, which covers Windows, macOS and GNU/Linux only.
 [^webkit-leak]: [Apple WebKit privacy leaks impact Tor, Psylo, and iCloud Private Relay](https://cyberinsider.com/apple-webkit-privacy-leaks-impact-tor-psylo-and-icloud-private-relay/){target="_blank"} — CyberInsider, 2026-08-05.

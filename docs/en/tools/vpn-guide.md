@@ -76,7 +76,7 @@ Evaluation criteria:
 |------|---------|--------------|-----------|--------------|---------|------|
 | Mullvad | Sweden | Yes | High | No email; cash, Monero, BTC | Yes (Shadowsocks bridge) | Yes |
 | Proton VPN | Switzerland | Yes | High | BTC, cash | Yes (Stealth protocol) | Yes |
-| IVPN | Gibraltar | Yes | High | Monero, cash, BTC | Limited (mainly multi-hop) | Yes |
+| IVPN | Gibraltar | Yes | High | Monero, cash, BTC | Yes (V2Ray) | Yes |
 | Riseup VPN, CalyxVPN | Non-profit | No logs (non-profit) | High | Free, for the rights community | Limited | Yes (LEAP/Bitmask) |
 | (reference) ExpressVPN | British Virgin Islands | Yes | Low (Kape group) | BTC | Yes (automatic obfuscation) | Protocol only (Lightway) |
 | (reference) NordVPN, Surfshark | Panama, Netherlands | Yes | Medium (both Nord Security) | Crypto | Yes | Partial |
@@ -109,7 +109,7 @@ The five services below meet the criteria above; pick the one that fits your thr
 
 ### IVPN
 
-[IVPN](https://www.ivpn.net/){target="_blank"} accepts Monero and cash, supports multi-hop, is audited annually by Cure53, and deliberately avoids affiliate marketing and limited-time promotions. It suits advanced users who value transparency and an audit record. There is no free plan, and its obfuscation relies on multi-hop, which holds up less well in heavily censored regions than a dedicated obfuscation protocol.
+[IVPN](https://www.ivpn.net/){target="_blank"} accepts Monero and cash, supports multi-hop, is audited annually by Cure53, and deliberately avoids affiliate marketing and limited-time promotions. It suits advanced users who value transparency and an audit record. There is no free plan. Where WireGuard and OpenVPN are blocked, you can turn on its built-in V2Ray obfuscation[^pg].
 
 ### Riseup VPN, CalyxVPN
 
@@ -192,7 +192,7 @@ VPN legality and monitoring intensity differ sharply by jurisdiction, and transp
 
 - **Hong Kong**: VPNs are legal, with no Great-Firewall-level blanket blocking, but it's a grey area. After the 2020 National Security Law, police used Article 43 to require ISPs to block specific sites via DNS tampering, and HKChronicles and Hong Kong Watch were among those blocked. The 2024 Safeguarding National Security Ordinance, together with a decryption obligation in force from March 2026 (an update to the 2020 National Security Law's implementation rules, requiring a person under a warranted national-security investigation to hand over device passwords, with up to one year's imprisonment for refusal), have sharply tightened the legal basis for device searches and surveillance. Legal does not mean safe — journalists and human-rights workers should treat national-security monitoring and selective blocking as real risks[^hk].
 - **Macau**: VPNs are legal with no systematic blocking; it's regulated. The Cybersecurity Law (Law 13/2019) requires real-name telecom registration; separately, a 2020 amendment to the cybercrime law requires ISPs to retain mapping records that can trace a connection back to a specific user for at least one year[^macau]. The connection itself is logged long-term, which sensitive tasks should account for.
-- **Mainland China**: The Great Firewall is in place, and individual circumvention is a grey area. See the censored-country risks above; for current status check OONI Explorer and Freedom House.
+- **Mainland China**: The Great Firewall is in place, regulations prohibit individuals from using unapproved channels, and individuals have been fined. See the censored-country risks above; for current status check OONI Explorer and Freedom House.
 
 What actually matters is often what you left in your accounts and what you published — the connection itself is secondary. A VPN hides your source IP, not the identity you log in with. For the concepts of anonymity versus privacy, see [Privacy Guides on common threats](https://www.privacyguides.org/en/basics/common-threats/){target="_blank"}.
 

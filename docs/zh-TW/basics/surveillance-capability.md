@@ -143,7 +143,7 @@ IP 位址、連過的 Wi-Fi 名稱、基地台都能推得出概略位置。關�
 
 ### 一般人做得到的一件事
 
-iPhone 的鎖定模式與 Android 的進階保護模式會關掉一批常被利用的功能，代價是部分功能受限。Apple 自己的說明寫得很清楚：多數人不需要，它是給可能被國家級或商用間諜軟體鎖定的人用的，例如記者、社運工作者、政府官員[^lockdown]。判斷自己需不需要，先看 [威脅模型如何建立](./threat-model.md)。一般惡意軟體的防範與中毒後的處理，見 [惡意軟體的防範與處理](../tools/malware.md)。
+iPhone 的封閉模式與 Android 的進階保護模式會關掉一批常被利用的功能，代價是部分功能受限。Apple 自己的說明寫得很清楚：多數人不需要，它是給可能被國家級或商用間諜軟體鎖定的人用的，例如記者、社運工作者、政府官員[^lockdown]。判斷自己需不需要，先看 [威脅模型如何建立](./threat-model.md)。一般惡意軟體的防範與中毒後的處理，見 [惡意軟體的防範與處理](../tools/malware.md)。
 
 ## 公開來源的情報建檔
 
@@ -221,7 +221,7 @@ iPhone 的鎖定模式與 Android 的進階保護模式會關掉一批常被利�
 
 [^citizenlab]: [Espionage Against the European Parliament: Member of Committee Investigating Spyware Hacked with Pegasus](https://citizenlab.ca/research/member-of-committee-investigating-spyware-hacked-with-pegasus/){target="_blank"}，2026 年 7 月 3 日公布前歐洲議會議員 Stelios Kouloglou 的 iPhone 在 2022 至 2023 年間至少三次遭 Pegasus 感染。查證日期 2026-08。
 
-[^lockdown]: [About Lockdown Mode](https://support.apple.com/en-us/105120){target="_blank"} - Apple 支援。Apple 說明鎖定模式屬於極端的選用防護，多數人不會成為此類攻擊的目標，適用對象是可能被國家級或商用間諜軟體針對的個人。Android 對應的是進階保護模式。查證日期 2026-08。
+[^lockdown]: [About Lockdown Mode](https://support.apple.com/en-us/105120){target="_blank"} - Apple 支援。Apple 說明封閉模式屬於極端的選用防護，多數人不會成為此類攻擊的目標，適用對象是可能被國家級或商用間諜軟體針對的個人。Android 對應的是進階保護模式。查證日期 2026-08。
 
 [^bgh2020]: [BGH, Beschluss vom 9. Juli 2020 – 2 BGs 468/20](https://www.bundesgerichtshof.de/SharedDocs/Entscheidungen/DE/UebrigeSenate/ErmRi/2020/2_BGs_468-20.pdf?__blob=publicationFile){target="_blank"} - 德國聯邦最高法院偵查法官。裁定書記載 2020 年 1 月 12 日的訊問經過，交出手機的兩人法律身分是證人，被告是其女兒。查證日期 2026-09。
 

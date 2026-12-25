@@ -107,7 +107,7 @@ Two schools on where to keep it:
 
 The community's suggestion: separate app for high-sensitivity accounts (email, banking, cloud services), same vault elsewhere for convenience.
 
-Keep TOTP recovery codes somewhere other than the vault. Storing them together means losing the vault loses both.
+Keep TOTP recovery codes somewhere other than the vault. Storing them together means losing the vault loses both. Print them or write them down, and keep the paper in a drawer or a safe.
 
 <figure markdown="span">
     <a href="https://assets.anoni.net/docs/pm-bitwarden-totp.png" target="_blank">
@@ -188,7 +188,7 @@ Several situations recur across the region that international guides do not usua
 
 **Taiwan**:
 
-- **SMS two-factor is the norm and is not safe**: Banking (online banking, card OTP) and government services mostly rely on SMS. Switch to TOTP wherever a service supports it and keep the recovery codes in the vault
+- **SMS two-factor is the norm and is not safe**: Banking (online banking, card OTP) and government services mostly rely on SMS. Switch to TOTP wherever a service supports it, and keep the recovery codes on paper, outside the vault
 - **SIM swap has become common**: Ask your carrier to require an in-person visit plus additional verification for number changes, so an attacker cannot move your number by calling support
 - **Certificate-based identity**: the PINs and recovery codes for the Citizen Digital Certificate, its mobile equivalent, and the health insurance card can live in the vault, while the master password stays separate from all of them
 - **Apple ID is a critical account**: Sign in with Apple fronts many services, so a compromised Apple ID cascades. Two-factor and Recovery Contacts are not optional
@@ -196,7 +196,7 @@ Several situations recur across the region that international guides do not usua
 
 **Hong Kong**:
 
-- **Government and banking two-factor**: HKID services, iAM Smart, and online banking mostly use SMS OTP, with the same SIM swap exposure. Switch to TOTP where supported and keep recovery codes in the vault
+- **Government and banking two-factor**: HKID services, iAM Smart, and online banking mostly use SMS OTP, with the same SIM swap exposure. Switch to TOTP where supported, and keep recovery codes on paper, outside the vault
 - **Apple ID is equally critical**, for the same Sign in with Apple reasons
 
 **Singapore and Malaysia**: Singpass in Singapore concentrates banking, healthcare, and government access behind one identity layer, which makes its own two-factor configuration the highest-value thing to get right. Malaysia's MyDigital ID is following a similar direction.

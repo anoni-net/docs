@@ -68,7 +68,7 @@ icon: material/account-outline
 
 ## 帶得走的東西
 
-- [威脅模型清單](../utils/threat-model.md)：三題答完會知道自己該把力氣放在哪，答案不存起來，重新整理就沒了
+- [威脅模型清單](../utils/threat-model.md)：三題答完會知道自己該把力氣放在哪，答案預設不存，要留可以用 passkey 加密存在裝置上
 - 小工具區的頁面都可以離線使用，見[離線內容](../offline.md)
 - 想聊聊到 [Matrix 公開 room](https://anoni.net/services/){target="_blank"}
 

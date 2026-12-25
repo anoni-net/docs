@@ -19,7 +19,7 @@ This page adapts EFF Surveillance Self-Defense's [How to: Understand and Circumv
 
 ## Where blocking happens
 
-Blocking can happen on your device (school or work devices, or spyware), on the local network (school, office, or café Wi-Fi), or at the ISP, which many governments require to filter and some ISPs sell as a service[^ssd-cens]. Taiwan has ISP-level blocking too: under Article 42 of the Fraud Crime Hazard Prevention Act, authorities can order ISPs to stop resolving fraud sites, which TWNIC coordinates through DNS RPZ under a Ministry of Digital Affairs procedure[^moda-rpz]. In December 2025 the Criminal Investigation Bureau applied it to Xiaohongshu[^xhs].
+Blocking can happen on your device (school or work devices, or spyware), on the local network (school, office, or café Wi-Fi), or at the ISP, which many governments require to filter and some ISPs sell as a service[^ssd-cens]. Taiwan has ISP-level blocking too: under Article 42 of the Fraud Crime Hazard Prevention Act, authorities can order ISPs to stop resolving fraud sites, which TWNIC coordinates through DNS RPZ under a Ministry of Digital Affairs procedure[^moda-rpz]. In December 2025 the Criminal Investigation Bureau applied it to Xiaohongshu[^xhs]. That order was set for one year and was extended when it expired in December 2026[^xhs-extend].
 
 ## How blocking works
 
@@ -59,6 +59,7 @@ Adapted from [How to: Understand and Circumvent Network Censorship](https://ssd.
 [^ssd-cens]: [How to: Understand and Circumvent Network Censorship](https://ssd.eff.org/module/understanding-and-circumventing-network-censorship){target="_blank"} - EFF Surveillance Self-Defense, last reviewed 2024-02-01.
 [^moda-rpz]: [運用 DNS RPZ 自律機制停止解析違法網站處理參考程序](https://www-api.moda.gov.tw/File/Get/moda/zh-tw/Qv1tZuiNEVfsLIl){target="_blank"} - Ministry of Digital Affairs (Chinese), January 2025.
 [^xhs]: [小紅書遭依法中止連線 刑事局說明啟動處置原因](https://udn.com/news/story/124671/9185901){target="_blank"} - United Daily News (Chinese), 2025-12-06.
+[^xhs-extend]: [Chinese Social Media App Xiaohongshu Blocked Indefinitely Amid Fraud Concerns](https://www.taiwanplus.com/news/taiwan-news/taiwan-china-relations/261201006/chinese-social-media-app-xiaohongshu-blocked-indefinitely-amid-fraud-concerns){target="_blank"} - TaiwanPlus, December 2026.
 [^cf-ech]: [Encrypted Client Hello](https://developers.cloudflare.com/ssl/edge-certificates/ech/){target="_blank"} - Cloudflare Docs. Chrome: [Chrome Platform Status](https://chromestatus.com/feature/6196703843581952){target="_blank"}.
 [^foci-ech]: [Encrypted Client Hello (ECH) in Censorship Circumvention](https://petsymposium.org/foci/2025/foci-2025-0016.php){target="_blank"} - Niere et al., FOCI 2025.
 [^ooni-wc]: [Web Connectivity](https://ooni.org/nettest/web-connectivity/){target="_blank"} - OONI.

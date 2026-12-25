@@ -102,7 +102,7 @@ The community put two and a half years of upstream translation work into `zh_Han
 | Content encrypted from the server | End-to-end, zero-knowledge | No | No | No |
 | Real-time collaboration | Yes | Yes | Yes | Yes |
 | Spreadsheets, slides, forms | Built in, through OnlyOffice | Built in | Built in | None |
-| Signing up | Invite code at cryptpad.anoni.net, open registration at cryptpad.org | Google account | Email and password | Usually no account |
+| Signing up | Invite code at cryptpad.anoni.net, open registration at cryptpad.fr | Google account | Email and password | Usually no account |
 | Self-hosting | AGPLv3, fully self-hostable | Not possible | Not possible | Open source, self-hostable |
 | Fits | Long-term, sensitive, encrypted collaboration | General office work | Knowledge bases, project management | Throwaway shared notes, live events |
 
@@ -156,7 +156,7 @@ Further reading: [The Scope of End-to-End Encryption](../basics/e2ee.md) explain
 
 ??? question "Does it work from Mainland China?"
 
-    Neither `cryptpad.anoni.net` nor `cryptpad.org` has hosting arrangements for Mainland China, so connections there may be unstable or blocked. Combining it with [Tor Browser](https://www.torproject.org/download/){target="_blank"} and [Snowflake bridges](./tor-browser-advanced.md#Bridges-for-where-Tor-is-blocked), or working inside [Tails](./what-is-tails.md), is the usual approach. The content is end-to-end encrypted regardless of whether you arrive over Tor, a VPN, or directly. The only question is reachability.
+    Neither `cryptpad.anoni.net` nor `cryptpad.fr` has hosting arrangements for Mainland China, so connections there may be unstable or blocked. Combining it with [Tor Browser](https://www.torproject.org/download/){target="_blank"} and [Snowflake bridges](./tor-browser-advanced.md#Bridges-for-where-Tor-is-blocked), or working inside [Tails](./what-is-tails.md), is the usual approach. The content is end-to-end encrypted regardless of whether you arrive over Tor, a VPN, or directly. The only question is reachability.
 
 ??? question "CryptPad or Etherpad?"
 

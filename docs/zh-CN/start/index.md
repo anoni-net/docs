@@ -104,7 +104,7 @@ offline_paths:
 
 ### 二十分钟：先读这三篇 {#civil-society-20min}
 
-1. [威胁模型清单](../utils/threat-model.md)：三题答完会标出答案里的错配，例如对手填到国家级、成本却填最低。填的内容留在浏览器分页里，重新整理就没了
+1. [威胁模型清单](../utils/threat-model.md)：三题答完会标出答案里的错配，例如对手填到国家级、成本却填最低。填的内容默认不存，重新加载就没了，要留可以用 passkey 加密存在设备上
 2. [社运行动者的数字准备](../scenarios/activist.md)：动员前、行动现场、行动之后的逐步建议，可以当成组织成员的共用基线
 3. [匿名通讯工具比较](../tools/messaging-comparison.md)：决定组织对内对外各用哪一套之前先看
 
@@ -262,7 +262,7 @@ offline_paths:
 ### 二十分钟：先读这三篇 {#independent-journalist-20min}
 
 1. [记者保护消息来源](../scenarios/journalist.md)：从第一次接触到报导刊出的完整流程，先通读一次建立全貌
-2. [威胁模型清单](../utils/threat-model.md)：三题答完会标出答案里的错配，例如对手填到国家级、成本却填最低。填的内容留在浏览器分页里，重新整理就没了
+2. [威胁模型清单](../utils/threat-model.md)：三题答完会标出答案里的错配，例如对手填到国家级、成本却填最低。填的内容默认不存，重新加载就没了，要留可以用 passkey 加密存在设备上
 3. [怎么维持多个网络身分](../basics/multiple-identities.md)：一个人要撑起多重身分，靠的是规则而非工具
 
 ### 一周：把基本功补起来 {#independent-journalist-week}

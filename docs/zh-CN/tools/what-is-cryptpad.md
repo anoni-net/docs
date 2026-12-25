@@ -104,7 +104,7 @@ CryptPad 自 2026.5.0 起内建以下中文界面：
 | 内容对服务器加密 | E2EE / zero-knowledge | 否 | 否 | 否 |
 | 多人实时协作编辑 | 是 | 是 | 是 | 是 |
 | 电子表格、演示文稿、表单 | 内建（OnlyOffice） | 内建 | 内建 | 无 |
-| 注册门槛 | 注册码制（cryptpad.anoni.net）、普通注册（cryptpad.org） | Google 帐号 | 邮箱 + 密码 | 多为无帐号 |
+| 注册门槛 | 注册码制（cryptpad.anoni.net）、普通注册（cryptpad.fr） | Google 帐号 | 邮箱 + 密码 | 多为无帐号 |
 | 自建成本 | AGPLv3，可完整自建 | 不可 | 不可 | 开源，可自建 |
 | 适用情境 | 长期、敏感、加密协作 | 一般办公 | 知识库、项目管理 | 临时共笔、活动现场 |
 
@@ -136,7 +136,7 @@ CryptPad 自 2026.5.0 起内建以下中文界面：
 - **帐号申请**：写信到 <whisper@anoni.net> 申请注册码。默认容量 50 MB，后续可调整。注册时不要求邮箱、不绑定实名，跟 Matrix 流程一致。
 - **适合对象**：信任社区运维、希望帐号管理轻量、想优先支持社区 instance 的用户。
 
-**2. 使用上游 cryptpad.org**
+**2. 使用上游 cryptpad.fr**
 
 - **入口**：[https://cryptpad.fr/](https://cryptpad.fr/){target="_blank"}（XWiki 官方 instance）。
 - **帐号申请**：普通注册（邮箱即可）。
@@ -160,7 +160,7 @@ CryptPad 自 2026.5.0 起内建以下中文界面：
 
 ??? question "在中国大陆能用吗？"
 
-    `cryptpad.anoni.net` 与 `cryptpad.org` 都没有针对中国大陆的特别托管，在大陆网络环境下可能会连接不稳或被阻断。建议搭配 [Tor Browser](https://www.torproject.org/zh-CN/download/){target="_blank"} 与 [Snowflake 网桥](./tor-browser-advanced.md#连线Connection-Assist-与桥接)，或在 [Tails](./what-is-tails.md) 环境内使用。CryptPad 内容是 E2EE 的，无论你的连接渠道是 Tor、VPN 或直连，服务器都看不到你的内容，差别只在于能不能连上。
+    `cryptpad.anoni.net` 与 `cryptpad.fr` 都没有针对中国大陆的特别托管，在大陆网络环境下可能会连接不稳或被阻断。建议搭配 [Tor Browser](https://www.torproject.org/zh-CN/download/){target="_blank"} 与 [Snowflake 网桥](./tor-browser-advanced.md#连线Connection-Assist-与桥接)，或在 [Tails](./what-is-tails.md) 环境内使用。CryptPad 内容是 E2EE 的，无论你的连接渠道是 Tor、VPN 或直连，服务器都看不到你的内容，差别只在于能不能连上。
 
 ??? question "CryptPad 跟 Etherpad 该选哪个？"
 

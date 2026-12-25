@@ -52,7 +52,7 @@ icon: material/currency-btc
 威胁：订阅事实本身会定义你（敏感议题的电子报、独立媒体）。需求：低摩擦、低金额、可重复。
 
 - 对手方接受 Monero：用 Monero（取得管道：原子交换 BTC 转 XMR），钱包用 Cake Wallet 或 Feather。为什么选 Monero，看 [§Monero](#monero)。
-- 对手方只接受 BTC、USDT：BTC 走闪电网络（Phoenix、Blue Wallet），或用稳定币搭配每次新建地址。
+- 对手方只接受 BTC、USDT：BTC 走闪电网络（Phoenix），或用稳定币搭配每次新建地址。
 - 对手方接受预付礼物卡：[为什么匿名支付重要](../basics/payments-anonymity.md) 讨论的低门槛方案可能更简便。
 
 ### 组织跨境收款
@@ -120,7 +120,7 @@ Zcash 的屏蔽交易（shielded transaction）走 zk-SNARKs 路线，链上看�
 
 实务取舍：
 
-- **钱包**：Zashi（移动设备，Electric Coin Company 出品）、Ywallet（多链、支持 Zcash 与其他资产）、Zecwallet Lite（桌面）。
+- **钱包**：Zodl（移动设备，原名 Zashi，2026 年初改名）、Zkool（Ywallet 的后继版本，桌面与移动设备都有）。
 - **取得管道**：部分主流交易所仍上架 Zcash（透明池），shielded-to-shielded 的合规门槛较高，部分交易所只接受透明池进出。
 - **建议流程**：取得后立即从 t-addr 转到 z-addr（屏蔽），完成支付后若要兑回法币再从 z-addr 转回 t-addr。中间在屏蔽池内的交易能维持高隐私。
 
@@ -135,10 +135,10 @@ Zcash 的屏蔽交易（shielded transaction）走 zk-SNARKs 路线，链上看�
 
 | 币种 | 桌面 | 移动设备 | 进阶（含硬件） |
 |---|---|---|---|
-| BTC | Bitcoin Core、Electrum、Sparrow | Blue Wallet、Phoenix（闪电网络） | Coldcard、SeedSigner |
+| BTC | Bitcoin Core、Electrum、Sparrow | Phoenix（闪电网络）、BlueWallet（链上交易） | Coldcard、SeedSigner |
 | ETH 与稳定币 | Frame、Rabby | MetaMask、Rainbow | Ledger、Trezor |
 | Monero | Monero GUI、Feather | Cake Wallet | （硬件支持有限） |
-| Zcash | Zecwallet Lite、Ywallet | Zashi | （硬件支持有限） |
+| Zcash | Zkool | Zodl、Zkool | （硬件支持有限） |
 
 硬件钱包（Ledger、Trezor、Coldcard、SeedSigner）是自管的进阶选项：私钥存在装置内，签署时不离开硬件。Ledger 在 2023 年的 Recover 服务争议引发信任问题后，部分用户转向开源的 Coldcard 或 SeedSigner。
 
