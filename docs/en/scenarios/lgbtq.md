@@ -118,7 +118,7 @@ Adult children still living at home, or minors, often face a *legitimate-access*
 
 ### Audit the shared surface
 
-Common shared surfaces in a family:
+Common shared surfaces in a family are listed below. For which changes relatives will notice and how to separate accounts, see [privacy on shared devices and accounts](../tools/shared-home.md):
 
 - **Apple Family / Google Family Link**: Parent accounts can see app-installation history, purchase history, screen-time data, and (depending on settings) location. Family Link grants more direct controls for children and minors (the threshold varies by local digital-consent age).
 - **Shared Apple ID or Google account**: A "convenient for family iCloud photos" arrangement effectively shares everything that auto-backs-up: messages, browsing history, photos.

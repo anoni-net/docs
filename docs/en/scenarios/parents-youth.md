@@ -60,6 +60,7 @@ Adapted from [Online Privacy for Parents and Youth](https://ssd.eff.org/module/o
 
 - [Threat modeling](../basics/threat-model.md): the full version of the six questions
 - [Phone privacy settings, step by step](../tools/phone-privacy-settings.md): permissions, ad tracking, and location sharing
+- [Privacy on shared devices and accounts](../tools/shared-home.md): what a family sees through shared accounts, and how to separate them
 - [LGBTQ+ anonymous social life across the Sinophone region](./lgbtq.md): accounts and local traces under family control, from the young person's side
 
 [^ssd]: [Online Privacy for Parents and Youth](https://ssd.eff.org/module/online-privacy-for-parents-and-youth){target="_blank"} - EFF Surveillance Self-Defense, last reviewed 2026-10-21.

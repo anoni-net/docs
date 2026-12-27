@@ -1819,6 +1819,17 @@
 	#Records-kept-as-evidence
 	#Sources-and-checks
 	#Where-to-go-from-here
+/en/tools/shared-home/
+	#After-a-breakup-or-a-move
+	#Changes-they-will-notice
+	#If-a-parent-manages-your-phone
+	#Privacy-on-shared-devices-and-accounts
+	#Separating-accounts
+	#Shared-computers-and-home-networks
+	#Sources-and-checks
+	#What-you-are-sharing-now
+	#Where-to-go-from-here
+	#Your-own-phone
 /en/tools/signal-guide/
 	#Automatic-key-verification
 	#Higher-risk-situations
@@ -3237,6 +3248,22 @@
 	#相關閱讀
 	#要當證據的紀錄
 	#送出前的檢查
+/tools/shared-home/
+	#App-的鎖定與隱藏
+	#不同處境的差別
+	#內容已經被看到時
+	#共用的電腦
+	#共用裝置與帳號的隱私
+	#共用項目的盤點
+	#分手或搬走之後
+	#家裡的網路
+	#帳號的分開
+	#手機由家長管理的人
+	#會被對方發現的更動
+	#本頁的來源與核對
+	#相關閱讀
+	#自己的手機
+	#跟對方的約定
 /tools/signal-guide/
 	#Signal-的設定與群組管理
 	#username-與電話號碼的顯示
@@ -5200,6 +5227,22 @@
 	#相关阅读
 	#要当证据的记录
 	#送出前的检查
+/zh-cn/tools/shared-home/
+	#App-的锁定与隐藏
+	#不同处境的差别
+	#会被对方发现的更动
+	#共用的电脑
+	#共用设备与账号的隐私
+	#共用项目的盘点
+	#内容已经被看到时
+	#分手或搬走之后
+	#家里的网络
+	#手机由家长管理的人
+	#本页的来源与核对
+	#相关阅读
+	#自己的手机
+	#账号的分开
+	#跟对方的约定
 /zh-cn/tools/signal-guide/
 	#Signal-的设置与群组管理
 	#username-与电话号码的显示

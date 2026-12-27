@@ -36,6 +36,7 @@ Introductions with the regional context built in, for readers new to a tool or w
 - [Preparing for a device to be searched or taken](./device-checks.md) — what to remove before a border, checkpoint, or protest, how to lock the phone on the day, and what to do once it is held, returned, or lost.
 - [A contact plan with family and colleagues](./contact-plan.md) — how to confirm a caller is really them, when to start looking for someone, backup channels, and rules for group chats.
 - [Before you hand over files and photos](./share-files.md) — covering people and places in a picture, removing location and author details, and how the ways of sending differ.
+- [Privacy on shared devices and accounts](./shared-home.md) — what family, a partner, or housemates can see, which changes they will notice, and how to separate accounts and computers.
 - [Preventing and handling malware](./malware.md) — how malware spreads, antivirus and install sources, signs of compromise, and what to do once you find it.
 - [Protecting your online banking from unauthorized transfers](./online-banking.md) — three kinds of recent incidents in Taiwan, how banks are replacing SMS codes, the transfer and alert settings you can change, and what to do about a transfer you did not make.
 
