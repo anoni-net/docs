@@ -74,6 +74,8 @@ https://signal.tube/#proxy.example.com
 
     社区正在评估架设一台公开的 Signal Proxy。服务上线后，这一节会补上分享链接、取得地址的管道，以及更换地址时的通知方式。在此之前这页只是说明文件，没有可用的地址可以取得。
 
+现在就需要 proxy 的话，社区成员 Toomore 个人运维一台公开的 [Signal Proxy](https://toomore.net/signal-proxy.html#zh-hans){target="_blank"}，地址、设置步骤与记录哪些数据都写在那一页。这台不是社区的服务，地址已经公开，在部分地区可能连不上。
+
 ## 自己架一台
 
 Signal 官方维护 [Signal-TLS-Proxy](https://github.com/signalapp/Signal-TLS-Proxy){target="_blank"}，用 Docker Compose 包好。架设的做法整理在社区首页的 [Signal Proxy 架设指南](https://anoni.net/zh-cn/join/setup-signal-proxy/){target="_blank"}，给人在网络不受限地区的读者看，下面各项对应到那一页的小节。
