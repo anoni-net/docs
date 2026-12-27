@@ -56,7 +56,7 @@ Each has a boundary (see [Threat modeling](../basics/threat-model.md)). SecureDr
 
 ## During
 
-- **Strip document metadata**: PDF author fields, Office revision history, and photo EXIF. Tools like [mat2](https://0xacab.org/jvoisin/mat2){target="_blank"} clean files in batches, and photos and PDFs can also be cleaned in the site's [File metadata stripper](../utils/strip-metadata.md)
+- **Prepare the files**: Remove author, revision and location details and rename the files, following [before you hand over files and photos](../tools/share-files.md). An organization may give each recipient a differently marked copy, which metadata removal does not fix, so ask a lawyer or the journalist how to provide it
 - **Avoid filenames that point to you**: personal habits like `Doc1.docx` or `Final2.pdf`
 - **Choose the channel**: for first contact, prefer SecureDrop or a journalist's published PGP key over a work email account or a personal messaging app
 - **Mind the time and place**: do not access the material on work devices during work hours, and do not upload from the corporate network

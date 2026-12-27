@@ -153,7 +153,7 @@ region: [tw, hk, cn]
 
 ### 檔案與紀錄由記者處理
 
-- 對方給的照片、文件由你來清 metadata，不要教他做。工具與做法見下方的 [去除 metadata](#去除-metadata)
+- 對方給的照片、文件由你來清 metadata，不要教他做。工具與做法見下方的[清除 metadata](#去除-metadata)
 - 對方用手機拍的文件，原檔留在他手機裡也是風險，離開前提醒他刪掉，必要時陪他一起刪
 - 幫對方操作他的裝置要謹慎。你碰過的地方會留下痕跡，之後裝置若被檢查，你的操作也在裡面
 
@@ -163,39 +163,29 @@ region: [tw, hk, cn]
 
 ## 敏感檔案交換
 
-### 去除 metadata
+### 清除 metadata { #去除-metadata }
 
-收到檔案先留一份原始檔、跟來源比對雜湊，再看裡面帶著什麼。追蹤文件外流的標記常藏在 metadata 與內容裡，一開始就清掉會查不到，所以清除留到查證完、要引用或轉交的時候（完整的順序見[收到來源給的檔案](../utils/cases.md#source-file)）。Office 文件、PDF、照片、影片都會帶 metadata，包括：
+收到檔案先留一份原始檔、跟來源比對雜湊值（由檔案內容算出的一串識別值），再看裡面帶著什麼。追蹤文件外流的標記常藏在 metadata 與內容裡，一開始就清掉，之後就無法追查這些標記，所以清除留到查證完、要引用或轉交的時候（完整的順序見[收到來源給的檔案](../utils/cases.md#source-file)）。Office 文件、PDF、照片、影片都會帶 metadata，包括：
 
 - 作者名稱、公司資訊（Office 檔的 author 欄位）
 - 拍照的 GPS 座標、相機型號、時間戳
 - PDF 的編輯歷程、註解
 - 影片的編碼器資訊、剪輯軟體
 
-去 metadata 工具：
-
-- **mat2**：跨格式的 metadata 清除工具（[mat2 GitHub](https://0xacab.org/jvoisin/mat2){target="_blank"}）
-- **ExifTool**：圖片影片 metadata 編輯，可選擇性清除
-- **Word / Google Docs**：另存新檔時選「移除個人資訊」（Office 走「文件檢查」、Google Docs 在「設定 → 隱私」中關掉自動填入後再下載）
-- **PDF**：用 mat2 處理，或印成新 PDF（最暴力但最乾淨）
+清除的步驟見[檔案與照片交出前的處理](../tools/share-files.md#檔案夾帶的資訊)。檔案數量多時，可以用 [mat2](https://0xacab.org/jvoisin/mat2){target="_blank"} 或 ExifTool 在電腦上批次處理。
 
 ### 加密儲存
 
-原始檔與清除後的檔案都存在加密容器，不要直接放工作筆電的桌面：
+原始檔與清除後的檔案都要加密保存，不要直接放在工作筆電的桌面：
 
 - **VeraCrypt**：跨平台加密容器，把敏感檔案放進去再卸載
 - **macOS FileVault + 加密 dmg**：建立隨需掛載的加密磁碟映像
-- **Cryptpad Drive**：上傳到社群的 Cryptpad 加密儲存（注意 Cryptpad 的加密是客戶端的，server 看不到內容）
-- **Tails 持久卷宗**：在 Tails 系統裡直接處理，把暫時性檔案放到加密的 persistence storage
+- **CryptPad Drive**：上傳到社群的 CryptPad 加密儲存（內容在使用者的瀏覽器裡加密，伺服器無法讀取）
+- **Tails 永久儲存（Persistent Storage）**：在 Tails 裡直接處理，關機後要保留的檔案放進永久儲存
 
 ### 傳遞媒介
 
-如果需要把檔案再傳給編輯或法律顧問：
-
-- **anoni.net Send**（[send.anoni.net](https://send.anoni.net/){target="_blank"}）：端對端加密、可設密碼、過期自動刪除
-- **[OnionShare](../tools/onionshare.md)**：透過 Tor 起臨時 onion service 傳檔（Send 模式），雙方都用 Tor Browser，適合給法律顧問或編輯送一次性檔案
-- **加密郵件附件**：PGP 加密後寄送（適合對方有 PGP 工具的場景）
-- **不要用**：LINE、Facebook、Email 附件、雲端硬碟分享連結（這些都留下平台側紀錄）
+把檔案轉給編輯或法律顧問時，依對方可以使用的工具選擇，各種方式的差別見[傳送的方式](../tools/share-files.md#傳送的方式)。LINE、Messenger、未加密的 email 附件與雲端硬碟的分享連結，都會在平台留下紀錄，不要使用。
 
 ## 訪談紀錄
 

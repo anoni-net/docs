@@ -1810,6 +1810,15 @@
 	#Thunderbird
 	#What-the-site-can-still-see
 	#anoninet-feeds
+/en/tools/share-files/
+	#After-you-send-it
+	#Before-you-hand-over-files-and-photos
+	#Choosing-how-to-send-it
+	#Files-you-receive
+	#Preparing-a-copy
+	#Records-kept-as-evidence
+	#Sources-and-checks
+	#Where-to-go-from-here
 /en/tools/signal-guide/
 	#Automatic-key-verification
 	#Higher-risk-situations
@@ -3214,6 +3223,20 @@
 	#與社群平台電子報的差別
 	#訂閱的步驟
 	#閱讀器的選擇
+/tools/share-files/
+	#不同處境的差別
+	#交出之後
+	#傳送的方式
+	#副本的處理
+	#收到別人的檔案
+	#本頁的來源與核對
+	#檔名與文件的標記
+	#檔案夾帶的資訊
+	#檔案與照片交出前的處理
+	#畫面裡的線索
+	#相關閱讀
+	#要當證據的紀錄
+	#送出前的檢查
 /tools/signal-guide/
 	#Signal-的設定與群組管理
 	#username-與電話號碼的顯示
@@ -5163,6 +5186,20 @@
 	#网站仍然看得到的部分
 	#订阅的步骤
 	#阅读器的选择
+/zh-cn/tools/share-files/
+	#不同处境的差别
+	#交出之后
+	#副本的处理
+	#发送的方式
+	#收到别人的文件
+	#文件与照片交出前的处理
+	#文件名与文件的标记
+	#文件夹带的信息
+	#本页的来源与核对
+	#画面里的线索
+	#相关阅读
+	#要当证据的记录
+	#送出前的检查
 /zh-cn/tools/signal-guide/
 	#Signal-的设置与群组管理
 	#username-与电话号码的显示

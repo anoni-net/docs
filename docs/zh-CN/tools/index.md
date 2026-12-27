@@ -56,6 +56,7 @@ icon: material/toolbox-outline
 - [设备加密与数据抹除](./device-encryption.md)：Windows、Mac、Linux、iPhone、Android 的全盘加密，恢复密钥存在哪里，以及出售或送出设备前的清除。
 - [设备被检查或拿走时的准备](./device-checks.md)：盘查、出入境与活动现场之前要移走哪些内容、何时需要另一支手机、当天的锁定方式，以及拿回设备之后的处理。
 - [亲友与伙伴的联系约定](./contact-plan.md)：失联多久要开始找人、备用的联系渠道、确认本人的方式，以及群组的规则。
+- [文件与照片交出前的处理](./share-files.md)：遮住画面里的人与地点、清除位置与作者信息，以及各种发送方式的差别。
 - [恶意软件的防范与处理](./malware.md)：常见的传播方式、杀毒与安装来源、入侵迹象，以及发现之后先断网、换设备改密码、重装系统的顺序。
 - [网上银行盗转的防范](./online-banking.md)：台湾近期网银盗转的三种情形、银行正在更换的验证方式、可以更改的转账与通知设置，以及出现不明转账时的处理顺序。
 - [匿名通讯工具比较](./messaging-comparison.md)：Signal、SimpleX、Session、Briar、Matrix 的端对端加密、Metadata 与身分模型差异。

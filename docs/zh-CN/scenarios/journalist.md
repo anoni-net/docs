@@ -153,7 +153,7 @@ region: [tw, hk, cn]
 
 ### 文件与记录由记者处理
 
-- 对方给的照片、文件由你来清 metadata，不要教他做。工具与做法见下方的 [去除 metadata](#去除-metadata)
+- 对方给的照片、文件由你来清 metadata，不要教他做。工具与做法见下方的[清除 metadata](#去除-metadata)
 - 对方用手机拍的文件，原档留在他手机里也是风险，离开前提醒他删掉，必要时陪他一起删
 - 帮对方操作他的装置要谨慎。你碰过的地方会留下痕迹，之后装置若被检查，你的操作也在里面
 
@@ -163,39 +163,29 @@ region: [tw, hk, cn]
 
 ## 敏感文件交换
 
-### 去除 metadata
+### 清除 metadata { #去除-metadata }
 
-收到文件先留一份原始文件、跟来源比对哈希，再看里面带着什么。追踪文件外流的标记常藏在 metadata 与内容里，一开始就清掉会查不到，所以清除留到查证完、要引用或转交的时候（完整的顺序见[收到来源给的文件](../utils/cases.md#source-file)）。Office 文件、PDF、照片、视频都会带 metadata，包括：
+收到文件先留一份原始文件、跟来源比对哈希值（由文件内容算出的一串识别值），再看里面带着什么。追踪文件外流的标记常藏在 metadata 与内容里，一开始就清掉，之后就无法追查这些标记，所以清除留到查证完、要引用或转交的时候（完整的顺序见[收到来源给的文件](../utils/cases.md#source-file)）。Office 文件、PDF、照片、视频都会带 metadata，包括：
 
 - 作者名称、公司信息（Office 档的 author 栏位）
 - 拍照的 GPS 坐标、相机型号、时间戳
 - PDF 的编辑历程、注解
 - 视频的编码器信息、剪辑软件
 
-去 metadata 工具：
-
-- **mat2**：跨格式的 metadata 清除工具（[mat2 GitHub](https://0xacab.org/jvoisin/mat2){target="_blank"}）
-- **ExifTool**：图片视频 metadata 编辑，可选择性清除
-- **Word / Google Docs**：另存新档时选「移除个人信息」（Office 走「文件检查」、Google Docs 在「设定 → 隐私」中关掉自动填入后再下载）
-- **PDF**：用 mat2 处理，或印成新 PDF（最暴力但最乾净）
+清除的步骤见[文件与照片交出前的处理](../tools/share-files.md#文件夹带的信息)。文件数量多时，可以用 [mat2](https://0xacab.org/jvoisin/mat2){target="_blank"} 或 ExifTool 在电脑上批量处理。
 
 ### 加密储存
 
-原始文件与清除后的文件都存在加密容器，不要直接放工作笔电的桌面：
+原始文件与清除后的文件都要加密保存，不要直接放在工作电脑的桌面：
 
 - **VeraCrypt**：跨平台加密容器，把敏感文件放进去再卸载
 - **macOS FileVault + 加密 dmg**：建立随需挂载的加密磁盘映像
-- **Cryptpad Drive**：上传到社区的 Cryptpad 加密储存（注意 Cryptpad 的加密是客户端的，server 看不到内容）
-- **Tails 持久卷宗**：在 Tails 系统里直接处理，把暂时性文件放到加密的 persistence storage
+- **CryptPad Drive**：上传到社区的 CryptPad 加密存储（内容在用户的浏览器里加密，服务器无法读取）
+- **Tails 永久存储（Persistent Storage）**：在 Tails 里直接处理，关机后要保留的文件放进永久存储
 
 ### 传递媒介
 
-如果需要把文件再传给编辑或法律顾问：
-
-- **anoni.net Send**（[send.anoni.net](https://send.anoni.net/){target="_blank"}）：端对端加密、可设密码、过期自动删除
-- **[OnionShare](../tools/onionshare.md)**：透过 Tor 起临时 onion service 传档（Send 模式），双方都用 Tor Browser，适合给法律顾问或编辑送一次性文件
-- **加密邮件附件**：PGP 加密后寄送（适合对方有 PGP 工具的场景）
-- **不要用**：LINE、Facebook、Email 附件、云端硬盘分享链接（这些都留下平台侧记录）
+把文件转给编辑或法律顾问时，按对方可以使用的工具选择，各种方式的差别见[发送的方式](../tools/share-files.md#发送的方式)。微信、LINE、Messenger、未加密的 email 附件与云端硬盘的分享链接，都会在平台留下记录，不要使用。
 
 ## 访谈记录
 
