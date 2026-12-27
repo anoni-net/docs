@@ -5,6 +5,8 @@
   clearnet、onion 與本機 serve 各自都對），首頁的偏好轉址靠它認出「目前這一頁是
   哪個語系」，底部的語言選擇卡片也要列出目前語系，讀者才存得下這個偏好。
   tools/test_lang_switcher.py 守著這個分界。
+
+  front matter 的 languages 沒列出的語系沒有這一頁，選單改連該語系的首頁，不連到 404。
 -#}
 <div class="md-header__option">
   <div class="md-select">
@@ -25,7 +27,8 @@
               a.textContent.trim()，SVG 不帶文字節點，剩下的空白 trim 掉就是名稱。
             -#}
             {% set alt_icon = alt.icon or icon %}
-            {% if page is defined and page %}
+            {% set langs = page.meta.languages if page is defined and page and page.meta else none %}
+            {% if page is defined and page and (not langs or alt.lang in langs) %}
               {% set base = alt.link.rstrip('/') %}
               <a href="{{ (base ~ '/' ~ page.url) | url }}" hreflang="{{ alt.lang }}" class="md-select__link">
                 <span class="anoni-lang__icon">{% include ".icons/" ~ alt_icon ~ ".svg" %}</span>

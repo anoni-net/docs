@@ -1,12 +1,22 @@
-{#- hreflang alternates: language root + page.url (same as header switcher). -#}
+{#-
+  hreflang alternates: language root + page.url (same as header switcher).
+  網址要完整（含 https://），相對路徑不符合 Google 的規定。主機取自 site_url，onion 版由
+  replace_sitename_anoni_onion.sh 改寫 site_url 之後跟著變，IPFS 版維持 clearnet。
+  x-default 指向 default_lang 的那一頁，給語言對不上任何一版的讀者。
+
+  只有部分語系的頁面在 front matter 寫 `languages: [zh-TW]`，沒列出的語系不產生 hreflang，
+  搜尋引擎才不會被指到 404。沒寫就是三個語系都有。漏寫由 tools/test_lang_switcher.py 擋下。
+-#}
 {% if config.extra.alternate is iterable %}
-  {% for alt in config.extra.alternate %}
-    {% if page is defined and page %}
-      {% set base = alt.link.rstrip('/') %}
-      <link rel="alternate" href="{{ (base ~ '/' ~ page.url) | url }}" hreflang="{{ alt.lang | d(lang.t('language')) }}">
-    {% else %}
-      <link rel="alternate" href="{{ alt.link }}" hreflang="{{ alt.lang | d(lang.t('language')) }}">
-    {% endif %}
+  {% set origin = (config.site_url or '').split('/')[:3] | join('/') %}
+  {% set langs = page.meta.languages if page is defined and page and page.meta else none %}
+  {% set path = page.url if page is defined and page else '' %}
+  {% for alt in config.extra.alternate if not langs or alt.lang in langs %}
+      {% set href = origin ~ alt.link.rstrip('/') ~ '/' ~ path %}
+      <link rel="alternate" href="{{ href }}" hreflang="{{ alt.lang | d(lang.t('language')) }}">
+      {% if alt.lang == config.extra.default_lang %}
+      <link rel="alternate" href="{{ href }}" hreflang="x-default">
+      {% endif %}
   {% endfor %}
 {% endif %}
 {#-

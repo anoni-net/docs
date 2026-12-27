@@ -36,6 +36,10 @@ on:
       - "docs/zh-CN/js/**"
       - "docs/en/js/**"
       - "docs/zh-TW/utils/**"
+      # 只有部分語系的頁面要寫 languages，新增或刪掉任一語系的檔案都可能漏寫
+      - "docs/zh-TW/**/*.md"
+      - "docs/zh-CN/**/*.md"
+      - "docs/en/**/*.md"
       - "docs/mkdocs*.yml"
       # onion 位址的單一來源檢查讀這兩個，改了它們沒跑檢查就等於沒有檢查
       - "docs/replace_sitename_anoni_onion.sh"
