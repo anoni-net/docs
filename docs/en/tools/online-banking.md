@@ -27,7 +27,7 @@ The SMS code and the banking app sit on the same phone, so when the phone is con
 
 ### A flaw on the bank's side
 
-On 3 November, NT$41.76 million was moved out of the accounts of 418 Bank SinoPac customers, many of whom said they had not opened the app. The bank said outside attackers got in through a supplier's security settings in its new online banking system, and it refunded everyone the same day[^sinopac]. The FSC also pointed to the system's settings and gave no details because of the criminal investigation[^sinopac-fsc].
+On 3 November, NT$41.76 million was moved out of the accounts of 418 Bank SinoPac customers, many of whom wrote on social media that they had not opened the app. The bank said outside attackers got in through a supplier's security settings in its new online banking system, and it refunded everyone the same day[^sinopac]. The FSC also pointed to the system's settings and gave no details because of the criminal investigation[^sinopac-fsc].
 
 When the bank's own system fails, your settings may not stop the transfer. Besides turning on alerts, check your transaction history in the app regularly and call the bank as soon as something is off.
 
@@ -43,12 +43,12 @@ Banks differ in method and timing. The table shows the types we found as of 27 D
 
 | Method | What it adds | Limits | Announced examples |
 |---|---|---|---|
-| Fingerprint or face recognition | Makes remote operation harder, with no code to intercept | If the app also accepts a password or pattern, someone who recorded it may still get through. It does not help if you are talked into approving | Android apps of First Bank, Hua Nan, and Taiwan Cooperative Bank (fingerprint only)[^state-banks] |
-| Shaking the phone | Confirms that someone is holding it | Does not help if you are talked into it | Android app of Chang Hwa Bank[^state-banks] |
-| Confirming web transfers in the phone app | A stolen online banking password is not enough | If the phone itself is controlled, it depends on the check inside the app | CTBC, and optional at Bank SinoPac[^cross-device] |
-| Night lock and cross-border lock | Stops transfers in the small hours or from foreign networks | Usually has to be turned on, and does nothing outside its scope | Land Bank, Taiwan Business Bank[^state-banks][^tbb] |
+| Fingerprint or face recognition | Makes remote operation harder, with no code to intercept | If the app also accepts a password or pattern, someone who recorded it may still get through. It does not help if you are talked into approving | Android apps of First Commercial Bank, Hua Nan Commercial Bank, and Taiwan Cooperative Bank (fingerprint only)[^state-banks] |
+| Shaking the phone | Confirms that someone is holding it | Does not help if you are talked into it | Android app of Chang Hwa Commercial Bank[^state-banks] |
+| Confirming web transfers in the phone app | A stolen online banking password is not enough | If the phone itself is controlled, it depends on the check inside the app | CTBC Bank, and optional at Bank SinoPac[^cross-device] |
+| Night lock and cross-border lock | Stops transfers in the small hours or from foreign networks | Usually has to be turned on, and does nothing outside its scope | Land Bank of Taiwan, Taiwan Business Bank[^state-banks][^tbb] |
 
-First Bank warns that when malware controls the phone, unauthorized transfers remain possible if the process does not require you to verify in person[^state-banks]. In November, one customer each at Hua Nan and Taipei Fubon denied making transfers that, according to the records, came from their own registered phone and passed two-factor verification. The FSC said at the time that the cause was still unclear[^two-banks].
+First Commercial Bank warns that when malware controls the phone, unauthorized transfers remain possible if the process does not require you to verify in person[^state-banks]. In November, one customer each at Hua Nan Commercial Bank and Taipei Fubon Commercial Bank denied making transfers that, according to the records, came from their own registered phone and passed two-factor verification. The FSC said at the time that the cause was still unclear[^two-banks].
 
 If your phone has no fingerprint or face recognition, the FSC says that a registered phone plus a transfer password also meets current rules, and the bankers' association is studying codes combined with shaking the phone[^no-biometrics]. Banks differ in what they accept, so ask yours before buying a new phone. We found no guidance for people without a smartphone. Ask your bank what is available at a branch or ATM.
 
@@ -67,9 +67,9 @@ When you forget a password or change phones, the bank has to establish again who
 
 The security standard banks in Taiwan follow has already lowered its assurance rating for SMS codes from medium to low. Transfers to non-designated accounts and changes to your password or username require medium or above, but SMS codes are listed separately as acceptable, so banks may still use them[^rules].
 
-If a bank lets you register a new phone with only an SMS code and then use it for transfers, the standard requires extra protection, such as checking the SIM card, delaying transactions, or lowering limits. The bank chooses which[^rules]. At CTBC, for example, a phone registered by SMS code alone can only be used for quick login, while one verified through its SIM card can also be used to raise the limit for transfers to non-designated accounts[^ctbc].
+If a bank lets you register a new phone with only an SMS code and then use it for transfers, the standard requires extra protection, such as checking the SIM card, delaying transactions, or lowering limits. The bank chooses which[^rules]. At CTBC Bank, for example, a phone registered by SMS code alone can only be used for quick login, while one verified through its SIM card can also be used to raise the limit for transfers to non-designated accounts[^ctbc].
 
-The Hong Kong Monetary Authority is more explicit. From the third quarter of 2025, banks there are expected to use facial recognition or something similarly stringent when a phone is registered or re-registered, rather than rely on SMS codes. High-risk transactions still verified by SMS code need a cooling-off period, so customers have time to notice[^hkma]. As of 27 December we have found no announcement on whether Taiwan will extend its plan to password changes and phone registration.
+The Hong Kong Monetary Authority has expected banks there, from the third quarter of 2025, to use facial recognition or something similarly stringent when a phone is registered or re-registered, rather than rely on SMS codes. High-risk transactions still verified by SMS code need a cooling-off period, so customers have time to notice[^hkma]. As of 27 December we have found no announcement on whether Taiwan will extend its plan to password changes and phone registration.
 
 ## Settings to change now
 
@@ -81,7 +81,7 @@ Unknown apps are one of the ways in. The Criminal Investigation Bureau advises a
 
 If you only send money to the same few people, register their accounts with the bank and turn off transfers to non-designated accounts. If you need that feature occasionally, set the daily limit to what you actually use.
 
-How it gets turned back on varies. Hua Nan's manual, for example, shows it can be done in the app[^hncb]. On a controlled phone, a setting that can be reversed in the app offers limited protection, so ask your bank three things first:
+How it gets turned back on varies. The Hua Nan Commercial Bank manual, for example, shows it can be done in the app[^hncb]. On a controlled phone, a setting that can be reversed in the app offers limited protection, so ask your bank three things first:
 
 - What verification is needed to turn these transfers back on, or to raise the limit?
 - Can it be set so that only a branch, or an ATM with my card, can turn them back on?
