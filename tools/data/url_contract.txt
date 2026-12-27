@@ -1575,6 +1575,17 @@
 	#The-regional-picture
 	#What-chain-analysis-actually-sees
 	#Where-to-go-from-here
+/en/tools/device-checks/
+	#A-few-days-before
+	#Afterwards
+	#Lost-or-stolen
+	#On-the-day
+	#Preparing-for-a-device-to-be-searched-or-taken
+	#Returned-to-you
+	#Sources-and-checks
+	#Still-held-by-the-authorities
+	#When-you-are-asked-to-unlock-it
+	#Where-to-go-from-here
 /en/tools/device-encryption/
 	#Before-selling-giving-away-or-discarding
 	#Device-encryption-and-data-erasure
@@ -4341,6 +4352,7 @@
 	#活动公开信息的披露节奏
 	#现场即时通讯Signal-vs-离线-mesh
 	#现场拍照与录影
+	#现场的手机
 	#社运行动者的数字准备
 	#紧急联络人与失联流程
 	#群组命名与消息政策
@@ -4850,6 +4862,30 @@
 	#紧急资金调度家暴幸存者准备离开
 	#组织跨境收款
 	#谁持有私钥托管-vs-自管
+/zh-cn/tools/device-checks/
+	#一备份
+	#不同处境的差别
+	#二暂停同步
+	#仍然会留下的关联
+	#出入境
+	#出发前几天
+	#另一支手机的准备
+	#在中国大陆
+	#在台湾
+	#已经还给你时
+	#当天的锁定
+	#手机号的登记名义
+	#日常手机或另一支手机
+	#本页的来源与核对
+	#相关阅读
+	#移走用不到的内容
+	#被扣留之后
+	#被要求解锁时
+	#解锁密码与生物识别
+	#设备拿回来之后
+	#设备被检查或拿走时的准备
+	#遗失或被偷时
+	#锁屏与接口
 /zh-cn/tools/device-encryption/
 	#全盘加密挡得住什么
 	#出售送人或丢弃之前

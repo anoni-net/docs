@@ -235,6 +235,7 @@ const CORE_PAGES_ZH = [
   "tools/bluetooth-tracker/",
   "tools/phishing/",
   "tools/device-encryption/",
+  "tools/device-checks/",
   "tools/malware/",
   "tools/online-banking/",
   // scenarios（場景）
@@ -350,6 +351,7 @@ const CORE_PAGES_EN = [
   "tools/bluetooth-tracker/",
   "tools/phishing/",
   "tools/device-encryption/",
+  "tools/device-checks/",
   "tools/malware/",
   "tools/online-banking/",
   // scenarios（場景，只留不指向特定受威脅身分的）

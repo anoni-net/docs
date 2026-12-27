@@ -33,6 +33,7 @@ Introductions with the regional context built in, for readers new to a tool or w
 - [Detecting and handling Bluetooth trackers](./bluetooth-tracker.md) — what iPhone and Android detect when an AirTag or similar tracker is planted on you, how to find it after an alert, and why safety comes before disabling it.
 - [Recognizing and preventing phishing](./phishing.md) — how fake login pages and spearphishing work, the defenses worth setting up, and what to do after typing your password into the wrong site.
 - [Device encryption and data erasure](./device-encryption.md) — full-disk encryption on Windows, Mac, Linux, iPhone, and Android, where to keep the recovery key, and wiping a device before it leaves your hands.
+- [Preparing for a device to be searched or taken](./device-checks.md) — what to remove before a border, checkpoint, or protest, how to lock the phone on the day, and what to do once it is held, returned, or lost.
 - [Preventing and handling malware](./malware.md) — how malware spreads, antivirus and install sources, signs of compromise, and what to do once you find it.
 - [Protecting your online banking from unauthorized transfers](./online-banking.md) — three kinds of recent incidents in Taiwan, how banks are replacing SMS codes, the transfer and alert settings you can change, and what to do about a transfer you did not make.
 

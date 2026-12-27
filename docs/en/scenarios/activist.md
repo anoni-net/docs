@@ -22,6 +22,7 @@ A few things the general guides under-weight for this region:
 - **Coordination metadata**: Group-chat membership is itself sensitive: who is in the room, who joined when. Content encryption alone does not cover it. See [anonymity, privacy, pseudonymity, and confidentiality](../basics/anonymity-vs-privacy.md).
 - **Pre-event venue detail**: Anthropic's September 2026 abuse report documented a cluster of banned accounts tied to Chinese municipal security bureaus, one operation of which produced advance venue intelligence on lawful public events overseas, including assembly points, routes, and end points, for a democracy march in Vancouver, a Uyghur cultural event in Turkey, and screening sessions at the Oslo Freedom Forum. Publish the region and the date early, hold the exact address for registered attendees until the day before, and keep routes and exit plans with the on-site team. Our [summary of the report](https://anoni.net/en/articles/anthropic-threat-report-taiwan/){target="_blank"} has the page numbers.
 - **Private coordination groups are a target in themselves**: A commercial intelligence vendor documented in Anthropic's September 2026 abuse report sold exactly this, with fake accounts joining private WhatsApp and Telegram groups to harvest member lists before escalating to phishing and device compromise (pp. 82-85, via a 2023 Forbidden Stories investigation the report cites). Know who vouched for each member, announce who invited a new one, review the member list each quarter, and keep full contact lists out of the group. Our [summary of the report](https://anoni.net/en/articles/anthropic-threat-report-taiwan/){target="_blank"} has the page numbers.
+- **Deleting records afterwards**: Once someone has been summoned or detained, or a case is likely, ask a lawyer before anything is deleted. In Taiwan, Article 165 of the Criminal Code punishes destroying evidence in another person's criminal case. A disappearing-message period agreed before the action and applied routinely reads very differently from a sudden purge.
 
 ## Hong Kong: a sharper risk tier
 
@@ -31,6 +32,7 @@ Local organizations that once absorbed this kind of risk, the Civil Human Rights
 
 ## Where to go from here
 
+- [Preparing for a device to be searched or taken](../tools/device-checks.md) — the shared steps for before, during, and after, with the rules in Taiwan
 - [What an ordinary person should actually do](./everyday-baseline.md) — the shared baseline underneath every scenario, which this page assumes you already have
 - [Attending a Protest](https://ssd.eff.org/module/attending-protest){target="_blank"} — the canonical guide, in multiple languages
 - [Cross-border travel and device searches](./asia-travel.md) — for organizers moving across the region
