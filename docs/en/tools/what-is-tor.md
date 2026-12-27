@@ -1,10 +1,14 @@
 ---
 title: What Is Tor?
-description: Tor is an open source anonymity network that lets you connect without handing over your IP address or your behavioural trail. What it is good for, how it differs from a VPN, and when not to use it.
+description: Tor is a free anonymity network that hides your IP address, and most people reach it through Tor Browser. What Tor means and how it works, how it differs from Tor Browser, the dark web, and a VPN, what the risks are, and when not to use it.
 icon: simple/torproject
 ---
 
 # :simple-torproject: What Is Tor?
+
+[Tor](https://www.torproject.org/){target="_blank"} (onion routing network) is a free, open source anonymity network that hides your IP address, the number that tells a website where a connection comes from. Most people reach it through a browser called Tor Browser. The connection passes through three nodes, servers run by volunteers and organizations around the world, before it gets to the website. The site receives the address of the last node. Your internet provider knows that you are using Tor, but not which site you are visiting.
+
+The name was short for The Onion Routing and comes from a project at the U.S. Naval Research Laboratory[^tor-name]. Data travels wrapped in layers of encryption, like the layers of an onion.
 
 <figure markdown="span">
     <a target="_blank"
@@ -17,9 +21,25 @@ icon: simple/torproject
     <figcaption>How a Tor circuit works</figcaption>
 </figure>
 
-[Tor (The Onion Router)](https://www.torproject.org/){target="_blank"} is a volunteer-operated open source network that anonymizes connections through layered encryption and randomized paths. The problem it solves is concrete: connecting to a website normally hands your IP address, browser fingerprint, and connection timing to that site and to every observer along the way. Tor splits the chain into three segments, so that no single point knows both who you are and what you are connecting to.
+## First questions about Tor
 
-The difference from a VPN gets muddled often enough to be worth stating plainly. A VPN concentrates your traffic at one trusted provider. You trust that provider not to log and not to hand data over, and the provider is a single point. Tor distributes the trust: no node sees the full path, so anonymity does not require trusting any one of them. For the fuller comparison and how to choose, read [what is an anonymity network](https://anoni.net/en/about/anonymity-network/){target="_blank"} and [how to build a threat model](../basics/threat-model.md). For the specific risks of a VPN, how to pick one worth trusting, and when a VPN suffices without reaching for Tor, see [VPN: risks and how to choose](./vpn-guide.md).
+### Tor and Tor Browser
+
+Tor is the network, and Tor Browser is the browser that connects to it. It is based on Firefox, with added protection against tracking and browser fingerprinting (recognizing a browser by traits such as screen size and fonts), and it keeps no browsing history by default[^tor-browser]. If all you want is to read websites anonymously, installing Tor Browser is enough, with no separate Tor setup.
+
+### Tor and the dark web
+
+The dark web usually means `.onion` sites, which open only through Tor. Most people use Tor for ordinary websites. A study of data from late 2018 to August 2019 estimated that about 6.7% of users connected to `.onion` sites on an average day[^onion-share]. These sites have everyday uses too. This site has an `.onion` version, so you can read it in Tor Browser without leaving the Tor network.
+
+### Tor and VPNs
+
+A VPN concentrates your traffic at one trusted provider. You trust that provider not to log and not to hand data over, and the provider is a single point. Tor distributes the trust: no node sees the full path, so anonymity does not require trusting any one of them. For the fuller comparison and how to choose, read [what is an anonymity network](https://anoni.net/en/about/anonymity-network/){target="_blank"} and [how to build a threat model](../basics/threat-model.md). For the specific risks of a VPN, how to pick one worth trusting, and when a VPN suffices without reaching for Tor, see [VPN: risks and how to choose](./vpn-guide.md).
+
+### Risks and legality
+
+Tor is lawful in Taiwan. Mainland China blocks public Tor nodes, and using Tor there carries legal risk, so read [the risks of circumvention](../basics/network-censorship.md#Risks-of-circumvention) before you go. The [regional notes below](#What-this-looks-like-across-the-region) cover Hong Kong, Singapore, and Malaysia.
+
+Most other risks come from how Tor is used, such as downloading a fake Tor Browser, opening documents you downloaded over Tor, or logging in to an account tied to your identity (see [things to keep in mind with Tor Browser](#Things-to-keep-in-mind-with-Tor-Browser)). Administrators of company and school networks can tell that you are using Tor, and their rules may not allow it.
 
 ## How onion routing works
 
@@ -149,4 +169,8 @@ If you want to go further, [how to run a Tor relay](https://anoni.net/en/join/se
 - [:material-server-network: Tor Relay Setup Guide](https://anoni.net/en/join/setup-tor-relay/){target="_blank"}
 
 </div>
+
+[^tor-name]: [History](https://www.torproject.org/about/history/){target="_blank"} - Tor Project. For the spelling, see [Why is it called Tor?](https://support.torproject.org/about/why-is-it-called-tor/){target="_blank"}
+[^tor-browser]: [About Tor Browser](https://support.torproject.org/tor-browser/getting-started/about-tor-browser/){target="_blank"} - Tor Project Support.
+[^onion-share]: [The potential harms of the Tor anonymity network cluster disproportionately in free countries](https://pmc.ncbi.nlm.nih.gov/articles/PMC7749358/){target="_blank"} - Jardine, Lindner, Owenson, PNAS 2020. The figure averages daily shares by country, estimated from about 1% of entry nodes, and leaves out people using bridges.
 [^ssd-tor]: [How to: Use Tor](https://ssd.eff.org/module/how-to-use-tor){target="_blank"} - EFF Surveillance Self-Defense, last reviewed 2025-01-28.

@@ -1,10 +1,14 @@
 ---
 title: 什么是 Tor
-description: Tor 是让使用者连线时不交出 IP 与行为轨迹的开源匿名网络。Tor 如何使用、跟 VPN 差在哪、什么时候不该用，一次说清楚。
+description: Tor 是免费的匿名网络，可以隐藏你的 IP 地址，一般人用 Tor Browser 连上它。本页说明 Tor 的意思与运作方式，跟 Tor Browser、暗网与 VPN 的差别，使用的风险，以及什么时候不该用。
 icon: simple/torproject
 ---
 
 # :simple-torproject: 什么是 Tor？
+
+[Tor](https://www.torproject.org/){target="_blank"} 是免费、开源的匿名网络，可以隐藏你的 IP 地址（网站用来得知连接从哪里来的号码）。一般人用 Tor Browser 这个浏览器连上它，连接会先经过三个节点（转发连接的服务器，由各地志愿者与组织运营），再到你要看的网站。网站收到的是最后一个节点的地址，你的网络运营商知道你在用 Tor，但不知道你连去哪个网站。
+
+Tor 原本是 The Onion Routing 的缩写，名称来自美国海军研究实验室的洋葱路由计划[^tor-name]，因为数据外面包着一层层的加密，像洋葱一样。中文没有正式译名，多半直接写 Tor，也有人称为洋葱网络。
 
 <figure markdown="span">
     <a target="_blank"
@@ -17,9 +21,25 @@ icon: simple/torproject
     <figcaption>Tor Relay 运作流程</figcaption>
 </figure>
 
-[Tor（The Onion Router）](https://www.torproject.org/){target="_blank"} 是由志工营运、透过多层加密与随机路径把网络连线匿名化的开源网络。Tor 解决的问题很具体：连上一个网站时，默认会把 IP 位址、浏览指纹、连线时序留给对方与沿路所有观察者。Tor 把这条连线拆成三段，让没有任何单一节点同时知道「你是谁」与「你在连什么」。
+## 初次接触 Tor 的疑问
 
-跟 VPN 的差别常被混淆。VPN 把流量集中到一个信任的服务提供者：你信任 VPN 业者不记录、不交数据，业者本身就是单点。Tor 不需要信任任一节点，就能达成「没有任何节点同时看到完整路径」这件事。要看更完整的对照与选择逻辑，可以接着读 [什么是匿名网络](https://anoni.net/zh-cn/about/anonymity-network/){target="_blank"} 与 [威胁模型如何建立](../basics/threat-model.md)。VPN 本身的具体风险、怎么挑值得信任的服务、什么时候 VPN 够用而不必动用 Tor，见 [VPN 的风险与选择](./vpn-guide.md)。
+### Tor 与 Tor Browser
+
+Tor 是网络，Tor Browser 是用来连上这个网络的浏览器。它以 Firefox 为基础，加上防止跟踪与浏览器指纹识别（用屏幕大小、字体等特征认出同一个浏览器）的设计，默认不保留浏览记录[^tor-browser]。只想匿名看网站的话，安装 Tor Browser 就够了，不需要另外设置 Tor。
+
+### Tor 与暗网
+
+暗网通常指必须通过 Tor 才能打开的 `.onion` 网站。多数人用 Tor 看的仍是一般网站，一份研究用 2018 年底到 2019 年 8 月的数据估计，平均每天约有 6.7% 的用户连到 `.onion` 网站[^onion-share]。`.onion` 网站也有一般用途，例如本站就有 `.onion` 版，用 Tor Browser 阅读时不必离开 Tor 网络。
+
+### Tor 与 VPN
+
+VPN 把流量集中到一个信任的服务提供者：你信任 VPN 业者不记录、不交数据，业者本身就是单点。Tor 不需要信任任一节点，就能达成「没有任何节点同时看到完整路径」这件事。要看更完整的对照与选择逻辑，可以接着读 [什么是匿名网络](https://anoni.net/zh-cn/about/anonymity-network/){target="_blank"} 与 [威胁模型如何建立](../basics/threat-model.md)。VPN 本身的具体风险、怎么挑值得信任的服务、什么时候 VPN 够用而不必动用 Tor，见 [VPN 的风险与选择](./vpn-guide.md)。
+
+### 使用 Tor 的风险与合法性
+
+在中国大陆，公开的 Tor 节点会被封锁，使用还有法律风险，先看[绕过工具本身的风险](../basics/network-censorship.md#绕过工具本身的风险)。在台湾使用 Tor 不违法。
+
+其他风险多半来自使用方式，例如下载到假的 Tor Browser、打开从 Tor 下载的文件、登录绑定个人身份的账号（避免的方法见[使用 Tor Browser 的注意事项](#使用-Tor-Browser-的注意事项)）。公司与学校的网络管理者可以看出你在用 Tor，内部规定不一定允许。
 
 ## Onion routing 如何运作
 
@@ -150,4 +170,8 @@ Tor 很难做到完全匿名，知道它的限制，可以避开多数意外[^ss
 - [:material-server-network: Tor Relay 架设指南](https://anoni.net/zh-cn/join/setup-tor-relay/){target="_blank"}
 
 </div>
+
+[^tor-name]: [History](https://www.torproject.org/about/history/){target="_blank"} - Tor Project。拼写见 [Why is it called Tor?](https://support.torproject.org/about/why-is-it-called-tor/){target="_blank"}。
+[^tor-browser]: [About Tor Browser](https://support.torproject.org/tor-browser/getting-started/about-tor-browser/){target="_blank"} - Tor Project Support。
+[^onion-share]: [The potential harms of the Tor anonymity network cluster disproportionately in free countries](https://pmc.ncbi.nlm.nih.gov/articles/PMC7749358/){target="_blank"} - Jardine, Lindner, Owenson, PNAS 2020。数字是各国每日比例的平均，从约 1% 的入口节点推估，不含使用网桥的人。
 [^ssd-tor]: [How to: Use Tor](https://ssd.eff.org/module/how-to-use-tor){target="_blank"} - EFF Surveillance Self-Defense，审阅日 2025-01-28。
