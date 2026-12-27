@@ -435,6 +435,8 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
      tip     先看重點，灰底
      其餘    補充，灰底
    種類由圖示與標題文字辨認，顏色只是輔助
+   摺疊式的選擇器寫成 details[class]，權重才壓得過 Material 依類型上色的
+   .md-typeset .note > summary
    ========================================================================== */
 
 .md-typeset .admonition,
@@ -446,17 +448,17 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
 }
 
 .md-typeset .admonition > .admonition-title,
-.md-typeset details > summary {
+.md-typeset details[class] > summary {
   background-color: transparent;
   color: var(--ui-strong);
 }
 
 .md-typeset .admonition > .admonition-title::before,
-.md-typeset details > summary::before {
+.md-typeset details[class] > summary::before {
   background-color: var(--ui-muted);
 }
 
-.md-typeset details > summary::after {
+.md-typeset details[class] > summary::after {
   color: var(--ui-muted);
 }
 
@@ -466,12 +468,12 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
 }
 
 .md-typeset .warning > .admonition-title,
-.md-typeset .warning > summary {
+.md-typeset details.warning > summary {
   color: var(--ui-caution-fg);
 }
 
 .md-typeset .warning > .admonition-title::before,
-.md-typeset .warning > summary::before {
+.md-typeset details.warning > summary::before {
   background-color: var(--ui-caution-fg);
 }
 
@@ -481,12 +483,12 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
 }
 
 .md-typeset .danger > .admonition-title,
-.md-typeset .danger > summary {
+.md-typeset details.danger > summary {
   color: var(--ui-stop-fg);
 }
 
 .md-typeset .danger > .admonition-title::before,
-.md-typeset .danger > summary::before {
+.md-typeset details.danger > summary::before {
   background-color: var(--ui-stop-fg);
 }
 
