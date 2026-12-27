@@ -91,13 +91,13 @@ iPhone 的 App 要先取得你的同意才能讀取廣告識別碼，Android 預
 - 不同的手機常常一起移動、在同樣的地點使用，分析人員就能推測它們屬於同一個人
 - 每個人的通話對象組合幾乎獨一無二，換了號碼之後又打給同樣的家人與同事，新號碼很快就會被認出來
 
-因此至少要做到：SIM 卡與手機都不重複使用、不同的手機不一起攜帶、不在相同的地點使用、不當成長期的方案、不同的手機不聯絡同一群人。這份清單還不完整，就已經很難做到[^ssd-other]。台灣的預付卡也要實名登記，取捨見 [社運行動者的數位準備](../scenarios/activist.md) 的〈一次性手機（burner）的取捨〉。
+因此至少要做到：SIM 卡與手機都不重複使用、不同的手機不一起攜帶、不在相同的地點使用、不當成長期的方案、不同的手機不聯絡同一群人。這份清單還不完整，就已經很難做到[^ssd-other]。台灣的預付卡也要實名登記，取捨見 [裝置被檢查或拿走時的準備](../tools/device-checks.md) 的〈門號的登記名義〉。
 
 ## 手機被扣押時的鑑識
 
 手機鑑識已經是成熟的專業，鑑識人員把扣押的手機接上專用設備，能讀出通話紀錄、照片、位置紀錄、App 資料與訊息，包括 Signal、WhatsApp 這類加密通訊 App 裡的對話，有時還能救回已經刪除的簡訊。鑑識的第一步是解鎖，手機的安全機制能擋下一部分，但也曾經被鑑識設備突破[^ssd-other]。
 
-遠端抹除可以在手機遺失或被偷時保護資料，但手機被執法機關扣押之後才抹除，在部分司法管轄區會被另外追究湮滅證據或妨礙偵查，後果可能比原本的案件還重[^ssd-other]。在台灣該如何處理，見 [社運行動者的數位準備](../scenarios/activist.md) 的〈刪除「證據」前的合規考量〉，並先諮詢律師。
+遠端抹除可以在手機遺失或被偷時保護資料，但手機被執法機關扣押之後才抹除，在部分司法管轄區會被另外追究湮滅證據或妨礙偵查，後果可能比原本的案件還重[^ssd-other]。在台灣該如何處理，見 [社運行動者的數位準備](../scenarios/activist.md) 的〈刪除紀錄與法律程序〉，並先諮詢律師。
 
 ## 本頁的來源與核對
 
@@ -116,7 +116,7 @@ iPhone 的 App 要先取得你的同意才能讀取廣告識別碼，Android 預
 - [監控現在做得到什麼](./surveillance-capability.md)：平台、電信、國家與商用間諜軟體各自的能力邊界
 - [手機隱私設定逐步指引](../tools/phone-privacy-settings.md)：位置權限、廣告追蹤與遺失遭竊的設定
 - [Metadata 是什麼，為什麼重要](./metadata.md)：通聯紀錄為什麼比內容更能看出一個人
-- [社運行動者的數位準備](../scenarios/activist.md)：一次性手機、現場的裝置設定與法律支援
+- [裝置被檢查或拿走時的準備](../tools/device-checks.md)：出發前移走的內容、另一支手機與當天的鎖定
 
 [^ssd-loc]: [Mobile Phones: Location Tracking](https://ssd.eff.org/module/mobile-phones-location-tracking){target="_blank"} - EFF Surveillance Self-Defense，審閱日 2024-11-05。
 [^ssd-spy]: [Mobile Phones: Spying on Mobile Communications](https://ssd.eff.org/module/mobile-phones-spying-mobile-communications){target="_blank"} - EFF Surveillance Self-Defense，審閱日 2024-11-05。

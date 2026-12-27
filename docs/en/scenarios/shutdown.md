@@ -317,7 +317,7 @@ So the honest description of "Agreeing things with other people in advance" is a
 
 - [What everyone should be doing](./everyday-baseline.md): the shared baseline this page assumes you already have
 - [Journalists and source protection](./journalist.md): the full workflow for filing during an outage while protecting sources
-- [Activists and protest digital safety](./activist.md): another emergency contact and missing-person workflow, shaped by field conditions
+- [Activists and protest digital safety](./activist.md): what differs for organizers in the Asia-Pacific, including who vouches for each member of a group
 - [Offline reading](../offline.md): storing this site on your device, and managing what is kept there
 - [Browser tools](../utils/index.md): everything computes in your browser, and they work with no network once stored
 - [Tor relay globe](../games/tor-network.md): zoom to Taiwan for cable landing points, substations, power plants and the 345kV backbone

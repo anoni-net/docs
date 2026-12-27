@@ -91,13 +91,13 @@ iPhone 的 App 要先取得你的同意才能读取广告标识符，Android 默
 - 不同的手机常常一起移动、在同样的地点使用，分析人员就能推测它们属于同一个人
 - 每个人的通话对象组合几乎独一无二，换了号码之后又打给同样的家人与同事，新号码很快就会被认出来
 
-因此至少要做到：SIM 卡与手机都不重复使用、不同的手机不一起携带、不在相同的地点使用、不当成长期的方案、不同的手机不联系同一群人。这份清单还不完整，就已经很难做到[^ssd-other]。台湾的预付卡也要实名登记，取舍见 [社运行动者的数字准备](../scenarios/activist.md) 的〈一次性手机（burner）的取舍〉。
+因此至少要做到：SIM 卡与手机都不重复使用、不同的手机不一起携带、不在相同的地点使用、不当成长期的方案、不同的手机不联系同一群人。这份清单还不完整，就已经很难做到[^ssd-other]。台湾的预付卡也要实名登记，取舍见 [设备被检查或拿走时的准备](../tools/device-checks.md) 的〈手机号的登记名义〉。
 
 ## 手机被扣押时的取证
 
 手机取证已经是成熟的专业，取证人员把扣押的手机接上专用设备，能读出通话记录、照片、位置记录、App 数据与消息，包括 Signal、WhatsApp 这类加密通信 App 里的对话，有时还能救回已经删除的短信。取证的第一步是解锁，手机的安全机制能挡下一部分，但也曾经被取证设备突破[^ssd-other]。
 
-远程抹除可以在手机遗失或被偷时保护数据，但手机被执法机关扣押之后才抹除，在部分司法管辖区会被另外追究湮灭证据或妨碍侦查，后果可能比原本的案件还重[^ssd-other]。在台湾该如何处理，见 [社运行动者的数字准备](../scenarios/activist.md) 的〈删除「证据」前的合规考量〉，并先咨询律师。
+远程抹除可以在手机遗失或被偷时保护数据，但手机被执法机关扣押之后才抹除，在部分司法管辖区会被另外追究湮灭证据或妨碍侦查，后果可能比原本的案件还重[^ssd-other]。在台湾该如何处理，见 [社运行动者的数字准备](../scenarios/activist.md) 的〈删除记录与法律程序〉，并先咨询律师。
 
 ## 本页的来源与核对
 
@@ -116,7 +116,7 @@ iPhone 的 App 要先取得你的同意才能读取广告标识符，Android 默
 - [监控现在做得到什么](./surveillance-capability.md)：平台、电信、国家与商用间谍软件各自的能力边界
 - [手机隐私设置逐步指引](../tools/phone-privacy-settings.md)：位置权限、广告追踪与遗失遭窃的设置
 - [Metadata 是什么，为什么重要](./metadata.md)：通联记录为什么比内容更能看出一个人
-- [社运行动者的数字准备](../scenarios/activist.md)：一次性手机、现场的设备设置与法律支持
+- [设备被检查或拿走时的准备](../tools/device-checks.md)：出发前移走的内容、另一支手机与当天的锁定
 
 [^ssd-loc]: [Mobile Phones: Location Tracking](https://ssd.eff.org/module/mobile-phones-location-tracking){target="_blank"} - EFF Surveillance Self-Defense，审阅日 2024-11-05。
 [^ssd-spy]: [Mobile Phones: Spying on Mobile Communications](https://ssd.eff.org/module/mobile-phones-spying-mobile-communications){target="_blank"} - EFF Surveillance Self-Defense，审阅日 2024-11-05。

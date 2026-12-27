@@ -55,6 +55,7 @@ nav:
               - tools/bluetooth-tracker.md
               - tools/phishing.md
               - tools/device-encryption.md
+              - tools/device-checks.md
               - tools/malware.md
               - tools/online-banking.md
           - "Comparisons and hardening":

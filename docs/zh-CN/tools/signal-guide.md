@@ -179,7 +179,7 @@ Signal 常被用在社运、互助与工会的组织工作。大型群组如果�
 - **文件夹**：Android 可以把对话分到不同的文件夹，例如工作、家人、社区
 - **昵称**：点联系人的头像 >「昵称」，替同名或用假名的人取一个只有你看得到的名字，也可以加备注。Signal 看不到这些数据，但手机被取得时，备注可能泄漏对方的身份，风险高时备注写得笼统一点，或干脆不用[^ssd-groups]
 
-社运组织的群组设计与隔离，见 [社运行动者的数字准备](../scenarios/activist.md) 的〈通信群组的设计与隔离〉。
+社运组织的群组设计与隔离，见 [社运行动者的数字准备](../scenarios/activist.md) 的〈群组的分层〉。
 
 ## 本页的来源与核对
 
@@ -199,7 +199,7 @@ Signal 常被用在社运、互助与工会的组织工作。大型群组如果�
 - [匿名通讯工具比较](./messaging-comparison.md)：Signal、SimpleX、Session、Briar、Matrix 的差异
 - [端对端加密的保护范围](../basics/e2ee.md)：手机号注册、安全码与加密备份
 - [Signal Proxy](./signal-proxy.md)：Signal 被封锁时的连接方式
-- [社运行动者的数字准备](../scenarios/activist.md)：群组设计、现场通信与设备设置
+- [社运行动者的数字准备](../scenarios/activist.md)：群组的分层与规则、成员的验证与现场通信
 
 [^ssd-signal]: [How to: Use Signal](https://ssd.eff.org/module/how-to-use-signal){target="_blank"} - EFF Surveillance Self-Defense，审阅日 2026-06-15。
 [^ssd-groups]: [Creating and Managing Signal Groups](https://ssd.eff.org/module/creating-and-managing-signal-groups){target="_blank"} - EFF Surveillance Self-Defense，审阅日 2026-04-24。

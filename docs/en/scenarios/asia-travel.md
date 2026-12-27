@@ -69,7 +69,7 @@ For LGBTQ+ travelers specifically, the [border section of our LGBTQ+ guide](./lg
 
 How you carry the device through the checkpoint matters as much as what's on it. A few habits, none of which require special tools:
 
-- **Use a strong passcode, not biometrics, at the border**: A 6-or-more-digit PIN (better, an alphanumeric passphrase) is what protects the device. Turn off Face ID and fingerprint before you reach the checkpoint. A face or finger can be applied to a phone in seconds, sometimes without your active cooperation; a passcode you have to type is harder to compel and, in some jurisdictions, better protected legally[^2].
+- **Use a strong passcode, not biometrics, at the border**: A passcode of 8 to 12 random characters is what protects the device. Turn off Face ID and fingerprint before you reach the checkpoint. A face or finger can be applied to a phone in seconds, sometimes without your active cooperation; a passcode you have to type is harder to compel and, in some jurisdictions, better protected legally[^2].
 - **Power the device fully off before arrival**: A phone that has been unlocked since boot sits in an "after first unlock" state, where much of its data is decrypted in memory and far easier for forensic tools to extract. A full power-off returns it to the "before first unlock" state, where file-based encryption keeps data locked until the passcode is entered, and clears any in-memory unlock state[^3]. Powering off also disables biometrics on both iOS and Android until the next PIN entry.
 - **Stay calm and don't volunteer**: Don't offer to unlock, don't narrate what's on the device, don't hand over passwords unasked. Comply only with an explicit, lawful request, and know that the consequence of refusing varies enormously by jurisdiction (see below).
 - **Know the trade-off of refusing**: In some places refusal means denied entry; in others, device seizure; in a growing number, a criminal charge. Decide your line before you're at the desk, not in the moment.
@@ -107,7 +107,7 @@ Two questions come up often enough to answer directly: can you buy an anonymous 
 
     A foreign roaming number is not discreet there; it stands out and sits inside the same monitoring scope, and the cross-border-request threshold is not protection. The device itself may be inspected on entry: state-security officers have had explicit authority to check personal electronic devices since July 2024, and from 15 September 2026 the State Council's exit-and-entry provisions add an express power to require electronic data at the line, which puts mainland China at the top of the range described in the per-jurisdiction notes below. Swapping in a local SIM means real-name registration with a face check. Only the short prepaid validity carries over unchanged. Full context is in [posting on mainland Chinese platforms](./mainland-speech.md) and the mainland China entry in the per-jurisdiction section below.
 
-**The practical shape**: Keep the device and reuse it, resetting before each trip and not using it for daily life in between. Don't mix foreign and domestic SIMs in one handset. Get a domestic second line domestically if you need one, accepting that registration applies there too. Physical destruction is for a device that genuinely took on risk, and [our activists' guide](./activist.md) covers that end of the lifecycle.
+**The practical shape**: Keep the device and reuse it, resetting before each trip and not using it for daily life in between. Don't mix foreign and domestic SIMs in one handset. Get a domestic second line domestically if you need one, accepting that registration applies there too. Physical destruction is for a device that genuinely took on risk. If a case is already involved, ask a lawyer first.
 
 **What a burner does not fix**: Signing into your everyday email, social, or cloud accounts on the clean device defeats it entirely. So does contacting the same people, keeping the same hours, and appearing in the same places. Carrying both phones powered on at once lets cell-tower records pair them. The device is one layer; the account layer is in [maintaining multiple online identities](../basics/multiple-identities.md).
 
@@ -349,7 +349,7 @@ Treat a device that was taken away, even briefly, as possibly tampered with. Onc
 
 ### A device is lost or seized
 
-Lock it remotely and mark it lost from another device, report the SIM to the carrier, and change passwords for every service signed in on it, following [lost or stolen device](../help/index.md#Lost-or-stolen-device). If local authorities are holding it, contact your embassy or representative office and a lawyer as well.
+Lock it remotely and mark it lost from another device, report the SIM to the carrier, and change passwords for every service signed in on it, following [lost or stolen device](../help/index.md#Lost-or-stolen-device). Do not follow those steps if local authorities are holding it. Changing passwords or wiping it remotely can be treated as obstruction, so contact your embassy or representative office and a lawyer before you decide. See [Preparing for a device to be searched or taken](../tools/device-checks.md#Still-held-by-the-authorities).
 
 ### You are detained, out of contact, or questioned over something you posted
 
