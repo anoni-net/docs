@@ -12,10 +12,19 @@ This page adapts EFF Surveillance Self-Defense's [How to: Understand and Circumv
 
 !!! tip "Short on time? Start here"
 
+    - In Taiwan, a page titled "This Domain Name Has Been Blocked" usually means a fraud site, so close it. If it appears on a site you use every day, it may be a mistake
     - First check whether a site is blocked or simply down. OONI Probe can test this, but running it is risky in some countries
     - If only DNS is blocked, encrypted DNS usually gets you through
     - VPNs and Tor defeat more kinds of blocking, but the network can usually tell you are using them
     - In mainland China, the regulations prohibit individuals from using unapproved channels to reach the international internet, and individuals have been fined
+
+## Taiwan's "This Domain Name Has Been Blocked" page
+
+If you see this page in Taiwan, titled 「此網域已經遭到封鎖」 in Chinese, your ISP has redirected the domain to a notice on a government agency's order. The notice gives the law, the agency, the order number, and an email address and phone number for questions[^block-page]. On an `https://` address the browser usually shows a certificate warning first, because the notice page does not hold that site's certificate. Close the page at that point, and do not click through or enter anything.
+
+**Fraud sites** are the usual reason. The Criminal Investigation Bureau's [public list](https://data.gov.tw/dataset/176455){target="_blank"} has about 106,000 of them from December 2025 to November 2026, and it does not include every blocked domain, Xiaohongshu for one[^165-list]. If a text message, an ad, or a stranger's link brought you here, close the page. If you have already entered a password or card number there, or sent money, call Taiwan's anti-fraud hotline `165` and see [what to do after you clicked](../tools/phishing.md#If-you-already-clicked-or-typed-your-password).
+
+**Ordinary sites** are sometimes blocked by mistake. On 23 December 2026, LINE Pay, SHOPLINE, and the Public Television Service news site all went down because the bureau had put `cloudfront.net`, a domain shared by many websites, on its list. They began to recover at 6:25 that evening[^cloudfront][^pts-cloudfront]. A similar error hit Microsoft's `azurewebsites.net` in July 2025[^azure]. Both were lifted the same day, so waiting is an option. [Encrypted DNS](../tools/encrypted-dns.md) usually gets you through sooner, but you lose the ISP's filtering of listed fraud sites until you switch back. If you run the affected site, contact the agency named on the notice with the domain, the time, and a screenshot. You can also ask the ISP about the written order, which the ministry's procedure allows it to show to affected parties[^moda-rpz].
 
 ## Where blocking happens
 
@@ -47,7 +56,7 @@ Whoever runs your network may notice the tool you use and act against you or oth
 
 ## Sources and review
 
-Adapted from [How to: Understand and Circumvent Network Censorship](https://ssd.eff.org/module/understanding-and-circumventing-network-censorship){target="_blank"} in EFF's [Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"}, last reviewed on 2024-02-01 and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){target="_blank"}. We added Taiwan's blocking procedure, mainland China's regulations and cases, OONI's guidance on interpreting results and on risks, the current state of ECH, Tor Project's current bridge advice, and Signal Proxy details, each sourced in the footnotes. anoni.net is responsible for any differences from the original, and this page does not represent EFF's views.
+Adapted from [How to: Understand and Circumvent Network Censorship](https://ssd.eff.org/module/understanding-and-circumventing-network-censorship){target="_blank"} in EFF's [Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"}, last reviewed on 2024-02-01 and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){target="_blank"}. We added Taiwan's block page, recent wrongful blocks and blocking procedure, mainland China's regulations and cases, OONI's guidance on interpreting results and on risks, the current state of ECH, Tor Project's current bridge advice, and Signal Proxy details, each sourced in the footnotes. anoni.net is responsible for any differences from the original, and this page does not represent EFF's views.
 
 ## Where to go from here
 
@@ -58,6 +67,11 @@ Adapted from [How to: Understand and Circumvent Network Censorship](https://ssd.
 
 [^ssd-cens]: [How to: Understand and Circumvent Network Censorship](https://ssd.eff.org/module/understanding-and-circumventing-network-censorship){target="_blank"} - EFF Surveillance Self-Defense, last reviewed 2024-02-01.
 [^moda-rpz]: [運用 DNS RPZ 自律機制停止解析違法網站處理參考程序](https://www-api.moda.gov.tw/File/Get/moda/zh-tw/Qv1tZuiNEVfsLIl){target="_blank"} - Ministry of Digital Affairs (Chinese), January 2025.
+[^block-page]: Observed on 2026-12-28 by connecting from Taiwan to `xiaohongshu.com`, which ISPs there no longer resolve. The page cites the Fraud Crime Hazard Prevention Act and the Criminal Investigation Bureau, with an order number, an email address, and a phone number.
+[^165-list]: [165反詐騙諮詢專線_遭停止解析涉詐網站](https://data.gov.tw/dataset/176455){target="_blank"} - National Police Agency, Taiwan government open data (Chinese), downloaded 2026-12-28. 106,020 domains after removing duplicates.
+[^cloudfront]: [誤停止解析AWS CloudFront 刑事局：將檢討作業流程](https://news.ltn.com.tw/news/society/breakingnews/5683144){target="_blank"} - Liberty Times (Chinese), 2026-12-24.
+[^pts-cloudfront]: [打詐誤封共用網域波及合法服務 刑事局擬導入AI輔助檢核](https://news.pts.org.tw/article/841705){target="_blank"} - PTS News (Chinese), 2026-12-25.
+[^azure]: [微軟子網域Azure App Service遭內政部封鎖](https://www.bnext.com.tw/article/83846/azure-down-cib){target="_blank"} - Business Next (Chinese), 2025-07-11.
 [^xhs]: [小紅書遭依法中止連線 刑事局說明啟動處置原因](https://udn.com/news/story/124671/9185901){target="_blank"} - United Daily News (Chinese), 2025-12-06.
 [^xhs-extend]: [Chinese Social Media App Xiaohongshu Blocked Indefinitely Amid Fraud Concerns](https://www.taiwanplus.com/news/taiwan-news/taiwan-china-relations/261201006/chinese-social-media-app-xiaohongshu-blocked-indefinitely-amid-fraud-concerns){target="_blank"} - TaiwanPlus, December 2026.
 [^cf-ech]: [Encrypted Client Hello](https://developers.cloudflare.com/ssl/edge-certificates/ech/){target="_blank"} - Cloudflare Docs. Chrome: [Chrome Platform Status](https://chromestatus.com/feature/6196703843581952){target="_blank"}.
