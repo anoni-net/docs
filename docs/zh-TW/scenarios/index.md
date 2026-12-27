@@ -23,7 +23,7 @@ icon: material/account-group-outline
 
 <div class="grid cards" markdown>
 
-- :material-account-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[一般人平常該做到什麼](./everyday-baseline.md)**
+- :material-account-outline:{ .lg .middle } **[一般人平常該做到什麼](./everyday-baseline.md)**
 
     ---
 
@@ -35,25 +35,25 @@ icon: material/account-group-outline
 
 <div class="grid cards" markdown>
 
-- :material-newspaper-variant-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[記者保護消息來源](./journalist.md)**
+- :material-newspaper-variant-outline:{ .lg .middle } **[記者保護消息來源](./journalist.md)**
 
     ---
 
     從第一次接觸到報導刊出之後，消息來源在每個階段需要的保護，含台灣、香港與中國大陸的脈絡。
 
-- :material-account-voice:{ .lg .middle style="color: var(--cat-privacy);" } **[內部人員揭弊的數位準備](./whistleblower.md)**
+- :material-account-voice:{ .lg .middle } **[內部人員揭弊的數位準備](./whistleblower.md)**
 
     ---
 
     想揭露所屬機關或公司的不法時，行動前、行動中與行動後的準備，以及揭弊過程會留下的數位足跡。
 
-- :material-bullhorn-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[社運行動者的數位準備](./activist.md)**
+- :material-bullhorn-outline:{ .lg .middle } **[社運行動者的數位準備](./activist.md)**
 
     ---
 
     動員前、行動現場、行動之後與跨組織協作的準備，有固定會址的教會、協會與 NGO 同樣適用。
 
-- :material-vote-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[選舉觀察員的自保](./election-observer.md)**
+- :material-vote-outline:{ .lg .middle } **[選舉觀察員的自保](./election-observer.md)**
 
     ---
 
@@ -66,25 +66,25 @@ icon: material/account-group-outline
 
 <div class="grid cards" markdown>
 
-- :material-heart-multiple-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[LGBTQ+ 與性少數的匿名社交](./lgbtq.md)**
+- :material-heart-multiple-outline:{ .lg .middle } **[LGBTQ+ 與性少數的匿名社交](./lgbtq.md)**
 
     ---
 
     依出櫃節奏分層的帳號、交友 app 的風險、家人控管下的本機痕跡，以及跨國旅行的裝置準備。
 
-- :material-shield-account-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[家暴受害者的數位準備](./domestic-violence.md)**
+- :material-shield-account-outline:{ .lg .middle } **[家暴受害者的數位準備](./domestic-violence.md)**
 
     ---
 
     科技濫用的管道、不驚動對方的確認方式、證據保全，以及離開前後風險最高的那段期間。
 
-- :material-human-male-child:{ .lg .middle style="color: var(--cat-privacy);" } **[家長與孩子的網路隱私](./parents-youth.md)**
+- :material-human-male-child:{ .lg .middle } **[家長與孩子的網路隱私](./parents-youth.md)**
 
     ---
 
     從家庭的安全計畫出發，家長監護在路由器、裝置與 App 三層的能與不能，以及學校發的平板。
 
-- :material-school-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[學生的校園隱私](./students.md)**
+- :material-school-outline:{ .lg .middle } **[學生的校園隱私](./students.md)**
 
     ---
 
@@ -96,13 +96,13 @@ icon: material/account-group-outline
 
 <div class="grid cards" markdown>
 
-- :material-broadcast:{ .lg .middle style="color: var(--cat-privacy);" } **[在中國大陸的公開平台傳播資訊](./mainland-speech.md)**
+- :material-broadcast:{ .lg .middle } **[在中國大陸的公開平台傳播資訊](./mainland-speech.md)**
 
     ---
 
     實名與網號網證之後的環境、風險落在哪些層次，以及有效與安全之間的取捨。
 
-- :material-comment-alert-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[在新加坡與馬來西亞的網路發言](./singapore-malaysia-speech.md)**
+- :material-comment-alert-outline:{ .lg .middle } **[在新加坡與馬來西亞的網路發言](./singapore-malaysia-speech.md)**
 
     ---
 
@@ -114,19 +114,19 @@ icon: material/account-group-outline
 
 <div class="grid cards" markdown>
 
-- :material-bag-suitcase-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[出差與研討會的數位準備](./asia-travel.md)**
+- :material-bag-suitcase-outline:{ .lg .middle } **[出差與研討會的數位準備](./asia-travel.md)**
 
     ---
 
     東亞與東南亞十四地的網路審查、VPN 與 Tor 可達性、SIM 實名與入境查機對照，其他目的地附一組問自己 AI 的提問。
 
-- :material-sim-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[出國的門號與網路連線](./travel-connectivity.md)**
+- :material-sim-outline:{ .lg .middle } **[出國的門號與網路連線](./travel-connectivity.md)**
 
     ---
 
     原門號漫遊、旅遊 eSIM 與當地 SIM 卡各由誰登記身分、流量從哪裡出去，適用任何目的地。
 
-- :material-lan-disconnect:{ .lg .middle style="color: var(--cat-privacy);" } **[網路中斷時的準備與應對](./shutdown.md)**
+- :material-lan-disconnect:{ .lg .middle } **[網路中斷時的準備與應對](./shutdown.md)**
 
     ---
 
