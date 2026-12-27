@@ -5,7 +5,7 @@ icon: material/transit-connection-variant
 ---
 # :material-transit-connection-variant: Signal Proxy
 
-Signal Proxy 是一台架在没有封锁地区的转接服务器。被封锁地区的用户把它填进 Signal App，App 的连接先送到这台服务器，再由它转给 Signal 的正式服务器。在当地网络上看起来，用户只是连上一个普通的 HTTPS 网站。
+Signal Proxy 是一台架在没有封锁地区的转接服务器。被封锁地区的用户把它填进 Signal App，App 的连接先送到这台服务器，再由它转给 Signal 的正式服务器。这条连接在当地网络上看起来跟一般的 HTTPS 网站很像，但网络运营商仍可能看出你在用 Signal，见[使用前要知道的事](#使用前要知道的事)。
 
 这一页写给需要用 proxy 连接的人。想架一台提供给被封锁地区的人，准备、步骤与风险评估写在社区首页的 [Signal Proxy 架设指南](https://anoni.net/zh-cn/join/setup-signal-proxy/){target="_blank"}。
 
@@ -53,7 +53,7 @@ https://signal.tube/#proxy.example.com
 
 ### 手动填入
 
-取得的是主机名而非链接时，在 Signal 设定里找到代理服务器（Proxy）栏位填入。Android 在「数据与存储空间」底下，iOS 在「隐私」的「进阶」底下。App 版本改版时选单位置可能调整，找不到的话以官方的 [Proxy Support 说明](https://support.signal.org/hc/en-us/articles/360056052052-Proxy-Support){target="_blank"} 为准。
+取得的是主机名而非链接时，在 Signal 设定里找到代理服务器（Proxy）栏位填入。Android 在「数据和存储」底下，iOS 在「隐私」的「高级」底下。App 版本改版时选单位置可能调整，找不到的话以官方的 [Proxy Support 说明](https://support.signal.org/hc/en-us/articles/360056052052-Proxy-Support){target="_blank"} 为准。
 
 填的内容只有主机名（`proxy.example.com`），不要加 `https://` 或端口。存档后 App 会尝试连接，接上以后主画面上方会出现连接标示。
 
@@ -64,7 +64,7 @@ https://signal.tube/#proxy.example.com
 ## 使用前要知道的事
 
 - **proxy 运营者看得到你的 IP 与连接时间**。看不到消息内容、对象、群组成员，这些都在端对端加密里面。用谁的 proxy，等于把「某个 IP 在某个时间连了 Signal」的记录交给谁保管。
-- **proxy 不隐藏「你在用 Signal」这件事**。对你的 ISP 而言，流量看起来是连到某个普通网站，不过使用 Signal 本身在当地已构成风险时，proxy 解决不了这个问题。需要连使用行为都藏起来，要看 [Tor Browser 进阶设定](./tor-browser-advanced.md) 或移动设备上的 Orbot 这类方案。
+- **网络运营商**：proxy 不会隐藏你在用 Signal。经过 proxy 的连接看起来像一般网站，但 Signal 仍会有一部分域名查询走手机原本的 DNS，网络运营商可能会看到 Signal 的域名[^signal-dns]。地址已经公开的 proxy，连接本身也可能被认出来。使用 Signal 在当地已构成风险时，proxy 解决不了这个问题。需要连使用行为都藏起来，要看 [Tor Browser 进阶设定](./tor-browser-advanced.md) 或移动设备上的 Orbot 这类方案。
 - **公开张贴的链接寿命较短**。Signal 官方建议公开宣布自己架了 proxy，地址则透过私信给需要的人。一个地址在社交平台被大量转贴，通常很快就会被封。
 - **来源可信度要能追溯**。任何人都能架一台 proxy，地址最好来自你认得的组织或个人，而非来路不明的清单。
 
@@ -126,3 +126,5 @@ VPS、域名与 Docker 的条件，见[架设前的准备](https://anoni.net/zh-
 - [:material-server-network: Tor Relay 架设指南](https://anoni.net/zh-cn/join/setup-tor-relay/){target="_blank"}
 
 </div>
+
+[^signal-dns]: 依 2026-12-28 读到的 Signal 源代码，没有实机测试。[Android 版](https://github.com/signalapp/Signal-Android/blob/c05596c69b6af86bd7383ff32c30090f6d80d0d2/app/src/main/java/org/thoughtcrime/securesms/push/SignalServiceNetworkAccess.kt#L46){target="_blank"}查询服务器的域名时先用系统的 DNS，设了 proxy 也一样。[iOS 版](https://github.com/signalapp/Signal-iOS/blob/8bbac7867195482f5f91d51aa5f2d93d323adeda/SignalServiceKit/Network/OutageDetection.swift){target="_blank"}平常把域名交给 proxy 处理，连不上 Signal 时会查询 `uptime.signal.org`。

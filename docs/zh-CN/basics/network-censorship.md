@@ -122,7 +122,7 @@ Tor Browser 一定要从官方网站或官方管道下载。官网被封锁时�
 
 ### 通信软件的 Proxy
 
-Signal 或 WhatsApp 被封锁时，可以通过 Proxy 连接。消息仍然是端对端加密，Proxy 的经营者读不到内容，但看得到你的 IP[^ssd-cens]。Signal 的 Proxy 外观就像一般的加密网页流量，要在手机上设置，电脑版目前不支持。公开张贴的 Proxy 地址比较容易被封锁，私下分享比较能持久[^signal-proxy]。设置与自建方式见 [Signal Proxy](../tools/signal-proxy.md)。
+Signal 或 WhatsApp 被封锁时，可以通过 Proxy 连接。消息仍然是端对端加密，Proxy 的经营者不能读取内容，但会看到你的 IP[^ssd-cens]。Signal 的 Proxy 外观就像一般的加密网页流量，但网络运营商仍可能看出你在用 Signal。Proxy 要在手机上设置，电脑版目前不支持。公开张贴的 Proxy 地址比较容易被封锁，私下分享比较能持久[^signal-proxy]。设置与自建方式见 [Signal Proxy](../tools/signal-proxy.md)。
 
 ## 绕过工具本身的风险
 
