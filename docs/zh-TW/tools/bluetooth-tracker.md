@@ -19,6 +19,8 @@ iPhone 與 Android 都內建偵測功能，有不明追蹤器跟著你移動一�
 
     停用追蹤器之後，對方會發現位置不再更新，可能改用更危險的方式。處理之前先讀 [家暴受害者的數位準備](../scenarios/domestic-violence.md) 的〈離開是風險最高的時刻〉，或撥 `113` 保護專線討論安全計畫。
 
+    可以查看你手機或家庭方案的人，也可能發現你安裝了偵測用的 App。
+
 !!! tip "時間有限的話，先看這幾點"
 
     - iPhone 更新到 iOS 17.5 以上、Android 6.0 以上，系統就會自動警示 AirTag 與相容的追蹤器，前提是藍牙、定位與通知都開著
@@ -74,7 +76,7 @@ Apple 與 Google 的說明頁都沒有把 Samsung SmartTag 與 Tile 列為相容
     - **播放聲音**：讓追蹤器發出聲音。無法播放時，可能是物品已經不在身邊、擁有者就在附近，或識別碼已經變更
     - **尋找附近**：未知的物品是 AirTag，而且你的 iPhone 有超寬頻晶片時，畫面會顯示到 AirTag 的距離與方向
 
-    向「家人共享」群組的成員借用物品時，通知裡可以把該物品的警示關閉一天或永久關閉。懷疑追蹤器是伴侶或家人放的，不要選永久關閉，之後它跟著你移動時就不會再提醒。之前收到的警示列在「尋找」>「物品」最下方的「在你身旁偵測到未知的物品」[^apple]。
+    向「家人共享」群組的成員借用物品時，通知裡可以把該物品的警示關閉一天或永久關閉。懷疑追蹤器是伴侶或家人放的，這兩個選項都不要選。選了永久關閉，它再跟著你移動時，你不會收到任何警示。之前收到的警示列在「尋找」>「物品」最下方的「在你身旁偵測到未知的物品」[^apple]。
 
 === "Android"
 
@@ -95,7 +97,7 @@ Apple 與 Google 的說明頁都沒有把 Samsung SmartTag 與 Tile 列為相容
 
     「設定」>「安全與緊急救援」>「不明追蹤器警示」>「立即掃描」，大約 10 秒完成。結果只列出不在擁有者身邊的追蹤器。Android 11 以上不必開啟位置資訊也能掃描[^google]。
 
-    Google 的說明頁沒有把 Samsung SmartTag 與 Tile 列在支援範圍[^google]。要偵測 SmartTag，三星手機用 SmartThings 內建的搜尋（見「Samsung Galaxy」分頁），其他品牌可以安裝 AirGuard，Android 版偵測得到 AirTag、Samsung SmartTag 與「尋找中心」的追蹤器[^airguard]。
+    Google 的說明頁沒有把 Samsung SmartTag 與 Tile 列在支援範圍[^google]。要偵測 SmartTag，三星手機用 SmartThings 內建的搜尋（見「Samsung Galaxy」分頁），其他品牌的手機可以安裝 AirGuard，Android 版偵測得到 AirTag、Samsung SmartTag 與「尋找中心」的追蹤器[^airguard]。
 
 === "iPhone"
 
@@ -107,9 +109,15 @@ Apple 與 Google 的說明頁都沒有把 Samsung SmartTag 與 Tile 列為相容
 
 === "Samsung Galaxy"
 
-    AirTag 與「尋找中心」的追蹤器，用 Android 內建的不明追蹤器警示偵測，步驟見「Android」分頁。三星手機的「安全與緊急救援」選單名稱是「安全與緊急狀況」。
+    AirTag 與「尋找中心」的追蹤器，照上方「手機的自動警示」與這一節的「Android」分頁操作。三星手機的「安全與緊急救援」選單名稱是「安全與緊急狀況」。
 
-    SmartTag 要另外在 SmartThings App 裡開啟。進入「生活」>「Find」的設定，在未知標籤偵測（Unknown tag detection）裡打開警示（Unknown tag alerts）。同一個畫面可以選「Search for unknown tags near you」立即搜尋附近的標籤，只能找到與 SmartThings Find 相容的標籤[^samsung]。中文介面的選項名稱可能與此不同，找不到時用 App 裡的搜尋。
+    SmartTag 的警示要另外在 SmartThings App 裡打開[^samsung]：
+
+    1. 進入「生活」>「Find」，點三個點的圖示，選「設定」
+    2. 點 Unknown tag detection（未知標籤偵測），打開 Unknown tag alerts（未知標籤警示）
+    3. 要立即搜尋時，選 Search for unknown tags near you（搜尋附近的未知標籤），再按 Start。只能找到與 SmartThings Find 相容的標籤
+
+    中文是本站的翻譯，台灣介面的選項名稱可能不同，找不到時用 App 裡的搜尋。
 
 ## 找到追蹤器之後
 
@@ -117,8 +125,8 @@ Apple 與 Google 的說明頁都沒有把 Samsung SmartTag 與 Tile 列為相容
 
 ### 保留證據
 
-- 截圖警示畫面與地圖
-- AirTag：把 iPhone 或有 NFC 的 Android 手機頂端（Android 也可能在背面）靠近 AirTag 白色那一面，會打開一個網頁，顯示序號與註冊者電話號碼的末四碼。電話可能是另外申辦的門號[^apple][^ssd]
+- 截圖警示畫面與地圖，不要同步到對方可以查看的 iCloud 或 Google 帳號
+- AirTag：把 iPhone 或有 NFC 的 Android 手機頂端（Android 手機的感應處也可能在背面）靠近 AirTag 白色那一面，會打開一個網頁，顯示序號與註冊者電話號碼的末四碼，把網頁截圖。電話可能是另外申辦的門號[^apple][^ssd]
 - AirTag 的擁有者如果把它標示為遺失，網頁會顯示擁有者留下的聯絡資訊[^apple]
 - 其他品牌：照手機畫面的指示取得裝置 ID，部分追蹤器的機身印有序號[^google]
 
@@ -132,7 +140,11 @@ Apple 與 Google 的說明頁都沒有把 Samsung SmartTag 與 Tile 列為相容
 
 覺得有立即危險時，先到人多的公共場所，再撥 `110`。警方可以向 Apple 等廠商調閱擁有者的資料，會需要追蹤器的序號或裝置 ID[^apple]。
 
-在台灣，[跟蹤騷擾防制法](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080211&flno=3){target="_blank"} 第 3 條把「監視、觀察、跟蹤或知悉特定人行蹤」列為跟蹤騷擾行為之一，要件是反覆或持續、違反對方意願、與性或性別有關，並使對方心生畏怖，足以影響日常生活或社會活動[^stalking]。行為人為了騷擾某個人，轉而跟蹤他的配偶、家人或關係密切的人時，不必與性或性別有關也可能構成。警察調查後認為有犯罪嫌疑時，應核發書面告誡給行為人。是否構成要看個案，報案時把上面保留的證據一併帶著。家暴相關的保護令與求助管道見 [家暴受害者的數位準備](../scenarios/domestic-violence.md) 的〈台灣的求助管道與法律〉。
+在台灣，反覆或持續用追蹤器掌握你的行蹤，可能構成[跟蹤騷擾防制法](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080211&flno=3){target="_blank"}第 3 條的跟蹤騷擾。要件是違反你的意願、與性或性別有關，並讓你心生畏怖，足以影響日常生活或社會活動[^stalking]。被跟蹤的是你的配偶、直系血親、同住親屬或關係密切的人時，與性或性別無關也可能構成。是否構成要看個案，報案時把上面保留的證據一併帶著。
+
+警察調查後認為有犯罪嫌疑時，會核發書面告誡（警方要求行為人停止的正式文書），你也可以主動請求[^stalking-warning]。告誡會直接送到對方手上，對方會知道有人報案。沒有立即危險時，報案前先跟 `113` 或社工討論安全計畫，報案時也向警方說明你的顧慮。
+
+對方是家人、同住的伴侶，或現在、曾經交往的對象時，保護令要依家庭暴力防治法聲請，求助管道見 [家暴受害者的數位準備](../scenarios/domestic-violence.md) 的〈台灣的求助管道與法律〉。
 
 ## 偵測的限制
 
@@ -156,7 +168,7 @@ Apple 與 Google 的說明頁都沒有把 Samsung SmartTag 與 Tile 列為相容
 
 - iPhone：Apple 支援〈如果收到提示指出有 AirTag、AirPods、「尋找」網絡配件或相容的藍牙位置追蹤裝置在你身邊，該如何處理〉，該頁的發佈日期是 2026-03-24 <!-- docs-style-lint: disable-line -->
 - Android：Android 說明中心〈尋找不明追蹤器〉
-- Samsung Galaxy：Samsung 美國支援頁，台灣介面的名稱沒有核對
+- Samsung Galaxy：Samsung 美國與阿聯支援頁，2026 年 12 月核對，SmartThings 台灣介面的名稱沒有核對
 
 照著做卻找不到選項，歡迎到社群的線上聊天室（[Matrix 公開 room](https://anoni.net/services/){target="_blank"}）告訴我們手機型號與系統版本，我們會查證後更新。
 
@@ -173,3 +185,4 @@ Apple 與 Google 的說明頁都沒有把 Samsung SmartTag 與 Tile 列為相容
 [^airguard]: [AirGuard](https://github.com/seemoo-lab/AirGuard){target="_blank"} - 達姆施塔特工業大學 Secure Mobile Networking Lab，以及 App Store 與 Google Play 上的 App 說明。iPhone 版最近一次更新是 2025-05，Android 版是 2026-09。
 [^samsung]: [Use SmartThings Find with the SmartThings app](https://www.samsung.com/us/support/answer/ANS10004549/){target="_blank"} - Samsung 美國支援頁。開啟警示與手動搜尋的步驟見 [How to disable SmartTag 2 location tracking](https://www.samsung.com/ae/support/mobile-devices/how-to-disable-smarttag-2-location-tracking/){target="_blank"} - Samsung 阿聯支援頁，2025-06-19 更新。
 [^stalking]: [跟蹤騷擾防制法 第 3 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080211&flno=3){target="_blank"} - 全國法規資料庫。
+[^stalking-warning]: [跟蹤騷擾防制法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0080211){target="_blank"} 第 4 條與第 5 條 - 全國法規資料庫。
