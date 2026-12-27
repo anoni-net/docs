@@ -135,6 +135,7 @@ iPhone 與 iPad 的設定見 Apple 的〈設定分級保護控制管理來孩子
 
 - [威脅模型如何建立](../basics/threat-model.md)：本頁六個問題的完整版
 - [手機隱私設定逐步指引](../tools/phone-privacy-settings.md)：權限、廣告追蹤與位置分享的設定
+- [共用裝置與帳號的隱私](../tools/shared-home.md)：全家共用帳號時彼此可以看到的內容，以及如何分開
 - [LGBTQ+ 與性少數的匿名社交](./lgbtq.md)：家人控管下的帳號與本機痕跡，從孩子這一邊看
 - [社群平台怎麼收集你的資料](../basics/platform-tracking.md)：孩子在用的平台蒐集了什麼
 

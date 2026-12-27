@@ -58,6 +58,7 @@ nav:
               - tools/device-checks.md
               - tools/contact-plan.md
               - tools/share-files.md
+              - tools/shared-home.md
               - tools/malware.md
               - tools/online-banking.md
           - "Comparisons and hardening":

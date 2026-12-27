@@ -135,6 +135,7 @@ iPhone 与 iPad 的设置见 Apple 的〈设置家长控制管理孩子的 iPhon
 
 - [威胁模型如何建立](../basics/threat-model.md)：本页六个问题的完整版
 - [手机隐私设置逐步指引](../tools/phone-privacy-settings.md)：权限、广告追踪与位置分享的设置
+- [共用设备与账号的隐私](../tools/shared-home.md)：全家共用账号时彼此可以看到的内容，以及如何分开
 - [LGBTQ+ 与性少数的匿名社交](./lgbtq.md)：家人控管下的账号与本机痕迹，从孩子这一边看
 - [社交平台怎么收集你的数据](../basics/platform-tracking.md)：孩子在用的平台搜集了什么
 
