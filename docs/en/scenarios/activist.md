@@ -32,6 +32,7 @@ Local organizations that once absorbed this kind of risk, the Civil Human Rights
 
 ## Where to go from here
 
+- [A contact plan with family and colleagues](../tools/contact-plan.md) — check-ins, an outside contact, and rules for group chats
 - [Preparing for a device to be searched or taken](../tools/device-checks.md) — the shared steps for before, during, and after, with the rules in Taiwan
 - [What an ordinary person should actually do](./everyday-baseline.md) — the shared baseline underneath every scenario, which this page assumes you already have
 - [Attending a Protest](https://ssd.eff.org/module/attending-protest){target="_blank"} — the canonical guide, in multiple languages

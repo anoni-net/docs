@@ -191,7 +191,7 @@ iPhone 与 Pixel 的操作步骤 2026 年 12 月依 Apple 支持与 Android 帮�
 
 - [设备加密与数据抹除](./device-encryption.md)：电脑与手机的全盘加密，以及恢复密钥的保存
 - [手机的位置追踪与监控手法](../basics/phone-surveillance.md)：基站、生物识别与手机取证
-- [网络中断时的准备与应对](../scenarios/shutdown.md#跟人事先约好的事)：失联时由谁做什么，事先如何谈好
+- [亲友与伙伴的联系约定](./contact-plan.md)：失联时由谁做什么，事先如何谈好
 - [紧急求救](../help/index.md)：设备遗失、账号被盗与求助专线
 
 [^ssd-protest]: [Attending a Protest](https://ssd.eff.org/module/attending-protest){target="_blank"} - EFF Surveillance Self-Defense，审阅日 2026-06-26。

@@ -113,30 +113,19 @@ The household also needs information you can read without turning anything on: e
 
 ## Agreeing things with other people in advance
 
-The hardest part of an outage is usually not the missing tools, it is not being able to reach one specific person. The contact list is on the phone, the network is not, and all those numbers reach nobody. And a contact list was never going to hold something like "where to wait for them when you cannot get through".
+During an outage the numbers in your contact list may not connect, so settle other ways to reach the people who matter. Whom to include, the six things to agree and how to confirm someone's identity are in [a contact plan with family and colleagues](../tools/contact-plan.md). Make one with that page, then add what is specific to an outage.
 
-This section is one task in five steps: agree it, write it down, go over it together, walk it once, and revisit it. Most people do half of the first step. For how well evidenced any of this is, see "How well evidenced this is" below.
+### What an outage adds { #One-the-six-things-to-agree-on }
 
-### One, the six things to agree on
-
-- **Who:** The people you have to reach during an outage. Keep the list short, three to five. A longer one is neither memorable nor workable
-- **A main channel and a backup channel:** The two should fail for different reasons, see the next subsection
-- **Where to look when you cannot get through:** A physical place plus a fixed window, for example between six and seven each evening
-- **How to confirm it is really them:** What tells you a message arriving over an unfamiliar channel came from the person you think it did
-- **How long without word before you prepare, and before you act:** Two stages rather than one
-- **Who makes the call afterwards, and in what order people get contacted:** Several people knowing and nobody moving first is the most common way these arrangements fail
-
-The two-stage timing comes from the communications plan template the [Rory Peck Trust](https://rorypecktrust.org/get-help/safety/risk-assessment/creating-a-communications-plan/){target="_blank"} gives freelance journalists. The wording sits in the PDF that page offers for download: "emergency preparations being considered after xx hours and activated after xx hours", with both figures left blank to fill in. With a single threshold there are only two states past that point, still waiting and something is wrong. The stretch in between, where you could check the itinerary and call around without alerting anyone outside the group, gets skipped.
-
-There is no standard answer for how many hours. Neither [CPJ](https://cpj.org/2018/09/basic-preparedness-risk-assessment/){target="_blank"} nor the Rory Peck Trust template offers a default. Both leave the check-in frequency to be settled between you and your designated contact before you go.
-
-As for the order in which people get contacted afterwards, most templates leave that blank too. A reasonable starting point is nearest first: a local contact or your own organisation, with official channels later. That ordering has no documented source behind it, so how you arrange it is your own call.
+- **Where and when to meet:** when every channel is down, meeting is all that is left. Write down the daily time window, the place, and whether to try again the next day
+- **When the clock starts:** in an outage nobody in the area has been heard from, so count the waiting time from when connectivity returns, or go by whether the person turns up
+- **Who does what at home:** see [Agree who does what with the people you live with](#Agree-who-does-what-with-the-people-you-live-with) above
 
 ### Two, the backup channel has to fail differently
 
-The most common way to fill this in is one messaging app as the main channel and a second messaging app as the backup. Both need the internet, so both go down on the same day, which leaves you with no backup at all.
+A common mistake is to use one messaging app as the main channel and another as the backup. Both need the internet, so both go down on the same day.
 
-Three things get mistaken for backups:
+Direct Bluetooth apps, broadcasts and services that need the other person online all get mistaken for backups:
 
 - **Direct Bluetooth apps such as Bridgefy:** These skip the carrier and the internet, passing a message from one nearby phone to the next. Each hop covers roughly a hundred metres and the relay depends on a dense crowd, which works at a protest and not for reaching people spread across a city. They are also less secure than an ordinary messaging app: academic work showed twice over that Bridgefy users could be tracked and messages forged, the second time after it had adopted Signal's encryption protocol ([reverse engineering in 2020](https://eprint.iacr.org/2021/214){target="_blank"}, [follow-up work in 2022](https://www.usenix.org/conference/usenixsecurity22/presentation/albrecht){target="_blank"}). Do not make it your only backup
 - **Broadcast:** Iran's data hidden in satellite television signals, the shortwave service the BBC opened during the crisis in Sudan, and the Ukrainian government's requirement that radio stations hold at least three days of power during blackouts were all genuinely used. All of them run one way. Receiving a broadcast is a different thing from reaching a person
@@ -144,44 +133,19 @@ Three things get mistaken for backups:
 
 At least one backup should not go over the internet. Myanmar in early 2021 is the clearest case on record: the operator confirmed voice and SMS stayed open after the coup while data was cut. How far a landline holds up varies by event: residents in Cuba in 2021 said theirs was down for half an hour, Iran in 2019 has [measurement showing a partial shutdown of telephony services](https://netblocks.org/reports/internet-disrupted-in-iran-amid-fuel-protests-in-multiple-cities-pA25L18b){target="_blank"}, and in Kashmir in August 2019 landlines, fixed broadband and mobile went down together. A landline is not a guaranteed floor. Its value is that it fails under different conditions than the network.
 
-### Three, whoever checks has to know the answer already
+### Confirming identity once connectivity returns { #Three-whoever-checks-has-to-know-the-answer-already }
 
-After an outage you get a message from someone claiming to be one of the people in your arrangement, and you need to judge whether it really is them.
+People often change numbers or apps around an outage, so confirm who is writing before you act on a message. Call back on the original number, then ask the agreed question if it does not connect or the phone may not be with its owner. See [confirming it is really them](../tools/contact-plan.md#Confirming-it-is-really-them).
 
-You ask a question only the two of you know the answer to. **Whoever is doing the checking has to know the correct answer**, otherwise asking settles nothing. So the answer stays with you. What it must not do is sit next to the question, because anything on the same piece of paper gets found together.
+### Paper copies { #Four-the-trade-off-in-writing-it-down }
 
-Military challenge and password work the same way. Both sides agree the words beforehand. The sentry knows the correct reply and does not offer it, waiting for the person approaching to say it first. On D-Day the challenge was "flash" and the reply "thunder".
+Notes and password managers are out of reach once a phone is dead, lost or taken, and a long power cut will drain it, so keep the plan on paper. If you may be searched, do not carry the full version. See [what to put on paper](../tools/contact-plan.md#What-to-put-on-paper).
 
-Proof-of-life forms (used in kidnap negotiation to establish that a hostage is alive and that the words are really theirs, through a question agreed in advance) commonly write down both the questions and the answers, because that document exists to be handed to the negotiator who checks the replies against it. The price is that it has to be encrypted, access-controlled, and reviewed every three years.
+### Trying the meeting place and the backup { #Five-three-steps-after-the-conversation }
 
-The workable middle ground is to write the questions, agree the answers in person, and keep those in your heads. If you cannot hold them there, put them in a password manager or an encrypted note, stored apart from the questions.
+Walk to the meeting place once and check that you can reach it at night, on holidays and in a crowd. Lifts and public transport may stop in a power cut, so allow for that when you choose it.
 
-**One limit to know going in:** if you cannot remember the answers for three to five different people, the check fails at the moment you need it. Pick questions whose answers you are certain to retain. A shared experience holds better than a fact, so "how late was the train we waited for" beats "what number is your street".
-
-There is a related but different idea worth separating out, the duress code, meaning "am I saying this freely". People trained in this are consistent about it: memorise the code rather than write it down, because once it leaks, the defending side has no way of knowing, and goes on trusting a signal the other party can now produce at will.
-
-### Four, the trade-off in writing it down
-
-What you cannot remember is not a plan, and what you write down is one more thing that can be found on you. There is no correct answer here. It depends on who you are protecting yourself from.
-
-**If what you are facing is an accident**, going missing, ending up in hospital, being separated from people, then whoever finds the paper has no reason to go after anyone else on it, and writing it out in full is fine.
-
-**If you or anyone on the list can be stopped and searched, have their home searched, or be questioned at a border, and knowing the wrong people is itself treated as evidence**, then the full list should not travel with you. Protest safety guides commonly suggest writing a single legal hotline number on your arm in permanent marker, on the grounds that possessions are confiscated on arrest. A list of three to five contacts with meeting times, places and verification methods is an order of magnitude denser than that.
-
-The middle ground is to split it:
-
-- **What travels with you:** code names, channels, one meeting point and the two waiting times. No real names
-- **What stays at home or with one person on the list:** who each person is and where to find them, the steps to take once contact is lost, and the questions that confirm identity
-
-Professional templates already split it this way. The Rory Peck Trust communications plan and proof-of-life document are two separate files, not one. Wartime resistance networks followed the same logic, keeping cells down to a few people who each knew only their own single contact, so that an arrest gave up as little as possible.
-
-### Five, three steps after the conversation
-
-**Go over it together:** Fill in your own version, then read it through item by item with every person on the list. Only a version you have gone through together counts. An agreement written down by one side is one the other side has never heard of. Each side keeps the answers to the verification questions in their own head, rather than sending them over the same channel to confirm.
-
-**Walk it once:** Actually go to the meeting point, and check it can be reached at night, at the weekend, and when the area is crowded. Try the backup channel once, and confirm the landline is still in service and that the person actually picks up. A backup channel that only exists on paper differs from no backup at all only in how it makes you feel.
-
-**Revisit it:** Changing jobs, moving house, changing contact details, or a change in anyone's situation are all reasons to check the content still holds. When it changes, change the version date, and tell whoever holds the old copy that it is void. Otherwise two people end up with different meeting points.
+Call the backup number once to confirm it is in service and that the person picks up. For a landline, unplug the phone and the modem and try again: handsets that need mains power, and phone service over fiber or cable, may stop working in a power cut.
 
 ## Working during an outage
 
@@ -290,7 +254,7 @@ What is documented as having worked is a different set of things: landlines stay
 
 Organisers in Pakistan in 2025 are recorded as having agreed meeting points in advance. But the "be water" tactic in Hong Kong in 2019 deliberately avoided fixed assembly points, on the grounds that fixed leadership and locations in 2014 had made people easier to target. The same practice cuts in opposite directions for finding family and for street protest.
 
-So the honest description of "Agreeing things with other people in advance" is a reasonable precaution rather than a historically proven mainstay. That does not make it not worth doing: going over it together and walking it once need nobody's validation, cost little, and once done are done. Without those two, however complete the content, it is only a piece of paper.
+"Agreeing things with other people in advance" is therefore a reasonable precaution, and we have found no record of it working in a past event. It costs little and is still worth doing, as long as you go over it with everyone on the list and try it once.
 
 ## What this page does not do
 

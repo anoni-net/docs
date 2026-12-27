@@ -183,7 +183,7 @@ iPhone 與 Pixel 的操作步驟 2026 年 12 月依 Apple 支援與 Android 說�
 
 - [裝置加密與資料抹除](./device-encryption.md)：電腦與手機的全碟加密，以及復原金鑰的保存
 - [手機的位置追蹤與監控手法](../basics/phone-surveillance.md)：基地台、生物辨識與手機鑑識
-- [網路中斷時的準備與應對](../scenarios/shutdown.md#跟人事先約好的事)：失聯時由誰做什麼，事先如何談好
+- [親友與夥伴的聯絡約定](./contact-plan.md)：失聯時由誰做什麼，事先如何談好
 - [緊急求救](../help/index.md)：裝置遺失、帳號被盜與求助專線
 
 [^ssd-protest]: [Attending a Protest](https://ssd.eff.org/module/attending-protest){target="_blank"} - EFF Surveillance Self-Defense，審閱日 2026-06-26。
