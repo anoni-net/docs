@@ -53,7 +53,7 @@ https://signal.tube/#proxy.example.com
 
 ### 手动填入
 
-取得的是主机名而非链接时，在 Signal 设定里找到代理服务器（Proxy）栏位填入。Android 在「数据与存储空间」底下，iOS 在「隐私」的「进阶」底下。App 版本改版时选单位置可能调整，找不到的话以官方的 [Proxy Support 说明](https://support.signal.org/hc/en-us/articles/360056052052-Proxy-Support){target="_blank"} 为准。
+取得的是主机名而非链接时，在 Signal 设定里找到代理服务器（Proxy）栏位填入。Android 在「数据和存储」底下，iOS 在「隐私」的「高级」底下。App 版本改版时选单位置可能调整，找不到的话以官方的 [Proxy Support 说明](https://support.signal.org/hc/en-us/articles/360056052052-Proxy-Support){target="_blank"} 为准。
 
 填的内容只有主机名（`proxy.example.com`），不要加 `https://` 或端口。存档后 App 会尝试连接，接上以后主画面上方会出现连接标示。
 
