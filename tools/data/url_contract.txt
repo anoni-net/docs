@@ -1187,6 +1187,7 @@
 	#Back-up-before-you-go-and-watch-the-cloud-double-edge
 	#Buying-a-burner-abroad-and-taking-it-home
 	#Change-log
+	#Conferences
 	#Device-minimization-and-border-crossings-in-Asia
 	#Hong-Kong
 	#If-something-goes-wrong
