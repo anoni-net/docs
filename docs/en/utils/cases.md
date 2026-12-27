@@ -1,10 +1,10 @@
 ---
-title: Utilities in practice
+title: Browser tools in practice
 description: Nine concrete situations, each walking through the utilities in order from start to finish. They cover an advertising profile, a job application, a secondhand listing, a suspicious link, a new colleague's device review, a list for an outside partner, a workshop, a file from a source, and screenshots for a submission.
 icon: material/transit-connection-variant
 ---
 
-# :material-transit-connection-variant: Utilities in practice
+# :material-transit-connection-variant: Browser tools in practice { #Utilities-in-practice }
 
 Each utility covers one action, and one thing on your plate usually runs through two or three of them. The nine situations below each walk one of those paths from start to finish. The everyday cases assume no particular role or threat. The cases at work are written against the kinds of work this site serves. For a short table of which tools go with which task, see [How the tools connect](index.md#How-the-tools-connect).
 

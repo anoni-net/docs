@@ -10,7 +10,7 @@ icon: material/qrcode
 <noscript>
 <div class="admonition warning">
 <p class="admonition-title">這個工具需要 JavaScript</p>
-<p>運算在你的裝置上進行，所以需要瀏覽器執行程式。Tor Browser 調到 Safest 會把 JavaScript 全部關掉，工具就不會出現。處理方式見<a href="../#用-Tor-Browser-的話有一個衝突要知道">小工具區的說明</a>。</p>
+<p>運算在你的裝置上進行，所以需要瀏覽器執行程式。Tor Browser 調到 Safest 會把 JavaScript 全部關掉，工具就不會出現。處理方式見<a href="../#用-Tor-Browser-的話有一個衝突要知道">瀏覽器工具區的說明</a>。</p>
 </div>
 </noscript>
 </div>
@@ -67,7 +67,7 @@ QR 編碼交給 [qrcode-generator](https://github.com/kazuhikoarase/qrcode-gener
 
 ## Gears 檔案工作台
 
-社群另外開發的[Gears 檔案工作台](https://anoni.net/gears/qrcode/){target="_blank"}也能產生 QR code，另外有 Wi-Fi、聯絡資料、活動、位置、Email、電話與簡訊的格式，手機的相機掃到之後會直接帶出對應的動作（Gears 跟這一區的差別見[小工具首頁](index.md#Gears-檔案工作台)）。
+社群另外開發的[Gears 檔案工作台](https://anoni.net/gears/qrcode/){target="_blank"}也能產生 QR code，另外有 Wi-Fi、聯絡資料、活動、位置、Email、電話與簡訊的格式，手機的相機掃到之後會直接帶出對應的動作（Gears 跟這一區的差別見[瀏覽器工具首頁](index.md#Gears-檔案工作台)）。
 
 ## 離線可用
 

@@ -22,7 +22,7 @@ Where a page goes depends on who it is written for. Anything that assumes the re
 |---|---|
 | [Start](../start/index.md) | Starting paths by role, from civil society and newsrooms to everyday readers |
 | [Guides](../guides/index.md) | Concepts, tools and scenarios, from basic to in-depth |
-| [Utilities](../utils/index.md) | Tools that run in your browser and never upload your data |
+| [Browser tools](../utils/index.md) | Tools that run in your browser and never upload your data |
 | [Software Changelog](../changelog/index.md) | Release updates for anonymity tools and common operating systems |
 
 The region we cover is Mainland China, Hong Kong, Macau, Singapore, Malaysia, Taiwan, and the Chinese-speaking diaspora moving between them. Taiwan is the only place we can speak to first-hand. Everything else rests on public sources and contacts in those places, and pages say so where they rely on second-hand material.

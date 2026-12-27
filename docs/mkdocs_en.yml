@@ -90,7 +90,7 @@ nav:
           - scenarios/asia-travel.md
           - scenarios/travel-connectivity.md
           - scenarios/shutdown.md
-  - !ENV [NAV_UTILS, "Utilities"]:
+  - !ENV [NAV_UTILS, "Browser tools"]:
       - utils/index.md
       # Fourteen utilities in one flat list need 732px in the mobile drawer. That
       # fills a 390x844 screen exactly and leaves only eleven of them visible on

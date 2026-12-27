@@ -83,7 +83,7 @@ offline_assets:
 <noscript>
 <div class="admonition warning">
 <p class="admonition-title">這個工具需要 JavaScript</p>
-<p>運算在你的裝置上進行，所以需要瀏覽器執行程式。Tor Browser 調到 Safest 會把 JavaScript 全部關掉，工具就不會出現。處理方式見<a href="../#用-Tor-Browser-的話有一個衝突要知道">小工具區的說明</a>。</p>
+<p>運算在你的裝置上進行，所以需要瀏覽器執行程式。Tor Browser 調到 Safest 會把 JavaScript 全部關掉，工具就不會出現。處理方式見<a href="../#用-Tor-Browser-的話有一個衝突要知道">瀏覽器工具區的說明</a>。</p>
 </div>
 </noscript>
 </div>
@@ -152,7 +152,7 @@ age -d -o note.txt note.txt.age
 
 ## Gears 檔案工作台
 
-社群另外開發的[Gears 檔案工作台](https://anoni.net/gears/encrypt/){target="_blank"}的加密一樣輸出 age 格式，可以用密語或對方的公鑰加密，完成的畫面附上給對方的解密說明。另外有 [age 金鑰產生器](https://anoni.net/gears/age-keygen/){target="_blank"}與[加密一段文字](https://anoni.net/gears/text-crypt/){target="_blank"}（Gears 跟這一區的差別見[小工具首頁](index.md#Gears-檔案工作台)）。
+社群另外開發的[Gears 檔案工作台](https://anoni.net/gears/encrypt/){target="_blank"}的加密一樣輸出 age 格式，可以用密語或對方的公鑰加密，完成的畫面附上給對方的解密說明。另外有 [age 金鑰產生器](https://anoni.net/gears/age-keygen/){target="_blank"}與[加密一段文字](https://anoni.net/gears/text-crypt/){target="_blank"}（Gears 跟這一區的差別見[瀏覽器工具首頁](index.md#Gears-檔案工作台)）。
 
 ## 離線可用
 

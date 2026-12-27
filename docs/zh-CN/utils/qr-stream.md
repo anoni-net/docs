@@ -10,7 +10,7 @@ icon: material/animation-play-outline
 <noscript>
 <div class="admonition warning">
 <p class="admonition-title">这个工具需要 JavaScript</p>
-<p>运算在你的设备上进行，所以需要浏览器执行程序。Tor Browser 调到 Safest 会把 JavaScript 全部关掉，工具就不会出现。处理方式见<a href="../#用-Tor-Browser-的话有一个冲突要知道">小工具区的说明</a>。</p>
+<p>运算在你的设备上进行，所以需要浏览器执行程序。Tor Browser 调到 Safest 会把 JavaScript 全部关掉，工具就不会出现。处理方式见<a href="../#用-Tor-Browser-的话有一个冲突要知道">浏览器工具区的说明</a>。</p>
 </div>
 </noscript>
 </div>
@@ -267,7 +267,7 @@ U 盘赢在三件事。快得多，几 MB 的东西一秒钟就好。动作小�
 
 ## 用了谁的程序
 
-编码交给 [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator){target="_blank"}（MIT 许可），解码交给 [jsQR](https://github.com/cozmo/jsQR){target="_blank"}（Apache-2.0 许可，[许可全文](vendor/jsQR-LICENSE.txt)），两份都原封不动放在 `utils/vendor/` 底下，跟[生成器](qrcode.md)与[读取器](qr-read.md)共用同一份。这一区用到的第三方组件都列在[小工具首页](index.md#用了谁的程序)。
+编码交给 [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator){target="_blank"}（MIT 许可），解码交给 [jsQR](https://github.com/cozmo/jsQR){target="_blank"}（Apache-2.0 许可，[许可全文](vendor/jsQR-LICENSE.txt)），两份都原封不动放在 `utils/vendor/` 底下，跟[生成器](qrcode.md)与[读取器](qr-read.md)共用同一份。这一区用到的第三方组件都列在[浏览器工具首页](index.md#用了谁的程序)。
 
 切张、拼回与那些检查是自己写的，测试在 `tools/test_qrstream.mjs`。那支拿真的两个函式库走完整条路（编码、放大成像素、解码），并且刻意漏张、乱序、改掉字节、中途换文件，确认每一种都得到该有的结果。
 

@@ -1,13 +1,13 @@
 ---
-title: 小工具
+title: 瀏覽器工具
 subtitle: 離線可用的工具與 3D 互動
 description: 在瀏覽器裡直接執行的小工具，全部不送出任何資料，存進裝置之後沒有網路也能用。
 icon: material/tools
 ---
 
-# :material-tools: 小工具
+# :material-tools: 瀏覽器工具 { #小工具 }
 
-站上的文章說明怎麼保護自己，小工具區放的是可以直接按的東西。共同的規則有四條：
+站上的文章說明怎麼保護自己，瀏覽器工具區放的是可以直接按的東西。共同的規則有四條：
 
 - 全部在你的瀏覽器裡運算，不送出任何資料
 - 存進裝置之後沒有網路也能用，斷網可用本身就是「沒有偷送東西」的證明
@@ -16,11 +16,11 @@ icon: material/tools
 
 ## 用 Tor Browser 的話有一個衝突要知道
 
-[Tor Browser 的安全等級](../tools/tor-browser-advanced.md)調到 Safest 會把 JavaScript 全部關掉，小工具區的工具就整頁不動。
+[Tor Browser 的安全等級](../tools/tor-browser-advanced.md)調到 Safest 會把 JavaScript 全部關掉，這一區的工具就整頁不動。
 
 衝突在於，安全等級頁的指引寫的是在「來路不明的釣魚連結、不熟悉的網域」時把等級調高，而收到可疑連結正是最需要用[隱形字元偵測](invisible.md)或 [QR code 讀取器](qr-read.md)查一下的時候。
 
-處理方式是把兩件事分開。可疑的網站用高安全等級去開，把要查的文字或圖片複製出來之後切回 Standard，查完再調回去。小工具區的工具不連外，在 Standard 等級下打開它們不會增加你在該可疑網站上的暴露。
+處理方式是把兩件事分開。可疑的網站用高安全等級去開，把要查的文字或圖片複製出來之後切回 Standard，查完再調回去。這一區的工具不連外，在 Standard 等級下打開它們不會增加你在該可疑網站上的暴露。
 
 ## 目前有的
 
@@ -131,7 +131,7 @@ icon: material/tools
 | 檔案要託人帶走或放進隨身碟 | [密語與密碼產生器](passphrase.md)抽一組密語，[本機檔案加密](age.md)封起來，[檔案雜湊比對](hash.md)讓收的人核對 |
 | 臨時要一組之後找得回來的密碼 | [密語與密碼產生器](passphrase.md)抽，[passkey 鑰匙](passkey.md)當鑰匙，[我的準備清單](checklist.md)記下已經做到哪裡 |
 
-走完一整條路徑長什麼樣，[小工具的使用情境](cases.md)用九件具體的事各走一遍。日常情境那組不需要你先有特殊身分或特別的處境，工作情境那組對著站上服務的幾種工作寫。
+走完一整條路徑長什麼樣，[瀏覽器工具的使用情境](cases.md)用九件具體的事各走一遍。日常情境那組不需要你先有特殊身分或特別的處境，工作情境那組對著站上服務的幾種工作寫。
 
 ### 日常情境
 
@@ -187,7 +187,7 @@ icon: material/tools
 
 ## 用了誰的程式
 
-小工具區大部分的程式是自己寫的，放在 [anoni-net/docs](https://github.com/anoni-net/docs/tree/main/docs/zh-TW/js){target="_blank"} 底下。有幾樣東西來自別人，原封不動放進來，不做任何修改：
+瀏覽器工具區大部分的程式是自己寫的，放在 [anoni-net/docs](https://github.com/anoni-net/docs/tree/main/docs/zh-TW/js){target="_blank"} 底下。有幾樣東西來自別人，原封不動放進來，不做任何修改：
 
 | 元件 | 用在 | 授權 | 授權文字在哪 |
 |---|---|---|---|
@@ -208,7 +208,7 @@ icon: material/tools
 
 ## 沒有收進來的東西
 
-需要連到外部服務才能運作的功能不會收進小工具區，因為連線本身就違反「離線可用」與「不送出資料」兩條規則。網路測量請用 [OONI Probe](https://anoni.net/projects/asn-coverage/what-is-ooni/){target="_blank"}，它是設計來做網路測量的工具，資料的處理方式也公開。
+需要連到外部服務才能運作的功能不會收進瀏覽器工具區，因為連線本身就違反「離線可用」與「不送出資料」兩條規則。網路測量請用 [OONI Probe](https://anoni.net/projects/asn-coverage/what-is-ooni/){target="_blank"}，它是設計來做網路測量的工具，資料的處理方式也公開。
 
 分享連結也不會有。把結果存起來給別人看，聽起來只是方便，實際上是把內容送到伺服器，而工具本體仍然在瀏覽器裡運算，畫面上看不出差別。JSONFormatter 與 CodeBeautify 這兩個貼上型工具站就是這樣，政策裡寫著九成九的工具在瀏覽器裡處理，那句話是真的，但同時有一顆存檔按鈕，存下來的內容預設公開，搜尋引擎索引得到。資安團隊 watchTowr Labs 在 2025 年[從那裡取得八萬多份提交、超過 5 GB](https://labs.watchtowr.com/stop-putting-your-passwords-into-random-websites-yes-seriously-you-are-the-problem/){target="_blank"}，涵蓋五年份的內容，裡面有資料庫密碼、雲端金鑰與企業內部帳號。兩站的政策都寫著不要拿它存機密資料，看到的人不多。
 

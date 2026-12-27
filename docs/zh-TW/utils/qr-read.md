@@ -10,7 +10,7 @@ icon: material/qrcode-scan
 <noscript>
 <div class="admonition warning">
 <p class="admonition-title">這個工具需要 JavaScript</p>
-<p>運算在你的裝置上進行，所以需要瀏覽器執行程式。Tor Browser 調到 Safest 會把 JavaScript 全部關掉，工具就不會出現。處理方式見<a href="../#用-Tor-Browser-的話有一個衝突要知道">小工具區的說明</a>。</p>
+<p>運算在你的裝置上進行，所以需要瀏覽器執行程式。Tor Browser 調到 Safest 會把 JavaScript 全部關掉，工具就不會出現。處理方式見<a href="../#用-Tor-Browser-的話有一個衝突要知道">瀏覽器工具區的說明</a>。</p>
 </div>
 </noscript>
 </div>
@@ -96,13 +96,13 @@ QR code 裡放得進的不只網址。掃到之後直接動作的 App 不會先�
 
 ## 解碼用的是誰的程式
 
-解碼交給 [jsQR](https://github.com/cozmo/jsQR){target="_blank"}（Apache-2.0 授權，[授權全文](vendor/jsQR-LICENSE.txt)），原封不動放在 `utils/vendor/` 底下。這一區用到的第三方元件都列在[小工具首頁](index.md#用了誰的程式)。
+解碼交給 [jsQR](https://github.com/cozmo/jsQR){target="_blank"}（Apache-2.0 授權，[授權全文](vendor/jsQR-LICENSE.txt)），原封不動放在 `utils/vendor/` 底下。這一區用到的第三方元件都列在[瀏覽器工具首頁](index.md#用了誰的程式)。
 
 解碼要抓出 QR code 在畫面裡的位置、把歪斜的角度校正回來，還要還原被遮住或髒污的部分，比編碼大得多。測試用[產生器](qrcode.md)頁面的 qrcode-generator 產生已知內容的碼，再交給 jsQR 讀回來比對，兩個各自獨立的函式庫互相驗證。
 
 ## Gears 檔案工作台
 
-社群另外開發的[Gears 檔案工作台](https://anoni.net/gears/qr-read/){target="_blank"}也能讀 QR code，另外認得登機證、商品條碼與電子發票這類條碼，以及付款碼、Tor bridge 與 passkey 跨裝置登入的 QR code，有風險的格式會另外提醒（Gears 跟這一區的差別見[小工具首頁](index.md#Gears-檔案工作台)）。
+社群另外開發的[Gears 檔案工作台](https://anoni.net/gears/qr-read/){target="_blank"}也能讀 QR code，另外認得登機證、商品條碼與電子發票這類條碼，以及付款碼、Tor bridge 與 passkey 跨裝置登入的 QR code，有風險的格式會另外提醒（Gears 跟這一區的差別見[瀏覽器工具首頁](index.md#Gears-檔案工作台)）。
 
 ## 離線可用
 

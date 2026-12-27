@@ -31,7 +31,7 @@ anoni-net-docs/
 |------|------|
 | 開始 | 依身分挑一條閱讀路徑 |
 | 指南 | 緊急求救，以及概念、工具、場景三組。工具依「連線層」、「環境層」、「日常隱私基本功」分類。外部研究報告與指引的中譯 2026-11 搬到社群首頁的[報告與指引中譯](https://anoni.net/library/) |
-| 小工具 | 在瀏覽器內執行的隱私工具：威脅模型清單與準備清單、密語產生、本機檔案加密、passkey 鑰匙、QR code 產生與讀取、QR code 影格串流、檔案雜湊比對、PDF 頁面整理、metadata 清除、截圖遮蔽、網址清理、隱形字元偵測，以及「你的瀏覽器透露了什麼」。底下的「互動與呈現」放洋蔥路由與會合點的動畫、Tor 中繼地球儀 |
+| 瀏覽器工具 | 在瀏覽器內執行的隱私工具：威脅模型清單與準備清單、密語產生、本機檔案加密、passkey 鑰匙、QR code 產生與讀取、QR code 影格串流、檔案雜湊比對、PDF 頁面整理、metadata 清除、截圖遮蔽、網址清理、隱形字元偵測，以及「你的瀏覽器透露了什麼」。底下的「互動與呈現」放洋蔥路由與會合點的動畫、Tor 中繼地球儀 |
 | 資訊更新 | Tor Browser、Tails、OnionShare、通訊軟體的更新日誌，以及作業系統與瀏覽器已遭利用的漏洞 |
 | 關於文件站 | 文件站介紹、目前的閱讀方式、離線內容管理 |
 
@@ -41,7 +41,7 @@ anoni-net-docs/
 
 - 三語系內容分別存放於 `docs/zh-TW/`、`docs/zh-CN/`、`docs/en/`，各有一份 mkdocs 設定檔。預設語系 zh-TW 建在根路徑
 - 外掛：`charts`（Vega-Lite）、`social`（Open Graph 卡片）、`privacy`（建置時把 CDN 資源取回本地）、`git-revision-date-localized`、`redirects`
-- 小工具區的運算全部在瀏覽器內完成，不送出使用者輸入。對應的守門測試放在 `tools/`
+- 瀏覽器工具區的運算全部在瀏覽器內完成，不送出使用者輸入。對應的守門測試放在 `tools/`
 - PWA 與離線閱讀：`docs/zh-TW/sw.js` 提供離線路徑，建置時由 `docs/hooks/offline_index.py` 產出各語系的 `offline-index.json`，離線內容管理頁據此列出可下載的章節
 - 三種部署目標：Clearnet（S3 加 Cloudflare）、Tor Onion（同一個 bucket 的另一個 prefix）、IPFS（IPNS 名稱指向最新版本）
 
@@ -52,7 +52,7 @@ anoni-net-docs/
 | 群組 | 內容 |
 |------|------|
 | 編輯標準 | `docs_style_lint.py` 把社群首頁[寫作風格規範](https://anoni.net/join/writing-style/)可機器判斷的部分做成檢查。三語系都掃，中英各一組規則。細節見 [`tools/README.md`](./tools/README.md) |
-| 前端守門測試 | 小工具區每一支 js 的行為驗證：取樣與熵、QR code 編碼往返、指紋示範頁不送出資料、網址清理不誤刪必要參數、隱形字元偵測的誤判案例。分析事件另有白名單測試，擋住搜尋詞之類的內容被送出 |
+| 前端守門測試 | 瀏覽器工具區每一支 js 的行為驗證：取樣與熵、QR code 編碼往返、指紋示範頁不送出資料、網址清理不誤刪必要參數、隱形字元偵測的誤判案例。分析事件另有白名單測試，擋住搜尋詞之類的內容被送出 |
 | 離線與 PWA | service worker 的離線路徑、語言偏好導向、離線索引分組、離線內容管理頁的介面，以及預快取清單與建置產物的比對 |
 | 建置一致性 | `check_theme_assets.py` 比對 `overrides/base.html` 與 `sw.js` 寫死的主題資產雜湊與實際安裝的版本，升級 mkdocs-material 漏同步時會擋下來 |
 | 地球儀資料 | `gen_*.py` 產生 `docs/zh-TW/games/tor-network/` 的靜態 JSON，`publish_games_data.sh` 在正式機重生並發布會持續變動的那幾份 |
@@ -100,7 +100,7 @@ sh run_en.sh       # en
 # 編輯標準自檢，CI 對變更的 Markdown 執行同一支
 python3 tools/docs_style_lint.py docs/zh-TW/<變更的檔案>.md
 
-# 改到小工具或 service worker 時，一併執行對應測試
+# 改到瀏覽器工具或 service worker 時，一併執行對應測試
 node tools/test_sw_offline.mjs
 ```
 
@@ -123,7 +123,7 @@ workflow 執行完，clearnet 與 onion 兩份產物就上線。IPFS 的產物�
 | Workflow | 觸發 | 內容 |
 |----------|------|------|
 | `BuildDocs` | push `docs` 分支、手動 | 建置三語系、處理 Open Graph 圖片、以 `aws s3 sync --delete` 上傳 clearnet 與 onion 產物、上傳 IPFS 的打包檔、由 `cf_purge.py` 清除這次產出網址的 Cloudflare 快取 |
-| `docs-style-lint` | PR | 對變更到的 Markdown 與小工具 UI 字串執行編輯標準掃描。error 級擋 merge，warn 級只標 annotation |
+| `docs-style-lint` | PR | 對變更到的 Markdown 與瀏覽器工具 UI 字串執行編輯標準掃描。error 級擋 merge，warn 級只標 annotation |
 | `invisible-chars` | PR | 全站隱形字元掃描。零寬字元、BOM、Markdown 裡的不斷行空白會擋 merge |
 | `tools-tests` | PR | `tools/` 底下零相依的測試，執行完不到十秒 |
 | `games-checks` | PR | Tor 中繼地球儀的互動與版面檢查（headless Chrome） |
@@ -204,7 +204,7 @@ A multilingual site built on [MkDocs Material](https://squidfunk.github.io/mkdoc
 |---------|---------|
 | Start | Reading paths by who you are |
 | Guides | Emergency help, plus concepts, tools, and scenarios. Tools are grouped by connection layer, environment layer, and everyday privacy basics. Translations of external research reports and guidance moved to [Translated Reports and Guidance](https://anoni.net/en/library/) on the community homepage in 2026-11 |
-| Utilities | Privacy tools that run entirely in the browser: threat-model and preparation checklists, passphrase generator, local file encryption, passkeys, QR code generator and reader, QR code frame streaming, file hash comparison, PDF page tools, metadata stripper, screenshot redaction, URL cleaner, invisible-character detector, and a page showing what your browser reveals. The interactive section under it has the onion routing and rendezvous animations and the Tor relay globe |
+| Browser tools | Privacy tools that run entirely in the browser: threat-model and preparation checklists, passphrase generator, local file encryption, passkeys, QR code generator and reader, QR code frame streaming, file hash comparison, PDF page tools, metadata stripper, screenshot redaction, URL cleaner, invisible-character detector, and a page showing what your browser reveals. The interactive section under it has the onion routing and rendezvous animations and the Tor relay globe |
 | Updates | Changelogs for Tor Browser, Tails, OnionShare, messaging apps, and exploited flaws in operating systems and browsers |
 | About the Docs | Introduction to the docs site, how you are reading it, offline content manager |
 
@@ -214,7 +214,7 @@ Regulatory analysis, technical articles, notes on reading measurement data, guid
 
 - Content for the three locales lives in `docs/zh-TW/`, `docs/zh-CN/`, and `docs/en/`, each with its own mkdocs config. The default locale zh-TW is built at the site root
 - Plugins: `charts` (Vega-Lite), `social` (Open Graph cards), `privacy` (fetches CDN assets locally at build time), `git-revision-date-localized`, `redirects`
-- Everything in the utilities section computes in the browser and sends no user input anywhere. The matching guard tests live under `tools/`
+- Everything in the browser tools section computes in the browser and sends no user input anywhere. The matching guard tests live under `tools/`
 - PWA and offline reading: `docs/zh-TW/sw.js` handles the offline path, and `docs/hooks/offline_index.py` emits a per-locale `offline-index.json` at build time that the offline content manager reads to list downloadable sections
 - Three deployment targets: clearnet (S3 plus Cloudflare), Tor Onion (a second prefix in the same bucket), and IPFS (an IPNS name pointing at the latest build)
 
@@ -225,7 +225,7 @@ Cross-subproject scripts, mostly dependency-free, triggered by GitHub Actions on
 | Group | Content |
 |-------|---------|
 | Style linting | `docs_style_lint.py` turns the machine-checkable parts of the [writing style](https://anoni.net/en/join/writing-style/) rules on the community site into a linter. It scans all three locales with separate Chinese and English rule sets. See [`tools/README.md`](./tools/README.md) |
-| Frontend guard tests | Behavioral checks for every script in the utilities section: sampling and entropy, QR code encode/decode round-trip, the fingerprint demo sending nothing, the URL cleaner not stripping required parameters, false-positive cases for invisible-character detection. Analytics events have their own allowlist test that keeps content such as search terms from being sent |
+| Frontend guard tests | Behavioral checks for every script in the browser tools section: sampling and entropy, QR code encode/decode round-trip, the fingerprint demo sending nothing, the URL cleaner not stripping required parameters, false-positive cases for invisible-character detection. Analytics events have their own allowlist test that keeps content such as search terms from being sent |
 | Offline and PWA | Service worker offline paths, language preference routing, offline index grouping, the offline content manager UI, and a precache-list comparison against build output |
 | Build consistency | `check_theme_assets.py` compares the theme asset hashes hardcoded in `overrides/base.html` and `sw.js` against the installed version, catching a missed sync after a mkdocs-material upgrade |
 | Globe data | `gen_*.py` produces the static JSON under `docs/zh-TW/games/tor-network/`, and `publish_games_data.sh` regenerates and publishes the files that keep changing |
@@ -273,7 +273,7 @@ Running `mkdocs build -f mkdocs_en.yml` directly lets variables such as `DOCS_DI
 # Style self-check; CI runs the same linter on changed Markdown
 python3 tools/docs_style_lint.py docs/zh-TW/<changed-file>.md
 
-# When touching a utility script or the service worker, run its test
+# When touching a browser tool script or the service worker, run its test
 node tools/test_sw_offline.mjs
 ```
 
@@ -296,7 +296,7 @@ Pushing `docs` does not always trigger a build. The trigger paths are limited to
 | Workflow | Trigger | Content |
 |----------|---------|---------|
 | `BuildDocs` | push to `docs`, manual | Builds all three locales, processes Open Graph images, uploads clearnet and onion output with `aws s3 sync --delete`, uploads the IPFS bundle, then purges the Cloudflare cache for the produced URLs via `cf_purge.py` |
-| `docs-style-lint` | PR | Runs the style linter over changed Markdown and utility UI strings. Error-level rules block merge, warn-level rules only annotate |
+| `docs-style-lint` | PR | Runs the style linter over changed Markdown and browser tool UI strings. Error-level rules block merge, warn-level rules only annotate |
 | `invisible-chars` | PR | Repository-wide invisible-character scan. Zero-width characters, BOM, and non-breaking spaces in Markdown block merge |
 | `tools-tests` | PR | The dependency-free tests under `tools/`, finishing in under ten seconds |
 | `games-checks` | PR | Interaction and layout checks for the Tor relay globe (headless Chrome) |

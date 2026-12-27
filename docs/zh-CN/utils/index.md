@@ -1,13 +1,13 @@
 ---
-title: 小工具
+title: 浏览器工具
 subtitle: 离线可用的工具与 3D 互动
 description: 在浏览器里直接执行的小工具，全部不送出任何数据，存进设备之后没有网络也能用。
 icon: material/tools
 ---
 
-# :material-tools: 小工具
+# :material-tools: 浏览器工具 { #小工具 }
 
-站上的文章说明怎么保护自己，小工具区放的是可以直接按的东西。共同的规则有四条：
+站上的文章说明怎么保护自己，浏览器工具区放的是可以直接按的东西。共同的规则有四条：
 
 - 全部在你的浏览器里运算，不送出任何数据
 - 存进设备之后没有网络也能用，断网可用本身就是「没有偷送东西」的证明
@@ -16,11 +16,11 @@ icon: material/tools
 
 ## 用 Tor Browser 的话有一个冲突要知道
 
-[Tor Browser 的安全等级](../tools/tor-browser-advanced.md)调到 Safest 会把 JavaScript 全部关掉，小工具区的工具就整页不动。
+[Tor Browser 的安全等级](../tools/tor-browser-advanced.md)调到 Safest 会把 JavaScript 全部关掉，这一区的工具就整页不动。
 
 冲突在于，安全等级页的指引写的是在「来路不明的钓鱼链接、不熟悉的域名」时把等级调高，而收到可疑链接正是最需要用[隐形字符检测](invisible.md)或 [QR code 读取器](qr-read.md)查一下的时候。
 
-处理方式是把两件事分开。可疑的网站用高安全等级去开，把要查的文字或图片复制出来之后切回 Standard，查完再调回去。小工具区的工具不连外，在 Standard 等级下打开它们不会增加你在该可疑网站上的暴露。
+处理方式是把两件事分开。可疑的网站用高安全等级去开，把要查的文字或图片复制出来之后切回 Standard，查完再调回去。这一区的工具不连外，在 Standard 等级下打开它们不会增加你在该可疑网站上的暴露。
 
 ## 目前有的
 
@@ -131,7 +131,7 @@ icon: material/tools
 | 文件要托人带走或放进 U 盘 | [密语与密码生成器](passphrase.md)抽一组密语，[本机文件加密](age.md)封起来，[文件哈希比对](hash.md)让收的人核对 |
 | 临时要一组之后找得回来的密码 | [密语与密码生成器](passphrase.md)抽，[passkey 钥匙](passkey.md)当钥匙，[我的准备清单](checklist.md)记下已经做到哪里 |
 
-走完一整条路径长什么样，[小工具的使用场景](cases.md)用九件具体的事各走一遍。日常场景那组不需要你先有特殊身份或特别的处境，工作场景那组对着站上服务的几种工作写。
+走完一整条路径长什么样，[浏览器工具的使用场景](cases.md)用九件具体的事各走一遍。日常场景那组不需要你先有特殊身份或特别的处境，工作场景那组对着站上服务的几种工作写。
 
 ### 日常场景
 
@@ -187,7 +187,7 @@ icon: material/tools
 
 ## 用了谁的程序
 
-小工具区大部分的程序是自己写的，放在 [anoni-net/docs](https://github.com/anoni-net/docs/tree/main/docs/zh-TW/js){target="_blank"} 底下。有几样东西来自别人，原封不动放进来，不做任何修改：
+浏览器工具区大部分的程序是自己写的，放在 [anoni-net/docs](https://github.com/anoni-net/docs/tree/main/docs/zh-TW/js){target="_blank"} 底下。有几样东西来自别人，原封不动放进来，不做任何修改：
 
 | 组件 | 用在 | 授权 | 授权文字在哪 |
 |---|---|---|---|
@@ -208,7 +208,7 @@ icon: material/tools
 
 ## 没有收进来的东西
 
-需要连到外部服务才能运作的功能不会收进小工具区，因为连接本身就违反「离线可用」与「不送出数据」两条规则。网络测量请用 [OONI Probe](https://anoni.net/zh-cn/projects/asn-coverage/what-is-ooni/){target="_blank"}，它是设计来做网络测量的工具，数据的处理方式也公开。
+需要连到外部服务才能运作的功能不会收进浏览器工具区，因为连接本身就违反「离线可用」与「不送出数据」两条规则。网络测量请用 [OONI Probe](https://anoni.net/zh-cn/projects/asn-coverage/what-is-ooni/){target="_blank"}，它是设计来做网络测量的工具，数据的处理方式也公开。
 
 分享链接也不会有。把结果存起来给别人看，听起来只是方便，实际上是把内容送到服务器，而工具本体仍然在浏览器里运算，画面上看不出差别。JSONFormatter 与 CodeBeautify 这两个粘贴型工具站就是这样，政策里写着九成九的工具在浏览器里处理，那句话是真的，但同时有一颗存档按钮，存下来的内容默认公开，搜索引擎索引得到。安全团队 watchTowr Labs 在 2025 年[从那里取得八万多份提交、超过 5 GB](https://labs.watchtowr.com/stop-putting-your-passwords-into-random-websites-yes-seriously-you-are-the-problem/){target="_blank"}，涵盖五年份的内容，里面有数据库密码、云端密钥与企业内部账号。两站的政策都写着不要拿它存机密数据，看到的人不多。
 

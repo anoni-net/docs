@@ -84,7 +84,7 @@ These run in your browser, and your files and text never leave your device.
 - [:material-marker: <span>**Redact a screenshot**<small>Cover names, numbers and faces</small></span>](./utils/redact.md)
 - [:material-link-variant-remove: <span>**Clean a URL**<small>Drop tracking parameters before sharing</small></span>](./utils/clean-url.md)
 - [:material-dice-multiple-outline: <span>**Generate a passphrase**<small>Strong and still easy to remember</small></span>](./utils/passphrase.md)
-- [:material-toolbox-outline: <span>**All utilities**<small>Encryption, QR codes, connection checks</small></span>](./utils/index.md)
+- [:material-toolbox-outline: <span>**All browser tools**<small>Encryption, QR codes, connection checks</small></span>](./utils/index.md)
 
 </div>
 

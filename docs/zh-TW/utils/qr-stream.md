@@ -10,7 +10,7 @@ icon: material/animation-play-outline
 <noscript>
 <div class="admonition warning">
 <p class="admonition-title">這個工具需要 JavaScript</p>
-<p>運算在你的裝置上進行，所以需要瀏覽器執行程式。Tor Browser 調到 Safest 會把 JavaScript 全部關掉，工具就不會出現。處理方式見<a href="../#用-Tor-Browser-的話有一個衝突要知道">小工具區的說明</a>。</p>
+<p>運算在你的裝置上進行，所以需要瀏覽器執行程式。Tor Browser 調到 Safest 會把 JavaScript 全部關掉，工具就不會出現。處理方式見<a href="../#用-Tor-Browser-的話有一個衝突要知道">瀏覽器工具區的說明</a>。</p>
 </div>
 </noscript>
 </div>
@@ -267,7 +267,7 @@ QR code 只是一種把資料畫成圖的方法，它沒有加密。播放中的
 
 ## 用了誰的程式
 
-編碼交給 [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator){target="_blank"}（MIT 授權），解碼交給 [jsQR](https://github.com/cozmo/jsQR){target="_blank"}（Apache-2.0 授權，[授權全文](vendor/jsQR-LICENSE.txt)），兩份都原封不動放在 `utils/vendor/` 底下，跟[產生器](qrcode.md)與[讀取器](qr-read.md)共用同一份。這一區用到的第三方元件都列在[小工具首頁](index.md#用了誰的程式)。
+編碼交給 [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator){target="_blank"}（MIT 授權），解碼交給 [jsQR](https://github.com/cozmo/jsQR){target="_blank"}（Apache-2.0 授權，[授權全文](vendor/jsQR-LICENSE.txt)），兩份都原封不動放在 `utils/vendor/` 底下，跟[產生器](qrcode.md)與[讀取器](qr-read.md)共用同一份。這一區用到的第三方元件都列在[瀏覽器工具首頁](index.md#用了誰的程式)。
 
 切張、拼回與那些檢查是自己寫的，測試在 `tools/test_qrstream.mjs`。那支拿真的兩個函式庫走完整條路（編碼、放大成像素、解碼），並且刻意漏張、亂序、改掉位元組、中途換檔案，確認每一種都得到該有的結果。
 

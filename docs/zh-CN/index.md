@@ -1,6 +1,6 @@
 ---
 title: 首页
-description: 写给一般人的个人隐私手册，从手机、账号到上网记录，整理成可以照着做的步骤，另有按处境的准备、浏览器里直接用的小工具与紧急求助，整站可以存进手机离线阅读。
+description: 写给一般人的个人隐私手册，从手机、账号到上网记录，整理成可以照着做的步骤，另有按处境的准备、可以直接使用的浏览器工具与紧急求助，整站可以存进手机离线阅读。
 icon: material/home-circle
 hide:
   - navigation
@@ -73,7 +73,7 @@ hide:
 
 </div>
 
-## 直接使用的小工具 { #实际操作看看 }
+## 直接使用的浏览器工具 { #实际操作看看 }
 
 在浏览器里运行，文件与文字不会离开你的设备。
 
@@ -84,7 +84,7 @@ hide:
 - [:material-marker: <span>**截图遮蔽**<small>遮掉姓名、电话与脸</small></span>](./utils/redact.md)
 - [:material-link-variant-remove: <span>**清理网址**<small>拿掉追踪参数再转贴</small></span>](./utils/clean-url.md)
 - [:material-dice-multiple-outline: <span>**生成密语与密码**<small>好记又够强的主密码</small></span>](./utils/passphrase.md)
-- [:material-toolbox-outline: <span>**全部小工具**<small>加密、QR code、连接检查</small></span>](./utils/index.md)
+- [:material-toolbox-outline: <span>**全部浏览器工具**<small>加密、QR code、连接检查</small></span>](./utils/index.md)
 
 </div>
 

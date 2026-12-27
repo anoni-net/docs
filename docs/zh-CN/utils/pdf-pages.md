@@ -18,7 +18,7 @@ offline_assets:
 <noscript>
 <div class="admonition warning">
 <p class="admonition-title">这个工具需要 JavaScript</p>
-<p>运算在你的设备上进行，所以需要浏览器执行程序。Tor Browser 调到 Safest 会把 JavaScript 全部关掉，工具就不会出现。处理方式见<a href="../#用-Tor-Browser-的话有一个冲突要知道">小工具区的说明</a>。</p>
+<p>运算在你的设备上进行，所以需要浏览器执行程序。Tor Browser 调到 Safest 会把 JavaScript 全部关掉，工具就不会出现。处理方式见<a href="../#用-Tor-Browser-的话有一个冲突要知道">浏览器工具区的说明</a>。</p>
 </div>
 </noscript>
 </div>
@@ -85,7 +85,7 @@ offline_assets:
 
 ## Gears 文件工作台
 
-只想交出 PDF 的其中几页时，社区另外开发的[Gears 文件工作台](https://anoni.net/gears/zh-cn/pdf-pages/){target="_blank"}会一并拿掉其他页留在链接、书签与表单里的引用，选中与拿掉的页面共用字体时也会提醒，可以改成转成图片再交出去（Gears 跟这一区的差别见[小工具首页](index.md#Gears-文件工作台)）。
+只想交出 PDF 的其中几页时，社区另外开发的[Gears 文件工作台](https://anoni.net/gears/zh-cn/pdf-pages/){target="_blank"}会一并拿掉其他页留在链接、书签与表单里的引用，选中与拿掉的页面共用字体时也会提醒，可以改成转成图片再交出去（Gears 跟这一区的差别见[浏览器工具首页](index.md#Gears-文件工作台)）。
 
 ## 离线可用
 
