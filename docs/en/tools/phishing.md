@@ -39,7 +39,7 @@ Never clicking links or opening attachments would stop phishing, but that is unr
 
 ## If you already clicked or typed your password
 
-From another device you trust, go directly to the real site and change the password, along with any other site that used the same one. Then check the account's signed-in devices, sign out anything you do not recognize, and turn on two-factor authentication. If a bank account or card is involved, call the number on the back of the card and report it to the police. If you opened an attachment or installed an unknown app, see [preventing and handling malware](./malware.md).
+From another device you trust, go directly to the real site and change the password, along with any other site that used the same one. Then check the account's signed-in devices, sign out anything you do not recognize, and turn on two-factor authentication. If a bank account or card is involved, call the number on the back of the card and report it to the police (for transfers you did not make, see [protecting your online banking](./online-banking.md#if-something-looks-wrong)). If you opened an attachment or installed an unknown app, see [preventing and handling malware](./malware.md).
 
 ## Sources and review
 

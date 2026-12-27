@@ -56,6 +56,7 @@ nav:
               - tools/phishing.md
               - tools/device-encryption.md
               - tools/malware.md
+              - tools/online-banking.md
           - "Comparisons and hardening":
               - tools/messaging-comparison.md
               - tools/signal-guide.md

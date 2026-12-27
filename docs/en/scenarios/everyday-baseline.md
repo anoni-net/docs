@@ -84,7 +84,7 @@ Where to turn it on for the first two accounts: a Google account under Account â
 
 Plenty of banks and government services still offer nothing but SMS. Upgrade what you can; the rest is the provider's decision, not yours.
 
-Where the bank's login method can't be improved, other things still can: lower the transfer limit to what you actually need, disable transfers to unregistered accounts where that option exists, and turn on a push or SMS alert for every transaction. Those set the ceiling on what a takeover costs you.
+Where the bank's login method can't be improved, other things still can: lower the transfer limit to what you actually need, disable transfers to unregistered accounts where that option exists, and turn on an alert for every transaction. The first two limit what a takeover costs you, and the alert helps you notice it sooner. If you bank in Taiwan, see [protecting your online banking from unauthorized transfers](../tools/online-banking.md).
 
 Save the recovery codes first. When you enable two-factor authentication the service issues one-time recovery codes, and they are how you get back in after losing or replacing the phone. Print them or write them on paper and put them in a drawer or a safe, rather than leaving them only on the same device. Locking yourself out is the most common thing that actually goes wrong after switching 2FA on.
 
