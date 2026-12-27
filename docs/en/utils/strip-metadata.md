@@ -103,6 +103,8 @@ Three things are removed:
 - Encoder name and version: this identifies the software or the phone model that processed the file
 - Track handler name: platforms write this differently, which makes it a platform fingerprint
 
+The video structure also records a creation time, which this page does not remove yet. If the recording time could reveal your movements, do not rely on this tool alone.
+
 ### One trace cannot be removed
 
 Encoders write their own version into the compressed data itself. That string is not a descriptive field, it is part of the audio-video data, sitting among the picture content.
@@ -161,7 +163,7 @@ In testing the page content does not reflow and the rendered result is pixel-ide
 
 ## Unsupported formats
 
-**HEIC/HEIF**: the iPhone default. Its container structure is considerably more complex and the page cannot handle it yet. On an iPhone you can go to Settings → Camera → Formats and choose "Most Compatible", after which new photos are JPEG. For photos already taken, sending them to yourself over AirDrop or email will usually convert them.
+**HEIC/HEIF**: the iPhone default. Its container structure is considerably more complex and the page cannot handle it yet. On an iPhone you can go to Settings → Camera → Formats and choose "Most Compatible", after which new photos are JPEG. For photos already taken, use Gears below. Sending them to yourself over AirDrop or email converts them to JPEG only when the receiving device does not support HEIC, so do not rely on it (see [Apple's explanation](https://support.apple.com/en-us/116944){target="_blank"}).
 
 TIFF, RAW, MKV, WebM, AVI, FLAC, OGG and OpenDocument (ODT, ODS) are also unsupported for now.
 

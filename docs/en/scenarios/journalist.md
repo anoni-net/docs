@@ -59,7 +59,7 @@ In practice that means meeting in person where you can, at a place that costs th
 
 ### Exchanging files
 
-Treat every file as carrying metadata until proven otherwise. Office documents, PDFs, photos, and video routinely embed author names, GPS coordinates, device models, timestamps, and edit history. Strip it before opening or forwarding; FPF and EFF cover the specific tools. Store sensitive material in an encrypted container rather than on a desktop or in personal cloud sync, and when you pass files onward to an editor or lawyer, use an end-to-end encrypted transfer rather than a mainstream attachment or a cloud-drive share link, each of which leaves a record on the platform's side.
+Treat every file as carrying metadata until proven otherwise. Office documents, PDFs, photos, and video routinely embed author names, GPS coordinates, device models, timestamps, and edit history. Keep an untouched original for verification, and strip a copy before you quote or forward it. The steps for each file type are in [before you hand over files and photos](../tools/share-files.md). Store sensitive material in an encrypted container rather than on a desktop or in personal cloud sync, and when you pass files onward to an editor or lawyer, use an end-to-end encrypted transfer rather than a mainstream attachment or a cloud-drive share link, each of which leaves a record on the platform's side.
 
 ### Interview records
 
