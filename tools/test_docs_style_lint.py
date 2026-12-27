@@ -34,6 +34,22 @@ CASES: list[tuple[str, bool, str]] = [
     ("- **這是一個完整的句子。** 後面接說明。", True, "中文清單項目裡的粗體整句"),
     ("1. **這是一個完整的句子。** 後面接說明。", True, "中文編號清單裡的粗體整句"),
     ("- **資料來源**：這種標籤形式是允許的。", False, "中文粗體標籤加冒號"),
+    ("- **不要即時上傳**。離開現場再處理。", True, "句號放在粗體外面，同樣是粗體整句"),
+    ("**對照日**用同樣的參數，結果可以比較。", False, "粗體詞當句子成分"),
+    # --- 段落開頭先下結論再解釋（warn，動過的行升 error）---
+    ("有兩件事決定了準備的方向。全碟加密可以防止別人讀取。", True, "報數句開頭"),
+    ("选字有两个刻意的限制。第一，外来语一律收英文词。", True, "報數句開頭（簡體用字）"),
+    ("以下三步要照順序做，因為同步還開著就刪除會波及雲端。", False, "報數但沒有先收句"),
+    ("Passkey 之外，不是所有兩步驟驗證都有用。簡訊驗證碼會被轉送到正牌網站，硬體金鑰不會。", False, "所有兩步驟不是報數"),
+    ("要反覆問的是：這份資料被別人取得之後會傷害到誰。", True, "評語加冒號展開"),
+    ("清掉的是：", False, "冒號後面接清單"),
+    ("受影響的通常是一群人。你的手機裡有同伴的對話。", True, "短判斷句開頭"),
+    ("- 先關機。回到住處再處理。", False, "清單項目不算段落開頭"),
+    ("2026 年 9 月 Anthropic 的濫用偵測報告記錄了一批帳號，其中一項與活動有關。", True, "日期與報告開頭"),
+    ("2026 年 9 月起出入境查驗可以要求提供電子數據，所以出發前先整理。", False, "日期開頭但不是出處"),
+    ("電信業者看得出是同一支手機，所以換卡沒有作用。", True, "V 得加結果"),
+    ("這一段解釋得清楚，讀者也回答得很準。", False, "V 得加程度補語"),
+    ("先備份，再暫停同步，接著刪除照片，清空垃圾桶，換密碼，最後關機。", True, "五個逗號的長句"),
     # --- em-dash（error）---
     ("這是一段話——插入語——後面接著。", True, "em-dash 雙破折號"),
     ("這是一段話：後面接著。", False, "冒號取代破折號"),
@@ -53,8 +69,8 @@ CASES: list[tuple[str, bool, str]] = [
     ("因為它們不是「設定」，是平台給網站的能力。", True, "被否定的部分帶引號"),
     ("重點不是速度，就是正確。", True, "「就是」也算同一個句型"),
     ("被侵犯的是隱私，跟匿名無關。", False, "改成正向直述不該被攔"),
-    ("這不是問題。是刻意的設計。", False, "句號隔開的兩句不是同一個句型"),
-    ("這裡不是重點。真正要看的在下一節，是那張對照表。", False,
+    ("- 這不是問題。是刻意的設計。", False, "句號隔開的兩句不是同一個句型"),
+    ("- 這裡不是重點。真正要看的在下一節，是那張對照表。", False,
      "句號後面另起一句才出現逗號加「是」，比對範圍不該跨過句號"),
 
     # --- 分號 ---
@@ -67,7 +83,7 @@ CASES: list[tuple[str, bool, str]] = [
     ("這個工具支援哪些格式。", False, "改成書面語不該被攔"),
 
     ("先做這件事；再做那件事。", True, "全形分號斷句"),
-    ("先做這件事。再做那件事。", False, "改用句號"),
+    ("- 先做這件事。再做那件事。", False, "改用句號"),
 
     # --- 全形斜線 ---
     ("讀寫／執行權限", True, "全形斜線"),
@@ -128,7 +144,7 @@ CASES: list[tuple[str, bool, str]] = [
     ("這篇文章把這個問題拆成具體設定。", True, "相鄰兩個相隔 5 個字"),
     ("这标志着这个国家进入新阶段。", True, "相鄰兩個相隔 4 個字（簡體）"),
     ("這份報告整理了近三年的觀測資料，接下來說明這些數字怎麼讀。", False, "兩個相隔夠遠"),
-    ("這是第一句話。這是第二句話。", False, "分屬兩句，不累計"),
+    ("- 這是第一句話。這是第二句話。", False, "分屬兩句，不累計"),
     ("| 這個欄位 | 這個說明 |", False, "表格不同格，不累計"),
 
     # --- 「那」密集重複：與「這」同標準，兩個字分別計數 ---
@@ -142,7 +158,7 @@ CASES: list[tuple[str, bool, str]] = [
     ("**對照日**用同樣的參數，日期換成 8 月 12 日。", False, "粗體詞當句子成分，不帶句號"),
     ("**資料來源**：OONI measurements API。", False, "粗體詞當清單標籤，不帶句號"),
     ("### 位置", False, "改正後的小標題"),
-    ("量測結果顯示**下載掉到百分之一。**後續段落說明成因。", False, "粗體不在行首"),
+    ("- 量測結果顯示**下載掉到百分之一。**後續段落說明成因。", False, "粗體不在行首"),
     ("- **想開始寫作或翻譯**：申請 Matrix 帳號。", False, "清單項目的粗體標籤"),
 
     # --- 抑制指示 ---
@@ -510,6 +526,25 @@ def run_grandfather_cases() -> list[str]:
     if lint("--changed-since", "HEAD") != 1:
         fails.append("  [豁免／改動既有標題那一行] 期望報 1 件")
 
+    # STRICT_ON_CHANGED：既有的不報，新寫的升成 error
+    zh = repo / "docs" / "zh-TW"
+    zh.mkdir(parents=True)
+    md = zh / "case.md"
+    lead = "有兩件事決定了準備的方向。全碟加密可以防止別人讀取。\n"
+    old = "---\ntitle: t\n---\n\n# t\n\n" + lead
+    md.write_text(old, encoding="utf-8")
+    git("add", "-A"); git("commit", "-qm", "zh")
+
+    def code():
+        return subprocess.run([sys.executable, str(LINT), str(md), "--changed-since", "HEAD"],
+                              cwd=repo, capture_output=True, text=True).returncode
+
+    if code() != 0:
+        fails.append("  [升級／既有段落] 期望放行")
+    md.write_text(old + "\n" + lead, encoding="utf-8")
+    if code() != 1:
+        fails.append("  [升級／新寫段落] 期望升成 error 擋下")
+
     shutil.rmtree(repo.parent, ignore_errors=True)
     return fails
 
@@ -583,7 +618,7 @@ def main() -> int:
     failures.extend(run_grandfather_cases())
 
     total = (len(CASES) + 1 + len(CN_CASES) + len(EN_CASES) + len(HEADING_CASES)
-             + len(ZH_HEADING_CASES) + len(JS_CASES) + len(LINK_CASES) + 4)
+             + len(ZH_HEADING_CASES) + len(JS_CASES) + len(LINK_CASES) + 6)
     if failures:
         print(f"失敗 {len(failures)} / {total}\n")
         print("\n".join(failures))

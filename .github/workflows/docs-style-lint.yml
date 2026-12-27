@@ -12,7 +12,7 @@
 # blog frontmatter）讓 linter 回 exit 1，job 就紅。warn 級規則仍只標 annotation，
 # 不影響 exit code，改法要看語境，機器不宜代勞。
 #
-# 有一組規則只在作者動過的行上報（目前是 title-colon），這一支傳 --changed-since，
+# 有一組規則只在作者動過的行上報（GRANDFATHERED），這一支傳 --changed-since，
 # 見下方掃描那一步的註解。
 #
 # 要讓 warn 也擋，得先把對應規則升成 error，那是規則本身的決定，不是這裡改。
@@ -103,8 +103,8 @@ jobs:
           fi
           echo "掃描 ${#files[@]} 個變更檔："
           printf '  %s\n' "${files[@]}"
-          # --changed-since 讓 GRANDFATHERED 那一組規則（目前只有 title-colon）
-          # 只在這個 PR 真的動過的行上報。改標題會換掉錨點，既有的冒號標題留到作者
+          # --changed-since 讓 GRANDFATHERED 那一組規則（清單在 docs_style_lint.py）
+          # 只在這個 PR 真的動過的行上報，其中 STRICT_ON_CHANGED 會升成 error 擋下。改標題會換掉錨點，既有的冒號標題留到作者
           # 動到那一行時再改。沒有這個旗標的話，改一行 img src 就會帶出整篇舊標題的
           # annotation，跟作者的改動無關。
           #

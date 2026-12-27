@@ -66,8 +66,34 @@ PROSE_RULES = [
     # 前面那一段可選的清單符號是後來補的。原本只錨在行首，清單項目前面的「- 」
     # 會把整條規則擋掉，而並列項目正是最常寫成粗體整句的地方。全站掃出來 386 處，
     # 其中 344 處在清單裡，等於這條規則有九成的時間是沒有作用的。
-    ("bold-lead-sentence", WARN, re.compile(r"^(?:[-*+]\s+|\d+\.\s+)?\*\*[^*\n]+。\*\*"),
+    ("bold-lead-sentence", WARN, re.compile(r"^\s*(?:[-*+]\s+|\d+\.\s+)?\*\*[^*\n]+(?:。\*\*|\*\*。(?=\s*\S))"),
      "段落開頭不要用粗體整句，並列項目改成「**標籤**：內文」或升成小標題"),
+    # 規範的「結論。說明」句型，也就是段落先用一句話下判斷、句號收尾，才開始解釋。
+    # 下面三條只認段落開頭，清單項目、標題與表格不算。lead-count 與 setup-colon 的
+    # 寫法很固定，誤報少。lead-short 用長度猜，大約一半是正當的短句（例如操作步驟），
+    # 只提醒。
+    ("lead-count", WARN, re.compile(
+        r"^\s*(?![-*+#|>]|\d+\.\s)[^，。：！？\n]{0,16}(?:(?<!所)有|[分成為为])(?:[二兩两三四五六七八九十幾几]|\d+)\s*"
+        r"(?:件|個|个|項|项|點|点|種|种|類|类|層|层|步|條|条)[^，。：！？\n]{0,16}。(?=\s*\S)"),
+     "段落不要用「有兩件事…。」這種報數句開頭，直接寫第一件事，或併進後面的句子"),
+    ("setup-colon", WARN, re.compile(
+        r"^\s*(?![-*+#|>]|\d+\.\s)[^，。：！？\n]{0,16}(?:的是：(?=\s*\S)|很(?:簡單|简单|具體|具体|清楚|日常|明確|明确)：)"),
+     "不用「評語：展開」的鋪墊，把評語刪掉，直接寫具體的事"),
+    ("lead-short", WARN, re.compile(
+        r"^\s*(?![-*+#|>!?]|\d+\.\s)[^，。：、！？\[（「\n]{4,18}。(?=\s*\S)"),
+     "段落以短句加句號開頭，像是先下結論再解釋的話，用逗號併進後面的句子"),
+    ("source-lead", WARN, re.compile(
+        r"^\s*(?![-*+#|>]|\d+\.\s)(?:\d{4} 年(?: ?\d+ 月)?(?: ?\d+ 日)?[^，。\n]{0,24}(?:報告|报告|公告|報導|报导|报道)"
+        r"|(?:根據|根据|依據|依据|依)[^，。\n]{2,30}(?:報告|报告|報導|报导|报道|評估|评估|調查|调查)，)"),
+     "段落不用日期與出處開頭，先寫這件事對讀者的影響，出處放後面或參考資料"),
+    # 「V 得 + 結果」表示能不能做到，改用「可以」、「能」加動詞。表示程度的
+    # 「V 得 + 補語」（解釋得清楚）不必改，所以只列結果補語。
+    ("ability-de", WARN, re.compile(
+        r"(?:看|認|认|找|查|連|连|收|聯絡|联络|联系|搜|買|买|讀|读|抓|辨識|识别|分辨|掃|扫|裝|装|開|开|做|抽)得(?:到|出|起|完|成)"
+        r"|(?:擋|挡|守|撐|撑)得住"),
+     "表示能不能做到的「V 得 + 結果」改用「可以」、「能」加動詞（找得到改成可以找到）"),
+    ("long-sentence", WARN, re.compile(r"[^。！？：\n|]*(?:，[^。！？：，\n|]*){5}"),
+     "一句話接了四個以上的逗號分句，拆成兩句"),
 ]
 
 # docs/en 的規則集。英文版的編輯標準見 https://anoni.net/en/join/writing-style/
@@ -314,7 +340,18 @@ LINT_DIRECTIVE = re.compile(r"<!--\s*docs-style-lint:\s*(disable|enable|disable-
 #
 # 不放進來的規則是那些「既有內容也該修」的：破折號、分號、不是…而是、AI 開頭語，
 # 掃到就是該改。
-GRANDFATHERED = {"title-colon"}
+#
+# 段落開頭的規則、「V 得」與長句也在這裡。全站既有的命中有數百處，一次改完不實際，先守住新寫的內容。
+GRANDFATHERED = {"title-colon", "bold-lead-sentence", "lead-count", "setup-colon", "lead-short",
+                 "source-lead", "ability-de", "long-sentence"}
+
+# 給了 --changed-since 時，作者動過的行上命中這些規則就升成 error，會擋下 PR。
+# 只列提醒沒有用：#778 送審時 AI 工具看到 0 error 就當作合乎規範，段落開頭的問題
+# 全部留給維護者用眼睛找。照錄他人說法這類正當情況用 disable-line 放行。
+STRICT_ON_CHANGED = {"bold-lead-sentence", "lead-count", "setup-colon", "source-lead", "ability-de"}
+
+# 只看段落開頭的規則。UI 字串本來就是短句，不套用。
+PARAGRAPH_ONLY = {"lead-count", "setup-colon", "lead-short", "source-lead"}
 
 HUNK_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@", re.M)
 
@@ -589,7 +626,8 @@ def lint_js_file(path: Path):
         # 字串裡的 \n 是換行跳脫，不是內容，換成空白才不會讓規則看到怪東西
         raw = value.replace("\\n", " ")
         clean = strip_noise(raw, {})
-        findings.extend(lint_line(lineno, raw, clean, english, simplified))
+        findings.extend(x for x in lint_line(lineno, raw, clean, english, simplified)
+                        if x[2] not in PARAGRAPH_ONLY)
     return findings
 
 
@@ -735,7 +773,7 @@ def main(argv=None):
     ap.add_argument("--include-rule-docs", action="store_true",
                     help="連規則文件本身（貢獻者百科等）一起掃")
     ap.add_argument("--changed-since", metavar="REF",
-                    help="只在相對 REF 有變更的行上報既有豁免規則（目前是 title-colon）。"
+                    help="只在相對 REF 有變更的行上報 GRANDFATHERED 的規則，其中 STRICT_ON_CHANGED 升為 error。"
                          "貢獻者百科寫著既有文章不必回頭改寫，這個選項讓 CI 的 annotation "
                          "只指向作者真的動過的東西")
     ap.add_argument("--format", choices=["text", "json", "github"], default="text",
@@ -758,6 +796,8 @@ def main(argv=None):
                     if it[2] in GRANDFATHERED and it[0] not in touched:
                         n_grandfathered += 1
                         continue
+                    if it[2] in STRICT_ON_CHANGED:
+                        it = (it[0], ERROR, *it[2:])
                     kept.append(it)
                 items = kept
         if args.no_warn:
