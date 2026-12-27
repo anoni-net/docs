@@ -17,7 +17,7 @@ og:
 
 Send a message from you on the left to the recipient on the right, choosing 3 relays to form the path. Each of the four levels blocks you once, and what it blocks is a constraint Tor genuinely has to handle when it selects a path.
 
-<a href="../../games/onion-routing/play/index.html?lang=en" class="md-button md-button--primary">:octicons-arrow-right-24: Play</a>
+<a href="../../../games/onion-routing/play/index.html?lang=en" class="md-button md-button--primary">:octicons-arrow-right-24: Play</a>
 
 ## How it works
 

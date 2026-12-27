@@ -17,7 +17,7 @@ og:
 
 The one work you can just watch. What runs on screen are Tor's two traffic paths, drawn with small glowing particles and afterimages so you can see which stops a packet is moving between.
 
-<a href="../../games/onion-rendezvous/play/index.html?lang=en" class="md-button md-button--primary">:octicons-arrow-right-24: Watch</a>
+<a href="../../../games/onion-rendezvous/play/index.html?lang=en" class="md-button md-button--primary">:octicons-arrow-right-24: Watch</a>
 
 ## The two paths
 

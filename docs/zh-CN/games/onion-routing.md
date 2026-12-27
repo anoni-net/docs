@@ -17,7 +17,7 @@ og:
 
 把消息从左边的你送到右边的收件人，中间要自己挑 3 个中继组成路径。四个关卡各挡一次，每一关挡的都是 Tor 选路时真的要处理的一项限制。
 
-<a href="../../games/onion-routing/play/index.html?lang=zh-cn" class="md-button md-button--primary">:octicons-arrow-right-24: 开始游戏</a>
+<a href="../../../games/onion-routing/play/index.html?lang=zh-cn" class="md-button md-button--primary">:octicons-arrow-right-24: 开始游戏</a>
 
 ## 怎么玩
 
