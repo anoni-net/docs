@@ -20,11 +20,11 @@ EFF's [Attending a Protest](https://ssd.eff.org/module/attending-protest){target
 
 ## A few days before
 
-Encryption stops someone from reading the storage of a locked device. It does not help once you are made to unlock it, so removing what you do not need does the most good. Work in this order, because deleting while sync is on also deletes the copies elsewhere.
+Encryption protects the storage of a device that is fully powered off. A phone that is only screen-locked is easier for forensic tools to read, and encryption does not help once you are made to unlock it, so removing what you do not need does the most good. Work in this order, because deleting while sync is on also deletes the copies elsewhere.
 
 1. **Back up** what you want to keep to a place that stays home, and keep backup codes for important accounts on paper
 2. **Pause sync**: on iPhone, turn off Photos and iCloud Backup under your name > iCloud. On Android, turn off Google backup and the backup setting in Google Photos
-3. **Remove what this trip does not need**: signed-in accounts, apps, conversations, photos, browser history and downloads. Empty Recently Deleted or the trash as well, which otherwise keeps photos for 30 days or more[^delete]
+3. **Remove what this trip does not need**: signed-in accounts, apps, conversations, photos, browser history and downloads. Empty Recently Deleted or the trash as well, which otherwise keeps photos for 30 days[^delete]
 4. **Set a passcode of 8 to 12 random characters** and turn off face and fingerprint unlock. On iPhone, choose Custom Alphanumeric Code under Passcode Options[^passcode]
 5. **Tighten the lock screen**: hide notification content, turn off the voice assistant while locked, and [set a SIM PIN](https://support.apple.com/en-us/118228){target="_blank"}, asking your carrier for the default PIN rather than guessing. On iPhone, check that [Wired Accessories](https://support.apple.com/en-us/111806){target="_blank"} is not set to Always Allow. Pixel 6 and later can block new USB data connections while locked with [Advanced Protection](https://support.google.com/android/answer/16778864?hl=en){target="_blank"}
 
@@ -49,17 +49,17 @@ The consequences of refusing depend on the place and on your nationality. [The t
 - Do not physically resist. Say that you do not consent, and note the time, place and unit
 - Carry the phone numbers of a lawyer and a support organization on paper
 
-In Taiwan, the stop-and-identify powers in the Police Power Exercise Act list questions, identity documents and, where there are clear signs of something dangerous, a check of your body and belongings. They do not list looking through a phone[^tw-police]. A search of its contents generally needs a court warrant, with exceptions that include your voluntary consent and searches on arrest[^tw-search]. State clearly that you do not consent, and do not sign what you do not understand. This is a reading of the statutes and not legal advice.
+In Taiwan, the stop-and-identify powers in the Police Power Exercise Act list questions, identity documents and, where clear facts show you are carrying something that could hurt you or others, a check of your body and belongings. They do not list looking through a phone[^tw-police]. A search of its contents generally needs a court warrant, with exceptions that include your voluntary consent and searches on arrest[^tw-search]. State clearly that you do not consent, do not unlock the phone and hand it over, and do not sign what you do not understand. This is a reading of the statutes and not legal advice.
 
 ## Afterwards
 
 ### Still held by the authorities
 
-Ask a lawyer before you wipe it remotely, sign it out or change passwords. In some places those steps can be treated as obstruction or destroying evidence. In Taiwan, the Legal Aid Foundation runs a 24-hour line, `02-2559-2119`, that sends a lawyer to police and prosecutor questioning. For most people it covers a first interrogation on charges with a minimum sentence of three years or more. Indigenous people, and people whose disability prevents them from giving a full statement, are exempt from that limit[^laf].
+Ask a lawyer before you wipe it remotely, sign it out or change passwords. In some places those steps can be treated as obstruction or destroying evidence. In Taiwan, the Legal Aid Foundation runs a 24-hour line, `02-2559-2119`, that sends a lawyer to police and prosecutor questioning. For most people it covers a first interrogation on charges with a minimum sentence of three years or more. Indigenous people, and people whose disability prevents them from giving a full statement, are exempt from that limit[^laf]. Most protest-related charges do not meet it, so arrange a lawyer in advance. The Foundation's general line, `412-8518` (dial `02` first from a mobile), gives legal advice to anyone, without an eligibility test.
 
 ### Returned to you
 
-Treat it as possibly tampered with. Do not sign in on it. From another trusted device, review sign-ins, sign out other sessions and change passwords, following [account compromise](../help/index.md#account-compromise). If a case is still open, ask a lawyer first. Tell the people whose messages or photos were on it, then factory-reset it before using it again. If you suspect spyware and may need to prove it, leave it as it is and contact the [Access Now Digital Security Helpline](https://www.accessnow.org/help/){target="_blank"}.
+Treat it as possibly tampered with. Do not sign in on it. From another trusted device, review sign-ins, sign out other sessions and change passwords, following [account compromise](../help/index.md#account-compromise). If a case is still open, ask a lawyer first. Tell the people whose messages or photos were on it, then factory-reset it before using it again. If you suspect spyware and may need to prove it, leave it as it is. Journalists, activists and civil society groups can contact the [Access Now Digital Security Helpline](https://www.accessnow.org/help/){target="_blank"}.
 
 ### Lost or stolen
 

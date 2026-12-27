@@ -51,8 +51,8 @@ reviewed:
 
 ### 二、暂停同步
 
-- **iPhone**：到「设置」点自己的名字 >「iCloud」，关闭「照片」与「iCloud 备份」
-- **Android**：到「设置」搜索「备份」，关闭 Google 备份，再到 Google 图库的设置关闭备份
+- **iPhone**：到「设置」点自己的名字 >「iCloud」，关闭「照片」与「iCloud 云备份」
+- **Android**：到「设置」搜索「备份」，关闭 Google 备份，再到 Google 相册的设置关闭备份
 
 回来之后再开启。出门期间保持关闭，途中拍的内容不会自动上传，别人也无法用解锁的手机翻看云端里的副本。
 
@@ -74,7 +74,7 @@ reviewed:
 ### 解锁密码与生物识别
 
 - **密码**：用 8 到 12 个随机字符，太短的密码比较容易被暴力破解[^ssd-protest]。iPhone 到「设置」>「面容 ID 与密码」>「更改密码」，点「密码选项」，选择「自定义字母数字密码」[^apple-passcode]。Android 在设置里搜索「屏幕锁定」，选择「密码」。提早几天更换，练到不必看纸条就能输入
-- **面部与指纹**：出门前关闭。iPhone 在同一个页面关闭「解锁 iPhone」，Android 在设置里搜索「指纹」与「面部」。别人可以拿手机对着你的脸，或抓你的手指解锁，要你说出密码困难得多
+- **面部与指纹**：出门前关闭。iPhone 在同一个页面的「将面容 ID 用于」下方，关闭解锁手机的那一项，Android 在设置里搜索「指纹」与「面部」。别人可以拿手机对着你的脸，或抓你的手指解锁，要你说出密码困难得多
 
 ### 锁屏与接口
 
@@ -108,9 +108,9 @@ reviewed:
 
 **中国大陆**的《反电信网络诈骗法》第三十一条禁止非法买卖、出租、出借电话卡，也禁止假冒他人身份开卡。违反者会被没收违法所得并处罚款，情节严重的并处十五日以下拘留[^cn-telecom]。
 
-在**台湾**申办预付卡，运营商要核对并登记本人的身份证明文件。手机号转让给别人使用时要重新办理核对与登记，没有办理的手机号会被限制或停用，供个人家庭生活或企业客户内部活动使用的不在此限[^telecom-law]。运营商与依法调阅记录的机关，都可以查到登记人。
+在**台湾**申办预付卡，运营商要核对并登记本人的身份证明文件。手机号转让给别人使用时要重新办理核对与登记，没有办理的手机号会被限制或停用，供个人家庭生活或企业客户内部活动使用的不在此限[^telecom-law]。
 
-不要借用或收购别人名义的手机号。手机号交给别人之后如果被用来诈骗，登记的人可能被以帮助诈欺罪追诉，已经有交付预付卡手机号而被判刑的案例[^telecom-case]。团体要替现场人员准备手机时，由每个人用自己的名义申办，或以团体的名义申办。
+不要借用或收购别人名义的手机号。在台湾，手机号交给别人之后如果被用来诈骗，登记的人可能被以帮助诈欺罪追诉，已经有交付预付卡手机号而被判刑的案例[^telecom-case]。在台湾，团体要替现场人员准备手机时，由每个人用自己的名义申办，或以团体的名义申办。
 
 在国外买 SIM 卡也多半要登记身份，见[出国的手机号与网络连接](../scenarios/travel-connectivity.md)。
 
@@ -133,7 +133,7 @@ reviewed:
 
 ### 在中国大陆 { #在中国大陆 }
 
-2024 年 7 月起，新规授权国安人员查验手机、电脑等电子设备。2026 年 9 月 15 日起，出入境查验时也可以要求提供电子数据。拒绝的实际后果没有可靠的公开资料，准备的重点放在设备里本来就没有敏感内容。规定与出处见[出差与研讨会的数字准备](../scenarios/asia-travel.md)的中国大陆部分。
+2024 年 7 月起，新规授权国安人员查验手机、电脑等电子设备。2026 年 9 月 15 日起，出入境查验时也可以要求提供电子数据。《国务院关于出境入境管理的规定》写明出入境人员应当予以配合[^cn-entry]，拒绝的实际后果没有查到可靠的公开案例，准备的重点放在设备里本来就没有敏感内容。各项规定的整理见社区首页的[逐地注记](https://anoni.net/zh-cn/join/privacy-guide/asia-travel-notes/#中国大陆){target="_blank"}。
 
 ### 在台湾
 
@@ -168,7 +168,7 @@ reviewed:
 
 ### 遗失或被偷时
 
-处理的方向相反，要尽快远程锁定、挂失 SIM 卡并更换密码，见[设备遗失或被偷](../help/index.md#装置遗失或被偷)。
+处理的方向相反，要尽快远程锁定、挂失 SIM 卡并更换密码，见[装置遗失或被偷](../help/index.md#装置遗失或被偷)。
 
 ## 不同处境的差别
 
@@ -185,7 +185,7 @@ reviewed:
 
 准备的原则依 EFF [Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"} 的〈[Attending a Protest](https://ssd.eff.org/module/attending-protest){target="_blank"}〉（审阅日 2026-06-26）与〈[Things to Consider When Crossing the US Border](https://ssd.eff.org/module/things-consider-when-crossing-us-border){target="_blank"}〉（审阅日 2018-10-29）整理，两篇以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans){target="_blank"} 授权。原文以美国的法规为前提，本页改写成不分地区的准备，并加入中国大陆与台湾的规定、手机号登记。与原文不同之处由匿名网络社区 anoni.net 负责，不代表 EFF 的立场。
 
-iPhone 与 Pixel 的操作步骤 2026 年 12 月依 Apple 支持与 Android 帮助中心核对，其他品牌的按法没有逐一核对。照着做却找不到选项，欢迎到社区的线上聊天室（[Matrix 公开 room](https://anoni.net/services/){target="_blank"}）告诉我们。
+iPhone 与 Pixel 的操作步骤 2026 年 12 月依 Apple 支持与 Android 帮助中心核对，其他品牌的按法没有逐一核对。照着做却找不到选项，欢迎到社区的线上聊天室（[Matrix 公开 room](https://anoni.net/zh-cn/services/){target="_blank"}）告诉我们。
 
 ## 相关阅读
 
@@ -199,14 +199,15 @@ iPhone 与 Pixel 的操作步骤 2026 年 12 月依 Apple 支持与 Android 帮�
 [^apple-faceid]: [在 iPhone 上设置面容 ID](https://support.apple.com/zh-cn/guide/iphone/iph6d162927a/ios){target="_blank"} - iPhone 使用手册，〈暂时停用面容 ID〉一节。需要输入密码的情况见[关于面容 ID 先进技术](https://support.apple.com/zh-cn/102381){target="_blank"} - Apple 支持。
 [^apple-usb]: [允许 USB 配件和其他配件连接到你的 iPhone 或 iPad](https://support.apple.com/zh-cn/111806){target="_blank"} - Apple 支持。
 [^apple-sim]: [在 iPhone 或 iPad 上打开 SIM 卡 PIN 码](https://support.apple.com/zh-cn/118228){target="_blank"} - Apple 支持。
-[^google-lockdown]: [选择您的 Android 手机可在什么情况下保持解锁状态](https://support.google.com/android/answer/9075927?hl=zh-Hans){target="_blank"} - Android 说明，〈开启锁定功能〉一节。
-[^google-usb]: [借助高级保护模式保护 Android 设备免遭 USB 威胁](https://support.google.com/android/answer/16778864?hl=zh-Hans){target="_blank"} - Android 说明。
+[^google-lockdown]: [选择您的 Android 手机可在什么情况下保持解锁状态](https://support.google.com/android/answer/9075927?hl=zh-Hans){target="_blank"} - Android 帮助，〈开启“锁定”功能〉一节。
+[^google-usb]: [借助高级保护模式保护 Android 设备免遭 USB 威胁](https://support.google.com/android/answer/16778864?hl=zh-Hans){target="_blank"} - Android 帮助。
 [^apple-passcode]: [在 iPhone 上设定密码](https://support.apple.com/zh-cn/guide/iphone/iph14a867ae/ios){target="_blank"} - iPhone 使用手册。
 [^apple-sos]: [在 iPhone 上使用 SOS 联系紧急服务](https://support.apple.com/zh-cn/guide/iphone/iph3c99374c/ios){target="_blank"} - iPhone 使用手册。
 [^apple-delete]: [删除 iPhone 或 iPad 上的照片](https://support.apple.com/zh-cn/104967){target="_blank"} - Apple 支持。
-[^google-delete]: [删除照片和视频](https://support.google.com/photos/answer/6128858?hl=zh-Hans){target="_blank"} - Google 图库说明。
+[^google-delete]: [删除照片和视频](https://support.google.com/photos/answer/6128858?hl=zh-Hans){target="_blank"} - Google 相册帮助。
 [^tw-police]: [警察职权行使法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0080145){target="_blank"}第 6 条与第 7 条 - 台湾全国法规资料库，查证日 2026-12。
 [^tw-search]: 刑事诉讼法[第 128 条](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0010001&flno=128){target="_blank"}与[第 131 条之 1](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0010001&flno=131-1){target="_blank"} - 台湾全国法规资料库，查证日 2026-12。附带搜索与紧急搜索见同法第 130 条与第 131 条。
+[^cn-entry]: [国务院关于出境入境管理的规定](https://www.gov.cn/zhengce/content/202607/content_7077172.htm){target="_blank"}第三条 - 中国政府网，2026 年 9 月 15 日起施行，查证日 2026-12。
 [^cn-telecom]: [中华人民共和国反电信网络诈骗法](https://www.spp.gov.cn/spp/fl/202209/t20220902_575631.shtml){target="_blank"}第三十一条与第四十四条 - 最高人民检察院网站，查证日 2026-12。
 [^telecom-law]: [诈欺犯罪危害防制条例](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=D0080226){target="_blank"}第 15 条与第 16 条 - 台湾全国法规资料库，2026-01-21 修正公布的版本，查证日 2026-12。
 [^telecom-case]: 台湾新北地方法院 114 年度易字第 1122 号刑事判决，可以在[台湾司法院裁判书系统](https://judgment.judicial.gov.tw/){target="_blank"}用案号查找。台湾高等法院 114 年度上易字第 1452 号判决对出售手机号也采相同的认定。查证日 2026-12。

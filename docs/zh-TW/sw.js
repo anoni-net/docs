@@ -258,6 +258,7 @@ const CORE_PAGES_ZH = [
   // domestic-violence、election-observer 等頁本來就不在清單裡，同樣不要加。
   //
   // 旅行類保留：讀者是「任何出國的人」，不指向特定受威脅身分。
+  // tools/device-checks 同理保留：出國、集會、採訪與學生共用同一份，不鎖定身分。
   // 工具與概念頁保留：那是說明書，讀者拿去做什麼是開放的，不鎖定身分。
   "scenarios/",
   "scenarios/asia-travel/",
