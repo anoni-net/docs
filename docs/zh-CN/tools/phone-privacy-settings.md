@@ -2,6 +2,9 @@
 title: 手机隐私设置逐步指引
 description: 拿着自己的手机，照编号一步一步调整隐私设置。iPhone、Android、Samsung Galaxy 各有对照的路径，每一步写出在哪里、做完是什么样子、挡不掉什么，现场先做完每一步的重点约三十分钟。
 icon: material/cellphone-cog
+reviewed:
+  date: 2026-10
+  scope: 设置路径
 ---
 
 # :material-cellphone-cog: 手机隐私设置逐步指引

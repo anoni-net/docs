@@ -2,6 +2,9 @@
 title: 裝置加密與資料抹除
 description: 全碟加密讓遺失、被偷或被拿走的電腦與手機讀不出資料，也是固態硬碟唯一可靠的刪除方式。本頁說明復原金鑰該存在哪裡、Windows、Mac、Linux、iPhone、Android 如何開啟加密，以及丟棄檔案、出售或送出裝置之前要做的事。
 icon: material/harddisk
+reviewed:
+  date: 2026-11
+  scope: 設定步驟
 ---
 
 # :material-harddisk: 裝置加密與資料抹除

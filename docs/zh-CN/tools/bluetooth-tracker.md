@@ -2,6 +2,9 @@
 title: 蓝牙追踪器的检测与处理
 description: AirTag 这类蓝牙追踪器被偷放进包里或车上时，iPhone 与 Android 可以自动提醒，也可以手动扫描。本页说明两种手机各自检测得到哪些追踪器、收到提醒后如何找出来，以及找到之后先顾安全、再决定是否停用。
 icon: material/bluetooth
+reviewed:
+  date: 2026-11
+  scope: 操作步骤
 ---
 
 # :material-bluetooth: 蓝牙追踪器的检测与处理

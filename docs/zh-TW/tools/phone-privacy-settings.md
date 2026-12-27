@@ -2,6 +2,9 @@
 title: 手機隱私設定逐步指引
 description: 拿著自己的手機，照編號一步一步調整隱私設定。iPhone、Android、Samsung Galaxy 各有對照的路徑，每一步寫出在哪裡、做完長什麼樣子、擋不掉什麼，現場先做完每一步的重點約三十分鐘。
 icon: material/cellphone-cog
+reviewed:
+  date: 2026-10
+  scope: 設定路徑
 ---
 
 # :material-cellphone-cog: 手機隱私設定逐步指引

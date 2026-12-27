@@ -1,15 +1,26 @@
 {#-
-  標題下方的頁面資訊，讀 front matter 的 region 與 status，兩個都沒寫就不輸出。
+  標題下方的頁面資訊，讀 front matter 的 region、reviewed 與 status，都沒寫就不輸出。
   用法與選用規則見 docs/VISUAL_GUIDE.md 的「頁面資訊」，文字在 mkdocs*.yml 的 extra。
 
   .strip() 是刻意的。代碼寫錯時查表得到 undefined，直接輸出會變成空字串，標示就
-  無聲消失，對 undefined 呼叫方法則會讓建置失敗。
+  無聲消失，對 undefined 呼叫方法則會讓建置失敗。reviewed 的日期格式與期限由
+  tools/check_reviewed.py 檢查。
 -#}
 {%- set meta = page.meta or {} -%}
+{%- set facts = [] -%}
 {%- if meta.region -%}
   {%- set names = [] -%}
   {%- for code in meta.region -%}{%- set _ = names.append(config.extra.page_regions[code].strip()) -%}{%- endfor -%}
-  <p class="page-region">{{ config.extra.page_region_text | replace("{}", names | join(config.extra.page_region_sep)) }}</p>
+  {%- set _ = facts.append(config.extra.page_region_text | replace("{}", names | join(config.extra.page_region_sep))) -%}
+{%- endif -%}
+{%- if meta.reviewed -%}
+  {%- set ym = meta.reviewed.date.split("-") -%}
+  {%- set month = ym[1] | int -%}
+  {%- set date = config.extra.page_review_date | replace("{y}", ym[0]) | replace("{m}", month) | replace("{month}", (config.extra.page_months or [])[month - 1]) -%}
+  {%- set _ = facts.append(config.extra.page_review_text | replace("{scope}", meta.reviewed.scope.strip()) | replace("{date}", date)) -%}
+{%- endif -%}
+{%- if facts -%}
+  <p class="page-facts">{{ facts | join(" · ") }}</p>
 {%- endif -%}
 {%- if meta.status -%}
   <p class="page-status"><strong>{{ config.extra.status[meta.status].strip() }}</strong> {{ config.extra.page_status_notes[meta.status].strip() }}</p>

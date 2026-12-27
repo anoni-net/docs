@@ -2,6 +2,9 @@
 title: 社交平台的隐私设置
 description: 同事、前任、家人与陌生人，跟你用的是同一个平台。本页整理 LINE、Facebook、Instagram、Threads 与微信上决定别人能不能找到你、看得到你什么的设置，加上 Facebook 社团的管理方式，以及建立账号时就该避开的串连点。
 icon: material/account-eye-outline
+reviewed:
+  date: 2026-11
+  scope: 菜单名称
 ---
 
 # :material-account-eye-outline: 社交平台的隐私设置

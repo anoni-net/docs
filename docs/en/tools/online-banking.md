@@ -2,6 +2,9 @@
 title: Protecting your online banking from unauthorized transfers
 description: The bank account thefts and attacks reported in Taiwan in late 2026 fall into three kinds, and what you can do differs for each. This page covers how banks are replacing SMS codes, the rules for changing passwords and moving to a new phone, settings to change now, and what to do about a transfer you did not make.
 icon: material/bank-outline
+reviewed:
+  date: 2026-12
+  scope: Bank procedures
 ---
 
 # :material-bank-outline: Protecting your online banking from unauthorized transfers

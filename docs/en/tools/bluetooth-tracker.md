@@ -2,6 +2,9 @@
 title: Detecting and handling Bluetooth trackers
 description: When an AirTag or similar Bluetooth tracker is slipped into your bag or car, iPhone and Android can alert you automatically or scan on demand. This page covers which trackers each phone detects, how to find one after an alert, and why safety comes before disabling it.
 icon: material/bluetooth
+reviewed:
+  date: 2026-11
+  scope: Steps
 ---
 
 # :material-bluetooth: Detecting and handling Bluetooth trackers

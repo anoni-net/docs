@@ -2,6 +2,9 @@
 title: 社群平台的隱私設定
 description: 同事、前任、家人與陌生人，跟你用的是同一個平台。本頁整理 LINE、Facebook、Instagram、Threads 上決定別人能不能找到你、看得到你什麼的設定，加上 Facebook 社團的管理方式，以及建立帳號時就該避開的串連點。
 icon: material/account-eye-outline
+reviewed:
+  date: 2026-11
+  scope: 選單名稱
 ---
 
 # :material-account-eye-outline: 社群平台的隱私設定

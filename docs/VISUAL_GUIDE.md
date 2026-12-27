@@ -51,10 +51,13 @@
 
 ### 頁面資訊
 
-標題正下方可以放兩種資訊，由 front matter 決定，模板是 `overrides/partials/page-info.html`，文字寫在三份 `mkdocs*.yml` 的 `extra`。兩個欄位都沒寫的頁面不顯示。
+標題正下方可以放三種資訊，由 front matter 決定，模板是 `overrides/partials/page-info.html`，文字寫在三份 `mkdocs*.yml` 的 `extra`。三個欄位都沒寫的頁面不顯示。
 
 ```yaml
 region: [tw, hk]    # 法規與求助管道以哪些地區為例，一律寫成清單
+reviewed:           # 核對過的範圍與年月
+  date: 2026-11
+  scope: 選單名稱
 status: unverified  # 例外狀態
 ```
 
@@ -64,6 +67,14 @@ status: unverified  # 例外狀態
 - 標題已經寫明地區的頁面不寫，例如新加坡與馬來西亞那一頁
 - 分區列出超過三個地區的頁面不寫，讀者從小節標題就可以找到自己的地區
 - 三個語系分開判斷。簡體版與英文版的在地內容跟正體版不同，不要整批複製
+
+`reviewed` 的選用規則：
+
+- 用在步驟會隨軟體或服務改版失效的頁面，顯示成「選單名稱 2026 年 11 月核對」
+- `scope` 寫實際核對過的範圍，不要寫得比內文大。只核對了 Gmail 的設定，就寫 Gmail，不寫「設定步驟」
+- 由實際核對的人更新，改錯字或補連結不算核對。內文另外寫著依據哪些官方說明，兩邊的年月要一起改，`tools/check_reviewed.py` 會檢查
+- 三個語系分開判斷，某個語系沒有核對過就不寫
+- 每六個月核對一次。滿六個月的頁面由 `reviewed-dates.yml` 每月開 issue 提醒維護者，不對讀者顯示過期
 
 `status` 只標例外，一般頁面不寫：
 

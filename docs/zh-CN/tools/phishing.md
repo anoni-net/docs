@@ -2,6 +2,9 @@
 title: 网络钓鱼的辨识与防范
 description: 钓鱼消息会从 email、短信、通讯软件或电话找上你，目标是骗走密码或让你装上恶意软件。本页说明假登录页与鱼叉式钓鱼如何运作，以及更新、密码管理器、passkey、附件与邮件图片这几项可以先做好的防范。
 icon: material/hook
+reviewed:
+  date: 2026-11
+  scope: Gmail 与 iPhone 的设置步骤
 ---
 
 # :material-hook: 网络钓鱼的辨识与防范

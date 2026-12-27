@@ -2,6 +2,9 @@
 title: Phone privacy settings, step by step
 description: Work through your phone's privacy settings in numbered steps, with matching paths for iPhone, Android, and Samsung Galaxy. Each step says where the setting is, what it looks like when done, and what it does not block. The core of every step takes about thirty minutes.
 icon: material/cellphone-cog
+reviewed:
+  date: 2026-10
+  scope: Settings paths
 ---
 
 # :material-cellphone-cog: Phone privacy settings, step by step
