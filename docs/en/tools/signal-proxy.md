@@ -70,6 +70,8 @@ A proxy's IP goes on a blacklist once censors find it, so it is worth holding tw
 
     The community is evaluating running a public Signal Proxy. Once the service is up, this section will carry the share link, how to obtain the address, and how changes get announced. Until then this page is documentation only, with no address to hand out.
 
+If you need a proxy now, community member Toomore runs a public [Signal Proxy](https://toomore.net/signal-proxy.html){target="_blank"} as a personal service. That page has the address, the setup steps and what the proxy records. It is not run by the community, and because its address is public, it may be blocked in some places.
+
 ## Running one yourself
 
 Signal maintains [Signal-TLS-Proxy](https://github.com/signalapp/Signal-TLS-Proxy){target="_blank"}, packaged with Docker Compose. How to run one is covered in the [Signal Proxy setup guide](https://anoni.net/en/join/setup-signal-proxy/){target="_blank"} on the community site, written for readers whose own connectivity is open and unfiltered. Each item below points to the matching section there.
