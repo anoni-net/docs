@@ -144,7 +144,7 @@ Tor Project 自己也做了一個叫 Tor VPN 的 app。它以系統的 VPN 機�
 幾個現實限制：
 
 - 出口是 Tor exit node，速度比一般 VPN 慢，也不適合解地理限制或看串流，主流平台多半封鎖 Tor 的出口 IP。
-- 目前只有 Android。iOS 上沒有 Tor VPN，要在 iPhone、iPad 用 Tor 改用 Tor 官方推薦的 [Onion Browser](https://onionbrowser.com/){target="_blank"}，可搭配 Guardian Project 的 Orbot 強化防漏[^ios-tor]。要在 Linux 桌面做類似的全流量 Tor 隔離，可看社群介紹的 [oniux 核心層級隔離工具](https://anoni.net/articles/oniux/){target="_blank"}。
+- 目前只有 Android。iOS 上沒有 Tor VPN，要在 iPhone、iPad 用 Tor 改用 Tor 官方推薦的 [Onion Browser](https://onionbrowser.com/){target="_blank"}，可搭配 Guardian Project 的 Orbot 強化防漏[^ios-tor]。iOS 另有[公開的 IP 洩漏問題](./tor-browser-mobile.md#iOS-只有-Onion-Browser)，敏感的瀏覽改用電腦或 Android。要在 Linux 桌面做類似的全流量 Tor 隔離，可看社群介紹的 [oniux 核心層級隔離工具](https://anoni.net/articles/oniux/){target="_blank"}。
 - 跟 Guardian Project 的 Orbot 功能高度重疊，差別在開發團隊與底層引擎（Orbot 用較舊的 C 版 Tor，Tor VPN 用 Arti），官方目前沒有明說哪個取代哪個[^torvpn-orbot]。
 
 連不上 Tor 網路時要處理的是橋接，出口位置解決的是另一件事。Tor Project 在開發期間的可用性測試裡發現，想繞過封鎖的使用者會去調整出口位置，他們需要的功能是橋接，所以目前的版本要先把 app 連上 Tor 網路，之後才能選擇出口[^torvpn-beta]。1.4.0 beta 起加入 WebTunnel 橋接，把 Tor 流量包進 HTTPS 連線，看起來像連往一般網站，審查方比較難偵測與封鎖[^torvpn-beta]。橋接的類型與選擇見 [Tor Browser 進階設定](./tor-browser-advanced.md#連線Connection-Assist-與橋接)。要去有封鎖的地區，出發前先裝好、熟悉操作，在當地可能連不上下載頁。

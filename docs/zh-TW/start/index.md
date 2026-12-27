@@ -145,7 +145,7 @@ offline_paths:
 
 - 威脅模型清單答完按「複製摘要」，貼進組織的共筆或會議紀錄，換人接手時不用重問一次
 - [社群自架服務](https://anoni.net/services/){target="_blank"}的 Matrix、CryptPad 與 Send 都開放社群使用，不需要另外架
-- 有問題到 [Matrix 公開 room](https://anoni.net/services/){target="_blank"} 問，需要傳敏感檔案寄 [whisper@anoni.net](mailto:whisper@anoni.net)
+- 有問題到 [Matrix 公開 room](https://anoni.net/services/){target="_blank"} 問，需要傳敏感檔案照[上傳機敏資訊流程](https://anoni.net/join/upload-sensitive/){target="_blank"}
 
 ### 這條路徑沒有處理的 {#civil-society-not-covered}
 
@@ -222,8 +222,8 @@ offline_paths:
 ### 帶得走的東西 {#media-take-away}
 
 - 威脅模型清單答完按「複製摘要」，貼進編輯台的共筆，換人接手時不用重問一次
-- [隱形字元偵測](../utils/invisible.md)與[檔案 metadata 清除器](../utils/strip-metadata.md)都在瀏覽器裡執行，不送出任何資料，可以直接推薦給整個編輯台
-- 有問題到 [Matrix 公開 room](https://anoni.net/services/){target="_blank"} 問，需要傳敏感檔案寄 [whisper@anoni.net](mailto:whisper@anoni.net)
+- [隱形字元偵測](../utils/invisible.md)與[檔案 metadata 清除器](../utils/strip-metadata.md)都在瀏覽器裡執行，處理的內容不會送出，可以直接推薦給整個編輯台
+- 有問題到 [Matrix 公開 room](https://anoni.net/services/){target="_blank"} 問，需要傳敏感檔案照[上傳機敏資訊流程](https://anoni.net/join/upload-sensitive/){target="_blank"}
 
 ### 這條路徑沒有處理的 {#media-not-covered}
 
@@ -270,7 +270,7 @@ offline_paths:
 
 - [郵件別名怎麼用，以及它把信任交給誰](../tools/email-alias.md)：註冊用的信箱與採訪用的信箱分開，成本很低
 - [密碼管理器入門](../tools/password-manager.md)：分層之後帳號會變多，人腦記不住
-- [密語與密碼產生器](../utils/passphrase.md)：在瀏覽器裡產生，不送出任何資料
+- [密語與密碼產生器](../utils/passphrase.md)：在瀏覽器裡產生，結果不會送出
 - [匿名通訊工具比較](../tools/messaging-comparison.md)：跟來源聯絡走哪一套
 
 #### 一個人也做得到的幾件事
@@ -301,7 +301,7 @@ offline_paths:
 - 威脅模型清單答完按「複製摘要」，貼到你自己選的地方，換題目時回頭再填一次
 - [隱形字元偵測](../utils/invisible.md)：取得文件先掃一次，隱形標記是常見的追人手法
 - [社群自架服務](https://anoni.net/services/){target="_blank"}的 Matrix、CryptPad 與 Send 都開放使用，一人團隊不必自己架
-- 有問題到 [Matrix 公開 room](https://anoni.net/services/){target="_blank"} 問，需要傳敏感檔案寄 [whisper@anoni.net](mailto:whisper@anoni.net)
+- 有問題到 [Matrix 公開 room](https://anoni.net/services/){target="_blank"} 問，需要傳敏感檔案照[上傳機敏資訊流程](https://anoni.net/join/upload-sensitive/){target="_blank"}
 
 ### 這條路徑沒有處理的 {#independent-journalist-not-covered}
 
@@ -322,4 +322,4 @@ offline_paths:
 
 ## 找不到你的身分
 
-這五種身分是社群目前接觸最多的對象，涵蓋不到的處境還很多。到 [Matrix 公開 room](https://anoni.net/services/){target="_blank"} 說明你的狀況，會幫助我們判斷下一個入口頁要寫哪一種。有實務經驗想分享，也可以匿名寄到 [whisper@anoni.net](mailto:whisper@anoni.net)。
+這五種身分是社群目前接觸最多的對象，涵蓋不到的處境還很多。到 [Matrix 公開 room](https://anoni.net/services/){target="_blank"} 說明你的狀況，會幫助我們判斷下一個入口頁要寫哪一種。有實務經驗想分享，也可以寄到 [whisper@anoni.net](mailto:whisper@anoni.net)，email 會留下寄件人與時間，需要匿名的話改用新申請的信箱，透過 Tor Browser 寄出。

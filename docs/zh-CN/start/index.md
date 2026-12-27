@@ -146,7 +146,7 @@ offline_paths:
 
 - 威胁模型清单答完按「复制摘要」，贴进组织的共笔或会议记录，换人接手时不用重问一次
 - [沟通与协作工具](https://anoni.net/zh-cn/services/){target="_blank"}的 Matrix、CryptPad 与 Send 都开放社区使用，不需要另外架
-- 有问题到 [Matrix 公开 room](https://anoni.net/zh-cn/services/){target="_blank"} 问，需要传敏感文件寄 [whisper@anoni.net](mailto:whisper@anoni.net)
+- 有问题到 [Matrix 公开 room](https://anoni.net/zh-cn/services/){target="_blank"} 问，需要传敏感文件照[上传机敏信息流程](https://anoni.net/zh-cn/join/upload-sensitive/){target="_blank"}
 
 ### 这条路径没有处理的 {#civil-society-not-covered}
 
@@ -224,8 +224,8 @@ offline_paths:
 ### 带得走的东西 {#media-take-away}
 
 - 威胁模型清单答完按「复制摘要」，贴进编辑台的共笔，换人接手时不用重问一次
-- [隐形字符检测](../utils/invisible.md)与[文件 metadata 清除器](../utils/strip-metadata.md)都在浏览器里执行，不送出任何数据，可以直接推荐给整个编辑台
-- 有问题到 [Matrix 公开 room](https://anoni.net/zh-cn/services/){target="_blank"} 问，需要传敏感文件寄 [whisper@anoni.net](mailto:whisper@anoni.net)
+- [隐形字符检测](../utils/invisible.md)与[文件 metadata 清除器](../utils/strip-metadata.md)都在浏览器里执行，处理的内容不会送出，可以直接推荐给整个编辑台
+- 有问题到 [Matrix 公开 room](https://anoni.net/zh-cn/services/){target="_blank"} 问，需要传敏感文件照[上传机敏信息流程](https://anoni.net/zh-cn/join/upload-sensitive/){target="_blank"}
 
 ### 这条路径没有处理的 {#media-not-covered}
 
@@ -271,7 +271,7 @@ offline_paths:
 
 - [邮件别名怎么用，以及它把信任交给谁](../tools/email-alias.md)：注册用的邮箱与采访用的邮箱分开，成本很低
 - [密码管理器入门](../tools/password-manager.md)：分层之后账号会变多，人脑记不住
-- [密语与密码生成器](../utils/passphrase.md)：在浏览器里生成，不送出任何数据
+- [密语与密码生成器](../utils/passphrase.md)：在浏览器里生成，结果不会送出
 - [匿名通讯工具比较](../tools/messaging-comparison.md)：跟来源联络走哪一套
 
 #### 一个人也做得到的几件事
@@ -303,7 +303,7 @@ offline_paths:
 - 威胁模型清单答完按「复制摘要」，贴到你自己选的地方，换题目时回头再填一次
 - [隐形字符检测](../utils/invisible.md)：取得文件先扫一次，隐形标记是常见的追人手法
 - [沟通与协作工具](https://anoni.net/zh-cn/services/){target="_blank"}的 Matrix、CryptPad 与 Send 都开放使用，一人团队不必自己架
-- 有问题到 [Matrix 公开 room](https://anoni.net/zh-cn/services/){target="_blank"} 问，需要传敏感文件寄 [whisper@anoni.net](mailto:whisper@anoni.net)
+- 有问题到 [Matrix 公开 room](https://anoni.net/zh-cn/services/){target="_blank"} 问，需要传敏感文件照[上传机敏信息流程](https://anoni.net/zh-cn/join/upload-sensitive/){target="_blank"}
 
 ### 这条路径没有处理的 {#independent-journalist-not-covered}
 
@@ -330,4 +330,4 @@ offline_paths:
 
 ## 找不到你的身分
 
-这五种身分是社区目前接触最多的对象，涵盖不到的处境还很多。到 [Matrix 公开 room](https://anoni.net/zh-cn/services/){target="_blank"} 说明你的状况，会帮助我们判断下一个入口页要写哪一种。有实务经验想分享，也可以匿名寄到 [whisper@anoni.net](mailto:whisper@anoni.net)。
+这五种身分是社区目前接触最多的对象，涵盖不到的处境还很多。到 [Matrix 公开 room](https://anoni.net/zh-cn/services/){target="_blank"} 说明你的状况，会帮助我们判断下一个入口页要写哪一种。有实务经验想分享，也可以寄到 [whisper@anoni.net](mailto:whisper@anoni.net)，email 会留下寄件人与时间，需要匿名的话改用新申请的邮箱，通过 Tor Browser 寄出。

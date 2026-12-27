@@ -100,7 +100,7 @@ The community publishes a PGP key for its mailbox `whisper@anoni.net` on the [St
 ## Related reading
 
 - [Asian Diceware](./asian-diceware.md): passphrase mode needs a strong passphrase
-- [Passphrase and password generator](../utils/passphrase.md): draw one in the browser, nothing is sent anywhere
+- [Passphrase and password generator](../utils/passphrase.md): draw one in the browser, and the result is never sent
 - [End-to-end encryption](../basics/e2ee.md): what encryption solves in transit and at rest
 - [Preparing for and handling network shutdowns](../scenarios/shutdown.md): encrypted backups have to open offline, and age needs no connection
 - [Getting started with PGP-encrypted email](./pgp.md): sending and receiving PGP-encrypted mail in Thunderbird and Proton Mail

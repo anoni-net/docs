@@ -127,7 +127,7 @@ Tor 很难做到完全匿名，知道它的限制，可以避开多数意外[^ss
 
 ## 接下来
 
-下载安装 Tor Browser 是起点，[Tor 官方下载页](https://www.torproject.org/download/){target="_blank"} 有 Windows、macOS、Linux、Android 版本（iOS 因为平台限制官方推荐 Onion Browser）。装好后先读 [Tor Browser 进阶设定](./tor-browser-advanced.md) 处理网桥、安全等级、隔离策略，再看 [Tor Snowflake](https://anoni.net/zh-cn/join/tor-snowflake/){target="_blank"} 学习如何贡献一个分页的网桥。
+下载安装 Tor Browser 是起点，[Tor 官方下载页](https://www.torproject.org/download/){target="_blank"} 有 Windows、macOS、Linux、Android 版本（iOS 因为平台限制，官方推荐 Onion Browser，敏感的浏览先看 [iOS 的 IP 泄露问题](./tor-browser-mobile.md#iOS-只有-Onion-Browser)）。装好后先读 [Tor Browser 进阶设定](./tor-browser-advanced.md) 处理网桥、安全等级、隔离策略，再看 [Tor Snowflake](https://anoni.net/zh-cn/join/tor-snowflake/){target="_blank"} 学习如何贡献一个分页的网桥。
 
 更投入的人可以接 [Tor Relay 架设指南](https://anoni.net/zh-cn/join/setup-tor-relay/){target="_blank"} 或 [Tor Relay 校园建立](https://anoni.net/zh-cn/join/relay-on-campus/){target="_blank"}，把本地频宽接进全球网络。
 

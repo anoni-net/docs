@@ -1,7 +1,7 @@
 ---
 title: Browser tools
 subtitle: Offline browser tools and 3D interactives
-description: Small tools that run in your browser. Nothing is sent anywhere, and once stored on your device they work with the network off.
+description: Small tools that run in your browser. What you enter or process is never sent, and once stored on your device they work with the network off.
 icon: material/tools
 ---
 
@@ -9,8 +9,8 @@ icon: material/tools
 
 The articles on this site explain how to protect yourself. This section holds the tools you can use directly. Four rules apply to all of them:
 
-- Everything is computed in your browser, and nothing is sent anywhere
-- Once stored on your device they work with the network off, and working offline is itself the proof that nothing is being sent
+- Everything is computed in your browser, and the text you enter and the files you choose are never sent. Some tools send usage counts made of fixed codes, such as whether a cleanup succeeded or which broad category a QR code fell into. See [how the tools are used](leaks.md#How-the-tools-are-used) for the list and [staying out of the count](leaks.md#Staying-out-of-the-count) to turn it off
+- Once stored on your device they work with the network off, so you can disconnect first if you prefer
 - The source is in [anoni-net/docs](https://github.com/anoni-net/docs/tree/main/docs/zh-TW/js){target="_blank"}, so anyone who can read code can verify it
 - All of them need JavaScript enabled, because the computation happens on your device
 

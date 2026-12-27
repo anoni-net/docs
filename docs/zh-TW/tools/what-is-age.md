@@ -100,7 +100,7 @@ age 也放棄了幾件事。它不簽章，能解開一個檔案不代表知道�
 ## 相關閱讀
 
 - [Asian Diceware 密語字典](./asian-diceware.md)：密語模式要配夠強的密語
-- [密語與密碼產生器](../utils/passphrase.md)：在瀏覽器裡抽一組，不送出任何資料
+- [密語與密碼產生器](../utils/passphrase.md)：在瀏覽器裡抽一組，結果不會送出
 - [端對端加密](../basics/e2ee.md)：加密在傳輸與儲存兩端各解決什麼
 - [網路中斷時的準備與應對](../scenarios/shutdown.md)：加密備份要斷網也解得開，age 不需要連線
 - [PGP 加密郵件入門](./pgp.md)：在 Thunderbird 與 Proton Mail 收發 PGP 加密信

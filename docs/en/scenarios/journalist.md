@@ -73,7 +73,11 @@ Use a different channel per source, keep separate code-name schemes with the map
 
 ### Post-publication cleanup
 
-Publication is often when source risk *rises*, because the subject organization starts an internal investigation and reviews who had access. Before the story runs, remind the source about likely access-log reviews and office monitoring, and agree on a quiet period with no contact. On your side, weigh keeping records (a defense against litigation) against destroying the link to the source, set disappearing messages on the relevant threads, and consider reimaging a reporting laptop after a high-sensitivity story. The public, citable evidence behind the story should be preserved; the private back-and-forth with the source should be cleared as early as it safely can be.
+Publication is often when source risk *rises*, because the subject organization starts an internal investigation and reviews who had access. Before the story runs, remind the source about likely access-log reviews and office monitoring, and agree on a quiet period with no contact. On your side, weigh keeping records (a defense against litigation) against destroying the link to the source, set disappearing messages on the relevant threads, and consider reimaging a reporting laptop after a high-sensitivity story. The public, citable evidence behind the story should be preserved; the private back-and-forth with the source should be cleared on a schedule set in advance.
+
+!!! danger "If you or the source are already sued, investigated or summoned"
+
+    Stop all deletion, including disappearing messages, and ask a lawyer first. Deleting records at that point can be treated as destroying evidence. Tell the source the same.
 
 ### When you are the target
 

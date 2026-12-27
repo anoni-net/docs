@@ -16,7 +16,7 @@ For comprehensive general guidance, [EFF Surveillance Self-Defense](https://ssd.
 
 One site leaks and the same credentials fall everywhere else. For most people this is how the first security incident happens.
 
-The [passphrase and password generator](../utils/passphrase.md) runs in your browser and uploads nothing.
+The [passphrase and password generator](../utils/passphrase.md) runs in your browser and never sends the result.
 
 ### Apps keep asking for permissions and it is unclear which to refuse
 
@@ -53,7 +53,7 @@ Both have real uses, and both cover a much narrower range than the marketing sug
 
 ### Tools that run in your browser
 
-All four run on your own device and upload nothing.
+All four run on your own device and never send what you process.
 
 - [What your browser gives away](../utils/leaks.md): see right now what your device is disclosing
 - [URL cleaner](../utils/clean-url.md): strip tracking parameters before sharing a link

@@ -190,13 +190,14 @@ An hour of research before departure:
 
 ### Device preparation before entering
 
-For higher-risk destinations:
+For higher-risk destinations, do these in order. The full steps are in [preparing for a device to be searched or taken](../tools/device-checks.md):
 
+- **Cloud sync and backup**: Pause iCloud, Google Photos and other sync before deleting anything. Deleting while sync is on also removes the cloud copy.
 - **Uninstall sensitive apps**: Remove dating and LGBTQ+ community apps. Don't just hide the icon; uninstall.
 - **Sign out of all accounts**: Including Instagram, Threads, and Bluesky alts. Border officers commonly look at "currently signed in" services.
 - **Clear browser histories**: Safari, Chrome, Firefox — history, bookmarks, cookies
 - **Back up and delete sensitive conversations**: Signal, Telegram, LINE, WeChat — back up to a separate device first, then delete the conversation off the travel device
-- **Audit photos**: Camera roll, iCloud, Google Photos. Sensitive material can be temporarily uploaded to encrypted storage and re-downloaded after the trip.
+- **Audit photos**: Camera roll, iCloud, Google Photos. Back up sensitive photos somewhere safe, delete them, then empty Recently Deleted.
 - **Email signatures and Apple Wallet**: Check for Pride flag emoji, LGBTQ+ business loyalty cards
 
 ### "Clean phone" strategy
@@ -231,9 +232,9 @@ How deep customs can search varies:
 
 Practical:
 
-- Set a strong unlock code (6+ digit PIN; disable Face ID and fingerprint at the border)
-- Power-cycle the phone before arrival (clears RAM unlock state)
-- Stay calm; don't volunteer to unlock; only do so on explicit request
+- Set an unlock passcode of 8 to 12 random characters, and turn off Face ID and fingerprint unlock
+- Power the phone off completely before you arrive, and turn it on again only after inspection
+- Do not volunteer to unlock. Whether you can refuse, and what follows, depends on the place and your nationality, and in Hong Kong refusing to hand over a password in a national-security investigation is a crime, so check before you go. Either way, never lie or give a false password (see [when you are asked to unlock it](../tools/device-checks.md#When-you-are-asked-to-unlock-it))
 - For real legal exposure, contact [Access Now Helpline](https://www.accessnow.org/help/){target="_blank"} before travel (24/7, multilingual, responds within ~2 hours)
 
 ### Combine with a threat model
