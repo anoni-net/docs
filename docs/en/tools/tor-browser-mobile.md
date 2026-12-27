@@ -67,7 +67,7 @@ For reading an `.onion` page on iOS, Onion Browser is enough, but until the IP l
 
 Open [check.torproject.org](https://check.torproject.org/){target="_blank"}. When you are not on Tor, the page says Sorry. You are not using Tor. and prints your IP address.
 
-Reading the onion edition of this site is worth one extra habit: compare the address in the address bar against the full address printed in the footer, character by character. An `.onion` address carries no certificate authority endorsement, so checking the address is the only verification available, and look-alike phishing addresses are a real technique. [How you are reading this](../about/how-you-are-reading.md) sets out the three editions side by side.
+An `.onion` address carries no certificate authority endorsement, and look-alike phishing addresses are a real technique. To read the onion edition of this site, type `anoni.net/docs/en` into the address bar of Tor Browser (Onion Browser on iOS) yourself, take the address after "Tor:" in the footer of that HTTPS edition, compare it with the onion edition's address bar character by character, and bookmark it. Do not check against the footer of the onion page itself, because a fake site can print its own address there. [How you are reading this](../about/how-you-are-reading.md) sets out the three editions side by side.
 
 ## When to move to a computer
 

@@ -133,7 +133,7 @@ The decision:
 
 ??? question "Does it work on a phone?"
 
-    There is an official Android app on Google Play and F-Droid, still in beta, and an iOS app that has been on the App Store since 2023. The most reliable mobile use is still as the receiving side, opening someone's `.onion` address in Tor Browser for Android or Onion Browser for iOS. For the sending side, a desktop or Tails is the safer choice.
+    There is an official Android app on Google Play and F-Droid, still in beta, and an iOS app that has been on the App Store since 2023. The most reliable mobile use is still as the receiving side, opening someone's `.onion` address in Tor Browser for Android or Onion Browser for iOS. For the sending side, a desktop or Tails is the safer choice. iOS has a [disclosed IP leak](./tor-browser-mobile.md#iOS-means-Onion-Browser), so receive sensitive files on a computer or Android.
 
 ??? question "Is OnionShare related to Tor bridges or Snowflake?"
 

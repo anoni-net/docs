@@ -69,6 +69,11 @@ The same Act contains provisions most people do not know about and worth asking 
 
 ## Account compromise { #account-compromise }
 
+!!! danger "When not to change the password yet"
+
+    - **It may be a partner or someone you live with**: they can see a changed password or a signed-out device, and may become more dangerous. Read [domestic violence and digital safety](../scenarios/domestic-violence.md) on a safe device first. In Taiwan, call `113` from a phone they cannot reach
+    - **Your device is being held by police or customs**: ask a lawyer before changing passwords. See [still held by the authorities](../tools/device-checks.md#Still-held-by-the-authorities)
+
 ### First five minutes
 
 1. Sign in from another device you trust and check whether you still have access
@@ -90,6 +95,10 @@ The same Act contains provisions most people do not know about and worth asking 
 - Further reading: [getting started with password managers](../tools/password-manager.md) and [how to build a threat model](../basics/threat-model.md)
 
 ## Lost or stolen device
+
+!!! danger "If police, customs or someone you live with has the device"
+
+    These steps are only for loss and theft. When the authorities hold a device, locking it, wiping it or changing passwords can be treated as obstruction, so ask a lawyer first (see [still held by the authorities](../tools/device-checks.md#Still-held-by-the-authorities)). If a partner or relative may have taken it, read [domestic violence and digital safety](../scenarios/domestic-violence.md) first.
 
 ### Immediately
 

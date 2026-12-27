@@ -69,7 +69,7 @@ Onion Browser 在 App Store 上架，開源，貢獻者包含 Mike Tigas、Benja
 
 裝好之後開 [check.torproject.org](https://check.torproject.org/){target="_blank"}。不是走 Tor 的時候，那一頁會直接寫著 Sorry. You are not using Tor.，並列出你的 IP。
 
-讀本站的 onion 版本時，把網址列的位址跟頁尾印的完整位址逐字比對。`.onion` 位址沒有憑證機構背書，核對位址本身就是唯一的驗證手段，而用相似位址架設釣魚站是真實存在的手法。三種閱讀方式的差別寫在 [你正在用哪一種方式閱讀](../about/how-you-are-reading.md)。
+`.onion` 位址沒有憑證機構背書，已經有人用相似的位址架設釣魚網站。讀本站的 onion 版本時，在 Tor Browser（iOS 用 Onion Browser）的網址列自行輸入 `anoni.net/docs`，從這個 HTTPS 版頁尾「Tor：」後面取得位址，跟 onion 版的網址列逐字比對之後加入書籤，之後都從書籤進入。不要用 onion 版頁尾印的位址核對，因為仿冒的網站也可以印上自己的位址。三種閱讀方式的差別寫在 [你正在用哪一種方式閱讀](../about/how-you-are-reading.md)。
 
 ## 什麼時候該換成電腦
 

@@ -31,7 +31,7 @@ The cost is that our CDN and host see your IP address, and the site keeps traffi
 
 The site runs inside the Tor network. Visitor and site cannot see each other's IP addresses, no DNS is involved, and there is no certificate authority. Your ISP sees that you are using Tor and nothing about which site you reached or which page you read.
 
-An `.onion` address carries no certificate authority endorsement, so checking the address itself is the only verification available. The full address is printed in the footer of every page: compare it against your address bar, and if they match you are on our site. That habit is worth forming, because look-alike phishing addresses are a real technique.
+An `.onion` address carries no certificate authority endorsement, so checking the address itself is the only verification available. Type `anoni.net/docs/en` into the Tor Browser address bar yourself, take the address after "Tor:" in the footer of that HTTPS edition, compare it with the onion edition's address bar character by character, and bookmark it. Do not check against the footer of the onion page itself, because a fake site can print its own address there. That habit is worth forming, because look-alike phishing addresses are a real technique.
 
 This edition loads no analytics and registers no background Service Worker, which is why offline reading is absent. Latency is higher than the standard site, as it is for Tor generally.
 

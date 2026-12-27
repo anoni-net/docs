@@ -126,7 +126,7 @@ This section is adapted from EFF Surveillance Self-Defense's [How to: Use Tor](h
 
 ## Next steps
 
-Downloading Tor Browser is the starting point. The [official download page](https://www.torproject.org/download/){target="_blank"} covers Windows, macOS, Linux, and Android. On iOS, platform restrictions mean the Tor Project recommends Onion Browser. Once installed, read [Tor Browser advanced settings](./tor-browser-advanced.md) for bridges, security levels, and isolation, then [Tor Snowflake](https://anoni.net/en/join/tor-snowflake/){target="_blank"} to learn how to contribute a bridge from one browser tab.
+Downloading Tor Browser is the starting point. The [official download page](https://www.torproject.org/download/){target="_blank"} covers Windows, macOS, Linux, and Android. On iOS, platform restrictions mean the Tor Project recommends Onion Browser, but read about the [iOS IP leak](./tor-browser-mobile.md#iOS-means-Onion-Browser) before any sensitive browsing. Once installed, read [Tor Browser advanced settings](./tor-browser-advanced.md) for bridges, security levels, and isolation, then [Tor Snowflake](https://anoni.net/en/join/tor-snowflake/){target="_blank"} to learn how to contribute a bridge from one browser tab.
 
 If you want to go further, [how to run a Tor relay](https://anoni.net/en/join/setup-tor-relay/){target="_blank"} and [Tor relays on campus](https://anoni.net/en/join/relay-on-campus/){target="_blank"} connect local bandwidth to the global network.
 

@@ -1,7 +1,7 @@
 ---
 title: 浏览器工具
 subtitle: 离线可用的工具与 3D 互动
-description: 在浏览器里直接执行的小工具，全部不送出任何数据，存进设备之后没有网络也能用。
+description: 在浏览器里直接执行的小工具，输入与处理的内容都不会送出，存进设备之后没有网络也能用。
 icon: material/tools
 ---
 
@@ -9,8 +9,8 @@ icon: material/tools
 
 站上的文章说明怎么保护自己，浏览器工具区放的是可以直接按的东西。共同的规则有四条：
 
-- 全部在你的浏览器里运算，不送出任何数据
-- 存进设备之后没有网络也能用，断网可用本身就是「没有偷送东西」的证明
+- 全部在你的浏览器里运算，你输入的文字与选取的文件不会送出。部分工具会送出只含固定代号的使用计数，例如清除成功或失败、读到的二维码属于哪一大类，项目列在[浏览器工具的使用情形](leaks.md#小工具的使用情形)，关闭方式见[不想被算进去](leaks.md#不想被算进去)
+- 存进设备之后没有网络也能用，不放心的话可以断网再使用
 - 源代码在 [anoni-net/docs](https://github.com/anoni-net/docs/tree/main/docs/zh-TW/js){target="_blank"}，看得懂的人可以自己验
 - 都需要浏览器开着 JavaScript，因为运算是在你的设备上做的
 
@@ -208,7 +208,7 @@ icon: material/tools
 
 ## 没有收进来的东西
 
-需要连到外部服务才能运作的功能不会收进浏览器工具区，因为连接本身就违反「离线可用」与「不送出数据」两条规则。网络测量请用 [OONI Probe](https://anoni.net/zh-cn/projects/asn-coverage/what-is-ooni/){target="_blank"}，它是设计来做网络测量的工具，数据的处理方式也公开。
+需要连到外部服务才能运作的功能不会收进浏览器工具区，因为连接本身就违反「离线可用」与「不送出内容」两条规则。网络测量请用 [OONI Probe](https://anoni.net/zh-cn/projects/asn-coverage/what-is-ooni/){target="_blank"}，它是设计来做网络测量的工具，数据的处理方式也公开。
 
 分享链接也不会有。把结果存起来给别人看，听起来只是方便，实际上是把内容送到服务器，而工具本体仍然在浏览器里运算，画面上看不出差别。JSONFormatter 与 CodeBeautify 这两个粘贴型工具站就是这样，政策里写着九成九的工具在浏览器里处理，那句话是真的，但同时有一颗存档按钮，存下来的内容默认公开，搜索引擎索引得到。安全团队 watchTowr Labs 在 2025 年[从那里取得八万多份提交、超过 5 GB](https://labs.watchtowr.com/stop-putting-your-passwords-into-random-websites-yes-seriously-you-are-the-problem/){target="_blank"}，涵盖五年份的内容，里面有数据库密码、云端密钥与企业内部账号。两站的政策都写着不要拿它存机密数据，看到的人不多。
 

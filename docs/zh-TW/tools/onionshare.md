@@ -135,7 +135,7 @@ icon: material/share-circle
 
 ??? question "手機可以用嗎？"
 
-    OnionShare 有官方 Android app（Google Play 與 F-Droid 可裝，仍是 beta），iOS app 自 2023 年 2 月 10 日起已在 App Store 上架。手機端最可靠的用法仍是當「接收方」，用 Tor Browser for Android 或 Onion Browser for iOS 開啟對方提供的 `.onion` 網址。要當發送方，桌面或 Tails 比較穩妥。
+    OnionShare 有官方 Android app（Google Play 與 F-Droid 可裝，仍是 beta），iOS app 自 2023 年 2 月 10 日起已在 App Store 上架。手機端最可靠的用法仍是當「接收方」，用 Tor Browser for Android 或 Onion Browser for iOS 開啟對方提供的 `.onion` 網址。要當發送方，桌面或 Tails 比較穩妥。iOS 有[公開的 IP 洩漏問題](./tor-browser-mobile.md#iOS-只有-Onion-Browser)，敏感的檔案改用電腦或 Android 接收。
 
 ??? question "OnionShare 跟 Tor Bridge、Snowflake 有關係嗎？"
 

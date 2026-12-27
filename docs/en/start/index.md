@@ -150,7 +150,7 @@ The organisation can have every process in place and still lose the whole thread
 
 - Press "copy summary" after the threat model checklist and paste it into the organization's notes, so the next person does not start over
 - Matrix, CryptPad, and Send at [community services](https://anoni.net/en/services/){target="_blank"} are open for use, with nothing to self-host
-- Ask in the [public Matrix room](https://anoni.net/en/services/){target="_blank"}, or send sensitive files to [whisper@anoni.net](mailto:whisper@anoni.net)
+- Ask in the [public Matrix room](https://anoni.net/en/services/){target="_blank"}, and follow [how to upload sensitive material](https://anoni.net/en/join/upload-sensitive/){target="_blank"} for sensitive files
 
 ### What this path does not cover {#civil-society-not-covered}
 
@@ -226,8 +226,8 @@ The newsroom can have every process in place and still expose a source when one 
 ### What to take with you {#media-take-away}
 
 - Press "copy summary" after the threat model checklist and paste it into the desk's shared notes
-- The [invisible character detector](../utils/invisible.md) and [file metadata stripper](../utils/strip-metadata.md) both run in the browser and upload nothing, so they can be recommended to the whole desk as-is
-- Ask in the [public Matrix room](https://anoni.net/en/services/){target="_blank"}, or send sensitive files to [whisper@anoni.net](mailto:whisper@anoni.net)
+- The [invisible character detector](../utils/invisible.md) and [file metadata stripper](../utils/strip-metadata.md) both run in the browser and never send what you process, so they can be recommended to the whole desk as-is
+- Ask in the [public Matrix room](https://anoni.net/en/services/){target="_blank"}, and follow [how to upload sensitive material](https://anoni.net/en/join/upload-sensitive/){target="_blank"} for sensitive files
 
 ### What this path does not cover {#media-not-covered}
 
@@ -305,7 +305,7 @@ Working alone, your personal baseline is your work baseline: the same accounts a
 - Press "copy summary" after the threat model checklist, paste it somewhere you choose, and fill it in again when you change beats
 - [Invisible character detector](../utils/invisible.md): scan a document when you receive it, since invisible markers are a common way to identify who leaked it
 - Matrix, CryptPad, and Send at [community services](https://anoni.net/en/services/){target="_blank"} are open for use, so a one-person outlet does not have to self-host
-- Ask in the [public Matrix room](https://anoni.net/en/services/){target="_blank"}, or send sensitive files to [whisper@anoni.net](mailto:whisper@anoni.net)
+- Ask in the [public Matrix room](https://anoni.net/en/services/){target="_blank"}, and follow [how to upload sensitive material](https://anoni.net/en/join/upload-sensitive/){target="_blank"} for sensitive files
 
 ### What this path does not cover {#independent-journalist-not-covered}
 
@@ -327,4 +327,4 @@ Working alone, your personal baseline is your work baseline: the same accounts a
 
 ## If none of these fit
 
-These five are the audiences this community works with most often, and plenty of situations fall outside them. Tell us about yours in the [public Matrix room](https://anoni.net/en/services/){target="_blank"} and it helps us decide which entry point to write next. To share practical experience anonymously, write to [whisper@anoni.net](mailto:whisper@anoni.net).
+These five are the audiences this community works with most often, and plenty of situations fall outside them. Tell us about yours in the [public Matrix room](https://anoni.net/en/services/){target="_blank"} and it helps us decide which entry point to write next. To share practical experience, write to [whisper@anoni.net](mailto:whisper@anoni.net). Email records the sender and the time, so if you need to stay anonymous, send it from a new mailbox through Tor Browser.

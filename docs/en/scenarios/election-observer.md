@@ -50,10 +50,10 @@ Agree on how you report back *before* you deploy, not in the moment (the general
 
 ### Strip the device of what it doesn't need
 
+- Pause cloud sync and automatic backup before you delete anything. Deleting while sync is on also removes the cloud copy. Resume when you are back.
 - Sign out of accounts the task doesn't require, and remove apps that reveal affiliations or politics.
 - Clear browser history and old downloads.
-- Audit the camera roll and cloud photo library. Old images can place you, name your contacts, or reveal prior missions.
-- Pause automatic cloud backup before a high-risk deployment, so that a seizure doesn't also hand over a copy of everything that synced. Resume afterward.
+- Audit the camera roll and cloud photo library. Old images can place you, name your contacts, or reveal prior missions. Empty Recently Deleted afterwards.
 
 ## On site: recording observations safely
 

@@ -17,7 +17,7 @@ Why these settings matter, and which ones make the biggest difference, is in [wh
 
 !!! danger "Does a partner or family member look through your phone?"
 
-    Turning off location sharing or removing a device you don't recognize may be noticed by the other person. If that is a concern, do only steps 1 and 3 for now, and read [checking for monitoring without alerting the abuser](../scenarios/domestic-violence.md#Checking-for-monitoring-without-alerting-the-abuser) before deciding on the rest.
+    Turning off location sharing or removing a device you don't recognize may be noticed by the other person. If that is a concern, do only step 1 and the notification settings in step 3 for now, do not add or change a passcode, and read [checking for monitoring without alerting the abuser](../scenarios/domestic-violence.md#Checking-for-monitoring-without-alerting-the-abuser) before deciding on the rest.
 
 ## Before you start
 
@@ -133,7 +133,7 @@ Renaming the phone does not change its identifiers on the mobile network (the IM
 
 While the phone is locked, message contents shouldn't appear on the screen. Verification codes, private messages, and bank notifications often sit right there on the lock screen, readable at a glance by anyone nearby.
 
-If you already have an unlock passcode, don't change it now. If the phone has no lock at all, set a 6-digit PIN you can remember.
+If you already have an unlock passcode, don't change it now. If the phone has no lock at all, set a 6-digit PIN you can remember. If a partner or relative looks through your phone, do not set one yet, because they will notice a new lock.
 
 === "iPhone"
 
