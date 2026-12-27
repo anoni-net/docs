@@ -62,14 +62,18 @@
 .urg-tag--soon    { background: #fff4e0; color: #8a5300; border-color: #ffd699; }
 .urg-tag--routine { background: #eceff1; color: #37474f; border-color: #b0bec5; }
 
-[data-md-color-scheme="slate"] .urg-tag--now     { background: rgba(211,47,47,.18);  color: #ef9a9a; border-color: rgba(211,47,47,.45); }
-[data-md-color-scheme="slate"] .urg-tag--soon    { background: rgba(230,145,0,.18);  color: #ffcc80; border-color: rgba(230,145,0,.45); }
-[data-md-color-scheme="slate"] .urg-tag--routine { background: rgba(120,144,156,.20); color: #b0bec5; border-color: rgba(120,144,156,.45); }
+@media screen {
+  [data-md-color-scheme="slate"] .urg-tag--now     { background: rgba(211,47,47,.18);  color: #ef9a9a; border-color: rgba(211,47,47,.45); }
+  [data-md-color-scheme="slate"] .urg-tag--soon    { background: rgba(230,145,0,.18);  color: #ffcc80; border-color: rgba(230,145,0,.45); }
+  [data-md-color-scheme="slate"] .urg-tag--routine { background: rgba(120,144,156,.20); color: #b0bec5; border-color: rgba(120,144,156,.45); }
+}
 
 /* 穩定版沒有要讀者留意的事，用中性灰。Alpha 屬於「有條件」，用琥珀 */
 .chan-tag--stable { background: var(--n-50); color: var(--ui-strong); border-color: var(--n-200); }
 .chan-tag--alpha  { background: var(--ui-caution-bg); color: var(--ui-caution-fg); border-color: #ffd699; }
-[data-md-color-scheme="slate"] .chan-tag--alpha { border-color: rgba(230,145,0,.45); }
+@media screen {
+  [data-md-color-scheme="slate"] .chan-tag--alpha { border-color: rgba(230,145,0,.45); }
+}
 
 /* ==========================================================================
    RSS 圖示：全站提到 RSS 的地方前面都放 :material-rss-box:{ .rss-icon }，
@@ -123,10 +127,12 @@
   color: #fff;
 }
 
-[data-md-color-scheme="slate"] .cl-filter input:checked + label {
-  background: var(--brand-cyan-300);
-  border-color: var(--brand-cyan-300);
-  color: #0d1b24;
+@media screen {
+  [data-md-color-scheme="slate"] .cl-filter input:checked + label {
+    background: var(--brand-cyan-300);
+    border-color: var(--brand-cyan-300);
+    color: #0d1b24;
+  }
 }
 
 /* Material 的 polyfill 加的是 .focus-visible 類別，原生的另寫一條，
@@ -286,9 +292,13 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
 /* 麵包屑（navigation.path）：亮色用 cyan-800 過 WCAG AA（白底 5.76:1），
    暗色維持 cyan-500（slate 上 5.28:1）。hover 各自再深/再亮一階。 */
 [data-md-color-scheme="default"] .md-path__link { color: var(--brand-cyan-800); }
-[data-md-color-scheme="slate"]   .md-path__link { color: var(--brand-cyan-500); }
+@media screen {
+  [data-md-color-scheme="slate"]   .md-path__link { color: var(--brand-cyan-500); }
+}
 [data-md-color-scheme="default"] .md-path__link:hover { color: var(--brand-cyan-900); }
-[data-md-color-scheme="slate"]   .md-path__link:hover { color: var(--brand-cyan-300); }
+@media screen {
+  [data-md-color-scheme="slate"]   .md-path__link:hover { color: var(--brand-cyan-300); }
+}
 
 /* ==========================================================================
    圖示尺寸與對齊（Material 的 :icon:{ .lg .middle } 在非 Insiders 不生效，自補）
@@ -373,16 +383,18 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
    預設是半透明灰白（約 rgba(226, 228, 233, 0.82)），閱讀時不夠凸顯
    ========================================================================== */
 
-[data-md-color-scheme="slate"] {
-  --md-typeset-color: #ffffff;
-  --md-default-fg-color: #ffffff;
+@media screen {
+  [data-md-color-scheme="slate"] {
+    --md-typeset-color: #ffffff;
+    --md-default-fg-color: #ffffff;
 
-  --n-50:  #282b35;
-  --n-200: #4a4f5c;
-  --ui-strong: #ffffff;
-  --ui-muted:  #aab4ba;
-  --ui-caution-bg: #3a2f1e;  --ui-caution-fg: #ffc370;
-  --ui-stop-bg:    #3d2527;  --ui-stop-fg:    #f09a94;
+    --n-50:  #282b35;
+    --n-200: #4a4f5c;
+    --ui-strong: #ffffff;
+    --ui-muted:  #aab4ba;
+    --ui-caution-bg: #3a2f1e;  --ui-caution-fg: #ffc370;
+    --ui-stop-bg:    #3d2527;  --ui-stop-fg:    #f09a94;
+  }
 }
 
 /* ==========================================================================
@@ -393,8 +405,10 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
   color: #000000;
 }
 
-[data-md-color-scheme="slate"] .md-typeset h1 {
-  color: #ffffff;
+@media screen {
+  [data-md-color-scheme="slate"] .md-typeset h1 {
+    color: #ffffff;
+  }
 }
 
 /* ==========================================================================
@@ -412,21 +426,40 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
   --md-primary-fg-color: var(--brand-cyan-800);  /* header 底色，白字 2.71 → 5.76 */
 }
 
-[data-md-color-scheme="slate"] {
-  --md-typeset-a-color: var(--brand-cyan-200);
-  --md-accent-fg-color: var(--brand-cyan-200);
-  --md-accent-bg-color: #00202d;
-  --md-primary-fg-color: var(--brand-cyan-200);
-  --md-primary-bg-color: #00202d;
+/* 深色模式列印時改用亮色的色值。Material 的 slate 只在螢幕上生效，本檔所有的
+   slate 規則也因此都包在 @media screen 裡，漏包的話會是白字印在白紙上。
+   新增深色規則時照做 */
+@media print {
+  [data-md-color-scheme="slate"] {
+    --md-typeset-a-color: var(--brand-cyan-800);
+    --md-accent-fg-color: var(--brand-cyan-800);
+    --md-primary-fg-color: var(--brand-cyan-800);
+    color-scheme: light;
+  }
+
+  /* Material 把 <meta name="color-scheme"> 設成 dark，紙張外圍會印成黑底 */
+  html {
+    color-scheme: light;
+  }
 }
 
-/* 頁首、分頁列與窄螢幕抽屜的標題。主色在小工具裡也當按鈕底色與進度格，不能
-   整個改深，只在這三個元素換掉 */
-[data-md-color-scheme="slate"] .md-header,
-[data-md-color-scheme="slate"] .md-tabs,
-[data-md-color-scheme="slate"] .md-nav--primary .md-nav__title[for="__drawer"] {
-  --md-primary-fg-color: #004b69;
-  --md-primary-bg-color: #ffffff;
+@media screen {
+  [data-md-color-scheme="slate"] {
+    --md-typeset-a-color: var(--brand-cyan-200);
+    --md-accent-fg-color: var(--brand-cyan-200);
+    --md-accent-bg-color: #00202d;
+    --md-primary-fg-color: var(--brand-cyan-200);
+    --md-primary-bg-color: #00202d;
+  }
+
+  /* 頁首、分頁列與窄螢幕抽屜的標題。主色在小工具裡也當按鈕底色與進度格，不能
+     整個改深，只在這三個元素換掉 */
+  [data-md-color-scheme="slate"] .md-header,
+  [data-md-color-scheme="slate"] .md-tabs,
+  [data-md-color-scheme="slate"] .md-nav--primary .md-nav__title[for="__drawer"] {
+    --md-primary-fg-color: #004b69;
+    --md-primary-bg-color: #ffffff;
+  }
 }
 
 /* ==========================================================================
@@ -549,14 +582,14 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
   gap: 0.35em;
   padding: 0.25em 0.75em;
   border-radius: 999px;
-  background-color: var(--brand-cyan-500);
+  background-color: var(--brand-cyan-800);
   color: #ffffff !important;
   font-weight: 700;
   text-decoration: none;
 }
 
 .md-copyright__offline a:hover {
-  background-color: var(--brand-cyan-600);
+  background-color: var(--brand-cyan-900);
 }
 
 /* ==========================================================================
@@ -1260,13 +1293,15 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
   border-top: 1px solid var(--md-default-fg-color--lightest);
 }
 
-[data-md-color-scheme="slate"] .md-typeset .setting-panel { border-color: rgba(0,174,255,.40); }
-[data-md-color-scheme="slate"] .md-typeset .setting-panel__head { background: rgba(0,174,255,.15); color: var(--brand-cyan-100); }
-/* --neutral-muted 在 slate 底只有 2.93，深色改用 #90a4ae（6.12 過 AA） */
-[data-md-color-scheme="slate"] .md-typeset .setting-panel__path,
-[data-md-color-scheme="slate"] .md-typeset .setting-panel__state--default,
-[data-md-color-scheme="slate"] .md-typeset .setting-panel figcaption { color: #90a4ae; }
-[data-md-color-scheme="slate"] .md-typeset .setting-panel__state--default { border-color: rgba(144,164,174,.45); }
+@media screen {
+  [data-md-color-scheme="slate"] .md-typeset .setting-panel { border-color: rgba(0,174,255,.40); }
+  [data-md-color-scheme="slate"] .md-typeset .setting-panel__head { background: rgba(0,174,255,.15); color: var(--brand-cyan-100); }
+  /* --neutral-muted 在 slate 底只有 2.93，深色改用 #90a4ae（6.12 過 AA） */
+  [data-md-color-scheme="slate"] .md-typeset .setting-panel__path,
+  [data-md-color-scheme="slate"] .md-typeset .setting-panel__state--default,
+  [data-md-color-scheme="slate"] .md-typeset .setting-panel figcaption { color: #90a4ae; }
+  [data-md-color-scheme="slate"] .md-typeset .setting-panel__state--default { border-color: rgba(144,164,174,.45); }
+}
 
 /* ==========================================================================
    首頁 .home-*（手冊入口）。整列都是連結，手機上一列一項，寬螢幕兩欄或三欄
@@ -1290,7 +1325,9 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
 .md-typeset .home-list li a > .twemoji { font-size: 1.15rem; line-height: 1; }
 .md-typeset .home-list li a strong { display: block; }
 .md-typeset .home-list li a small { display: block; font-size: 0.7rem; line-height: 1.5; opacity: 1; color: var(--neutral-muted); }
-[data-md-color-scheme="slate"] .md-typeset .home-list li a small { color: #b0bec5; }
+@media screen {
+  [data-md-color-scheme="slate"] .md-typeset .home-list li a small { color: #b0bec5; }
+}
 .md-typeset .home-groups li { padding: 0.6rem 0.2rem; }
 .md-typeset .home-groups li p { margin: 0; }
 @media screen and (max-width: 44.984375em) {
