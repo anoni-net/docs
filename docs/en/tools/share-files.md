@@ -30,11 +30,11 @@ If the other side disputes a screenshot, it is checked against the original conv
 
 The tools on this site create new files and leave your originals untouched. They also work in a phone browser.
 
-1. **Look at the picture at full size.** Faces, badges, tattoos, licence plates, signs, window views and reflections can identify a person or place. In screenshots, check the status bar, other people in the group and your own account
+1. **Look at the picture** at full size. Faces, badges, tattoos, licence plates, signs, window views and reflections can identify a person or place. In screenshots, check the status bar, other people in the group and your own account
 2. **Cover with solid black** using [screenshot redaction](../utils/redact.md), because blurring can sometimes be reversed[^ssd-protest]. Crop only a copy. The redacted picture is a new file without the original location and time. The tools here do not handle faces or voices in video
 3. **Remove metadata** from files that need no redaction, using the table below
 4. **Rename the file** to something that does not show its source, such as `photo-1.jpg`
-5. **Open the result again.** Put photos through the metadata stripper once more to see what is left, and search a PDF for names you removed with [Look inside](../utils/pdf-pages.md#Look-inside)
+5. **Check the result**: open the file again. Put photos through the metadata stripper once more to see what is left, and search a PDF for names you removed with [Look inside](../utils/pdf-pages.md#Look-inside)
 
 | File | What it may carry | What to do |
 |---|---|---|
