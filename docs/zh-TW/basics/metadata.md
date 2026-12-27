@@ -1,14 +1,18 @@
 ---
 title: Metadata 是什麼，為什麼重要
-description: Metadata 字面意思是「資料的資料」，例如通話的對象、時間、地點與長度。通話內容沒被監聽，光靠 metadata 仍能還原你和誰聯繫、在哪裡、做了什麼。
+description: Metadata 中文常譯為中繼資料、後設資料或詮釋資料，意思是描述資料的資料，例如照片的拍攝時間與地點、通話的對象與長度。內容沒有外洩，光靠 metadata 仍能還原你和誰聯繫、在哪裡、做了什麼。
 icon: material/file-tree
 ---
 
 # :material-file-tree: Metadata 是什麼，為什麼重要
 
-「我用了端對端加密，沒人讀得到我的訊息，所以是安全的吧？」前半段沒問題，問題出在後半段。Metadata 就是後半段會出問題的地方。
+Metadata 是描述一份資料的資料，記錄它由誰、在什麼時候、在哪裡產生，不包含內容本身。以照片來說，畫面是內容，拍攝時間、地點與手機型號是 metadata。以電話來說，談話是內容，通話的對象、時間與長度是 metadata。
 
-Metadata 字面意思是「資料的資料」。你打了一通電話，**通話內容**是資料，**通話對象、時間、地點、長度**就是 Metadata。內容雖然加密了、沒人讀得到，但光是 metadata 已經足以還原一個人的社交網路、行為模式、生活軌跡。對許多威脅模型來說，metadata 才是真正的破口。
+在手機相簿裡打開一張照片的詳細資訊，畫面上的日期、地點與相機型號就是 metadata。
+
+中文沒有統一的譯名，常見的有微軟用的「中繼資料」、蘋果用的「後設資料」、政府資料開放平臺用的「詮釋資料」[^names]。也有人寫成「元資料」，中國大陸則稱為「元数据」。這些詞是同一個意思，本站多半直接寫 metadata。
+
+加密通常只保護內容，用了端對端加密，別人讀不到你的訊息，但你聯絡的對象、時間與頻率仍然可能留下紀錄。單靠這些紀錄，已經足以還原一個人的社交網路與生活作息。
 
 這頁解釋 metadata 從哪裡來、為什麼比直覺中還危險，以及減少 metadata 暴露的幾個基本做法。
 
@@ -36,7 +40,7 @@ Metadata 字面意思是「資料的資料」。你打了一通電話，**通話
 <figure markdown="span">
     <img class="diagram-tall" src="https://assets.anoni.net/diagrams/metadata-envelope-v4.zh-TW.svg"
         alt="信封示意圖。信封外面標著寄件人、收件人、時間與長度、訊息大小、主旨、往返頻率，這些不用解密就看得到。信封裡面是一塊上了鎖的區域，代表端對端加密的信件內容，只有收件人讀得到。右邊接著三條推論，說明光憑信封外面就能知道你跟某律師事務所有持續通信、你今晚跟某記者通了三十分鐘、這群人是你固定往來的圈子。">
-    <figcaption>加密蓋住的只有信封裡面那一塊。加密蓋住的只有中間那一塊。左邊那一圈是每一封信、每一通電話、每一次連線都會留下的副產品。</figcaption>
+    <figcaption>加密蓋住的只有信封裡面的內容，外面那一圈是每一封信、每一通電話、每一次連線都會留下的紀錄</figcaption>
 </figure>
 
 上面那張圖是同一件事的另一種畫法。信封外面那一圈欄位，收信的人、經手的伺服器、掌握線路的一方都看得到，不需要任何解密動作。右邊三條是光憑那一圈就能得到的結論。
@@ -137,4 +141,5 @@ Metadata 是各種日常行為的副產品，散佈在各處，沒有單一集�
 - 工具層的 [什麼是 Tor](../tools/what-is-tor.md)、[什麼是 Tails](../tools/what-is-tails.md) 是減少網路 metadata 的兩個關鍵工具
 - 想知道加密 DNS、IPFS 這類工具各自減少了哪一種 metadata、又留下哪一種，見 [常被誤認為匿名的網路](mistaken-for-anonymity.md)
 
+[^names]: 微軟的用法見 [中繼資料和自我描述元件](https://learn.microsoft.com/zh-tw/dotnet/standard/metadata-and-self-describing-components){target="_blank"}，蘋果見 [管理「照片」中的位置後設資料](https://support.apple.com/zh-tw/guide/personal-safety/ips0d7a5df82/web){target="_blank"}，政府資料開放平臺在每個資料集頁面標示「詮釋資料更新時間」，例如 [165反詐騙諮詢專線_遭停止解析涉詐網站](https://data.gov.tw/dataset/176455){target="_blank"}。
 [^1]: David Cole, "We Kill People Based on Metadata", The New York Review, 2014.05.10.
