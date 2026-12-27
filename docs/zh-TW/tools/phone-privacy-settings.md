@@ -12,7 +12,7 @@ icon: material/cellphone-cog
 
 為什麼要做這些、哪幾項效果最大，寫在 [一般人平常該做到什麼](../scenarios/everyday-baseline.md)。本頁只處理手機上要按哪裡。
 
-!!! warning "家人或伴侶會拿你的手機來看嗎"
+!!! danger "家人或伴侶會拿你的手機來看嗎"
 
     關掉位置分享、移除不認得的裝置，對方都可能察覺。如果你有這樣的顧慮，現場只做第 1 步與第 3 步，其他步驟先讀過 [家暴受害者的數位準備](../scenarios/domestic-violence.md) 的〈怎麼在不驚動對方的前提下確認〉再決定。
 
