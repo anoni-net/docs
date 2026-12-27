@@ -142,7 +142,7 @@ Ubuntu 的 `sh` 是 dash，一進去就中止在 `Illegal option -o pipefail`。
 
 ## 程式碼風格
 
-- 文件：使用 `tools/docs_style_lint.py`，規則出自貢獻者百科，三語系都掃。error 級擋 merge，warn 級只提醒。本機檢查要帶 `--changed-since origin/main`，才會跟 CI 一樣把新寫的粗體整句、「有兩件事…。」這種報數句開頭、「評語：展開」、日期與出處開頭、「V 得」升成 error
+- 文件：使用 `tools/docs_style_lint.py`，規則出自貢獻者百科，三語系都掃。error 級擋 merge，warn 級只提醒。本機檢查要帶 `--changed-since origin/main`，才會跟 CI 一樣把新寫的粗體整句、`有兩件事…。` 這種報數句開頭、任何位置的 `六件事`、「評語：展開」、日期與出處開頭、「V 得」升成 error
 - 0 error 不代表合乎寫作風格，linter 只能比對固定的句型。AI 工具寫的稿件，先由 `line-editor` 這類沒有參與寫稿的角色對照規範審過正體版，改完再轉簡體版，剩下的 warn 逐條判斷，保留的在 PR 內文寫出理由
 - 使用 uv 管理所有 Python 專案的相依套件
 - 所有專案使用 Python 3.12+
