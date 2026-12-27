@@ -74,7 +74,7 @@ PROSE_RULES = [
     # 只提醒。
     ("lead-count", WARN, re.compile(
         r"^\s*(?![-*+#|>]|\d+\.\s)[^，。：！？\n]{0,16}(?:(?<!所)有|[分成為为])(?:[二兩两三四五六七八九十幾几]|\d+)\s*"
-        r"(?:件|個|个|項|项|點|点|種|种|類|类|層|层|步|條|条)[^，。：！？\n]{0,16}。(?=\s*\S)"),
+        r"(?:件|個|个|項|项|點|点|種|种|類|类|層|层|步|條|条)[^，。：！？\n]{0,16}(?:。(?=\s*\S)|(?<=[件項项點点類类])[^，。：！？\n]{0,16}：)"),
      "段落不要用「有兩件事…。」這種報數句開頭，直接寫第一件事，或併進後面的句子"),
     ("setup-colon", WARN, re.compile(
         r"^\s*(?![-*+#|>]|\d+\.\s)[^，。：！？\n]{0,16}(?:的是：(?=\s*\S)|很(?:簡單|简单|具體|具体|清楚|日常|明確|明确)：)"),
@@ -95,6 +95,13 @@ PROSE_RULES = [
     ("long-sentence", WARN, re.compile(r"[^。！？：\n|]*(?:，[^。！？：，\n|]*){5}"),
      "一句話接了四個以上的逗號分句，拆成兩句"),
 ]
+
+# 「談好六件事」、「要約定的六件事」這種報數，說了數量卻沒有說內容。段落、標題、條列、
+# 表格與 front matter 的標題與摘要都算，不限段落開頭。#780 就是把 lead-count 沒有涵蓋的
+# 位置全部用了一遍。「是兩件事」表示兩者不同，不是報數，放行。
+COUNT_THINGS_RE = re.compile(r"(?<!是)(?<!不同的)(?:[二兩两三四五六七八九十幾几]|\d+)\s*件(?:大|小)?事")
+COUNT_THINGS_MSG = "不用「六件事」這種報數，直接寫出是哪些事，標題改用內容的名稱"
+FM_TEXT_RE = re.compile(r"^(?:title|description|summary)\s*:")
 
 # docs/en 的規則集。英文版的編輯標準見 https://anoni.net/en/join/writing-style/
 #（原始檔在 anoni-net/www），跟中文那套是兩組獨立規則，不是翻譯：破折號與分號在英文
@@ -342,13 +349,13 @@ LINT_DIRECTIVE = re.compile(r"<!--\s*docs-style-lint:\s*(disable|enable|disable-
 # 掃到就是該改。
 #
 # 段落開頭的規則、「V 得」與長句也在這裡。全站既有的命中有數百處，一次改完不實際，先守住新寫的內容。
-GRANDFATHERED = {"title-colon", "bold-lead-sentence", "lead-count", "setup-colon", "lead-short",
+GRANDFATHERED = {"title-colon", "count-things", "bold-lead-sentence", "lead-count", "setup-colon", "lead-short",
                  "source-lead", "ability-de", "long-sentence"}
 
 # 給了 --changed-since 時，作者動過的行上命中這些規則就升成 error，會擋下 PR。
 # 只列提醒沒有用：#778 送審時 AI 工具看到 0 error 就當作合乎規範，段落開頭的問題
 # 全部留給維護者用眼睛找。照錄他人說法這類正當情況用 disable-line 放行。
-STRICT_ON_CHANGED = {"bold-lead-sentence", "lead-count", "setup-colon", "source-lead", "ability-de"}
+STRICT_ON_CHANGED = {"count-things", "bold-lead-sentence", "lead-count", "setup-colon", "source-lead", "ability-de"}
 
 # 只看段落開頭的規則。UI 字串本來就是短句，不套用。
 PARAGRAPH_ONLY = {"lead-count", "setup-colon", "lead-short", "source-lead"}
@@ -662,6 +669,9 @@ def lint_line(i: int, raw: str, clean: str, english: bool, simplified: bool):
     elif AI_OPENER_RE.search(clean):
         findings.append((i, ERROR, "ai-opener",
                          "避免以「值得注意的是/總的來說/綜上所述」開頭", raw.strip()[:24]))
+    if not english:
+        for m in COUNT_THINGS_RE.finditer(ATTR_ANCHOR_RE.sub("", clean)):
+            findings.append((i, WARN, "count-things", COUNT_THINGS_MSG, m.group(0)))
     if has_title_colon(clean):
         findings.append((i, WARN, "title-colon",
                          "標題用名詞片語，不用「主題：說明」的冒號句構"
@@ -727,6 +737,10 @@ def lint_file(path: Path):
     for i, raw in enumerate(text.splitlines(), start=1):
         # 略過 front matter 區塊（含起訖 ---）的內文規則
         if in_fm and i <= fm_end_line:
+            # 標題與摘要會出現在頁首、搜尋結果與分享卡，報數同樣要擋
+            if not english and FM_TEXT_RE.match(raw):
+                for m in COUNT_THINGS_RE.finditer(raw):
+                    findings.append((i, WARN, "count-things", COUNT_THINGS_MSG, m.group(0)))
             continue
         d = LINT_DIRECTIVE.search(raw)
         if d:
