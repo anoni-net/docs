@@ -55,6 +55,7 @@ icon: material/toolbox-outline
 - [网络钓鱼的辨识与防范](./phishing.md)：假登录页与鱼叉式钓鱼如何运作，更新、密码管理器、passkey、附件与邮件图片这几项防范，以及输入了密码之后的处理。
 - [设备加密与数据抹除](./device-encryption.md)：Windows、Mac、Linux、iPhone、Android 的全盘加密，恢复密钥存在哪里，以及出售或送出设备前的清除。
 - [恶意软件的防范与处理](./malware.md)：常见的传播方式、杀毒与安装来源、入侵迹象，以及发现之后先断网、换设备改密码、重装系统的顺序。
+- [网上银行盗转的防范](./online-banking.md)：台湾近期网银盗转的三种情形、银行正在更换的验证方式、可以更改的转账与通知设置，以及出现不明转账时的处理顺序。
 - [匿名通讯工具比较](./messaging-comparison.md)：Signal、SimpleX、Session、Briar、Matrix 的端对端加密、Metadata 与身分模型差异。
 - [Signal 的设置与群组管理](./signal-guide.md)：注册锁定、电话号码的显示、阅后即焚、通知与备份这几项值得调整的设置，以及大型群组的权限、管理员与群组规则。
 - [什么是 CryptPad](./what-is-cryptpad.md)：服务器读不到内容的在线协作办公套件，文档在浏览器端就完成加密，社区自建站点内建简体与正体中文界面。

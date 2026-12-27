@@ -1684,6 +1684,23 @@
 	#Share-Files
 	#Where-to-go-next
 	#Why-use-it
+/en/tools/online-banking/
+	#A-flaw-on-the-banks-side
+	#A-remotely-controlled-phone
+	#Alerts
+	#Attempts-to-log-in-or-reset-your-password
+	#Changing-your-password-or-moving-to-a-new-phone
+	#How-banks-are-replacing-SMS-codes
+	#Protecting-your-online-banking-from-unauthorized-transfers
+	#Settings-to-change-now
+	#Three-kinds-of-incident
+	#Transfers-and-limits
+	#When-this-page-was-checked
+	#Where-to-go-from-here
+	#Who-bears-the-loss
+	#Who-compares-your-face
+	#Your-phone
+	#if-something-looks-wrong
 /en/tools/ooni-run-v2/ -> https://anoni.net/en/projects/asn-coverage/ooni-run-v2/
 /en/tools/password-manager/
 	#1Password-sells-the-integrated-experience
@@ -2484,6 +2501,7 @@
 	#metadata-的取捨要逐項決定
 	#事先安排好回報通道
 	#任務前把裝置準備好
+	#台灣投開票所的手機規定
 	#在地脈絡
 	#把工作與個人分開
 	#把裝置上不需要的東西清掉
@@ -3023,6 +3041,23 @@
 	#接下來
 	#為什麼用-OnionShare
 	#跟其他工具的取捨
+/tools/online-banking/
+	#冒名登入與重設密碼
+	#帳戶出現異常時
+	#手機
+	#手機被遠端操控
+	#損失的負擔
+	#本頁的查證日期
+	#現在可以更改的設定
+	#相關閱讀
+	#網路銀行盜轉的防範
+	#臉部資料由誰比對
+	#變更密碼與重新綁定手機
+	#轉帳功能與限額
+	#近期的三種情形
+	#通知
+	#銀行正在更換的驗證方式
+	#銀行端的系統設定
 /tools/ooni-run-v2/ -> https://anoni.net/projects/asn-coverage/ooni-run-v2/
 /tools/password-manager/
 	#Passkeys取代密碼的新方案
@@ -4913,6 +4948,23 @@
 	#如何安装
 	#常见问题
 	#跟其他工具的取舍
+/zh-cn/tools/online-banking/
+	#冒名登录与重设密码
+	#变更密码与重新绑定手机
+	#手机
+	#手机被远程操控
+	#损失的负担
+	#本页的查证日期
+	#现在可以更改的设置
+	#相关阅读
+	#网上银行盗转的防范
+	#账户出现异常时
+	#转账功能与限额
+	#近期的三种情形
+	#通知
+	#银行正在更换的验证方式
+	#银行端的系统设置
+	#面部数据由谁比对
 /zh-cn/tools/ooni-run-v2/ -> https://anoni.net/zh-cn/projects/asn-coverage/ooni-run-v2/
 /zh-cn/tools/password-manager/
 	#Passkeys取代密码的新方案
