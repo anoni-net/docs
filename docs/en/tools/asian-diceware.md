@@ -84,7 +84,7 @@ If a site demands a digit or symbol, add one. Want more strength? Add words — 
 
 A passphrase is not only for logins; this "number-to-word" table is useful in several places.
 
-!!! note "Not using a password manager yet? Upgrade your few most important accounts first"
+??? note "Not using a password manager yet? Upgrade your few most important accounts first"
     We still recommend a password manager — it makes a unique random password for every site. But if you cannot cross that hurdle yet, do not let it stop you from making your passwords stronger. At least give your most important accounts (email, the one that can reset the others, online banking) each a unique passphrase and memorize them. You can do this without a manager, and it is far stronger than what most people use. It does not solve the "dozens of sites each need a unique password" problem — that is the manager's job — so treat this as a first step and adopt a manager later.
 
 - **The master password for a password manager:** the single pivot of your whole system, worth a memorable, strong passphrase; let the manager generate random long passwords for every other site.
@@ -159,10 +159,10 @@ We formatted the 7,776-word list as an A5 dice-lookup booklet, complete with a c
 
 The wordlist is CC-BY-4.0, so anyone can print it and hand it out. When the community runs in-person events (mostly in Taiwan), we bring printed copies; if you run into us, you are welcome to say hello. See [Activity](https://anoni.net/en/events/){target="_blank"} for where we will be next, or [Stay Informed](https://anoni.net/en/contact/){target="_blank"} for updates.
 
-!!! tip "Download the A5 booklet (PDF)"
+!!! note "Download the A5 booklet (PDF)"
     [asian_diceware_7776_booklet_a5_v0.4.0.pdf](https://assets.anoni.net/file/asian_diceware_7776_booklet_a5_v0.4.0.pdf){target="_blank"} (about 36 pages; prints on A4 or US Letter with any home or shop printer, then fold into a booklet). The wordlist data is CC-BY-4.0, so you are welcome to print, hand out, and reuse it — please keep the attribution on the colophon page.
 
-!!! info "Still planning: an anonymous-service platform"
+??? info "Still planning: an anonymous-service platform"
     Looking ahead, the community also wants to build an anonymous-service platform along the lines of [AnonTicket](https://anonticket.torproject.org/){target="_blank"} (still at the planning stage), where an account is identified by a string of system-generated random words instead of an email. AnonTicket is a Tor Project service for filing anonymous reports, and this asian-diceware list is meant to be the word source for those codes.
 
 ## :material-chat-question: Related reading

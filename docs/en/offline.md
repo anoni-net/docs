@@ -33,7 +33,7 @@ Spend another minute to [install it as an app](#Install-this-site-as-an-offline-
 
 Installing is not required. Once the three steps above are done, the content is already on the device. What installing changes is the way in: the app gets its own icon and window, so with no connection you tap it directly instead of opening a browser and hunting for a bookmark.
 
-!!! tip "Do it while you still have a connection"
+!!! note "Do it while you still have a connection"
     This is preparation. Installing after the network is already down is too late. One minute now keeps an offline copy of the guide on your device.
 
 Open [anoni.net/docs](index.md) in an ordinary browser rather than Tor Browser, for the reason below:

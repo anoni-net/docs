@@ -309,7 +309,7 @@ Facebook、X、Instagram、WhatsApp、Signal 與主要 VPN 都被封鎖，TikTok
     連線策略與備援順序。
     ```
 
-    !!! tip "（進階）想讓 AI 查到真實的 Tor 節點數字，可接上社群的 AI 助理 Tor 節點查詢"
+    !!! note "（進階）想讓 AI 查到真實的 Tor 節點數字，可接上社群的 AI 助理 Tor 節點查詢"
         本題問的 relay、bridge 數量與頻寬，AI 若沒有外部資料來源，很可能憑記憶編一個給你（就是上面提醒的那種錯）。如果你用的是 claude.ai 這類支援 MCP（讓 AI 連到外部即時資料源的標準介面）的助理，可以接上社群自架的 [AI 助理的 Tor 節點查詢](https://anoni.net/projects/onionoo-mcp/){target="_blank"}（onionoo MCP），它把 Tor Project 的 Onionoo 公開資料接成一個網址，AI 就能查到當下、可引用的真實數字。只用 ChatGPT 網頁版的話，跳過這段即可，記得拿 AI 的回答去對照本節最後的 Tor Metrics。
 
     ```text

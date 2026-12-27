@@ -10,7 +10,7 @@ Bluetooth trackers such as AirTag, Tile, and Samsung SmartTag are sold for findi
 
 This page is adapted from EFF Surveillance Self-Defense's [How to: Detect Bluetooth Trackers](https://ssd.eff.org/module/how-to-detect-bluetooth-trackers){target="_blank"}, which walks through each step with screenshots. The EFF guide was last reviewed in July 2024, so this page updates the steps against Apple's and Google's 2026 documentation and adds resources for East Asia. What changed is listed under [Sources and review](#Sources-and-review).
 
-!!! warning "If a partner, ex-partner, or family member may have planted it"
+!!! danger "If a partner, ex-partner, or family member may have planted it"
 
     Once a tracker is disabled, the person who planted it will notice the location has stopped updating and may escalate. Before acting, read [leaving is the highest-risk moment](../scenarios/domestic-violence.md) in our domestic-violence guide, or talk to a local hotline about a safety plan.
 

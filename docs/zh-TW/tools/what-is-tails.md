@@ -105,9 +105,9 @@ Tails、[Whonix](https://www.whonix.org/){target="_blank"}、[Qubes OS](https://
 
 ## 如何安裝
 
-Tails 可以從 Windows、macOS、Ubuntu/Linux 製作 USB 開機磁碟，[官方安裝頁](https://tails.net/install/index.en.html){target="_blank"} 有逐步指引。下載大小約 1.9 GB，實際安裝時間視網速與硬體而定。做好 USB 後，多數電腦要在開機時按 F12 或 Esc 叫出開機選單、或進 BIOS 改開機順序，才能從 USB 啟動，這通常是最多人卡住的一步。
+Tails 可以從 Windows、macOS、Ubuntu/Linux 製作 USB 開機磁碟，[官方安裝頁](https://tails.net/install/index.en.html){target="_blank"} 有逐步指引。下載大小約 1.9 GB，實際安裝時間視網速與硬體而定。安裝時 USB 上的資料會全部清空，先把要留的檔案備份出來。做好 USB 後，多數電腦要在開機時按 F12 或 Esc 叫出開機選單、或進 BIOS 改開機順序，才能從 USB 啟動，這通常是最多人卡住的一步。
 
-??? warning "硬體相容性"
+!!! warning "硬體相容性"
 
     Tails 可以運行在大部分不超過 10 年的 Intel 處理器電腦上。
 
@@ -124,9 +124,9 @@ Tails 可以從 Windows、macOS、Ubuntu/Linux 製作 USB 開機磁碟，[官方
 
     了解更多目前已知的[硬體問題](https://tails.net/support/known_issues/index.en.html){target="_blank"}。
 
-??? info "建議的硬體需求"
+!!! info "建議的硬體需求"
 
-    - 至少 8 GB 大小的 USB 隨身碟。安裝時 USB 上的資料會全部清空。
+    - 至少 8 GB 大小的 USB 隨身碟。
     - 可以從 USB 啟動的裝置。
     - 64 位元 [x86-64](https://zh.wikipedia.org/zh-tw/X86-64){target="_blank"} 處理器。
     - 至少 3 GB 記憶體才能順暢運作，低於此值可能不穩定。

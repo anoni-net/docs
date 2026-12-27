@@ -6,7 +6,7 @@ icon: material/shield-account-outline
 
 # :material-shield-account-outline: 家暴受害者的数字准备
 
-!!! warning "人身安全永远优先"
+!!! danger "人身安全永远优先"
 
     如果情况急迫，请先联系当地的报警或家暴求助专线，再回头看本页。这页不取代专业协助。各地区的号码见下方在地脉络。
 

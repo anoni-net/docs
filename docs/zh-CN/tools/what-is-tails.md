@@ -12,7 +12,7 @@ Tails 解决的场景很具体：采访敏感议题的记者要保护消息来�
 
 Tails 基于 [Debian Linux](https://zh.wikipedia.org/zh-cn/Debian){target="_blank"}，原本由独立的非营利组织开发，跟 Tor Project 长期合作。2024 年 9 月 Tails 并入 Tor Project，现在由 Tor Project 开发与维护（见 [Tor Project 的合并公告](https://blog.torproject.org/tor-tails-join-forces/){target="_blank"}）。
 
-!!! info "anoni.net 是台湾的社区"
+??? info "anoni.net 是台湾的社区"
 
     社区在 2025 年 2 月跟 Tails、Tor 团队在台北办过一场 [Pre-RightsCon 工作坊](https://anoni.net/zh-cn/updates/2025/02/rightscon25-tor-tails-ooni/){target="_blank"}，后续会持续推。其他简中读者如果对在地的 Tails 工作坊有兴趣，可参考 anoni.net 的活动页关注。
 
@@ -109,9 +109,9 @@ Tails、[Whonix](https://www.whonix.org/){target="_blank"}、[Qubes OS](https://
 
 ## 如何安装
 
-Tails 可以从 Windows、macOS、Ubuntu/Linux 制作 USB 开机磁碟，[官方安装页](https://tails.net/install/index.en.html){target="_blank"} 有逐步指引。下载大小约 1.9 GB，实际安装时间视网速与硬件而定。
+Tails 可以从 Windows、macOS、Ubuntu/Linux 制作 USB 开机磁碟，[官方安装页](https://tails.net/install/index.en.html){target="_blank"} 有逐步指引。下载大小约 1.9 GB，实际安装时间视网速与硬件而定。安装时 USB 上的数据会全部清空，先把要留的文件备份出来。
 
-??? warning "硬件兼容性"
+!!! warning "硬件兼容性"
 
     Tails 可以运行在大部分不超过 10 年的 Intel 处理器电脑上。
 
@@ -128,9 +128,9 @@ Tails 可以从 Windows、macOS、Ubuntu/Linux 制作 USB 开机磁碟，[官方
 
     了解更多目前已知的[硬件问题](https://tails.net/support/known_issues/index.en.html){target="_blank"}。
 
-??? info "建议的硬件需求"
+!!! info "建议的硬件需求"
 
-    - 至少 8 GB 大小的 USB 随身碟。安装时 USB 上的数据会全部清空。
+    - 至少 8 GB 大小的 USB 随身碟。
     - 可以从 USB 启动的装置。
     - 64 位元 [x86-64](https://zh.wikipedia.org/zh-cn/X86-64){target="_blank"} 处理器。
     - 至少 3 GB 内存才能顺畅运作，低于此值可能不稳定。

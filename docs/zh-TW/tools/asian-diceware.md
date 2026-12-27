@@ -82,7 +82,7 @@ asian-diceware 是一份 7776 字、與 EFF 相容的密語詞表，可以當成
 
 密語不只用來登入，這份「號碼對字」的表還能用在許多地方。
 
-!!! note "還沒用密碼管理器？先把最重要的幾個帳號換成密語"
+??? note "還沒用密碼管理器？先把最重要的幾個帳號換成密語"
     我們還是建議用密碼管理器，它能為每個網站各產生一組不重複的隨機密碼。但如果你一時還跨不過那道門檻，也別因此就放棄加強密碼。至少把最重要的幾個帳號（電子郵件、能重設其他帳號的那一個、網銀）各設一組不重複的密語、記在腦中，這不靠管理器也做得到，而且比多數人慣用的密碼強得多。密語解決不了「幾十個網站各要一組不重複密碼」的問題，那是密碼管理器的工作。可以先把這幾個重要帳號改成密語，之後有機會再導入密碼管理器。
 
 - **密碼管理器的主密碼：**主密碼是整套密碼系統的單一支點，值得用一組好記又夠強的密語。其餘每個網站的密碼交給管理器產生隨機長密碼即可，細節見 [密碼管理器入門](./password-manager.md)。
@@ -157,10 +157,10 @@ asian-diceware 是一份 7776 字、與 EFF 相容的密語詞表，可以當成
 
 社群參加工作坊、小聚、研討會這類實體活動時，也會帶幾本印好的小冊到現場發送。如果你在活動裡取得一本、或剛好遇到我們，非常歡迎過來聊聊，問密語、問匿名網路，或只是打聲招呼都可以。想知道我們最近會出現在哪，見 [活動參與](https://anoni.net/events/){target="_blank"}。想直接找我們，可以到社群的 Matrix（入口見 [社群自架服務](https://anoni.net/services/){target="_blank"}），或 [持續關注](https://anoni.net/contact/){target="_blank"} 我們的後續消息。
 
-!!! tip "下載 A5 小冊（PDF）"
+!!! note "下載 A5 小冊（PDF）"
     [asian_diceware_7776_booklet_a5_v0.4.0.pdf](https://assets.anoni.net/file/asian_diceware_7776_booklet_a5_v0.4.0.pdf){target="_blank"}（約 36 頁，用家裡或便利商店的印表機印 A4、對折成冊即可）。詞表資料採 CC-BY-4.0，歡迎自行列印、發放與再利用，請保留版權頁的出處標註。
 
-!!! info "還在規劃：一個匿名服務平台"
+??? info "還在規劃：一個匿名服務平台"
     社群接下來也想做一個類似 [AnonTicket](https://anonticket.torproject.org/){target="_blank"} 的匿名服務平台（還在規劃階段）。AnonTicket 是 Tor Project 的匿名服務，讓人不必透露身分就能匿名向 Tor 的 GitLab 提交問題回報，用系統產生的一組隨機英文字代碼辨識身分，而非 email。這種帳號代碼正是從隨機詞表抽字組成的，asian-diceware 詞表就是為了當未來同類服務的代碼字源而準備。AnonTicket 本身如何用在與 Tor 上游協作，見社群首頁的[參與 Tor Project](https://anoni.net/join/tor-project/){target="_blank"}。
 
 ## :material-chat-question: 一同瞭解

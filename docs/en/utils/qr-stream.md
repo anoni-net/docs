@@ -114,7 +114,7 @@ The receiving side has a second route: "read a video or photos instead".
 
 Record the other screen with your phone's ordinary camera app, then drop the video file onto this page and the tool walks through it frame by frame. That route never touches camera permission, and it works in Tor Browser. A burst of stills works too.
 
-!!! danger "Delete the recording afterwards"
+!!! warning "Turn off camera roll backup before you record"
 
     That video lands in your camera roll, and camera rolls usually have cloud backup switched on. Avoiding the camera permission would then have uploaded the entire file to somebody else's server.
 
