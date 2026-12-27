@@ -6,9 +6,9 @@ icon: material/file-tree
 
 # :material-file-tree: Metadata, and why it matters
 
-"I used end-to-end encryption, so no one can read my messages, so I'm safe." The first half is usually true. The second half is where metadata walks in.
+Metadata is data that describes other data: who created it, when, and where, but not the content itself. In a photo, the picture is the content, and the time, place, and phone model are metadata, which your phone's gallery shows under the photo's details. In a phone call, the conversation is the content, and who you called, when, and for how long are metadata.
 
-Metadata is the data *about* your communication, as opposed to its content. When you make a call, the **content** is what you say. The **metadata** is who you called, when, how long you talked, and roughly where each phone was. Encryption can lock the content tight and leave all of that in the open. For many threat models, the metadata alone is enough to rebuild someone's social graph and daily pattern, no content required.
+Encryption usually leaves metadata unprotected. Even with end-to-end encryption, where only you and the other person can read the messages, records may remain of who you contact, when, and how often. For many threat models, those records alone are enough to rebuild someone's social circle and daily routine.
 
 This page is a short explainer. EFF's curriculum already covers the topic in depth and in several regional languages, so we keep this tight and route the depth there.
 

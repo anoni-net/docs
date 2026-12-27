@@ -1969,11 +1969,16 @@
 	#Where-to-go-next
 /en/tools/what-is-tor/
 	#Common-questions
+	#First-questions-about-Tor
 	#How-onion-routing-works
 	#Next-steps
 	#Related-concepts
 	#Relays-and-bridges
+	#Risks-and-legality
 	#Things-to-keep-in-mind-with-Tor-Browser
+	#Tor-and-Tor-Browser
+	#Tor-and-VPNs
+	#Tor-and-the-dark-web
 	#Tracks-you-can-join
 	#What-Is-Tor
 	#What-Tor-is-good-for-and-what-it-is-not
@@ -3430,12 +3435,17 @@
 	#預裝的工具
 /tools/what-is-tor/
 	#Onion-routing-如何運作
+	#Tor-與-Tor-Browser
+	#Tor-與-VPN
+	#Tor-與暗網
 	#Tor-適合做什麼不適合做什麼
 	#一同瞭解
 	#下一步可參與的專案
 	#中繼點與橋接點
 	#什麼是-Tor
 	#使用-Tor-Browser-的注意事項
+	#使用-Tor-的風險與合法性
+	#初次接觸-Tor-的疑問
 	#常見問題
 	#接下來
 /tor-snowflake/ -> https://anoni.net/join/tor-snowflake/
@@ -5417,12 +5427,17 @@
 	#预装的工具
 /zh-cn/tools/what-is-tor/
 	#Onion-routing-如何运作
+	#Tor-与-Tor-Browser
+	#Tor-与-VPN
+	#Tor-与暗网
 	#Tor-适合做什么不适合做什么
 	#一同了解
 	#下一步可参与的项目
 	#中继点与桥接点
 	#什么是-Tor
 	#使用-Tor-Browser-的注意事项
+	#使用-Tor-的风险与合法性
+	#初次接触-Tor-的疑问
 	#常见问题
 	#接下来
 /zh-cn/tor-snowflake/ -> https://anoni.net/zh-cn/join/tor-snowflake/

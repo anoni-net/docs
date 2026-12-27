@@ -6,9 +6,9 @@ icon: simple/torproject
 
 # :simple-torproject: 什麼是 Tor？
 
-[Tor](https://www.torproject.org/){target="_blank"} 是免費、開源的匿名網路，可以隱藏你的 IP 位址。一般人用 Tor Browser 這個瀏覽器連上它，連線會先經過三個由各地志工與組織營運的節點，再到你要看的網站。網站收到的是最後一個節點的位址，你的網路業者知道你在用 Tor，但不知道你連去哪個網站。
+[Tor](https://www.torproject.org/){target="_blank"} 是免費、開源的匿名網路，可以隱藏你的 IP 位址（網站用來得知連線從哪裡來的號碼）。一般人用 Tor Browser 這個瀏覽器連上它，連線會先經過三個節點（轉送連線的伺服器，由各地志工與組織營運），再到你要看的網站。網站收到的是最後一個節點的位址，你的網路業者知道你在用 Tor，但不知道你連去哪個網站。
 
-Tor 這個名稱原本是縮寫，來自美國海軍研究實驗室的洋蔥路由（onion routing）計畫[^tor-name]。資料外面包著多層加密，每經過一個節點剝掉一層，像剝洋蔥一樣。中文沒有正式譯名，多半直接寫 Tor，也有人稱為洋蔥網路。
+Tor 原本是 The Onion Routing 的縮寫，名稱來自美國海軍研究實驗室的洋蔥路由計畫[^tor-name]，因為資料外面包著一層層的加密，像洋蔥一樣。中文沒有正式譯名，多半直接寫 Tor，也有人稱為洋蔥網路。
 
 <figure markdown="span">
     <a target="_blank"
@@ -21,23 +21,25 @@ Tor 這個名稱原本是縮寫，來自美國海軍研究實驗室的洋蔥路�
     <figcaption>Tor Relay 運作流程</figcaption>
 </figure>
 
-跟 VPN 的差別常被混淆。VPN 把你的流量集中到一個信任的服務提供者：你信任 VPN 業者不記錄、不交資料，業者本身就是個單點。Tor 把信任分散，沒有任何節點能同時看到完整路徑，因此不需要信任任一節點就能達成匿名。要看更完整的對照與選擇邏輯，可以接著讀 [什麼是匿名網路](https://anoni.net/about/anonymity-network/){target="_blank"} 與 [威脅模型如何建立](../basics/threat-model.md)。VPN 本身的具體風險、怎麼挑值得信任的服務、什麼時候 VPN 夠用而不必動用 Tor，見 [VPN 的風險與選擇](./vpn-guide.md)。
-
 ## 初次接觸 Tor 的疑問
 
 ### Tor 與 Tor Browser
 
-Tor 是網路，Tor Browser 是用來連上這個網路的瀏覽器。它以 Firefox 為基礎，加上防止追蹤與瀏覽器指紋辨識的設計，預設不保留瀏覽紀錄[^tor-browser]。只想匿名看網站的話，安裝 Tor Browser 就夠了，不需要另外設定 Tor。
+Tor 是網路，Tor Browser 是用來連上這個網路的瀏覽器。它以 Firefox 為基礎，加上防止追蹤與瀏覽器指紋辨識（用螢幕大小、字型等特徵認出同一個瀏覽器）的設計，預設不保留瀏覽紀錄[^tor-browser]。只想匿名看網站的話，安裝 Tor Browser 就夠了，不需要另外設定 Tor。
 
 ### Tor 與暗網
 
-暗網通常指必須透過 Tor 才能開啟的 `.onion` 網站。多數人用 Tor 看的仍是一般網站，一份研究用 2018 年底到 2019 年 8 月的資料估計，平均每天約有 6.7% 的使用者連到 `.onion` 網站[^onion-share]。`.onion` 網站也有一般用途，例如文件站就有 onion 版，讓讀者不必離開 Tor 網路就能閱讀。
+暗網通常指必須透過 Tor 才能開啟的 `.onion` 網站。多數人用 Tor 看的仍是一般網站，一份研究用 2018 年底到 2019 年 8 月的資料估計，平均每天約有 6.7% 的使用者連到 `.onion` 網站[^onion-share]。`.onion` 網站也有一般用途，例如本站就有 `.onion` 版，用 Tor Browser 閱讀時不必離開 Tor 網路。
+
+### Tor 與 VPN
+
+VPN 把你的流量集中到一個信任的服務提供者：你信任 VPN 業者不記錄、不交資料，業者本身就是個單點。Tor 把信任分散，沒有任何節點能同時看到完整路徑，因此不需要信任任一節點就能達成匿名。要看更完整的對照與選擇邏輯，可以接著讀 [什麼是匿名網路](https://anoni.net/about/anonymity-network/){target="_blank"} 與 [威脅模型如何建立](../basics/threat-model.md)。VPN 本身的具體風險、怎麼挑值得信任的服務、什麼時候 VPN 夠用而不必動用 Tor，見 [VPN 的風險與選擇](./vpn-guide.md)。
 
 ### 使用 Tor 的風險與合法性
 
-在台灣使用 Tor 不違法，風險多半來自使用方式，例如下載到假的 Tor Browser、打開從 Tor 下載的文件，或登入會認出你的帳號，避免的方法見[使用 Tor Browser 的注意事項](#使用-Tor-Browser-的注意事項)。
+在台灣使用 Tor 不違法，風險多半來自使用方式，例如下載到假的 Tor Browser、打開從 Tor 下載的文件、登入綁定個人身分的帳號（避免的方法見[使用 Tor Browser 的注意事項](#使用-Tor-Browser-的注意事項)）。
 
-公司與學校的網路管理者可以看出你在用 Tor，內部規定不一定允許。部分國家會封鎖 Tor，在中國大陸使用還有法律風險，出發前先看[繞過工具本身的風險](../basics/network-censorship.md#繞過工具本身的風險)。
+公司與學校的網路管理者可以看出你在用 Tor，內部規定不一定允許。部分國家會封鎖 Tor，在中國大陸使用還有法律風險，前往當地之前先看[繞過工具本身的風險](../basics/network-censorship.md#繞過工具本身的風險)。
 
 ## Onion routing 如何運作
 
@@ -163,7 +165,7 @@ Tor 很難做到完全匿名，知道它的限制，可以避開多數意外[^ss
 
 </div>
 
-[^tor-name]: [Why is it called Tor?](https://support.torproject.org/about/why-is-it-called-tor/){target="_blank"} - Tor Project Support。
+[^tor-name]: [History](https://www.torproject.org/about/history/){target="_blank"} - Tor Project。拼法見 [Why is it called Tor?](https://support.torproject.org/about/why-is-it-called-tor/){target="_blank"}。
 [^tor-browser]: [About Tor Browser](https://support.torproject.org/tor-browser/getting-started/about-tor-browser/){target="_blank"} - Tor Project Support。
 [^onion-share]: [The potential harms of the Tor anonymity network cluster disproportionately in free countries](https://pmc.ncbi.nlm.nih.gov/articles/PMC7749358/){target="_blank"} - Jardine, Lindner, Owenson, PNAS 2020。數字是各國每日比例的平均，從約 1% 的入口節點推估，不含使用橋接的人。
 [^ssd-tor]: [How to: Use Tor](https://ssd.eff.org/module/how-to-use-tor){target="_blank"} - EFF Surveillance Self-Defense，審閱日 2025-01-28。
