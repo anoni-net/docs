@@ -551,6 +551,10 @@ def run_grandfather_cases() -> list[str]:
     md.write_text(old + "\n" + lead, encoding="utf-8")
     if code() != 1:
         fails.append("  [升級／新寫段落] 期望升成 error 擋下")
+    md = zh / "untracked.md"
+    md.write_text(old, encoding="utf-8")
+    if code() != 1:
+        fails.append("  [升級／還沒 git add 的新檔案] 期望整份都算新寫的內容")
 
     shutil.rmtree(repo.parent, ignore_errors=True)
     return fails
@@ -625,7 +629,7 @@ def main() -> int:
     failures.extend(run_grandfather_cases())
 
     total = (len(CASES) + 1 + len(CN_CASES) + len(EN_CASES) + len(HEADING_CASES)
-             + len(ZH_HEADING_CASES) + len(JS_CASES) + len(LINK_CASES) + 6)
+             + len(ZH_HEADING_CASES) + len(JS_CASES) + len(LINK_CASES) + 7)
     if failures:
         print(f"失敗 {len(failures)} / {total}\n")
         print("\n".join(failures))

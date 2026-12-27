@@ -381,6 +381,16 @@ def changed_lines(ref: str, path: Path):
         return None
     if r.returncode != 0:
         return None
+    if not r.stdout.strip():
+        # 還沒 git add 的新檔案，git diff 看不到，輸出跟「沒有改動」一樣是空的。
+        # 不分開的話新檔案的命中會全部被豁免，本機顯示 0 error，到 CI 才變紅。
+        t = subprocess.run(["git", "ls-files", "--error-unmatch", "--", str(path)],
+                           capture_output=True, text=True, timeout=20)
+        if t.returncode != 0:
+            try:
+                return set(range(1, len(path.read_text(encoding="utf-8").splitlines()) + 1))
+            except (OSError, UnicodeDecodeError):
+                return None
     lines = set()
     for m in HUNK_RE.finditer(r.stdout):
         start, count = int(m.group(1)), int(m.group(2) or 1)
