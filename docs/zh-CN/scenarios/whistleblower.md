@@ -2,6 +2,7 @@
 title: 内部人员揭弊的数字准备
 description: 想揭露所属机关或公司的不法时，行动前、行动中与行动后的数字准备，以及揭弊过程会留下的数字足迹与匿名管道的限制。
 icon: material/account-voice
+region: [tw]
 ---
 
 # :material-account-voice: 内部人员揭弊的数字准备

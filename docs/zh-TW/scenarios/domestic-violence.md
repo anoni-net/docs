@@ -2,6 +2,7 @@
 title: 家暴受害者的數位準備
 description: 家暴離開前後的數位界線重建：共用裝置、雲端定位、追蹤類 App、求助管道的對外不留痕跡。對台灣讀者搭配 113 保護專線、保護令申請、現代婦女基金會等在地資源。
 icon: material/shield-account-outline
+region: [tw, hk]
 ---
 
 # :material-shield-account-outline: 家暴受害者的數位準備

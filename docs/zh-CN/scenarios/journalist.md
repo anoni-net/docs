@@ -2,6 +2,7 @@
 title: 记者保护消息来源
 description: 从第一次接触、引用层级与知情同意、文件交换到多来源区隔与报导刊出后的数字足迹处理，含台湾、香港与中国大陆的脉络。
 icon: material/newspaper-variant-outline
+region: [tw, hk, cn]
 ---
 
 # :material-newspaper-variant-outline: 记者保护消息来源

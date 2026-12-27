@@ -2,6 +2,7 @@
 title: Domestic violence and tech-enabled abuse — digital safety for survivors
 description: How abusers use shared accounts, location tracking, and stalkerware, how to check and respond safely, and why leaving is the highest-risk moment, with Asia-Pacific helplines.
 icon: material/shield-account-outline
+region: [tw, hk]
 ---
 
 # :material-shield-account-outline: Domestic violence and tech-enabled abuse — digital safety for survivors

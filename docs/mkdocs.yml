@@ -210,6 +210,21 @@ extra:
   variant_label_onion: !ENV [VARIANT_LABEL_ONION, "Onion 版本"]
   variant_label_standard: !ENV [VARIANT_LABEL_STANDARD, "標準網站"]
   variant_label_ipfs: !ENV [VARIANT_LABEL_IPFS, "IPFS 鏡像"]
+  # 標題下方的頁面資訊，由 partials/page-info.html 輸出。頁面在 front matter 寫
+  # region（清單）或 status，用法見 VISUAL_GUIDE.md 的「頁面資訊」。status 的短名稱
+  # 同時是 Material 側欄狀態圖示的提示文字，新增一種要連 page_status_notes 一起補。
+  page_regions:
+    tw: 台灣
+    hk: 香港
+    cn: 中國大陸
+  page_region_sep: "、"
+  page_region_text: "法規與求助管道以{}為例"
+  status:
+    experimental: 實驗中
+    unverified: 在地查核未完成
+  page_status_notes:
+    experimental: 用來測試做法，功能與資料格式隨時會改，不適合日常使用。
+    unverified: 內容依公開資料整理，尚未由當地夥伴確認，也不是法律意見。採取行動之前，先向當地組織查證。
   # 窄螢幕設定抽屜的文案。partials/header.html 與 partials/palette.html 是三個
   # 語系共用的符號連結，文字只能走設定，跟上面 variant_label_* 是同一個理由。
   # settings_appearance_options 的順序要跟 theme.palette 一致，目前是跟隨系統、

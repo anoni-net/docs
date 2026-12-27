@@ -2,6 +2,7 @@
 title: Digital preparation for insider whistleblowers
 description: What to do before, during, and after disclosing wrongdoing inside your own agency or company, the digital traces a disclosure leaves, and where anonymous channels stop protecting you.
 icon: material/account-voice
+region: [tw]
 ---
 
 # :material-account-voice: Digital preparation for insider whistleblowers

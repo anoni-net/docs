@@ -2,6 +2,7 @@
 title: 学生的校园隐私
 description: 学校发的平板、学校账号、校园网络与学生证都会留下记录。本页写给初中、高中与大学的学生，说明学校与教育单位实际看得到什么、如何把学校与私人的生活分开、书包与手机的检查规定，以及对学校的做法有疑问时可以走的管道。
 icon: material/school-outline
+region: [tw]
 ---
 
 # :material-school-outline: 学生的校园隐私

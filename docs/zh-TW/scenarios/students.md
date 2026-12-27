@@ -2,6 +2,7 @@
 title: 學生的校園隱私
 description: 學校發的平板、學校帳號、校園網路與學生證都會留下紀錄。本頁寫給國高中生與大學生，說明學校與教育單位實際看得到什麼、如何把學校與私人的生活分開、書包與手機的檢查規定，以及對學校的做法有疑問時可以走的管道。
 icon: material/school-outline
+region: [tw]
 ---
 
 # :material-school-outline: 學生的校園隱私

@@ -2,6 +2,7 @@
 title: What an ordinary person should actually do
 description: A baseline for readers with no special role, ordered by how much each measure actually blocks — the four things to do today, what deserves more time, what is overrated, and when to escalate.
 icon: material/account-outline
+region: [tw]
 ---
 
 # :material-account-outline: What an ordinary person should actually do

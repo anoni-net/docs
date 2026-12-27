@@ -2,6 +2,7 @@
 title: Online privacy for parents and youth
 description: Parental controls cannot catch everything, and young people are good at getting around them. This page starts from a family security plan and covers readiness, media literacy, what controls at the router, device, and app levels can do, quick privacy settings, and school-issued devices.
 icon: material/human-male-child
+region: [tw]
 ---
 
 # :material-human-male-child: Online privacy for parents and youth

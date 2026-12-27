@@ -2,6 +2,7 @@
 title: 家长与孩子的网络隐私
 description: 家长控制工具挡不住所有事，孩子也很会绕过它。本页从家庭的安全计划出发，说明如何判断孩子准备好了没、如何一起学网络素养、路由器、设备与 App 三层的家长控制各能做什么，以及几分钟就能做好的隐私设置与学校发的平板。
 icon: material/human-male-child
+region: [tw]
 ---
 
 # :material-human-male-child: 家长与孩子的网络隐私

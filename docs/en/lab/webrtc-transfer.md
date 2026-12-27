@@ -4,13 +4,14 @@ description: Two devices on the same network, a file moving straight from one to
 icon: material/lan-connect
 search:
   exclude: true
+status: experimental
 ---
 
 # :material-lan-connect: Device to device transfer
 
 Two devices join the same network and a file moves straight from one to the other. No server sits in between, and this site never receives a single byte of it.
 
-This page belongs to the [lab](index.md). It exists to produce measurements rather than to be a tool you use every day.
+This page belongs to the [lab](index.md). It exists to produce measurements.
 
 <div id="webrtc-lab">
 <noscript>

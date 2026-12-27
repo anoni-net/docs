@@ -1,0 +1,16 @@
+{#-
+  標題下方的頁面資訊，讀 front matter 的 region 與 status，兩個都沒寫就不輸出。
+  用法與選用規則見 docs/VISUAL_GUIDE.md 的「頁面資訊」，文字在 mkdocs*.yml 的 extra。
+
+  .strip() 是刻意的。代碼寫錯時查表得到 undefined，直接輸出會變成空字串，標示就
+  無聲消失，對 undefined 呼叫方法則會讓建置失敗。
+-#}
+{%- set meta = page.meta or {} -%}
+{%- if meta.region -%}
+  {%- set names = [] -%}
+  {%- for code in meta.region -%}{%- set _ = names.append(config.extra.page_regions[code].strip()) -%}{%- endfor -%}
+  <p class="page-region">{{ config.extra.page_region_text | replace("{}", names | join(config.extra.page_region_sep)) }}</p>
+{%- endif -%}
+{%- if meta.status -%}
+  <p class="page-status"><strong>{{ config.extra.status[meta.status].strip() }}</strong> {{ config.extra.page_status_notes[meta.status].strip() }}</p>
+{%- endif -%}

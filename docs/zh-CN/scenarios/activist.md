@@ -2,6 +2,7 @@
 title: 社运行动者的数字准备
 description: 动员前的账号清理、行动中的通讯与装置设定、被盘查时的应对。
 icon: material/bullhorn-outline
+region: [tw, hk]
 ---
 
 # :material-bullhorn-outline: 社运行动者的数字准备

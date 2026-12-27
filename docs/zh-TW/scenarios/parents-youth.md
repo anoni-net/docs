@@ -2,6 +2,7 @@
 title: 家長與孩子的網路隱私
 description: 家長監護工具擋不住所有事，孩子也很會繞過它。本頁從家庭的安全計畫出發，說明如何判斷孩子準備好了沒、如何一起學網路素養、路由器、裝置與 App 三層的家長監護各能做什麼，以及幾分鐘就能做好的隱私設定與學校發的平板。
 icon: material/human-male-child
+region: [tw]
 ---
 
 # :material-human-male-child: 家長與孩子的網路隱私

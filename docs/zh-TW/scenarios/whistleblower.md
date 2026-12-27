@@ -2,6 +2,7 @@
 title: 內部人員揭弊的數位準備
 description: 想揭露所屬機關或公司的不法時，行動前、行動中與行動後的數位準備，以及揭弊過程會留下的數位足跡與匿名管道的限制。
 icon: material/account-voice
+region: [tw]
 ---
 
 # :material-account-voice: 內部人員揭弊的數位準備

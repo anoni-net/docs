@@ -4,13 +4,14 @@ description: 两台设备连上同一个网络，文件直接从一台到另一�
 icon: material/lan-connect
 search:
   exclude: true
+status: experimental
 ---
 
 # :material-lan-connect: 设备之间直接传文件
 
 两台设备连上同一个网络，文件直接从一台到另一台。中间没有服务器，文档站这一侧拿不到任何一个字节。
 
-这一页属于[实验区](index.md)，目的是量数字，不是拿来日常用的工具。
+这一页属于[实验区](index.md)，目的是量数字。
 
 <div id="webrtc-lab">
 <noscript>
