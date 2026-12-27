@@ -23,7 +23,7 @@ icon: material/account-group-outline
 
 <div class="grid cards" markdown>
 
-- :material-account-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[一般人平常该做到什么](./everyday-baseline.md)**
+- :material-account-outline:{ .lg .middle } **[一般人平常该做到什么](./everyday-baseline.md)**
 
     ---
 
@@ -35,25 +35,25 @@ icon: material/account-group-outline
 
 <div class="grid cards" markdown>
 
-- :material-newspaper-variant-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[记者保护消息来源](./journalist.md)**
+- :material-newspaper-variant-outline:{ .lg .middle } **[记者保护消息来源](./journalist.md)**
 
     ---
 
     从第一次接触到报导刊出之后，消息来源在每个阶段需要的保护，含台湾、香港与中国大陆的脉络。
 
-- :material-account-voice:{ .lg .middle style="color: var(--cat-privacy);" } **[内部人员揭弊的数字准备](./whistleblower.md)**
+- :material-account-voice:{ .lg .middle } **[内部人员揭弊的数字准备](./whistleblower.md)**
 
     ---
 
     想揭露所属机关或公司的不法时，行动前、行动中与行动后的准备，以及揭弊过程会留下的数字足迹。
 
-- :material-bullhorn-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[社运行动者的数字准备](./activist.md)**
+- :material-bullhorn-outline:{ .lg .middle } **[社运行动者的数字准备](./activist.md)**
 
     ---
 
     动员前、行动现场、行动之后与跨组织协作的准备，有固定会址的教会、协会与 NGO 同样适用。
 
-- :material-vote-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[选举观察员的自保](./election-observer.md)**
+- :material-vote-outline:{ .lg .middle } **[选举观察员的自保](./election-observer.md)**
 
     ---
 
@@ -66,25 +66,25 @@ icon: material/account-group-outline
 
 <div class="grid cards" markdown>
 
-- :material-heart-multiple-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[LGBTQ+ 与性少数的匿名社交](./lgbtq.md)**
+- :material-heart-multiple-outline:{ .lg .middle } **[LGBTQ+ 与性少数的匿名社交](./lgbtq.md)**
 
     ---
 
     依出柜节奏分层的账号、交友 app 的风险、家人控管下的本机痕迹，以及华语地区的在地脉络。
 
-- :material-shield-account-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[家暴受害者的数字准备](./domestic-violence.md)**
+- :material-shield-account-outline:{ .lg .middle } **[家暴受害者的数字准备](./domestic-violence.md)**
 
     ---
 
     技术滥用的管道、不惊动对方的确认方式、证据保全，以及离开前后风险最高的那段期间。
 
-- :material-human-male-child:{ .lg .middle style="color: var(--cat-privacy);" } **[家长与孩子的网络隐私](./parents-youth.md)**
+- :material-human-male-child:{ .lg .middle } **[家长与孩子的网络隐私](./parents-youth.md)**
 
     ---
 
     从家庭的安全计划出发，家长控制在路由器、设备与 App 三层的能与不能，以及学校发的平板。
 
-- :material-school-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[学生的校园隐私](./students.md)**
+- :material-school-outline:{ .lg .middle } **[学生的校园隐私](./students.md)**
 
     ---
 
@@ -96,13 +96,13 @@ icon: material/account-group-outline
 
 <div class="grid cards" markdown>
 
-- :material-broadcast:{ .lg .middle style="color: var(--cat-privacy);" } **[在中国大陆的公开平台传播信息](./mainland-speech.md)**
+- :material-broadcast:{ .lg .middle } **[在中国大陆的公开平台传播信息](./mainland-speech.md)**
 
     ---
 
     实名与网号网证之后的环境、风险落在哪些层次，以及有效与安全之间的取舍。
 
-- :material-comment-alert-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[在新加坡与马来西亚的网络发言](./singapore-malaysia-speech.md)**
+- :material-comment-alert-outline:{ .lg .middle } **[在新加坡与马来西亚的网络发言](./singapore-malaysia-speech.md)**
 
     ---
 
@@ -114,19 +114,19 @@ icon: material/account-group-outline
 
 <div class="grid cards" markdown>
 
-- :material-bag-suitcase-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[出差与研讨会的数字准备](./asia-travel.md)**
+- :material-bag-suitcase-outline:{ .lg .middle } **[出差与研讨会的数字准备](./asia-travel.md)**
 
     ---
 
     东亚与东南亚十四地的网络审查、VPN 与 Tor 可达性、SIM 实名与入境查机对照，其他目的地附一组问自己 AI 的提问。
 
-- :material-sim-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[出国的手机号与网络连接](./travel-connectivity.md)**
+- :material-sim-outline:{ .lg .middle } **[出国的手机号与网络连接](./travel-connectivity.md)**
 
     ---
 
     原号码漫游、旅游 eSIM 与当地 SIM 卡各由谁登记身份、流量从哪里出去，适用任何目的地。
 
-- :material-lan-disconnect:{ .lg .middle style="color: var(--cat-privacy);" } **[网络中断时的准备与应对](./shutdown.md)**
+- :material-lan-disconnect:{ .lg .middle } **[网络中断时的准备与应对](./shutdown.md)**
 
     ---
 

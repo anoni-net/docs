@@ -25,7 +25,7 @@ Start from the shared baseline, then pick the pages that match your role and sit
 
 <div class="grid cards" markdown>
 
-- :material-account-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[What an ordinary person should actually do](./everyday-baseline.md)**
+- :material-account-outline:{ .lg .middle } **[What an ordinary person should actually do](./everyday-baseline.md)**
 
     ---
 
@@ -37,25 +37,25 @@ Start from the shared baseline, then pick the pages that match your role and sit
 
 <div class="grid cards" markdown>
 
-- :material-newspaper-variant-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[Journalists and source protection](./journalist.md)**
+- :material-newspaper-variant-outline:{ .lg .middle } **[Journalists and source protection](./journalist.md)**
 
     ---
 
     What a source needs at each stage, from first contact to after publication, including sources inside mainland China.
 
-- :material-account-voice:{ .lg .middle style="color: var(--cat-privacy);" } **[Digital preparation for insider whistleblowers](./whistleblower.md)**
+- :material-account-voice:{ .lg .middle } **[Digital preparation for insider whistleblowers](./whistleblower.md)**
 
     ---
 
     Preparing before, during, and after disclosing wrongdoing inside your own agency or company, and the digital traces a disclosure leaves.
 
-- :material-bullhorn-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[Activists and protest digital safety](./activist.md)**
+- :material-bullhorn-outline:{ .lg .middle } **[Activists and protest digital safety](./activist.md)**
 
     ---
 
     A regional companion to EFF's protest guide: real-name SIMs, border device searches, coordination metadata, and venue details.
 
-- :material-vote-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[Election observer self-protection](./election-observer.md)**
+- :material-vote-outline:{ .lg .middle } **[Election observer self-protection](./election-observer.md)**
 
     ---
 
@@ -68,25 +68,25 @@ Start from the shared baseline, then pick the pages that match your role and sit
 
 <div class="grid cards" markdown>
 
-- :material-heart-multiple-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[LGBTQ+ anonymous social life across the Sinophone region](./lgbtq.md)**
+- :material-heart-multiple-outline:{ .lg .middle } **[LGBTQ+ anonymous social life across the Sinophone region](./lgbtq.md)**
 
     ---
 
     Account layering paced to disclosure, dating-app risk, family-controlled device traces, and regional context.
 
-- :material-shield-account-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[Domestic violence and tech-enabled abuse](./domestic-violence.md)**
+- :material-shield-account-outline:{ .lg .middle } **[Domestic violence and tech-enabled abuse](./domestic-violence.md)**
 
     ---
 
     Shared accounts, location tracking, and stalkerware, how to check without escalating, and why leaving is the riskiest moment.
 
-- :material-human-male-child:{ .lg .middle style="color: var(--cat-privacy);" } **[Online privacy for parents and youth](./parents-youth.md)**
+- :material-human-male-child:{ .lg .middle } **[Online privacy for parents and youth](./parents-youth.md)**
 
     ---
 
     A family security plan, media literacy, what parental controls can and cannot do, and school-issued devices.
 
-- :material-school-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[Privacy for students](./students.md)**
+- :material-school-outline:{ .lg .middle } **[Privacy for students](./students.md)**
 
     ---
 
@@ -98,13 +98,13 @@ Start from the shared baseline, then pick the pages that match your role and sit
 
 <div class="grid cards" markdown>
 
-- :material-broadcast:{ .lg .middle style="color: var(--cat-privacy);" } **[Posting on mainland Chinese platforms](./mainland-speech.md)**
+- :material-broadcast:{ .lg .middle } **[Posting on mainland Chinese platforms](./mainland-speech.md)**
 
     ---
 
     Real-name registration and the national Cyberspace ID, where the risk lands, and why reach and safety pull against each other.
 
-- :material-comment-alert-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[Speaking online from Singapore and Malaysia](./singapore-malaysia-speech.md)**
+- :material-comment-alert-outline:{ .lg .middle } **[Speaking online from Singapore and Malaysia](./singapore-malaysia-speech.md)**
 
     ---
 
@@ -116,19 +116,19 @@ Start from the shared baseline, then pick the pages that match your role and sit
 
 <div class="grid cards" markdown>
 
-- :material-bag-suitcase-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[Cross-border travel and device searches in Asia](./asia-travel.md)**
+- :material-bag-suitcase-outline:{ .lg .middle } **[Cross-border travel and device searches in Asia](./asia-travel.md)**
 
     ---
 
     Device minimization plus Asia-specific border searches, whether you need a burner, and AI prompts for any other destination.
 
-- :material-sim-outline:{ .lg .middle style="color: var(--cat-privacy);" } **[Phone numbers and connectivity abroad](./travel-connectivity.md)**
+- :material-sim-outline:{ .lg .middle } **[Phone numbers and connectivity abroad](./travel-connectivity.md)**
 
     ---
 
     Roaming, a travel eSIM, or a local SIM: who registers your identity and where your traffic exits.
 
-- :material-lan-disconnect:{ .lg .middle style="color: var(--cat-privacy);" } **[Preparing for and responding to a network shutdown](./shutdown.md)**
+- :material-lan-disconnect:{ .lg .middle } **[Preparing for and responding to a network shutdown](./shutdown.md)**
 
     ---
 

@@ -32,7 +32,7 @@ Every link points at a page that already exists here. Nothing in these paths is 
 
 <div class="grid cards" markdown>
 
-- :material-account-outline:{ .lg .middle style="color: var(--cat-privacy);" } **General readers**
+- :material-account-outline:{ .lg .middle } **General readers**
 
     ---
 
@@ -40,7 +40,7 @@ Every link points at a page that already exists here. Nothing in these paths is 
 
     [:octicons-arrow-right-24: General reader path](./everyone.md)
 
-- :material-account-group:{ .lg .middle style="color: var(--brand-cyan-500);" } **Civil society**
+- :material-account-group:{ .lg .middle } **Civil society**
 
     ---
 
@@ -48,7 +48,7 @@ Every link points at a page that already exists here. Nothing in these paths is 
 
     [:octicons-arrow-right-24: Civil society path](#civil-society)
 
-- :material-newspaper-variant-outline:{ .lg .middle style="color: var(--cat-privacy);" } **Newsrooms**
+- :material-newspaper-variant-outline:{ .lg .middle } **Newsrooms**
 
     ---
 
@@ -56,7 +56,7 @@ Every link points at a page that already exists here. Nothing in these paths is 
 
     [:octicons-arrow-right-24: Newsroom path](#media)
 
-- :material-account-edit-outline:{ .lg .middle style="color: var(--cat-privacy);" } **Independent journalists**
+- :material-account-edit-outline:{ .lg .middle } **Independent journalists**
 
     ---
 
@@ -64,7 +64,7 @@ Every link points at a page that already exists here. Nothing in these paths is 
 
     [:octicons-arrow-right-24: Independent journalist path](#independent-journalist)
 
-- :material-console:{ .lg .middle style="color: var(--brand-cyan-500);" } **Open-source developers**
+- :material-console:{ .lg .middle } **Open-source developers**
 
     ---
 

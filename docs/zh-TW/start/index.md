@@ -26,7 +26,7 @@ offline_paths:
 
 <div class="grid cards" markdown>
 
-- :material-account-outline:{ .lg .middle style="color: var(--cat-privacy);" } **一般大眾**
+- :material-account-outline:{ .lg .middle } **一般大眾**
 
     ---
 
@@ -34,7 +34,7 @@ offline_paths:
 
     [:octicons-arrow-right-24: 一般大眾的起步路徑](./everyone.md)
 
-- :material-account-group:{ .lg .middle style="color: var(--brand-cyan-500);" } **公民團體**
+- :material-account-group:{ .lg .middle } **公民團體**
 
     ---
 
@@ -42,7 +42,7 @@ offline_paths:
 
     [:octicons-arrow-right-24: 公民團體的起步路徑](#civil-society)
 
-- :material-newspaper-variant-outline:{ .lg .middle style="color: var(--cat-privacy);" } **新聞媒體**
+- :material-newspaper-variant-outline:{ .lg .middle } **新聞媒體**
 
     ---
 
@@ -50,7 +50,7 @@ offline_paths:
 
     [:octicons-arrow-right-24: 新聞媒體的起步路徑](#media)
 
-- :material-account-edit-outline:{ .lg .middle style="color: var(--cat-privacy);" } **獨立記者**
+- :material-account-edit-outline:{ .lg .middle } **獨立記者**
 
     ---
 
@@ -58,7 +58,7 @@ offline_paths:
 
     [:octicons-arrow-right-24: 獨立記者的起步路徑](#independent-journalist)
 
-- :material-console:{ .lg .middle style="color: var(--brand-cyan-500);" } **開源科技開發者**
+- :material-console:{ .lg .middle } **開源科技開發者**
 
     ---
 

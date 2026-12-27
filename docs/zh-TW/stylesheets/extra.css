@@ -29,42 +29,19 @@
   --neutral-muted:  #546e7a;
   --neutral-border: #cdcdcd;
 
-  /* 指南分類色（sidebar 導覽 chip 用 UI 色，非內容語意色，見 docs/VISUAL_GUIDE.md 的「指南分類色」）
-     刻意避開三大主題保留色：綠 #4caf50、紫 #7b1fa2、橙 #ef6c00 與緊急紅 #d32f2f */
-  --guide-basics:    #0079a3;  --guide-basics-d:    #4dbfff;  /* 概念：品牌 cyan（深一階以過 AA 對比） */
-  --guide-tools:     #2e7d32;  --guide-tools-d:     #66bb6a;  /* 工具：深綠（跟 cyan 拉開，比隱私綠 #4caf50 更深） */
-  --guide-scenarios: #ad1457;  --guide-scenarios-d: #f06292;  /* 場景：洋紅 */
-  --guide-reports:   #946c00;  --guide-reports-d:   #e0b020;  /* 報告：琥珀金（離開藍色系，色盲下與概念完全分開） */
+  /* 介面的中性灰，與社群首頁的 --n-* 同值。暗色在 slate 那一組覆寫。
+     顏色只有四種用途：結構用灰、互動用 cyan、有條件用琥珀、立刻處理用紅，
+     規則見 docs/VISUAL_GUIDE.md 的「介面的顏色」 */
+  --n-50:  #f3f6f7;  /* 提示框與選單目前位置的底色 */
+  --n-200: #cdd6da;  /* 分隔線、標籤邊框 */
+  --ui-strong: #13232a;
+  --ui-muted:  #52646b;
+  --ui-caution-bg: #fff6e5;  --ui-caution-fg: #7a4a00;
+  --ui-stop-bg:    #fdf0ef;  --ui-stop-fg:    #a3231c;
 }
 
 /* ==========================================================================
-   活動頁議程主題標籤 .sess-tag（對齊 2026 三大主題；soft chip 淡底深字、過 AA）
-   見 https://anoni.net/brand/ 的「結構性次色」，不挪用 --guide-* sidebar 導覽色
-   ========================================================================== */
-.sess-tag {
-  display: inline-block;
-  font-size: 0.66rem;
-  font-weight: 700;
-  line-height: 1.5;
-  padding: 0.02rem 0.4rem;
-  margin-right: 0.3rem;
-  border-radius: 0.5rem;
-  white-space: nowrap;
-  vertical-align: 0.1em;
-  border: 1px solid transparent;
-}
-.sess-tag--basic    { background: var(--brand-cyan-50); color: var(--brand-cyan-800); border-color: var(--brand-cyan-200); }
-.sess-tag--privacy  { background: #e8f5e9; color: #1b5e20; border-color: #a5d6a7; }
-.sess-tag--relay    { background: #f3e5f5; color: #6a1b9a; border-color: #ce93d8; }
-.sess-tag--payments { background: #fff3e0; color: #b35309; border-color: #ffcc80; }
-
-[data-md-color-scheme="slate"] .sess-tag--basic    { background: rgba(0,174,255,.15); color: var(--brand-cyan-300); border-color: rgba(0,174,255,.40); }
-[data-md-color-scheme="slate"] .sess-tag--privacy  { background: rgba(76,175,80,.18); color: #81c784; border-color: rgba(76,175,80,.42); }
-[data-md-color-scheme="slate"] .sess-tag--relay    { background: rgba(123,31,162,.24); color: #ce93d8; border-color: rgba(123,31,162,.50); }
-[data-md-color-scheme="slate"] .sess-tag--payments { background: rgba(239,108,0,.18); color: #ffb74d; border-color: rgba(239,108,0,.45); }
-
-/* ==========================================================================
-   更新日誌急迫程度標籤 .urg-tag（作業系統那組使用，對齊 .sess-tag 的 soft chip
+   更新日誌急迫程度標籤 .urg-tag（作業系統那組使用，對齊 .setting-panel__state 的 soft chip
    淡底深字、過 AA。顏色只是輔助，標籤本身帶文字，色盲與單色列印都讀得到）
    淺色六組對比 5.72 / 5.81 / 8.35，深色 6.41 / 9.33 / 7.24，全部過 AA 4.5
    ========================================================================== */
@@ -89,11 +66,10 @@
 [data-md-color-scheme="slate"] .urg-tag--soon    { background: rgba(230,145,0,.18);  color: #ffcc80; border-color: rgba(230,145,0,.45); }
 [data-md-color-scheme="slate"] .urg-tag--routine { background: rgba(120,144,156,.20); color: #b0bec5; border-color: rgba(120,144,156,.45); }
 
-.chan-tag--stable { background: #e8f5e9; color: #1b5e20; border-color: #a5d6a7; }
-.chan-tag--alpha  { background: #f3e5f5; color: #6a1b9a; border-color: #ce93d8; }
-
-[data-md-color-scheme="slate"] .chan-tag--stable { background: rgba(76,175,80,.18);  color: #81c784; border-color: rgba(76,175,80,.42); }
-[data-md-color-scheme="slate"] .chan-tag--alpha  { background: rgba(123,31,162,.24); color: #ce93d8; border-color: rgba(123,31,162,.50); }
+/* 穩定版沒有要讀者留意的事，用中性灰。Alpha 屬於「有條件」，用琥珀 */
+.chan-tag--stable { background: var(--n-50); color: var(--ui-strong); border-color: var(--n-200); }
+.chan-tag--alpha  { background: var(--ui-caution-bg); color: var(--ui-caution-fg); border-color: #ffd699; }
+[data-md-color-scheme="slate"] .chan-tag--alpha { border-color: rgba(230,145,0,.45); }
 
 /* ==========================================================================
    RSS 圖示：全站提到 RSS 的地方前面都放 :material-rss-box:{ .rss-icon }，
@@ -234,26 +210,6 @@
   display: none;
 }
 
-/* 議程表：場次圖示與標題也套上分類色（對齊 .sess-tag，只在活動頁議程表出現；
-   :has(+ strong) 精準選到標題前的場次圖示，描述列的箭頭圖示維持中性） */
-.md-typeset td:has(.sess-tag--basic)    strong,
-.md-typeset td:has(.sess-tag--basic)    .twemoji:has(+ strong) { color: var(--brand-cyan-800); }
-.md-typeset td:has(.sess-tag--privacy)  strong,
-.md-typeset td:has(.sess-tag--privacy)  .twemoji:has(+ strong) { color: #1b5e20; }
-.md-typeset td:has(.sess-tag--relay)    strong,
-.md-typeset td:has(.sess-tag--relay)    .twemoji:has(+ strong) { color: #6a1b9a; }
-.md-typeset td:has(.sess-tag--payments) strong,
-.md-typeset td:has(.sess-tag--payments) .twemoji:has(+ strong) { color: #b35309; }
-
-[data-md-color-scheme="slate"] .md-typeset td:has(.sess-tag--basic)    strong,
-[data-md-color-scheme="slate"] .md-typeset td:has(.sess-tag--basic)    .twemoji:has(+ strong) { color: var(--brand-cyan-300); }
-[data-md-color-scheme="slate"] .md-typeset td:has(.sess-tag--privacy)  strong,
-[data-md-color-scheme="slate"] .md-typeset td:has(.sess-tag--privacy)  .twemoji:has(+ strong) { color: #81c784; }
-[data-md-color-scheme="slate"] .md-typeset td:has(.sess-tag--relay)    strong,
-[data-md-color-scheme="slate"] .md-typeset td:has(.sess-tag--relay)    .twemoji:has(+ strong) { color: #ce93d8; }
-[data-md-color-scheme="slate"] .md-typeset td:has(.sess-tag--payments) strong,
-[data-md-color-scheme="slate"] .md-typeset td:has(.sess-tag--payments) .twemoji:has(+ strong) { color: #ffb74d; }
-
 html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__inner.md-grid {
     padding: 0 1rem;
 }
@@ -271,106 +227,60 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
 }
 
 /* ==========================================================================
-   左側 sidebar：section 群組標題做成有左側品牌色強調棒的區塊標頭
-   套用範圍：桌面寬度（看得到左側 sidebar 時）的 navigation.sections 群組
-   （指南 tab 下的 概念 / 工具 / 場景 / 報告 等）
-   只在桌面套用，窄螢幕收進抽屜選單時維持 Material 預設樣式
+   左側 sidebar：分類標題與目前位置
+   套用範圍：桌面寬度（看得到左側 sidebar 時）的 navigation.sections 群組，窄螢幕
+   收進抽屜選單時維持 Material 預設樣式
+
+   分類靠標題字重、圖示與分隔線區分，不上色。2026-12 以前每個分類一個顏色，用
+   nth-of-type 依順序指定，「緊急求救」移進指南之後整組錯開一格，小工具分頁也誤套
+   同一組顏色。cyan 只留給目前這一頁與滑過的連結。
    ========================================================================== */
 
 @media screen and (min-width: 76.25em) {
-  .md-sidebar--primary .md-nav__item--section > .md-nav__link {
-    margin: 0.9rem 0.4rem 0.25rem 0;
-    padding: 0.3rem 0.5rem 0.3rem 0.55rem;
-    background-color: color-mix(in srgb, var(--brand-cyan-500) 12%, transparent);
-    border-left: 0.2rem solid var(--brand-cyan-500);
-    border-radius: 0 0.2rem 0.2rem 0;
-    color: var(--brand-cyan-700);
+  .md-sidebar--primary .md-nav__item .md-nav__link {
+    color: var(--ui-muted);
+  }
+
+  /* 有索引頁的分類，連結多包一層 .md-nav__container */
+  .md-sidebar--primary .md-nav__item--section > .md-nav__link,
+  .md-sidebar--primary .md-nav__item--section > .md-nav__container > .md-nav__link {
+    color: var(--ui-strong);
     font-weight: 700;
   }
 
-  .md-sidebar--primary .md-nav__item--section > .md-nav__link:hover {
-    background-color: color-mix(in srgb, var(--brand-cyan-500) 20%, transparent);
-    color: var(--brand-cyan-800);
+  .md-sidebar--primary .md-nav__link small {
+    color: var(--ui-muted);
+    font-weight: 400;
   }
 
-  /* 第二層群組標題（概念 / 工具 / 場景 / 報告）：細框 + 圓角 chip 樣式 */
+  /* 第二層分類（概念、工具、場景，以及小工具的各組）：上方一條分隔線 */
   .md-sidebar--primary .md-nav__item--section .md-nav__item--section > .md-nav__link {
     margin: 0.6rem 0.4rem 0.2rem 0;
-    padding: 0.3rem 0.5rem;
-    background-color: transparent;
-    border: 1px solid var(--brand-cyan-200);
-    border-radius: 5px;
-    color: var(--brand-cyan-700);
-    font-weight: 600;
+    padding: 0.5rem 0.5rem 0.1rem;
+    border-top: 1px solid var(--n-200);
   }
 
-  /* 每個分類給自己的主題色：color 同時染標題文字與 SVG 圖示，border-color 染框。
-     用 lifted 路徑 + nth-of-type 依位置鎖定 4 個分類（概念=1…報告=4），與 active
-     狀態無關（避免瀏覽該分類時 href 收斂成 ./ 而退色）；排除報告底下的子章節。
-     注意：依賴 mkdocs.yml 的分類順序，改順序需同步調整對應色。 */
-  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(1) > .md-nav__link    { color: var(--guide-basics);    border-color: var(--guide-basics); }
-  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(2) > .md-nav__link     { color: var(--guide-tools);     border-color: var(--guide-tools); }
-  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(3) > .md-nav__link { color: var(--guide-scenarios); border-color: var(--guide-scenarios); }
-  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(4) > .md-nav__link   { color: var(--guide-reports);   border-color: var(--guide-reports); }
-
-  /* 第二層群組（概念 / 工具 / 場景 / 報告）底下的項目：右縮，
-     讓項目圖示與群組標題的圖示對齊（chip 的 border + padding 把標題圖示推右了） */
+  /* 分類底下的項目右縮，圖示與分類標題的圖示對齊 */
   .md-sidebar--primary .md-nav__item--section .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item > .md-nav__link {
     padding-left: 0.5rem;
   }
 
-  /* lifted 的當前 tab 標頭（指南）是 position:sticky 的遮罩列，背景必須不透明，
-     否則 hover 或捲動時會透出底下捲上來的 nav 文字。改用不透明同色 tint，
-     box-shadow 也染同色，沿用 Material 的 sticky 遮罩 */
-  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active.md-nav__item--section > .md-nav__link {
-    background-color: color-mix(in srgb, var(--brand-cyan-500) 12%, var(--md-default-bg-color));
-    box-shadow: 0 0 0.4rem 0.4rem var(--md-default-bg-color);
+  .md-sidebar--primary .md-nav__item .md-nav__link[href]:hover,
+  .md-sidebar--primary .md-nav__item .md-nav__link[for]:hover {
+    color: var(--md-accent-fg-color);
   }
 
-  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active.md-nav__item--section > .md-nav__link:hover {
-    background-color: color-mix(in srgb, var(--brand-cyan-500) 18%, var(--md-default-bg-color));
-    box-shadow: 0 0 0.4rem 0.4rem var(--md-default-bg-color);
+  /* 目前這一頁。:not([for]) 排除 Material 給窄螢幕用的目錄開關 */
+  .md-sidebar--primary .md-nav__item .md-nav__link--active:not([for]) {
+    color: var(--md-typeset-a-color);
+    font-weight: 700;
   }
 
-  /* 暗色模式（slate）：頂層與第二層群組標題文字提亮，確保深底上對比足夠 */
-  [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav__item--section > .md-nav__link {
-    color: var(--brand-cyan-300);
+  .md-sidebar--primary .md-nav__item:not(.md-nav__item--section) > .md-nav__link--active:not([for]) {
+    padding-block: 0.25rem;
+    background-color: var(--n-50);
+    border-radius: 0.2rem;
   }
-
-  [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav__item--section .md-nav__item--section > .md-nav__link {
-    color: var(--brand-cyan-300);
-  }
-
-  /* 暗色：每類用較亮的變體（nth 對應同上），維持彼此區隔與深底對比 */
-  [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(1) > .md-nav__link    { color: var(--guide-basics-d);    border-color: var(--guide-basics-d); }
-  [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(2) > .md-nav__link     { color: var(--guide-tools-d);     border-color: var(--guide-tools-d); }
-  [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(3) > .md-nav__link { color: var(--guide-scenarios-d); border-color: var(--guide-scenarios-d); }
-  [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(4) > .md-nav__link   { color: var(--guide-reports-d);   border-color: var(--guide-reports-d); }
-
-  /* 各分類底下的子連結文字（含圖示，fill:currentColor）也套該分類主題色 */
-  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(1) > .md-nav .md-nav__link { color: var(--guide-basics); }
-  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(2) > .md-nav .md-nav__link { color: var(--guide-tools); }
-  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(3) > .md-nav .md-nav__link { color: var(--guide-scenarios); }
-  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(4) > .md-nav .md-nav__link { color: var(--guide-reports); }
-
-  /* 暗色：子連結用較亮的變體 */
-  [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(1) > .md-nav .md-nav__link { color: var(--guide-basics-d); }
-  [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(2) > .md-nav .md-nav__link { color: var(--guide-tools-d); }
-  [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(3) > .md-nav .md-nav__link { color: var(--guide-scenarios-d); }
-  [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(4) > .md-nav .md-nav__link { color: var(--guide-reports-d); }
-
-  /* active（當前頁）連結：加粗 + 顏色比所屬分類色再深一點，從同色兄弟中突出 */
-  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav .md-nav__link--active { font-weight: 700; }
-  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(1) > .md-nav .md-nav__link--active { color: color-mix(in srgb, var(--guide-basics) 70%, black); }
-  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(2) > .md-nav .md-nav__link--active { color: color-mix(in srgb, var(--guide-tools) 70%, black); }
-  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(3) > .md-nav .md-nav__link--active { color: color-mix(in srgb, var(--guide-scenarios) 70%, black); }
-  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(4) > .md-nav .md-nav__link--active { color: color-mix(in srgb, var(--guide-reports) 70%, black); }
-
-  /* 暗色：active 連結輕度加深（過深會在深底上看不清），仍加粗 */
-  [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(1) > .md-nav .md-nav__link--active { color: color-mix(in srgb, var(--guide-basics-d) 85%, black); }
-  [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(2) > .md-nav .md-nav__link--active { color: color-mix(in srgb, var(--guide-tools-d) 85%, black); }
-  [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(3) > .md-nav .md-nav__link--active { color: color-mix(in srgb, var(--guide-scenarios-d) 85%, black); }
-  [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav > .md-nav__list > .md-nav__item--section:nth-of-type(4) > .md-nav .md-nav__link--active { color: color-mix(in srgb, var(--guide-reports-d) 85%, black); }
 }
 
 /* 麵包屑（navigation.path）：亮色用 cyan-800 過 WCAG AA（白底 5.76:1），
@@ -466,6 +376,13 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
 [data-md-color-scheme="slate"] {
   --md-typeset-color: #ffffff;
   --md-default-fg-color: #ffffff;
+
+  --n-50:  #282b35;
+  --n-200: #4a4f5c;
+  --ui-strong: #ffffff;
+  --ui-muted:  #aab4ba;
+  --ui-caution-bg: #3a2f1e;  --ui-caution-fg: #ffc370;
+  --ui-stop-bg:    #3d2527;  --ui-stop-fg:    #f09a94;
 }
 
 /* ==========================================================================
@@ -484,13 +401,99 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
    WCAG AA 對比（亮色模式）：Material 「light blue」primary 太淺，內文連結
    #02a6f2 在白底僅 2.71:1。把連結 / accent / header 底色統一改品牌 cyan-800
    #006d99（白底 5.76:1，仍在 cyan 色階、只是較深）。
-   只改亮色：cyan-800 在 slate 暗底僅 2.27，故暗色維持 Material 預設（已過 AA）。
+   cyan-800 在 slate 暗底僅 2.27，暗色另外指定：連結、按鈕與小工具的狀態線
+   用 cyan-200，放在上面的字用深色。頁首另外用比 cyan-800 更深的 #004b69，白字
+   9.5:1。Material 預設的亮青色頁首配白字只有 2.27:1。
    ========================================================================== */
 
 [data-md-color-scheme="default"] {
   --md-typeset-a-color: var(--brand-cyan-800);   /* 內文連結 2.71 → 5.76 */
   --md-accent-fg-color: var(--brand-cyan-800);   /* hover / accent / 按鈕 */
   --md-primary-fg-color: var(--brand-cyan-800);  /* header 底色，白字 2.71 → 5.76 */
+}
+
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color: var(--brand-cyan-200);
+  --md-accent-fg-color: var(--brand-cyan-200);
+  --md-accent-bg-color: #00202d;
+  --md-primary-fg-color: var(--brand-cyan-200);
+  --md-primary-bg-color: #00202d;
+}
+
+/* 頁首、分頁列與窄螢幕抽屜的標題。主色在小工具裡也當按鈕底色與進度格，不能
+   整個改深，只在這三個元素換掉 */
+[data-md-color-scheme="slate"] .md-header,
+[data-md-color-scheme="slate"] .md-tabs,
+[data-md-color-scheme="slate"] .md-nav--primary .md-nav__title[for="__drawer"] {
+  --md-primary-fg-color: #004b69;
+  --md-primary-bg-color: #ffffff;
+}
+
+/* ==========================================================================
+   提示框：依讀者需要的反應分四種，語法照 Material 的類型名稱
+     danger  立刻處理，紅。不先處理，人身安全或財產會立刻受損
+     warning 注意，琥珀。照著做之前要知道的限制或風險
+     tip     先看重點，灰底
+     其餘    補充，灰底
+   種類由圖示與標題文字辨認，顏色只是輔助
+   ========================================================================== */
+
+.md-typeset .admonition,
+.md-typeset details {
+  background-color: var(--n-50);
+  border: 0;
+  border-radius: 0.4rem;
+  box-shadow: none;
+}
+
+.md-typeset .admonition > .admonition-title,
+.md-typeset details > summary {
+  background-color: transparent;
+  color: var(--ui-strong);
+}
+
+.md-typeset .admonition > .admonition-title::before,
+.md-typeset details > summary::before {
+  background-color: var(--ui-muted);
+}
+
+.md-typeset details > summary::after {
+  color: var(--ui-muted);
+}
+
+.md-typeset .admonition.warning,
+.md-typeset details.warning {
+  background-color: var(--ui-caution-bg);
+}
+
+.md-typeset .warning > .admonition-title,
+.md-typeset .warning > summary {
+  color: var(--ui-caution-fg);
+}
+
+.md-typeset .warning > .admonition-title::before,
+.md-typeset .warning > summary::before {
+  background-color: var(--ui-caution-fg);
+}
+
+.md-typeset .admonition.danger,
+.md-typeset details.danger {
+  background-color: var(--ui-stop-bg);
+}
+
+.md-typeset .danger > .admonition-title,
+.md-typeset .danger > summary {
+  color: var(--ui-stop-fg);
+}
+
+.md-typeset .danger > .admonition-title::before,
+.md-typeset .danger > summary::before {
+  background-color: var(--ui-stop-fg);
+}
+
+/* 索引頁卡片的圖示。cyan 留給可以點的標題 */
+.md-typeset .grid.cards .twemoji.lg {
+  color: var(--ui-muted);
 }
 
 /* ==========================================================================
@@ -505,7 +508,7 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
 }
 
 /* ==========================================================================
-   Footer「本站可離線閱讀」是新功能：做成醒目的 pill 連結 + 「新」標記
+   Footer「本站可離線閱讀」：做成醒目的 pill 連結
    （結構見 overrides/partials/copyright.html 的 .md-copyright__offline）
    ========================================================================== */
 
@@ -527,18 +530,6 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
 
 .md-copyright__offline a:hover {
   background-color: var(--brand-cyan-600);
-}
-
-/* 前綴「新」徽章，標示這是近期新功能 */
-.md-copyright__offline a::before {
-  content: "新";
-  padding: 0.12em 0.45em;
-  border-radius: 999px;
-  background-color: var(--accent-action);
-  color: #ffffff;
-  font-size: 0.78em;
-  font-weight: 700;
-  line-height: 1.3;
 }
 
 /* ==========================================================================
@@ -581,7 +572,7 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
    主色 #006d99，深藍配黑底在淺色主題只有 2.79:1，遠低於 WCAG AA 要求的 4.5:1，
    字幾乎融進黑底看不出來是連結。
    改用品牌 cyan-300，淺色主題 7.83:1、深色主題 8.54:1，兩邊都達 AAA。這也是本檔
-   既有的深底用色，見 --guide-basics-d 與 slate 的 sess-tag 覆寫。
+   既有的深底用色。
    hover 與 focus 再亮一階到 cyan-200，維持狀態變化看得出來。
    ========================================================================== */
 
@@ -592,27 +583,6 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
 .md-banner__inner a:focus,
 .md-banner__inner a:hover {
   color: var(--brand-cyan-200);
-}
-
-/* ==========================================================================
-   .source-note — 查證來源、出處註記
-   用法（段落之後另起一行，注意是冒號形式的區塊語法）：
-     查證來源（2026-08）：[標題](url){target="_blank"} - 出處單位，2025-02-20。
-     {: .source-note }
-   出處註記不是內文層級，字級與顏色各降一階，左側細線與正文拉開。
-   顏色與框線用 Material 的 --md-default-fg-color--light 與 --lighter，兩者在
-   slate 主題會自動換成淺色前景，因此不需要另寫 [data-md-color-scheme="slate"]
-   覆寫。淺色主題下 --light 疊在白底是 4.61:1，小字仍達 WCAG AA 的 4.5:1。
-   左框線刻意用 2px，與 Material blockquote 的 4px 拉開，避免看成引言。
-   ========================================================================== */
-
-.md-typeset .source-note {
-  border-left: 2px solid var(--md-default-fg-color--lighter);
-  color: var(--md-default-fg-color--light);
-  font-size: 0.85em;
-  line-height: 1.6;
-  margin-top: 1.2em;
-  padding-left: 0.8em;
 }
 
 /* ==========================================================================
@@ -1190,71 +1160,6 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
 }
 
 /* ==========================================================================
-   文章章節的適合讀者標籤 .role-tag（沿用 .sess-tag 的 soft chip 淡底深字）
-   淺色五組對比 8.35 / 5.71 / 8.68 / 7.85 / 9.56，深色 6.19 / 5.06 / 5.89 /
-   6.21 / 5.86，全部過 AA 4.5。顏色只是輔助，標籤本身帶文字，色盲與單色
-   列印都讀得到。不挪用 --guide-* sidebar 導覽色
-   ========================================================================== */
-.md-typeset .role-tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.3rem 0.32rem;
-  margin: -0.3rem 0 1.2rem;
-  line-height: 1.7;
-}
-.role-tags__label {
-  font-size: 0.62rem;
-  font-weight: 700;
-  color: var(--neutral-muted);
-  white-space: nowrap;
-}
-.role-tags__note {
-  flex: 1 1 100%;
-  font-size: 0.68rem;
-  color: var(--neutral-muted);
-}
-.role-tag {
-  display: inline-block;
-  font-size: 0.66rem;
-  font-weight: 700;
-  line-height: 1.5;
-  padding: 0.02rem 0.45rem;
-  border-radius: 0.5rem;
-  white-space: nowrap;
-  border: 1px solid transparent;
-}
-.role-tag--all   { background: #eceff1; color: #37474f; border-color: #b0bec5; }
-.role-tag--faith { background: #e0f2f1; color: #00695c; border-color: #80cbc4; }
-.role-tag--civic { background: #e8eaf6; color: #283593; border-color: #9fa8da; }
-.role-tag--dev   { background: #fce4ec; color: #880e4f; border-color: #f48fb1; }
-.role-tag--press { background: #efebe9; color: #4e342e; border-color: #bcaaa4; }
-
-[data-md-color-scheme="slate"] .role-tag--all   { background: rgba(120,144,156,.20); color: #b0bec5; border-color: rgba(120,144,156,.45); }
-[data-md-color-scheme="slate"] .role-tag--faith { background: rgba(0,150,136,.20);   color: #4db6ac; border-color: rgba(0,150,136,.45); }
-[data-md-color-scheme="slate"] .role-tag--civic { background: rgba(63,81,181,.22);    color: #9fa8da; border-color: rgba(63,81,181,.50); }
-[data-md-color-scheme="slate"] .role-tag--dev   { background: rgba(233,30,99,.18);    color: #f48fb1; border-color: rgba(233,30,99,.45); }
-[data-md-color-scheme="slate"] .role-tag--press { background: rgba(121,85,72,.25);    color: #bcaaa4; border-color: rgba(121,85,72,.50); }
-
-/* --neutral-muted #546e7a 在 slate 底只有 2.93，深色另給一階亮的灰藍（6.12 過 AA） */
-[data-md-color-scheme="slate"] .role-tags__label,
-[data-md-color-scheme="slate"] .role-tags__note { color: #90a4ae; }
-
-/* 章節標題的報告頁碼移到標籤列，虛線外框與實心角色標籤區隔開 */
-.role-tags__page {
-  font-size: 0.62rem;
-  font-weight: 700;
-  line-height: 1.5;
-  padding: 0.02rem 0.45rem;
-  border-radius: 0.5rem;
-  white-space: nowrap;
-  border: 1px dashed var(--neutral-border);
-  color: var(--neutral-muted);
-  font-variant-numeric: tabular-nums;
-}
-[data-md-color-scheme="slate"] .role-tags__page { border-color: rgba(144,164,174,.45); color: #90a4ae; }
-
-/* ==========================================================================
    .setting-panel — 設定一覽（取代截圖的排版示意）
    沒有實際畫面可拍時，把內文寫到的設定整理成一張清單：設定名稱、選單路徑、
    建議值或預設值。只放內文有出處的內容，不仿各平台的配色與標誌。
@@ -1314,8 +1219,8 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
   .md-typeset ul.setting-panel__list > li { grid-template-columns: 1fr; }
   .md-typeset .setting-panel__state { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 0.3em; }
 }
-/* 建議值：品牌 cyan 的 soft chip（同 .sess-tag--basic）。預設值與依需要：灰色虛線 */
-.md-typeset .setting-panel__state--rec    { background: var(--brand-cyan-50); color: var(--brand-cyan-800); border-color: var(--brand-cyan-200); }
+/* 建議值：灰底深字。預設值與依需要：灰色虛線。兩者都不能點，不用 cyan */
+.md-typeset .setting-panel__state--rec    { background: var(--n-50); color: var(--ui-strong); border-color: var(--n-200); }
 .md-typeset .setting-panel__state--default { color: var(--neutral-muted); border: 1px dashed var(--neutral-border); }
 .md-typeset .setting-panel figcaption {
   max-width: none;
@@ -1330,7 +1235,6 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
 
 [data-md-color-scheme="slate"] .md-typeset .setting-panel { border-color: rgba(0,174,255,.40); }
 [data-md-color-scheme="slate"] .md-typeset .setting-panel__head { background: rgba(0,174,255,.15); color: var(--brand-cyan-100); }
-[data-md-color-scheme="slate"] .md-typeset .setting-panel__state--rec { background: rgba(0,174,255,.15); color: var(--brand-cyan-300); border-color: rgba(0,174,255,.40); }
 /* --neutral-muted 在 slate 底只有 2.93，深色改用 #90a4ae（6.12 過 AA） */
 [data-md-color-scheme="slate"] .md-typeset .setting-panel__path,
 [data-md-color-scheme="slate"] .md-typeset .setting-panel__state--default,
