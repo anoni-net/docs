@@ -236,6 +236,7 @@ const CORE_PAGES_ZH = [
   "tools/phishing/",
   "tools/device-encryption/",
   "tools/device-checks/",
+  "tools/contact-plan/",
   "tools/malware/",
   "tools/online-banking/",
   // scenarios（場景）
@@ -353,6 +354,7 @@ const CORE_PAGES_EN = [
   "tools/phishing/",
   "tools/device-encryption/",
   "tools/device-checks/",
+  "tools/contact-plan/",
   "tools/malware/",
   "tools/online-banking/",
   // scenarios（場景，只留不指向特定受威脅身分的）

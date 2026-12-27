@@ -1565,6 +1565,18 @@
 	#Manual-scans
 	#Sources-and-review
 	#Where-to-go-from-here
+/en/tools/contact-plan/
+	#A-contact-plan-with-family-and-colleagues
+	#A-distress-phrase
+	#A-question-only-the-two-of-you-can-answer
+	#Confirming-it-is-really-them
+	#New-accounts-and-numbers
+	#Rules-for-group-chats
+	#Sources-and-limits
+	#Steps-to-share-with-older-relatives
+	#What-to-agree
+	#What-to-put-on-paper
+	#Where-to-go-from-here
 /en/tools/crypto-privacy-spectrum/
 	#Pointers-Lightning-CoinJoin-and-mixers
 	#Privacy-by-default-Monero
@@ -2915,6 +2927,23 @@
 	#相關閱讀
 	#藍牙追蹤器的偵測與處理
 	#藍牙追蹤器的運作方式
+/tools/contact-plan/
+	#不同處境的差別
+	#備援管道
+	#兩段時間界線的用途
+	#只有彼此知道的問題
+	#定時的回報
+	#新的帳號與號碼
+	#本人的確認
+	#本頁的來源與核對
+	#求救的暗語
+	#相關閱讀
+	#約定之後的核對
+	#約定的內容
+	#紙本的保管
+	#給長輩的做法
+	#群組的規則
+	#親友與夥伴的聯絡約定
 /tools/crypto-privacy-spectrum/
 	#CoinJoin-與-mixers為什麼社群不再主推
 	#monero
@@ -4844,6 +4873,23 @@
 	#相关阅读
 	#蓝牙追踪器的检测与处理
 	#蓝牙追踪器的运作方式
+/zh-cn/tools/contact-plan/
+	#不同处境的差别
+	#两段时间界线的用途
+	#书面记录的保管
+	#亲友与伙伴的联系约定
+	#只有彼此知道的问题
+	#备用渠道
+	#定时的回报
+	#新的账号与号码
+	#本人的确认
+	#本页的来源与核对
+	#求救的暗语
+	#相关阅读
+	#约定之后的核对
+	#约定的内容
+	#给长辈的做法
+	#群组的规则
 /zh-cn/tools/crypto-privacy-spectrum/
 	#CoinJoin-与-mixers为什么社群不再主推
 	#monero

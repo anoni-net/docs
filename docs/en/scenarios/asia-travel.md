@@ -337,7 +337,7 @@ First work out whether one service is blocked or the whole connection is down. I
 
 ### The whole area loses connectivity
 
-In places like Myanmar's conflict areas a whole region can go dark, and no VPN or bridge helps. What helps is what you agreed with colleagues or family before leaving: how often you check in, how long a silence counts as a problem, and which channel to fall back to. The levels of shutdown, how to keep working during one, and what not to let sync automatically when the connection returns are in [preparing for and responding to a network shutdown](./shutdown.md).
+In places like Myanmar's conflict areas a whole region can go dark, and no VPN or bridge helps. What helps is what you agreed with colleagues or family before leaving: how often you check in, how long a silence counts as a problem, and which channel to fall back to (see [a contact plan with family and colleagues](../tools/contact-plan.md)). The levels of shutdown, how to keep working during one, and what not to let sync automatically when the connection returns are in [preparing for and responding to a network shutdown](./shutdown.md).
 
 ### A local SIM can't be registered or gets cut off
 

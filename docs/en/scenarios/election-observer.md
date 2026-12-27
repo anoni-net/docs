@@ -42,7 +42,7 @@ The single most effective move is to decide what should never be on the device y
 
 ### Set up reporting channels in advance
 
-Agree on how you report back *before* you deploy, not in the moment:
+Agree on how you report back *before* you deploy, not in the moment (the general version is in [a contact plan with family and colleagues](../tools/contact-plan.md)):
 
 - **A pre-arranged secure channel** to the mission and to co-observers. [Signal](https://signal.org/){target="_blank"} is the common default for an individual: end-to-end encrypted content, with disappearing messages you can set per thread. Understand its limit, covered below, that the account is anchored to a phone number.
 - **A fallback for when the network is down or throttled**: Election days are a frequent occasion for deliberate network disruption. Agree on a secondary channel and a check-in cadence so that silence is informative rather than ambiguous.
