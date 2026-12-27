@@ -1333,3 +1333,6 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
 @media screen and (max-width: 44.984375em) {
   .md-typeset .home-list ul, .md-typeset .home-list--3 ul, .md-typeset .home-groups ul { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* 小標合併之後保留的舊錨點，跳過去時避開固定在上方的頁首 */
+.md-typeset .moved-anchor { scroll-margin-top: 4.8rem; }

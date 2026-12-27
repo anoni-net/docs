@@ -1,331 +1,191 @@
 ---
 title: LGBTQ+ — anonymous social life across the Sinophone region
-description: Account separation, dating-app risk, cross-platform correlation, family-controlled device traces, and cross-border travel preparation for LGBTQ+ readers, with Sinophone Asia-Pacific regional context.
+description: Control who learns about your sexual orientation or gender identity, and when. Covers separate accounts, dating apps and location, threats to out you, travel to countries that criminalize same-sex conduct, and help in mainland China, Hong Kong, Singapore, Malaysia and Taiwan.
 icon: material/heart-multiple-outline
 ---
 
 # :material-heart-multiple-outline: LGBTQ+ — anonymous social life across the Sinophone region
 
-For LGBTQ+ and sexual-minority readers, *whether*, *when*, and *to whom* to disclose identity is rarely a one-time decision. Family, workplace, school, and peer pressures can turn an unintended exposure into long-term harm. This guide is written to be useful in both pre-disclosure and post-disclosure situations: the question it tries to help with is *how to maintain connections while controlling the pace of exposure*.
+Who you come out to, and when, is your decision. One lock-screen notification or a reverse-searched profile photo can take it away from you, with consequences for your family life, your job or your safety.
 
-This page works alongside the conceptual frame in [Why networked freedom matters](https://anoni.net/en/about/internet-freedom/){target="_blank"} and the regional empirical work in [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} on the community site. We assume some familiarity with general digital safety; for the vocabulary, see our [anonymity, privacy, pseudonymity, and confidentiality](../basics/anonymity-vs-privacy.md) page, and for threat modeling and metadata as concepts, [EFF's Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"} and [Privacy Guides](https://www.privacyguides.org/){target="_blank"} are the English-language references we usually point to.
+This page covers only what differs from other situations, for sexual orientation and gender identity alike, whether or not you are out. For passwords and other basics, start with [what an ordinary person should actually do](./everyday-baseline.md).
 
-## Why this matters
+!!! danger "When not to change your phone or accounts"
 
-"I'm not doing anything wrong; why all the precaution?" is a common reaction. But the digital risk to LGBTQ+ people often does not come from a single adversary. It comes from accumulating, mundane traces being correlated. Common situations:
+    Do not change any settings yet if a relative or partner has threatened, followed or hurt you, limits your movements or money, forces you to hand over passwords, or goes through your phone against your wishes. The same applies if a change could get you thrown out of your home or cut off financially, or if you are not sure whether any of this fits.
 
-- Corporate IT sees browsing history, cloud-sync metadata, or message previews on shared devices, and a manager receives an anonymous tip
-- A family member glances at lock-screen notifications and sees a Grindr push or a Lex message
-- A dating-app conversation gets screenshotted and forwarded into a group chat that includes friends from your main account
-- A border officer searches your phone in a destination jurisdiction with hostile laws
-- A profile photo is reverse-image-searched (Google Images, PimEyes), connecting two accounts you wanted to keep separate
-- An adult child still uses a family-plan Apple ID or Google Family Link, where purchase history and location are visible to a parent
+    Call for help from a phone at school, at work, at a clinic, or belonging to someone you trust: `113` in Taiwan, `2343 2255` in Hong Kong, `12338` in mainland China, `1800-777-0000` in Singapore, `15999` in Malaysia. In an emergency, call the police: `110` in Taiwan and mainland China, `999` in Hong Kong, Singapore and Malaysia. Then read [domestic violence and digital safety](./domestic-violence.md) on a device the other person cannot reach. If they may check this device, switch to another one, and remove only this page and related searches from the history. Deleting history does not help if a tracking app is installed.
 
-The adversaries differ; the underlying problem is shared: *which of your digital traces, if connected, would link two identities you do not want connected?* The sections below break that question into operationally usable pieces.
+!!! tip "If you live with family and are not ready to tell them"
 
-## Separate the everyday, community, and exploration layers
+    - Turn off lock-screen notifications for dating apps, because hiding only the content still shows the app's name
+    - Do not pay in a way that puts a bill or receipt in front of your family
+    - If a parent manages your phone, hiding an app does little. Keep anything you do not want them to see off that phone (see [if a parent manages your phone](../tools/shared-home.md#If-a-parent-manages-your-phone))
 
-Identity separation starts with not sharing email addresses, usernames, browsers, or password-manager vaults across layers. It sounds tedious; in practice it is a one-time setup that runs itself afterward.
+## How people get outed { #Why-this-matters }
 
-### A three-layer model
+Most exposure comes from everyday traces that let someone connect two identities you wanted to keep apart:
 
-Think of your accounts in three layers:
+- Family see a notification on the lock screen, or a dating app's name on a card statement
+- A dating-app conversation is screenshotted and passed to a group with mutual friends
+- Someone reverse-searches your profile photo and finds the account in your legal name
+- An old name, photo or username links your life before transition to your current account
+- Your phone is searched while you travel in a country that criminalizes same-sex conduct or gender expression
 
-- **Everyday layer**: Identities shared with work, family, and long-term friends. Email, social media, banking, streaming. Default assumption: family or colleagues seeing this is fine.
-- **Community layer**: Identities used for LGBTQ+ friends, community events, sexuality-related content. This layer does not intersect with the everyday layer; the goal is to participate in community life without being correlated.
-- **Exploration layer**: Dating apps, anonymous communities, exploratory test accounts. Highest risk, shortest lifecycle, disposable.
+## Separate accounts { #Separate-the-everyday-community-and-exploration-layers }
 
-Not everyone needs all three. Most readers should start by separating the everyday and community layers, and revisit the exploration layer once that's habitual.
+<span class="moved-anchor" id="A-three-layer-model"></span>Split your accounts into layers that share no email address, username, profile photo or browser:
 
-<figure markdown="span">
-    <img class="diagram-tall" src="https://assets.anoni.net/diagrams/identity-tiers-v4.en.svg"
-        alt="Three side-by-side columns representing the everyday, community and exploration account tiers, separated by dashed lines marked as non-overlapping. The everyday tier is the identity you share with work, family and long-term friends, holding email, social media, banking and streaming, on the assumption that family or colleagues seeing it is fine. The community tier is the identity used with LGBTQ+ friends, community events and content about sexual orientation; it shares nothing with the everyday tier, so you can take part in the community without being linked back, and its profile picture uses no photo that appears anywhere family or colleagues can see. The exploration tier covers dating apps, anonymous communities and test accounts, the highest-risk and shortest-lived of the three. The bar at the top states the basis of the separation: no shared email, no shared username, no shared browser, no shared password manager folder. The bar at the bottom lists what each tier needs of its own: an email address, a browser profile, a password manager vault and a two-factor group.">
-    <figcaption>The three tiers share no identifier</figcaption>
-</figure>
+| Layer | Used for | Watch out for |
+|---|---|---|
+| Everyday | Work, family and old friends | Assume family and colleagues can see it |
+| Community | LGBTQ+ friends, events and content | Never use a photo that has appeared on an everyday account |
+| Exploration | Dating apps and anonymous forums | Keep it apart from the community layer too, and delete it when you are done |
 
-### What each layer needs
+<span class="moved-anchor" id="What-each-layer-needs"></span>If you have not started using dating apps or anonymous forums, two layers are enough: everyday and community. [Maintaining multiple online identities](../basics/multiple-identities.md) covers sign-up and long-term upkeep, and [email aliases](../tools/email-alias.md) can supply an address for each layer.
 
-Every layer needs its own email, browser profile, password-manager vault, and 2FA group. During registration you also have to avoid the phone-number and address-book matching platforms do on their side, and once the accounts exist, the correlation paths are profile photos, reused usernames, posting times, and writing style. None of that is specific to being LGBTQ+, and the full setup lives in [maintaining multiple online identities](../basics/multiple-identities.md). Each layer's email does not have to be a separate mailbox: aliases grow several outward addresses from one, and the trade-offs are in [email aliases, and who you hand your trust to](../tools/email-alias.md).
+If you have changed your name, go through your old accounts one at a time for the old name, photos and tags. Make any account you cannot delete private, and remove its links to your new accounts and shared friends.
 
-Two points deserve extra care in this context. Dating-app accounts belong to the exploration layer and should be separate from the community layer as well, covered in the next section. And a community-layer profile photo should never be an image that appears anywhere family or colleagues can see, because a reverse-image hit costs more here than in most situations.
+### If you are already out { #This-applies-after-coming-out-too }
 
-### This applies after coming out too
+The partner and friends in your photos may not be ready even if you are. Ask before you post group photos, chat screenshots or the location of a gathering. Ask friends not to tag you directly, and set tags to need your approval (see [social media privacy settings](../tools/social-media-settings.md)).
 
-People who have already disclosed to family or close friends still have reasons to compartmentalize:
+If you do advocacy work, keep it on a different account from your job, so that a client or manager searching your name is less likely to find it.
 
-- **Protecting partners and friends who haven't disclosed**: Don't put their photos, conversations, or locations on your public account
-- **Professional persona separation**: Distinguish personal LGBTQ+ advocacy from a work role, especially when clients or managers are likely to search the work name
-- **Per-platform pace**: LinkedIn neutral, Instagram private close-friends, Threads public advocacy — each platform with its own disclosure pace
+## Dating apps and location { #Dating-apps-and-location-metadata }
 
-Coming out is a series of decisions across people and contexts, not a single switch. Account separation is the infrastructure that supports those decisions over time.
+A dating app holds your location, orientation or gender identity, photos, conversations and payment records together, and a leak of any one of them could out you. <span class="moved-anchor" id="Common-risks-across-apps"></span><span class="moved-anchor" id="General-settings-advice"></span>After you install one, deal with these first:
 
-## When you're already being targeted
+- **Location**: turn off precise location for the app in your phone's settings, and hide your distance in the app. Grindr still sorts people by distance when you hide yours, so others may be able to work out where you are[^grindr-privacy]. Do not open the app at home, school or work
+- **Photos**: start with photos that do not show your face, and send ones that do privately once you trust the person. Never use a photo from an everyday account. Remove the location first, and check the background for door numbers, uniforms and window views (see [before you hand over files and photos](../tools/share-files.md))
+- **Bio**: job, school, clubs and regular haunts add up to a name. Leave out everyday accounts such as Instagram, and think through what a screenshot would do before you add health information such as HIV status
+- **Payment**: a card statement may show the store or the app. An App Store or Google Play gift card can help. Where none are sold, check what name will appear on your statement
+- **Contacts**: do not give the app access, or it may suggest you to people you know
+- **Online status**: turn on any option that hides it, so nobody can compare it with your routine
 
-If you find a stranger adding your alt with your main account's full name in the message, or you receive threats containing your home address, or you've been doxxed — you're past prevention:
+<span class="moved-anchor" id="Notes-on-common-apps"></span>In smaller cities, and on apps popular in one area, you are more likely to meet someone you know. If that worries you, search in an area you rarely visit, and block anyone you recognize. App settings change often, so read through every privacy and safety option when you install.
 
-- Document the threats (screenshots, original message text, timestamps)
-- Keep the original screenshots untouched. Before a copy goes public or to anyone else, cover third people's names and avatars with [screenshot redaction](../utils/redact.md)
-- Don't delete the harassment — it's your evidence later
-- Move social media to friends-only, but don't mass-delete posts (often read as guilt)
-- Local helplines are listed in the regional context section below
-- For severe cases, contact [Access Now Helpline](https://www.accessnow.org/help/){target="_blank"} (24/7, multilingual) for emergency digital-safety support
+### Conversations and meeting { #Move-conversations-off-in-app-chat }
 
-## Dating apps and location metadata
+Most dating platforms can read messages sent in the app. Once you trust someone, move to an end-to-end encrypted tool. Signal is not in the mainland China App Store and needs a proxy there, so check that both of you can connect. SimpleX needs no phone number. On Signal, set a username, and set both "Who can see my number" and "Who can find me by my number" to "Nobody" (see [Signal settings and group management](../tools/signal-guide.md)). Before you share that contact, change the profile name and photo to ones your everyday accounts have never used. The other person can still take screenshots.
 
-Dating apps are the highest-density identity-management situation. A single app holds your location, sexuality, photos, conversations, payment history, and online-time patterns. Any one of those leaking can cause unintended exposure.
+Have a video call before you meet, to check that the person matches their photos, because fake profiles are used to lure people into robbery or blackmail. Meet in a public place the first time. Tell a friend where and when, and agree how long to wait before they start looking for you (see [a contact plan](../tools/contact-plan.md)). If there is nobody you can tell, talk it over with a [local support group](#Sinophone-region-context) first.
 
-### Common risks (across apps)
+## Living with family { #Family-controlled-traces-on-personal-devices }
 
-- **Location precision**: A "500m away" indicator means the other person knows your approximate location, and vice-versa. A few days of observation around a fixed home location is enough to triangulate to a building.
-- **Last-online time**: Reveals your daily rhythm; cross-app comparison can correlate identities.
-- **Screenshots and forwarding**: Once a conversation is screenshotted, it's outside the app and outside your control.
-- **File metadata**: Photos sent directly from the camera roll carry EXIF — GPS, device model, timestamp. The receiver gets the original.
-- **Payment records**: Premium subscriptions and boost purchases show up on credit-card statements as "Grindr LLC" or "Match Group". A statement reviewed by family is a direct disclosure path.
-- **Contact-list upload**: The "find friends" prompt on first launch sends your entire address book to the app's backend.
+<span class="moved-anchor" id="Audit-the-shared-surface"></span><span class="moved-anchor" id="Cloud-sync-of-messages-and-photos"></span><span class="moved-anchor" id="What-incognito-doesnt-hide"></span>What a shared account syncs, which changes your family will notice, and how to separate accounts are covered in [privacy on shared devices and accounts](../tools/shared-home.md). To keep your orientation or gender identity private, look at these as well:
 
-### Notes on common apps
+- <span class="moved-anchor" id="Lock-screen-notification-preview"></span>**Notifications**: on iPhone, open Settings > Notifications, choose the app and turn off Lock Screen. On Android, long-press any notification from the app, open its settings and turn off lock-screen display, or turn off all its notifications if you cannot find that option. Then ask someone to send you a test message
+- <span class="moved-anchor" id="Browsing-history-and-search-suggestions"></span>**Search suggestions**: searches made in a shared account can appear as suggestions for everyone who uses it. Look up orientation, gender identity or community events in your own account, and use an incognito window on a shared device
+- **Purchases and receipts**: do not use a Google family payment method, because the family manager gets the receipts[^google-family-pay]. If Apple's Family Sharing has purchase sharing turned on, other members can see the apps you bought, and you have to hide them one by one[^apple-purchase]
+- **Home network**: whoever set up the router may see which domains you connect to. Mobile data does not pass through it. Changing networks does not help if a parent manages the phone or monitoring software is installed
 
-App settings and policies change every few months; specifics here are direction, not guarantees:
+Anyone who picks up your phone can still see app icons and conversations, so lock or hide dating apps as well (see [your own phone](../tools/shared-home.md#Your-own-phone)). Someone who knows your passcode, or who searches carefully, may still find them. Keep anything they must not see off the phone.
 
-- **Grindr**: High location precision; turn off the distance indicator under Profile → Settings → Show Me → Show My Distance, and also disable "Precise Location" at the OS level. Be deliberate about ethnicity, HIV status, and other sensitive profile fields.
-- **HER**: Friendlier WLW / queer environment, but profile photos still need separation from main-account photos.
-- **Lex**: Text-first and photo-optional, so relatively higher anonymity by design — but specific personal details in the bio still identify.
-- **Queer communities on Bluesky and Mastodon**: Strictly social platforms but partly take on connection functions. Username separation matters; consider followers-only posting.
-- **Tinder**: Mainstream, photo-required, lowest anonymity flexibility. Meta deprecated the general Instagram Basic Display API in late 2024 (4 December), which removed Instagram integration for Tinder and other third-party apps, so the connection feature is gone for new users; still keep an IG handle out of the bio.
-- **Blued, Aloha, and other Sinophone-region MSM apps**: Smaller, more concentrated user bases; identification risk from circumstantial details (school, employer, neighborhood landmark) is higher. Blued in particular operates under continuous mainland Chinese content-regulatory pressure.
-- **9monsters and other Asia-region apps**: Smaller, region-concentrated user bases; same caution.
+### When family already know { #When-family-already-knows }
 
-A 10-minute audit of Settings → Privacy in any specific app blocks roughly 80% of avoidable exposure.
+If you are in no immediate danger, decisions about leaving home, leaving school or deleting accounts can wait a few days. You do not have to answer every question on the spot. "I'm not ready to talk about this yet" is enough. Do not delete messages that threaten or hurt you. Save screenshots where your family cannot reach them (see [records kept as evidence](../tools/share-files.md#Records-kept-as-evidence)).
 
-### General settings advice
+If you are afraid of being hurt, thrown out or cut off financially, call the numbers at the top of this page. To talk to people who understand, see the [support groups in each place](#Sinophone-region-context).
 
-Across apps:
+## Threats to out you, stalking and harassment { #When-youre-already-being-targeted }
 
-- Coarsen location ("hide distance" / "approximate distance" if available)
-- Start with a pseudonym and non-face photo; share more after trust is established
-- Don't send photos directly from the camera roll. Strip location metadata first, or transit through an app that strips EXIF.
-- Pay with prepaid gift cards or app-store credit rather than a credit card visible to family
-- Disable contact-list upload
-- Don't reuse a username across apps
+Someone may link your account to your legal name or address, or threaten to reveal your orientation, gender identity or intimate images. If that person is a partner, an ex or a relative, read [domestic violence and digital safety](./domestic-violence.md) before you touch your accounts. If you are in a country that criminalizes same-sex conduct, do not report to the local police as described below. Contact a lawyer and your embassy or consulate first, or a lawyer and a support group if it is your own country (see [travel to countries that criminalize same-sex conduct](#Preparing-to-cross-into-a-less-friendly-jurisdiction)). Otherwise, work through these in order:
 
-### Move conversations off in-app chat
+1. Do not pay and do not agree to meet, because payment may only bring further demands[^sextortion]
+2. Keep the conversation, the account's address and the times, following [records kept as evidence](../tools/share-files.md#Records-kept-as-evidence). Block the person only after that
+3. For intimate images, report them to the platform first. If you were 18 or older in the image, you can also use [StopNCII](https://stopncii.org/){target="_blank"}, which creates a fingerprint of the image so that participating platforms can match and block it. If you were under 18, use [Take It Down](https://takeitdown.ncmec.org/){target="_blank"}. In Taiwan, the [Sexual Images Processing Center](https://siarc.mohw.gov.tw/){target="_blank"} (`02-6605-7373`, daily 9:00 to 22:00) helps adults and minors request removal
+4. To report to the police, call `110` in Taiwan and mainland China, or `999` in Hong Kong and Singapore. In Malaysia, telling the police about a same-sex relationship or your gender identity may put you under investigation. Still call `999` if you are in immediate danger, and otherwise talk to a lawyer or support group first. If you worry that family or an employer will find out, say so when you report, and ask how and where you will be contacted. If you are not ready to report, talk to a support group or a lawyer first
+5. Limit your social media accounts to friends, and do not delete posts in bulk. If the threat involves a partner or friends, tell them first
 
-In-app messaging is rarely end-to-end encrypted, and is accessible to the platform side. After basic trust is established, move continuing conversations to [Signal](https://signal.org/){target="_blank"}, [SimpleX](https://simplex.chat/){target="_blank"}, or [Briar](https://briarproject.org/){target="_blank"}. SimpleX is particularly suitable when neither party wants to exchange phone numbers; QR-based onboarding works without identifiers.
+For the rest, see [emergency help](../help/index.md#Stalking-and-online-harassment), which mainly covers Taiwan, or the [regional contacts on the domestic violence page](./domestic-violence.md#Regional-context).
 
-## Family-controlled traces on personal devices
+## Travel to countries that criminalize same-sex conduct { #Preparing-to-cross-into-a-less-friendly-jurisdiction }
 
-Adult children still living at home, or minors, often face a *legitimate-access* problem: family members have plausible reasons to look at your device. This applies in two situations: not yet planning disclosure, and disclosed but trying not to escalate.
+Of the UN member states, 65 criminalize consensual same-sex acts. Seven of them prescribe the death penalty, and in five more it is unclear whether it applies. At least 63 states also restrict speech about sexual orientation and gender identity[^1], so posts, rainbow symbols and Pride photos can carry risk too. In some countries, the dress and appearance of trans people are also punishable.
 
-### Audit the shared surface
+- <span class="moved-anchor" id="Audit-the-destination-before-you-go"></span><span class="moved-anchor" id="Combine-with-a-threat-model"></span>**Law**: check the [ILGA World database](https://database.ilga.org/){target="_blank"}, including countries where you change planes, because a cancelled flight may force you to enter the country. A general travel advisory level does not tell you whether same-sex conduct is legal. For East and Southeast Asia, also read [the travel page](./asia-travel.md)
+- <span class="moved-anchor" id="Device-preparation-before-entering"></span><span class="moved-anchor" id="iMessage-and-Signal-cloud-backups-cut-both-ways"></span><span class="moved-anchor" id="The-legal-grey-zone-of-border-searches"></span>**Phone**: follow [preparing for a device to be searched or taken](../tools/device-checks.md). Back up, pause cloud sync, sign out of accounts you will not need, then delete dating apps, related conversations and photos, browsing history and downloads, and empty Recently Deleted. Check email signatures, calendar entries, group names, and membership cards in your wallet or phone
+- <span class="moved-anchor" id="Clean-phone-strategy"></span>**A second phone**: if the destination imprisons people for same-sex conduct, or your identity puts you at risk there, leave your everyday phone at home. Take one set up with a new account and only the apps this trip needs, such as maps, translation, bookings and Signal (see [the clean-device strategy](./asia-travel.md#The-clean-device-strategy))
+- **Public accounts**: if an account in your legal name has related content, make it private before you leave
+- **Documents**: if the gender or photo on your documents does not match how you look, ask your country's embassy or consulate there, or a trans group that knows the place, about the risks and whether carrying medical papers is a good idea
 
-Common shared surfaces in a family are listed below. For which changes relatives will notice and how to separate accounts, see [privacy on shared devices and accounts](../tools/shared-home.md):
+Do not install or sign in to dating apps at the destination or in transit airports. Human Rights Watch has documented security forces in Egypt, Iraq and Jordan using fake profiles to entrap people. It has also documented people who reported blackmail to the authorities and were then arrested themselves[^hrw]. If you are blackmailed or detained, do not volunteer your orientation or gender identity. Contact a lawyer and your embassy or consulate first, using numbers you wrote on paper before you left. Chinese citizens can call the consular protection hotline at `+86-10-12308`, and Taiwanese nationals the Ministry of Foreign Affairs at `+886-800-085-095`.
 
-- **Apple Family / Google Family Link**: Parent accounts can see app-installation history, purchase history, screen-time data, and (depending on settings) location. Family Link grants more direct controls for children and minors (the threshold varies by local digital-consent age).
-- **Shared Apple ID or Google account**: A "convenient for family iCloud photos" arrangement effectively shares everything that auto-backs-up: messages, browsing history, photos.
-- **Shared streaming services**: Netflix, Spotify, Disney+, and YouTube History are all family-visible.
-- **Home router**: DNS queries and connected domains can be logged on prosumer routers and on the family-router products some ISPs provide.
-- **Shared browser**: A shared family laptop's Chrome or Edge keeps history and autofill by default.
-
-Spend 30 minutes listing what your devices and accounts expose to family members. This audit alone surfaces leaks people don't notice.
-
-### Browsing history and search suggestions
-
-Browsing history is the most common exposure source:
-
-- Use Firefox / Chrome incognito for sensitive searches, but recognize incognito doesn't hide DNS, ISP, or home-router logs
-- Set the browser to clear history on exit (Firefox: Settings → Privacy & Security; Chrome: Settings → Privacy and Security → Cookies and other site data)
-- Search-suggestion auto-complete pulls from history; delete sensitive terms from Google's "My Activity"
-- Browser autofill remembers form data; don't sign into family-shared services in a profile that has been used for sensitive accounts
-
-### Cloud sync of messages and photos
-
-iCloud and Google Drive sync messages and photos by default. If a family member shares your iCloud account, they may see your messages on another device:
-
-- Audit iPhone Settings → Apple ID → iCloud for which apps sync
-- Disable iCloud Backup for sensitive-conversation apps (Signal, Telegram, dating apps)
-- Signal's messages don't sync to Apple iCloud, but iOS device backup includes Signal's data folder if device backup is on. Signal shipped its own Secure Backups in v8.0 (February 2026), which is E2EE and stored on Signal's servers — separate from Apple iCloud; whether to opt in depends on your threat model
-- Google Photos auto-uploads from selected folders; sensitive screenshots should go to a non-uploading folder
-
-### Lock-screen notification preview
-
-The most common exposure is a phone on a table flashing a Grindr / HER / Tinder preview. Mitigations:
-
-- iPhone (iOS 18): set "Show Previews" globally at Settings → Notifications → Show Previews ("When Unlocked" or "Never"), or per-app at Settings → Apps → [App] → Notifications → Lock Screen Appearance → Show Previews
-- Android: Settings → Notifications → Lock Screen → "Don't show notifications" or "Don't show sensitive content"
-- Move sensitive apps deeper into folders, off the home screen
-- iOS 18 lets you tint icons or switch them to a dark variant, but that isn't true "custom" disguise. The actual trick for disguising Grindr as a calculator is the Shortcuts → Add to Home Screen route (available since iOS 14). Useful against casual glance, useless against active search.
-
-### What incognito doesn't hide
-
-Incognito only clears your local traces. Still logged elsewhere:
-
-- DNS queries — your `grindr.com` resolution is visible to home router and ISP
-- Home-router logs (some prosumer / ISP-provided units)
-- ISP connection records (retained months to years, depending on jurisdiction and provider)
-- Corporate or school network proxy logs
-
-To hide the connection layer itself you need [Tor](https://www.torproject.org/){target="_blank"} or a trusted VPN. A VPN routes traffic and DNS to the VPN provider; the home router only sees a connection to the VPN endpoint. The provider then sees what you reach, so VPN-provider choice matters.
-
-### When family already knows
-
-If a family member has found evidence (an app, a conversation), you're past prevention:
-
-- Don't make irreversible decisions in the moment (running away, mass-deleting accounts, dropping out of school)
-- Assess immediate physical safety; if at risk, contact local helplines (see regional section below)
-- If the situation might escalate to abuse (verbal threats, confinement, financial coercion), think ahead about device and account separation as part of an exit plan
-- Mental-health support: country-specific hotlines and counseling services are in the regional section
-
-## Preparing to cross into a less friendly jurisdiction
-
-LGBTQ+ legal status varies dramatically by country. Per ILGA World's 2025 data, 64 UN member states still criminalize same-sex intimate conduct (7 with the death penalty as a possible punishment, 5 where the law is unclear), and several criminalize "LGBTQ+ propaganda"[^1]. Before travel to such jurisdictions, the digital identity on your devices needs separate handling.
-
-### Audit the destination before you go
-
-An hour of research before departure:
-
-- Check [ILGA World's sexual-orientation laws map](https://database.ilga.org/){target="_blank"} for legal status
-- Check your government's foreign-affairs travel advisory
-- Check international LGBTQ+ travel organizations (IGLTA, Equaldex)
-- Note any recent reports of phone searches at customs (parts of the Middle East, Russia, Malaysia, and Singapore have been documented)
-
-### Device preparation before entering
-
-For higher-risk destinations, do these in order. The full steps are in [preparing for a device to be searched or taken](../tools/device-checks.md):
-
-- **Cloud sync and backup**: Pause iCloud, Google Photos and other sync before deleting anything. Deleting while sync is on also removes the cloud copy.
-- **Uninstall sensitive apps**: Remove dating and LGBTQ+ community apps. Don't just hide the icon; uninstall.
-- **Sign out of all accounts**: Including Instagram, Threads, and Bluesky alts. Border officers commonly look at "currently signed in" services.
-- **Clear browser histories**: Safari, Chrome, Firefox — history, bookmarks, cookies
-- **Back up and delete sensitive conversations**: Signal, Telegram, LINE, WeChat — back up to a separate device first, then delete the conversation off the travel device
-- **Audit photos**: Camera roll, iCloud, Google Photos. Back up sensitive photos somewhere safe, delete them, then empty Recently Deleted.
-- **Email signatures and Apple Wallet**: Check for Pride flag emoji, LGBTQ+ business loyalty cards
-
-### "Clean phone" strategy
-
-For the highest-risk trips (full criminalization, sensitive work travel), consider a clean device:
-
-- A cheap secondhand Android, factory-reset, with a fresh Google account not tied to your real email
-- Only essential apps (maps, translation, hotel booking)
-- Main phone stays at home; sync back after the trip
-
-Higher cost, but more reliable than wiping the main phone before each trip.
-
-### iMessage and Signal cloud backups cut both ways
-
-Cloud backups speed recovery on return; they also create risk during travel:
-
-- iCloud Backup is on by default and viewable from any device that can sign into the Apple ID
-- Signal's messages don't reach Apple iCloud, but iOS device backup includes Signal's folder; Signal's own Secure Backups (v8.0, February 2026) are E2EE and stored on Signal's servers
-- WhatsApp on Android can back up to Google Drive — not on by default, but the onboarding flow often turns it on. Disable in WhatsApp → Settings → Chats → Chat Backup
-
-Pause cloud backups before travel; resume after. If you're worried about device loss en route, do a local encrypted backup before leaving rather than relying on cloud.
-
-### The legal grey zone of border searches
-
-How deep customs can search varies:
-
-- **United States**: Border officers can inspect phones and laptops and request unlock. Citizens can refuse but may have devices seized. Non-citizens refusing may be denied entry.
-- **United Kingdom**: Customs can inspect; refusal may trigger anti-terror legislation
-- **Singapore**: Immigration can search; LGBTQ+ content found is no longer directly criminal after Section 377A was repealed (Parliament November 2022, in force 3 January 2023) but can still be questioned
-- **Malaysia**: Federal Section 377 plus state-level Islamic enforcement mean LGBTQ+ content found may trigger follow-up investigation
-- **Parts of the Middle East**: Phone searches are routine; Grindr or visible LGBTQ+ content can lead to detention
-
-Practical:
-
-- Set an unlock passcode of 8 to 12 random characters, and turn off Face ID and fingerprint unlock
-- Power the phone off completely before you arrive, and turn it on again only after inspection
-- Do not volunteer to unlock. Whether you can refuse, and what follows, depends on the place and your nationality, and in Hong Kong refusing to hand over a password in a national-security investigation is a crime, so check before you go. Either way, never lie or give a false password (see [when you are asked to unlock it](../tools/device-checks.md#When-you-are-asked-to-unlock-it))
-- For real legal exposure, contact [Access Now Helpline](https://www.accessnow.org/help/){target="_blank"} before travel (24/7, multilingual, responds within ~2 hours)
-
-### Combine with a threat model
-
-A short threat model per trip fits on one piece of paper and reliably catches preparation gaps. Three questions: *who is the adversary* (customs? colleagues? destination surveillance?), *what can they reach* (phone? cloud? laptop bag?), and *what are the consequences* (detention? denied entry? professional fallout?).
+Whether you can refuse to unlock your phone, and what follows, depends on the place and your nationality. See [when you are asked to unlock it](../tools/device-checks.md#When-you-are-asked-to-unlock-it).
 
 ## Sinophone-region context
 
-The Sinophone region spans dramatically different legal and political environments. The notes below are practical observations relevant to digital identity management. **This is general framing, not legal advice. For specific situations, consult local counsel or an organization on the ground.**
+Law and enforcement differ widely across the region. This is not legal advice, so ask a local lawyer or support group about your own case. Contact details were checked in December 2026.
 
 ### Mainland China
 
-Most directly relevant to digital identity management:
+- **Real-name accounts**: Weibo, WeChat, Douyin and Bilibili accounts are tied to a phone number or ID card. The platform and the authorities can still identify you after you change your username, so keep anything that must not be linked to you off them
+- **Accounts and apps can vanish**: in July 2021, WeChat closed the public accounts of LGBT student groups at many universities in one night[^2]. In November 2025, Apple removed Blued and Finka from its mainland China store on the order of the Cyberspace Administration[^blued]. Grindr's developer had withdrawn it in 2022[^grindr-cn]. Agree on a way to reach important friends outside any one app
+- **Circumvention tools**: using unapproved international channels can be penalized, and any tool may stop working. Do not make one your only link to friends
+- **Visiting family**: prepare your phone as in [living with family](#Family-controlled-traces-on-personal-devices) before you go, and watch what is visible behind you on video calls
+- **Help**: in danger, call `110`. For domestic violence, `12338` is run by the All-China Women's Federation, and we could not confirm whether it takes cases from men or trans people. For mental health support, call `12356` (hours vary by place). The Beijing LGBT Center closed in 2023[^5], and few LGBTQ+ groups operate openly, so the [regional resources](#Universal-help-resources) below may also help
 
-- **Real-name infrastructure**: Phone-number and ID-card binding to social-media accounts is the norm. Weibo, WeChat, Douyin, and Bilibili enforce real-name verification, making real-name-and-pseudonym separation harder than on most overseas platforms.
-- **Content moderation cycles**: LGBTQ+ topics and accounts have been targeted in waves. In 2018 Weibo briefly announced a sweep of "homosexual-themed" content before reversing. In July 2021, multiple university LGBT student WeChat public accounts were closed in a single night[^2]. The Cyberspace Administration's "Qinglang" campaigns against "fan-circle" and so-called feminized content have collateral effects on sexual-minority expression[^3].
-- **Local LGBTQ+ apps under regulatory pressure**: Blued, Aloha, and similar apps face continuous mainland-Chinese content-compliance pressure. BlueCity (Blued's parent) has restructured under regulatory pressure since its 2020 US listing[^4]. Overseas apps (Grindr, Tinder) face download and use restrictions inside mainland China.
-- **Cross-border circumvention is regulated**: The legal status of cross-border circumvention services for individuals is grey and varies by region and time. Don't assume any specific tool is a stable assumption for community-layer identity.
-- **Family-side risk**: "Carry on the family line" pressure, observation in family WeChat groups, and ambient monitoring on video calls (parents may see your room background) are routine. Pre-trip device preparation when visiting family overlaps with the cross-border travel checklist above.
-- **Help channels**: The Beijing LGBT Center announced its closure in 2023; the Guangzhou Tongcheng youth resource center also wound down that year[^5]. Public-facing local LGBTQ+ organizations are limited. We recommend reaching local groups through encrypted messaging rather than open social media. International channels (Access Now Helpline, ILGA Asia) are useful as backup.
+### Hong Kong & Macau { #Hong-Kong--Macau }
 
-### Hong Kong & Macau
-
-- **Post-2020 environment**: Following the National Security Law, civic space has contracted. Some LGBTQ+ advocacy organizations have adjusted operating models or paused activity.
-- **Electronic identity expansion**: iAMSmart and related government e-identity services have expanded service integration; cross-service identity correlation is increasing.
-- **Legal framework**: The 2023 Court of Final Appeal ruling gave the government two years to establish an alternative legal framework for same-sex partnerships[^6]. That deadline passed in September 2025, when the Legislative Council voted down the government's own Registration of Same-Sex Partnerships Bill 71 votes to nil, the first government bill defeated since the 2021 electoral overhaul[^13]. Hong Kong has no employment anti-discrimination law covering sexual orientation. The 2018 QT case established that foreign-spouse visas may not discriminate against same-sex partners.
-- **No dedicated anti-stalking law**: Hong Kong has never enacted an anti-stalking offense; a 2000 Law Reform Commission proposal was shelved. Someone stalked or doxxed (personal data published without consent and with intent to cause harm) has to rely on civil tort, sexual-harassment law, or a 2021 doxxing offense rather than a purpose-built remedy, a narrower backstop than Taiwan's Stalking and Harassment Prevention Act provides.
-- **Cross-strait device-search environment**: Travel between Hong Kong, Macau, mainland China, and Taiwan involves multiple customs checkpoints with different search standards. A device audit before departure is sensible.
-- **Help channels**: GENDR (女同學社), Rainbow Action (彩虹行動), and the BGCA "Sexuality Without Limits" project are still operating, alongside Tung Wah Group of Hospitals' 24-hour "Rainbow Line" (同・一線) support line for sexual and gender minorities at 2217 5959, and [Rainbow of Hong Kong](https://www.rainbowhk.org/){target="_blank"}; contact channels and program rhythms shift, check current status.
+- **Partnerships**: in September 2023, Hong Kong's Court of Final Appeal gave the government two years to set up an alternative legal framework for same-sex couples. The Legislative Council voted down the government's registration bill in September 2025, and we found no new scheme as of December 2026[^hk-partner]
+- **Stalking**: Hong Kong has no dedicated anti-stalking law[^hk-stalking]. If a partner, ex or cohabitant is violent, you can apply to the court for an injunction under the Domestic and Cohabitation Relationships Violence Ordinance, which has covered same-sex cohabitants since 2010[^hk-dcrvo]. Publishing someone's personal data without consent can be reported to the Privacy Commissioner under the 2021 doxxing offence
+- **National security investigations**: refusing to hand over a device password in a Hong Kong national security investigation is an offence. If you do advocacy work, also read [the Hong Kong section for activists](./activist.md#Hong-Kong-a-sharper-risk-tier)
+- **Macau**: this page does not cover Macau law. For help, see [the regional contacts on the domestic violence page](./domestic-violence.md#Regional-context)
+- **Help in Hong Kong**: `999` in an emergency, Tung Wah Group of Hospitals' line for sexual and gender minorities at `2217 5959` (24 hours), the Social Welfare Department at `2343 2255` (24 hours), and [Rainbow of Hong Kong](https://www.rainbowhk.org/){target="_blank"}
 
 ### Singapore
 
-- **November 2022 Section 377A repeal**: Parliament repealed the colonial-era criminalization of male same-sex intimate conduct[^7], paired with a constitutional amendment defining marriage as opposite-sex and limiting future judicial routes to same-sex marriage recognition[^8].
-- **Conservative religious community pressure**: Decriminalization at the legal level has not fully translated to social acceptance. Religious and family pressure remain primary daily variables.
-- **Singpass real-name ecosystem**: Singpass is a deeply integrated national digital-identity layer connecting banking, healthcare, and government services. Account separation should account for this shared substrate.
-- **Corporate surveillance culture**: Multinational corporate offices in Singapore commonly monitor employee devices and network traffic; don't use a work device for community-layer identity.
-- **Help channels**: Pink Dot SG (annual rally and advocacy), Oogachaga (counseling and family support), Sayoni (queer women's community), TransgenderSG.
+- **Law**: Section 377A, which punished sex between men, was repealed in November 2022[^7]. The constitution was amended at the same time to leave the definition of marriage to Parliament, which makes a court challenge on same-sex marriage difficult[^7]
+- **Real-name services**: banking, healthcare and government services share Singpass. Use a different email address for community and exploration accounts
+- **Work devices**: your employer may log how work devices and networks are used, so do not sign in to those accounts there
+- **Help**: `999` in an emergency, `1800-777-0000` for violence and sexual harassment (24 hours). [Oogachaga](https://oogachaga.com/){target="_blank"} offers LGBTQ+ counseling by WhatsApp at the hours on its site and by email, which usually takes 3 to 5 working days, and [TransgenderSG](https://transgender.sg/){target="_blank"} supports trans people
 
 ### Malaysia
 
-- **Section 377 still in force**: Federal Sections 377A and 377B criminalize "carnal intercourse against the order of nature," inherited from British colonial law. State-level Islamic enactments apply to Muslims in addition.
-- **Religious enforcement and raids**: Bodies such as JAIS (Selangor Islamic Religious Department) have conducted multiple raids on LGBTQ+ gatherings, bars, and drag events. The Penang Pride incident in 2018 and a string of trans-related cases through 2022 are documented in HRW's coverage[^9].
-- **Apps as evidence**: Reporting has documented dating-app conversations and location data (Tinder, Grindr) used as investigative leads in enforcement actions. Minimum-viable identity separation and location coarsening are essential.
-- **Help channels**: Justice for Sisters (trans rights), PT Foundation (HIV and LGBTQ+ support services), Diversity. For legal counsel, Lawyers for Liberty.
+- **Law**: Sections 377A and 377B of the Penal Code still punish sex "against the order of nature", which includes same-sex acts, and state Islamic laws also punish Muslims for same-sex acts and gender nonconformity[^9]
+- **Raids**: in November 2025, Kuala Lumpur police raided a men's spa and detained more than 200 people. All were released within two days, but the media filmed the raid and exposed who was there, and 103 Muslim men were still under investigation under Islamic law[^my-raid]. Before you go to a gathering or venue, prepare your phone as in [the travel section](#Preparing-to-cross-into-a-less-friendly-jurisdiction), and carry a lawyer's number on paper
+- **Help**: Talian Kasih at `15999` for domestic violence (24 hours). It is a government service, and you do not have to mention your orientation. [Justice for Sisters](https://justiceforsisters.wordpress.com/){target="_blank"} supports trans people, and [PT Foundation](https://ptfmalaysia.org/){target="_blank"} provides HIV and sexual health services
 
 ### Taiwan
 
-- **Relatively friendly legal environment**: The 2019 same-sex marriage law (Act for Implementation of J.Y. Interpretation No. 748) and the 2023 cross-jurisdictional same-sex marriage administrative order, along with the Gender Equality in Employment Act, the Gender Equality Education Act, and the 2022 Stalking and Harassment Prevention Act, form a basic protection framework.
-- **Difference vs. neighboring jurisdictions**: Taiwan's legal environment differs sharply from mainland China, Hong Kong, Macau, Singapore, and Malaysia. Cross-strait, Southeast Asian, and overseas-bound relationships, migrations, and job moves should anticipate this difference and prepare devices accordingly.
-- **Local practice**: Dating-app uptake is high; Grindr, HER, and Lex have substantial communities in Taipei, Taichung, and Kaohsiung, but identification risk is materially higher in smaller cities and rural areas. Workplace and campus "friendliness" varies widely.
-- **PDPA 2025**: When profile photos, conversations, or chat histories are leaked maliciously, the leaker may be liable under Taiwan's revised Personal Data Protection Act. The amendments are tracked in [Taiwan's 2025 Personal Data Protection Act Amendments](https://anoni.net/en/join/privacy-guide/pdpa/){target="_blank"} on the community site.
-- **Help channels**: 113 hotline (domestic violence, sexual assault, stalking — 24/7); the Taiwan Tongzhi Hotline Association[^10] (02-2392-1969, 07-281-1265); the Marriage Equality Coalition[^11]; the Taiwan LGBT Family Rights Advocacy[^12]; the 1925 mental-health hotline (Ministry of Health and Welfare; 1995 is the privately-run Lifeline Taiwan).
+- **Marriage**: same-sex couples have been able to marry since 2019, and most cross-national couples since 2023. If one partner is from mainland China, a couple who marry in a third place that recognizes same-sex marriage and pass an interview have been able to register in Taiwan since 19 September 2024[^cross-strait]. Your spouse's name then appears on your ID card, so ask whether a copy is really needed before you hand one over
+- **School and work**: employers may not discriminate on the basis of gender or sexual orientation. School staff who learn of a suspected gender-related incident must report it by law, and the school will tell the legal guardians of an underage student. If you are not ready for your parents to know, talk to the Tongzhi Hotline before you approach a teacher
+- **Stalking**: for repeated or continuing unwanted conduct that relates to sex or gender, frightens you and affects your daily life, you can report to the police and ask for a written warning. If the person is a relative or a current or former partner, apply for a protection order under the Domestic Violence Prevention Act instead
+- **Help**: `110` in an emergency, `113` for domestic and sexual violence (24 hours). The [Taiwan Tongzhi Hotline](https://hotline.org.tw/){target="_blank"} is at `02-2392-1970` on Monday, Thursday, Friday, Saturday and Sunday from 19:00 to 22:00. Parents can call the same number on Tuesday from 18:00 to 21:00 and Thursday from 14:00 to 17:00
 
 ### Cross-border patterns
 
-Common threads when moving across the region:
+- **Family group chats**: cleaning your own phone does not remove conversations and screenshots from the phones of family and friends
+- **Messaging tools**: your usual one may be blocked at the destination. See [checking whether you are blocked](../basics/network-censorship.md#Checking-whether-you-are-blocked) before you leave, and agree on a backup
 
-- **Sinophone family-group-chat metadata**: WeChat, LINE, and WhatsApp groups expose membership, join time, and post history to admins. A pre-trip device audit on your end doesn't cover the family side's group-chat screenshots — that risk lives on the other end.
-- **Cross-border SIM and e-SIM choices**: A long-term personal SIM crossing into a hostile jurisdiction carries telco history and prior locations with it. Prepaid local SIMs or e-SIMs separate from the main number reduce the carryover.
-- **Returning to less-open jurisdictions**: Run the cross-border-travel checklist above. Pay extra attention to Sinophone-language apps (WeChat, QQ, Weibo) — clear conversation history there too.
-- **Cross-border tool availability shifts**: VPNs and cross-border encrypted messengers vary in usability by region and time. Test in advance using [OONI Probe](https://ooni.org/install/){target="_blank"} for the destination, and don't assume any specific tool will work.
+### Regional and global help { #Universal-help-resources }
 
-### Universal help resources
-
-- [ILGA World](https://database.ilga.org/){target="_blank"} — global sexual-orientation legal map, country-by-country lookup
-- [ILGA Asia](https://www.ilgaasia.org/){target="_blank"} — Asia-region LGBTQ+ advocacy network
-- [UNHCR LGBTI refugee resources](https://www.unhcr.org/lgbtiq-persons.html){target="_blank"} — asylum information for those persecuted on grounds of sexual orientation or gender identity
-- [Access Now Helpline](https://www.accessnow.org/help/){target="_blank"} — 24/7 multilingual digital-safety helpline, prioritizing high-risk groups
-- [OutRight International](https://outrightinternational.org/){target="_blank"} — global advocacy organization with emergency-assistance programs
-- Local groups: see regional sections above; status and contact channels change quickly, verify current details before reaching out
+- [ILGA Asia](https://www.ilgaasia.org/){target="_blank"}: a network of LGBTQ+ organizations in Asia, useful for finding a local group
+- [Access Now Digital Security Helpline](https://www.accessnow.org/help/){target="_blank"}: for community groups and advocates whose accounts are under attack
+- [OutRight International](https://outrightinternational.org/){target="_blank"}: global LGBTQ+ advocacy
 
 ## Where to go from here
 
-- [What an ordinary person should actually do](./everyday-baseline.md) — the shared baseline underneath every scenario, which this page assumes you already have
-- [Maintaining multiple online identities](../basics/multiple-identities.md) — the full account-layering setup, correlation paths, and long-term maintenance
-- [Why networked freedom matters](https://anoni.net/en/about/internet-freedom/){target="_blank"} — the conceptual frame this guide builds on
-- [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} — the empirical regional work, on the community site
-- [Privacy Guides — messaging comparison](https://www.privacyguides.org/en/real-time-communication/){target="_blank"} — Signal, SimpleX, Briar, Matrix at a glance
-- [Privacy Guides — password managers](https://www.privacyguides.org/en/passwords/){target="_blank"} — the infrastructure for account separation
-- [About anoni.net](https://anoni.net/en/about/){target="_blank"} and [Community](https://anoni.net/en/join/){target="_blank"} — collaboration and contact
+- [Maintaining multiple online identities](../basics/multiple-identities.md): the full setup for account layers, and keeping them apart over time
+- [Privacy on shared devices and accounts](../tools/shared-home.md): what family can see, and which changes they will notice
+- [Preparing for a device to be searched or taken](../tools/device-checks.md): the full steps before travel and checks
+- [Social media privacy settings](../tools/social-media-settings.md): what colleagues, family and strangers can find
 
-[^1]: [ILGA World — Sexual Orientation Laws Map](https://database.ilga.org/){target="_blank"}, the global LGBTI law database.
-[^2]: [Chinese university LGBT WeChat accounts shut down overnight](https://www.bbc.com/news/world-asia-china-57756840){target="_blank"} — BBC News, 7 July 2021.
-[^3]: [China Cyberspace Administration "Qinglang" campaign announcements](https://www.cac.gov.cn/2021-08/27/c_1631653019668942.htm){target="_blank"} — Cyberspace Administration of China.
-[^4]: [BlueCity Holdings to go private in $2.5 bln deal](https://www.reuters.com/business/finance/chinas-lgbtq-app-bluecity-go-private-25-bln-deal-2022-08-12/){target="_blank"} — Reuters, 12 August 2022.
-[^5]: [China's Beijing LGBT Center says it will close](https://www.bbc.com/news/world-asia-china-65567829){target="_blank"} — BBC News, 15 May 2023.
-[^6]: [Sham Tsz Kit v Secretary for Justice](https://www.hkcfa.hk/en/judgments/index.html){target="_blank"} — Hong Kong Court of Final Appeal, 2023.
-[^7]: [Singapore's Parliament repeals Section 377A](https://www.channelnewsasia.com/singapore/377a-repealed-singapore-parliament-3079726){target="_blank"} — Channel News Asia, 29 November 2022.
-[^8]: [Parliament passes Bill to protect definition of marriage](https://www.straitstimes.com/singapore/politics/parliament-passes-bill-to-protect-definition-of-marriage){target="_blank"} — The Straits Times, 29 November 2022.
-[^9]: [Malaysia: Country chapter — World Report 2024](https://www.hrw.org/world-report/2024/country-chapters/malaysia){target="_blank"} — Human Rights Watch.
-[^10]: [Taiwan Tongzhi Hotline Association](https://hotline.org.tw/){target="_blank"} — emotional support, coming-out counseling, family help.
-[^11]: [Marriage Equality Coalition Taiwan](https://equallove.tw/){target="_blank"} — policy advocacy and rights work.
-[^12]: [Taiwan LGBT Family Rights Advocacy](https://www.lgbtfamily.org.tw/){target="_blank"} — counseling on LGBT families and same-sex marriage.
-[^13]: [Registration of Same-sex Partnerships Bill](https://en.wikipedia.org/wiki/Registration_of_Same-sex_Partnerships_Bill){target="_blank"} — Wikipedia, on the Legislative Council's rejection of the bill in September 2025.
+[^1]: [Pride Month: new ILGA World data and maps on laws affecting LGBTI people globally](https://ilga.org/news/pride-month-2026-lgbti-maps-data/){target="_blank"} — ILGA World, June 2026.
+[^2]: [LGBTQ rights groups blocked on China’s biggest social media app WeChat](https://hongkongfp.com/2021/07/07/lgbtq-rights-groups-blocked-on-chinas-biggest-social-media-app-wechat/){target="_blank"} — Hong Kong Free Press, 2021-07-07.
+[^5]: [The End of an Era: Beijing LGBT Center Closes](https://thediplomat.com/2023/05/the-end-of-an-era-beijing-lgbt-center-closes/){target="_blank"} — The Diplomat, 2023-05.
+[^7]: [Singapore Parliament repeals Section 377A, approves constitutional change to protect definition of marriage](https://www.malaymail.com/news/singapore/2022/11/30/singapore-parliament-repeals-section-377a-approves-constitutional-change-to-protect-definition-of-marriage/42626){target="_blank"} — Malay Mail, 2022-11-30.
+[^9]: [World Report 2024: Malaysia](https://www.hrw.org/world-report/2024/country-chapters/malaysia){target="_blank"} — Human Rights Watch, 2024.
+[^blued]: [Apple removes two gay dating apps in China to comply with government order](https://www.nbcnews.com/world/asia/apple-removes-chinese-gay-dating-apps-government-order-rcna243387){target="_blank"} — NBC News, November 2025.
+[^my-raid]: [Kuala Lumpur police under fire after 'gay spa' raid exposes men's identities but yields no prosecutions](https://asianews.network/kuala-lumpur-police-under-fire-after-gay-spa-raid-exposes-mens-identities-but-yields-no-prosecutions/){target="_blank"} — Asia News Network, December 2025.
+[^cross-strait]: [Guidance on marriage registration for cross-strait same-sex couples](https://www.immigration.gov.tw/5385/7229/7232/417925/cp_news){target="_blank"} — National Immigration Agency, Taiwan, 31 August 2026 (in Chinese).
+[^grindr-privacy]: [Privacy Policy](https://grindr.com/privacy-policy){target="_blank"} — Grindr, checked December 2026.
+[^google-family-pay]: [Use a family payment method on Google Play](https://support.google.com/families/answer/6294544?hl=en){target="_blank"} — Google for Families Help.
+[^apple-purchase]: [How Family Sharing works](https://support.apple.com/en-us/105062){target="_blank"} — Apple Support.
+[^sextortion]: [Advice on video-call blackmail](https://www.pthg.gov.tw/pcpb/News_Content.aspx?n=A58BECEB18B19997&sms=B37B36F2CFEB3E64&s=0D4E5B9A903D101D){target="_blank"} — Pingtung County Police Bureau, Taiwan, relaying the Sexual Images Processing Center (in Chinese).
+[^hrw]: [Middle East, North Africa: Digital Targeting of LGBT People](https://www.hrw.org/news/2023/02/21/middle-east-north-africa-digital-targeting-lgbt-people){target="_blank"} — Human Rights Watch, 21 February 2023.
+[^hk-partner]: [Hong Kong's New LegCo Faces Test Over Same-Sex Partnership Recognition](https://thediplomat.com/2026/01/hong-kongs-new-legco-faces-test-over-same-sex-partnership-recognition/){target="_blank"} — The Diplomat, January 2026. Later developments checked to December 2026.
+[^hk-stalking]: [Stalking](https://familyclic.hk/en/category/topics/daily-lives-legal-issues/stalking/){target="_blank"} — Family CLIC.
+[^hk-dcrvo]: [Protection for victims in domestic violence](https://www.clic.org.hk/en/topics/familyMatrimonialAndCohabitation/protectionForVictimsInDomesticViolence){target="_blank"} — Community Legal Information Centre (CLIC).
+[^grindr-cn]: [Gay dating app Grindr disappears from multiple app stores in China](https://www.cbsnews.com/amp/news/china-grindr-gay-dating-app-disappears-app-stores){target="_blank"} — CBS News, February 2022.

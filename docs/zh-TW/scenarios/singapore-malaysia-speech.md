@@ -65,14 +65,14 @@ status: unverified
 - **匿名在這裡的實際上限**：兩國都強制 SIM 卡實名，馬來西亞現在還綁上 MyDigital ID 的生物特徵驗證，Singpass 或 MyKad 又是許多服務的基礎，要取得一組真正不指向任何人的電話號碼與付款管道很困難，握有法律程序的國家行為者往往仍然能還原身分。實際的目標放在區隔與減少連結，完美匿名做不到。發言身分用另一組電子郵件、另一個瀏覽器設定檔、另一台裝置，不與本名帳號有任何接觸，兩邊不交叉發文也不交叉登入，發言帳號不綁主要門號與 Singpass 或 MyKad 相關的服務。風險高又無法真正切斷連結時，更大的槓桿常常在說什麼、傳多遠，帳號名稱反而其次。
 - **選通訊軟體要看 metadata，不只看加密**：哪個 app 綁你的電話號碼、哪個不綁，在這裡比加密本身更關鍵。見 [匿名通訊工具比較](../tools/messaging-comparison.md)。
 - **預先設想入境時的裝置檢查**：跨境移動是離散社群常見的暴露點，出發前先把裝置整理好。見 [出差與研討會的數位準備（東亞與東南亞）](./asia-travel.md)。
-- **依處境轉到對應的場景**：處境與 LGBTQ 有關的話，[LGBTQ+ 與性少數的匿名社交](./lgbtq.md) 有新加坡與馬來西亞的細節。要保護消息來源的話，見 [記者保護消息來源](./journalist.md)。
+- **依處境轉到對應的場景**：處境與 LGBTQ 有關的話，[LGBTQ+ 與性少數的匿名社交](./lgbtq.md) 有帳號分流、交友 App 與前往入罪國家的準備。要保護消息來源的話，見 [記者保護消息來源](./journalist.md)。
 
 ## 相關閱讀
 
 - [一般人平常該做到什麼](./everyday-baseline.md)：所有場景共同的基線，本頁假設你已經做到
 - [在中國大陸的公開平台傳播資訊](./mainland-speech.md)：同一個問題在實名與過濾體系下的樣子，運作方式與本頁的言論法規模型不同
 - [社運行動者的數位準備](./activist.md)：言論變成有協調的組織行動時
-- [LGBTQ+ 與性少數的匿名社交](./lgbtq.md)：LGBTQ 處境下的新加坡與馬來西亞細節
+- [LGBTQ+ 與性少數的匿名社交](./lgbtq.md)：帳號分流、交友 App 與前往入罪國家的準備
 - [匿名通訊工具比較](../tools/messaging-comparison.md)：依照通道綁定哪些身分資訊來選擇
 
 [^pofma]: 新加坡於 2026 年 3 月首度依 POFMA 就散布不實事實陳述提出刑事指控，2026 年 4 月首度就違抗更正指示提出指控。見 [Singapore: Drop All Criminal Charges Against Government Critic](https://www.hrw.org/news/2026/03/25/singapore-drop-all-criminal-charges-against-government-critic-and-repeal-repressive){target="_blank"} - Human Rights Watch，2026 年 3 月 25 日，以及 [Singapore activist Kokila Annamalai charged under POFMA](https://theonlinecitizen.com/2026/04/23/singapore-activist-kokila-annamalai-charged-under-pofma-over-refusal-to-comply-with-correction-order){target="_blank"} - The Online Citizen，2026 年 4 月 23 日。

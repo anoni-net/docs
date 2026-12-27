@@ -74,6 +74,9 @@ CONTRACT = ROOT / "tools" / "data" / "url_contract.txt"
 SITE_ROOT = "https://anoni.net/docs"
 
 HEADING = re.compile(r"<h[1-6][^>]*\sid=\"([^\"]+)\"")
+# 小標合併之後，舊錨點用 <span class="moved-anchor" id="舊錨點"></span> 掛在新的段落上。
+# 別人的連結仍然跳得到對應的內容，所以跟小標一樣算錨點。
+MOVED_ANCHOR = re.compile(r"<span class=\"moved-anchor\" id=\"([^\"]+)\"")
 # mkdocs-redirects 產出的頁面，整份就是一個 meta refresh 加一行 script。
 REDIRECT_TITLE = re.compile(r"<title>Redirecting\.\.\.</title>")
 REDIRECT_TARGET = re.compile(
@@ -132,7 +135,7 @@ def read_page(html):
     if REDIRECT_TITLE.search(html):
         target = REDIRECT_TARGET.search(html)
         return "redirect", target.group(1) if target else ""
-    return "page", HEADING.findall(html)
+    return "page", HEADING.findall(html) + MOVED_ANCHOR.findall(html)
 
 
 def scan(root=OUTPUT):

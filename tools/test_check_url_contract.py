@@ -88,6 +88,15 @@ def test_non_heading_ids_are_not_anchors():
     assert "fn:1" not in anchors, anchors
 
 
+def test_moved_anchors_are_anchors():
+    kind, anchors = checker.read_page(
+        '<h2 id="新標題">新標題</h2><p><span class="moved-anchor" id="舊標題"></span>內文</p>'
+        '<span id="其他">不算</span>'
+    )
+    assert kind == "page"
+    assert anchors == ["新標題", "舊標題"], anchors
+
+
 def test_redirect_page_is_not_a_page():
     kind, target = checker.read_page(REDIRECT_HTML)
     assert kind == "redirect", kind
@@ -247,6 +256,7 @@ def main():
         check("404.html 保留自己的檔名", lambda: test_loose_html_keeps_its_filename(tmp_root))
         check("heading 變成錨點", test_headings_become_anchors)
         check("版面元件與註腳的 id 不算錨點", test_non_heading_ids_are_not_anchors)
+        check("合併後保留的舊錨點算數", test_moved_anchors_are_anchors)
         check("redirect 頁不算一篇文章", test_redirect_page_is_not_a_page)
         check("redirect 目的地換算成站台路徑", lambda: test_redirect_target_becomes_a_site_path(tmp_root))
         check("站外的 redirect 目的地原樣記下", lambda: test_offsite_redirect_target_is_kept_as_is(tmp_root))
