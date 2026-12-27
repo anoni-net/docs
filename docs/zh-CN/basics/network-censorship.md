@@ -12,6 +12,7 @@ icon: material/wall-fire
 
 !!! tip "时间有限的话，先看这几点"
 
+    - 在台湾看到「此網域已經遭到封鎖」，多数是诈骗网站，关掉即可。平常在用的网站出现这个页面，可能是误挡，可以先等恢复，或改用加密 DNS
     - 先确认是被封锁、还是网站本身故障，OONI Probe 可以测，但在部分国家运行测试本身有风险
     - 只被 DNS 挡的话，改用加密 DNS 通常就能连上
     - VPN 与 Tor 挡得住更多种封锁，但网络管理者通常看得出你在使用它们
@@ -21,6 +22,29 @@ icon: material/wall-fire
 
     在中国大陆运行 OONI Probe、使用 VPN 或 Tor 都有被注意到的风险，法规与处罚案例见[绕过工具本身的风险](#绕过工具本身的风险)。Tor Project 对中国的建议是先试 Connection Assist，再改用 WebTunnel 网桥，官网打不开时从 Telegram 的 `@gettor_bot` 下载 Tor Browser[^tor-cn]。
 
+## 台湾的「此網域已經遭到封鎖」页面
+
+在台湾看到这个页面（标题是正体中文，意思是「此域名已被封锁」），代表你的电信运营商依政府机关的命令，把这个域名导向一页公告。网站本身可能还在运作，只是运营商的 DNS（把域名换成 IP 地址的系统）不再给你正确的地址。
+
+公告上有封锁的法律依据、下命令的机关、文号，以及有疑问时的电子邮件与电话[^block-page]。网址是 `https://` 开头时，浏览器通常会先显示证书警告，因为公告页没有那个网站的证书（浏览器用来确认网站身份的电子证明）。看到警告时关掉页面，不要选择继续前往，也不要输入任何资料。
+
+### 诈骗网站的封锁
+
+从短信、广告或陌生人给的链接走到这个页面时，关掉即可，不需要想办法连上。已经在同一个网站输入过密码、卡号，或已经汇款时，在台湾拨打反诈骗专线 165，并照[网络钓鱼的辨识与防范](../tools/phishing.md#已经点了链接或输入了密码)处理。
+
+刑事警察局公开的[封锁名单](https://data.gov.tw/dataset/176455){target="_blank"}可以下载查询，2025 年 12 月到 2026 年 11 月约有 10.6 万个涉诈域名。名单没有列出所有被封锁的域名，例如 2025 年 12 月起被封锁的小红书就不在里面[^165-list]。
+
+### 正常网站的误挡
+
+平常在用的网站也可能被误挡，2026 年 12 月 23 日傍晚 LINE Pay、SHOPLINE 与公视新闻网就同时无法使用，原因是刑事警察局把许多网站共用的 `cloudfront.net` 误列进封锁清单。各网站当晚 6 点 25 分起陆续恢复[^cloudfront][^pts-cloudfront]。2025 年 7 月，微软的 `azurewebsites.net` 也因为清单出错被挡过[^azure]。
+
+平常在用的网站突然打不开，而且好几个不相干的网站同时出问题，比较可能是误挡，可以这样处理：
+
+- **一般读者**：上述两次误挡都在当天解除，可以先等。急着使用时改用[加密 DNS](../tools/encrypted-dns.md)，通常就能连上。电信运营商的 DNS 会挡掉名单上的诈骗网站，换掉之后就少了这层过滤，想保留的话，等网站恢复后再换回来
+- **网站的经营者**：把网址改成 `http://` 开头，通常可以直接打开公告页，再用上面的联系方式找下命令的机关，附上域名、发现的时间与页面截图。依数位发展部的参考程序，电信运营商可以向受影响的人出示处分书（机关下令封锁的公文），联系时可以一并询问[^moda-rpz]
+
+公司与学校的网络、杀毒软件也有各自的封锁页面，上面会有该单位或软件的名称。前者联系网络管理者，后者到杀毒软件的设置里查看。完全没有页面、只是连不上时，看下方[封锁的确认方式](#封锁的确认方式)。
+
 ## 封锁发生的位置
 
 从你的设备到网站之间，有三个地方可以挡[^ssd-cens]：
@@ -29,7 +53,7 @@ icon: material/wall-fire
 - **局域网**：学校、公司、咖啡店的 Wi-Fi，管理者可以过滤或记录你连到哪里、搜索了哪些关键字
 - **网络服务提供商（ISP）**：许多国家的政府要求运营商过滤，运营商也可能把过滤当成服务卖给家庭与公司
 
-台湾也有运营商层级的封锁，对象是诈骗网站。依《诈欺犯罪危害防制条例》第 42 条，主管机关可以命令网络运营商对涉诈网站「停止解析」或「限制接取」[^xhs]。数位发展部的参考程序由 TWNIC 协调各家运营商以 DNS RPZ（让运营商的 DNS 服务器对清单上的域名不回应）运行，触发条件限定法院裁定或合法的行政命令，程序文件也记载了误挡 Instagram、wordpress.com 这类案例[^moda-rpz]。2025 年 12 月，刑事警察局依同一条对小红书实施停止解析与限制接取[^xhs]，原定一年，2026 年 12 月到期后续行[^xhs-extend]。
+台湾也有运营商层级的封锁，对象是诈骗网站。依《诈欺犯罪危害防制条例》第 42 条，主管机关可以命令网络运营商对涉诈网站「停止解析」或「限制接取」[^xhs]。数位发展部的参考程序由 TWNIC 协调各家运营商以 DNS RPZ（让运营商的 DNS 服务器对清单上的域名不回应）运行，触发条件限定法院裁定或合法的行政命令，程序文件也记载了误挡 Instagram、wordpress.com 这类案例[^moda-rpz]（近期的案例见[正常网站的误挡](#正常网站的误挡)）。2025 年 12 月，刑事警察局依同一条对小红书实施停止解析与限制接取[^xhs]，原定一年，2026 年 12 月到期后续行[^xhs-extend]。
 
 ## 封锁的手法
 
@@ -112,9 +136,9 @@ Signal 或 WhatsApp 被封锁时，可以通过 Proxy 连接。消息仍然是�
 
 本页依 EFF [Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"} 的〈[How to: Understand and Circumvent Network Censorship](https://ssd.eff.org/module/understanding-and-circumventing-network-censorship){target="_blank"}〉改写，该篇审阅日 2024-02-01，以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant){target="_blank"} 授权。
 
-跟原文不同的地方：加上台湾的诈骗网站封锁制度、中国大陆的法规与罚款案例、OONI 对结果判读与运行风险的说明、ECH 的现况、Tor Project 目前的网桥建议与 Signal Proxy 的细节，这几项依各自注脚的来源。原文逐一说明浏览器与操作系统设置加密 DNS 的步骤，本页改连到文档站的加密 DNS 页。与原文不同之处由匿名网络社区 anoni.net 负责，不代表 EFF 的立场。
+跟原文不同的地方：加上台湾的封锁公告页、误挡案例与诈骗网站封锁制度、中国大陆的法规与罚款案例、OONI 对结果判读与运行风险的说明、ECH 的现况、Tor Project 目前的网桥建议与 Signal Proxy 的细节，这几项依各自注脚的来源。原文逐一说明浏览器与操作系统设置加密 DNS 的步骤，本页改连到文档站的加密 DNS 页。与原文不同之处由匿名网络社区 anoni.net 负责，不代表 EFF 的立场。
 
-2026 年 11 月核对。
+2026 年 11 月核对，台湾的封锁公告页与误挡案例 2026 年 12 月核对。
 
 ## 相关阅读
 
@@ -128,6 +152,11 @@ Signal 或 WhatsApp 被封锁时，可以通过 Proxy 连接。消息仍然是�
 [^moda-rpz]: [运用 DNS RPZ 自律机制停止解析违法网站处理参考程序](https://www-api.moda.gov.tw/File/Get/moda/zh-tw/Qv1tZuiNEVfsLIl){target="_blank"} - 数位发展部，2025-01。
 [^xhs]: [小红书遭依法中止连接 刑事局说明启动处置原因](https://udn.com/news/story/124671/9185901){target="_blank"} - 联合新闻网，2025-12-06。
 [^xhs-extend]: [Chinese Social Media App Xiaohongshu Blocked Indefinitely Amid Fraud Concerns](https://www.taiwanplus.com/news/taiwan-news/taiwan-china-relations/261201006/chinese-social-media-app-xiaohongshu-blocked-indefinitely-amid-fraud-concerns){target="_blank"} - TaiwanPlus，2026 年 12 月。
+[^block-page]: 2026-12-28 从台湾连接到被停止解析的 `xiaohongshu.com`，公告页的标题是「此網域已經遭到封鎖」，列出《诈欺犯罪危害防制条例》、内政部警政署刑事警察局、命令的文号、电子邮件与电话。
+[^165-list]: [165反詐騙諮詢專線_遭停止解析涉詐網站](https://data.gov.tw/dataset/176455){target="_blank"} - 内政部警政署，政府资料开放平台，2026-12-28 下载。去除重复之后是 106,020 个域名。
+[^cloudfront]: [誤停止解析AWS CloudFront 刑事局：將檢討作業流程](https://news.ltn.com.tw/news/society/breakingnews/5683144){target="_blank"} - 自由时报，2026-12-24。
+[^pts-cloudfront]: [打詐誤封共用網域波及合法服務 刑事局擬導入AI輔助檢核](https://news.pts.org.tw/article/841705){target="_blank"} - 公视新闻网，2026-12-25。
+[^azure]: [微軟子網域Azure App Service遭內政部封鎖](https://www.bnext.com.tw/article/83846/azure-down-cib){target="_blank"} - 数位时代，2025-07-11。
 [^chrome-ech]: [Encrypted Client Hello (ECH)](https://chromestatus.com/feature/6196703843581952){target="_blank"} - Chrome Platform Status。Firefox 见 [Firefox 119 release notes](https://www.mozilla.org/en-US/firefox/119.0/releasenotes/){target="_blank"}。
 [^cf-ech]: [Encrypted Client Hello](https://developers.cloudflare.com/ssl/edge-certificates/ech/){target="_blank"} - Cloudflare Docs。
 [^foci-ech]: [Encrypted Client Hello (ECH) in Censorship Circumvention](https://petsymposium.org/foci/2025/foci-2025-0016.php){target="_blank"} - Niere et al., FOCI 2025。

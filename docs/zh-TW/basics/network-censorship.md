@@ -12,10 +12,34 @@ icon: material/wall-fire
 
 !!! tip "時間有限的話，先看這幾點"
 
+    - 在台灣看到「此網域已經遭到封鎖」，多數是詐騙網站，關掉即可。平常在用的網站出現這個畫面，可能是誤擋，可以先等恢復，或改用加密 DNS
     - 先確認是被封鎖、還是網站本身故障，OONI Probe 可以測，但在部分國家執行測試本身有風險
     - 只被 DNS 擋的話，改用加密 DNS 通常就能連上
     - VPN 與 Tor 擋得住更多種封鎖，但網路管理者通常看得出你在使用它們
     - 在中國大陸，條文禁止個人自行使用其他通道連上國際網路，有個人被罰款的案例，出發或使用前先評估
+
+## 「此網域已經遭到封鎖」的畫面
+
+在台灣看到這個畫面，代表你的電信業者依政府機關的命令，把這個網域導向一頁公告。網站本身可能還在運作，只是業者的 DNS（把網域名稱換成 IP 位址的系統）不再給你正確的位址。
+
+公告上有封鎖的法律依據、下命令的機關、文號，以及有疑義時的電子郵件與電話[^block-page]。網址是 `https://` 開頭時，瀏覽器通常會先顯示憑證警告，因為公告頁沒有那個網站的憑證（瀏覽器用來確認網站身分的電子證明）。看到警告時關掉頁面，不要選擇繼續前往，也不要輸入任何資料。
+
+### 詐騙網站的封鎖
+
+從簡訊、廣告或陌生人給的連結走到這個畫面時，關掉頁面即可，不需要想辦法連上。已經在同一個網站輸入過密碼、卡號，或已經匯款時，撥打 165，並照[網路釣魚的辨識與防範](../tools/phishing.md#已經點了連結或輸入了密碼)處理。
+
+刑事警察局公開的[封鎖名單](https://data.gov.tw/dataset/176455){target="_blank"}可以下載查詢，2025 年 12 月到 2026 年 11 月約有 10.6 萬個涉詐網域。名單沒有列出所有被封鎖的網域，例如 2025 年 12 月起被封鎖的小紅書就不在裡面[^165-list]。
+
+### 正常網站的誤擋
+
+平常在用的網站也可能被誤擋，2026 年 12 月 23 日傍晚 LINE Pay、SHOPLINE 與公視新聞網就同時無法使用，原因是刑事警察局把許多網站共用的 `cloudfront.net` 誤列進封鎖清單。各網站當晚 6 點 25 分起陸續恢復[^cloudfront][^pts-cloudfront]。2025 年 7 月，微軟的 `azurewebsites.net` 也因為清單出錯被擋過[^azure]。
+
+平常在用的網站突然打不開，而且好幾個不相干的網站同時出問題，比較可能是誤擋，可以這樣處理：
+
+- **一般讀者**：上述兩次誤擋都在當天解除，可以先等。急著使用時改用[加密 DNS](../tools/encrypted-dns.md)，通常就能連上。電信業者的 DNS 會擋掉名單上的詐騙網站，換掉之後就少了這層過濾，想保留的話，等網站恢復後再換回來
+- **網站的經營者**：把網址改成 `http://` 開頭，通常可以直接開啟公告頁，再用上面的聯絡方式找下命令的機關，附上網域、發現的時間與畫面截圖。依數位發展部的參考程序，電信業者可以向受影響的人出示處分書（機關下令封鎖的公文），聯絡時可以一併詢問[^moda-rpz]
+
+公司與學校的網路、防毒軟體也有各自的封鎖畫面，上面會有該單位或軟體的名稱。前者聯絡網路管理者，後者到防毒軟體的設定裡查看。完全沒有畫面、只是連不上時，看下方[封鎖的確認方式](#封鎖的確認方式)。
 
 ## 封鎖發生的位置
 
@@ -25,7 +49,7 @@ icon: material/wall-fire
 - **區域網路**：學校、公司、咖啡店的 Wi-Fi，管理者可以過濾或記錄你連到哪裡、搜尋了哪些關鍵字
 - **網路服務業者（ISP）**：許多國家的政府要求業者過濾，業者也可能把過濾當成服務賣給家庭與公司
 
-台灣也有業者層級的封鎖，對象是詐騙網站。依《詐欺犯罪危害防制條例》第 42 條，主管機關可以命令網路業者對涉詐網站「停止解析」或「限制接取」[^xhs]。數位發展部的參考程序由 TWNIC 協調各家業者以 DNS RPZ（讓業者的 DNS 伺服器對清單上的網域不回應）執行，觸發條件限定法院裁定或合法的行政命令，程序文件也記載了誤擋 Instagram、wordpress.com 這類案例[^moda-rpz]。2025 年 12 月，刑事警察局依同一條對小紅書實施停止解析與限制接取[^xhs]，原定一年，2026 年 12 月到期後續行[^xhs-extend]。
+台灣也有業者層級的封鎖，對象是詐騙網站。依《詐欺犯罪危害防制條例》第 42 條，主管機關可以命令網路業者對涉詐網站「停止解析」或「限制接取」[^xhs]。數位發展部的參考程序由 TWNIC 協調各家業者以 DNS RPZ（讓業者的 DNS 伺服器對清單上的網域不回應）執行，觸發條件限定法院裁定或合法的行政命令，程序文件也記載了誤擋 Instagram、wordpress.com 這類案例[^moda-rpz]（近期的案例見[正常網站的誤擋](#正常網站的誤擋)）。2025 年 12 月，刑事警察局依同一條對小紅書實施停止解析與限制接取[^xhs]，原定一年，2026 年 12 月到期後續行[^xhs-extend]。
 
 ## 封鎖的手法
 
@@ -108,9 +132,9 @@ Signal 或 WhatsApp 被封鎖時，可以透過 Proxy 連線。訊息仍然是�
 
 本頁依 EFF [Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"} 的〈[How to: Understand and Circumvent Network Censorship](https://ssd.eff.org/module/understanding-and-circumventing-network-censorship){target="_blank"}〉改寫，該篇審閱日 2024-02-01，以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant){target="_blank"} 授權。
 
-跟原文不同的地方：加上台灣的詐騙網站封鎖制度、中國大陸的法規與罰款案例、OONI 對結果判讀與執行風險的說明、ECH 的現況、Tor Project 目前的橋接建議與 Signal Proxy 的細節，這幾項依各自註腳的來源。原文逐一說明瀏覽器與作業系統設定加密 DNS 的步驟，本頁改連到文件站的加密 DNS 頁。與原文不同之處由匿名網路社群 anoni.net 負責，不代表 EFF 的立場。
+跟原文不同的地方：加上台灣的封鎖公告頁、誤擋案例與詐騙網站封鎖制度、中國大陸的法規與罰款案例、OONI 對結果判讀與執行風險的說明、ECH 的現況、Tor Project 目前的橋接建議與 Signal Proxy 的細節，這幾項依各自註腳的來源。原文逐一說明瀏覽器與作業系統設定加密 DNS 的步驟，本頁改連到文件站的加密 DNS 頁。與原文不同之處由匿名網路社群 anoni.net 負責，不代表 EFF 的立場。
 
-2026 年 11 月核對。
+2026 年 11 月核對，台灣的封鎖公告頁與誤擋案例 2026 年 12 月核對。
 
 ## 相關閱讀
 
@@ -124,6 +148,11 @@ Signal 或 WhatsApp 被封鎖時，可以透過 Proxy 連線。訊息仍然是�
 [^moda-rpz]: [運用 DNS RPZ 自律機制停止解析違法網站處理參考程序](https://www-api.moda.gov.tw/File/Get/moda/zh-tw/Qv1tZuiNEVfsLIl){target="_blank"} - 數位發展部，2025-01。
 [^xhs]: [小紅書遭依法中止連線 刑事局說明啟動處置原因](https://udn.com/news/story/124671/9185901){target="_blank"} - 聯合新聞網，2025-12-06。
 [^xhs-extend]: [Chinese Social Media App Xiaohongshu Blocked Indefinitely Amid Fraud Concerns](https://www.taiwanplus.com/news/taiwan-news/taiwan-china-relations/261201006/chinese-social-media-app-xiaohongshu-blocked-indefinitely-amid-fraud-concerns){target="_blank"} - TaiwanPlus，2026 年 12 月。
+[^block-page]: 2026-12-28 從台灣連線到被停止解析的 `xiaohongshu.com`，公告頁的標題是「此網域已經遭到封鎖」，列出《詐欺犯罪危害防制條例》、內政部警政署刑事警察局、命令的文號、電子郵件與電話。
+[^165-list]: [165反詐騙諮詢專線_遭停止解析涉詐網站](https://data.gov.tw/dataset/176455){target="_blank"} - 內政部警政署，政府資料開放平臺，2026-12-28 下載。去除重複之後是 106,020 個網域。
+[^cloudfront]: [誤停止解析AWS CloudFront 刑事局：將檢討作業流程](https://news.ltn.com.tw/news/society/breakingnews/5683144){target="_blank"} - 自由時報，2026-12-24。
+[^pts-cloudfront]: [打詐誤封共用網域波及合法服務 刑事局擬導入AI輔助檢核](https://news.pts.org.tw/article/841705){target="_blank"} - 公視新聞網，2026-12-25。
+[^azure]: [微軟子網域Azure App Service遭內政部封鎖](https://www.bnext.com.tw/article/83846/azure-down-cib){target="_blank"} - 數位時代，2025-07-11。
 [^chrome-ech]: [Encrypted Client Hello (ECH)](https://chromestatus.com/feature/6196703843581952){target="_blank"} - Chrome Platform Status。Firefox 見 [Firefox 119 release notes](https://www.mozilla.org/en-US/firefox/119.0/releasenotes/){target="_blank"}。
 [^cf-ech]: [Encrypted Client Hello](https://developers.cloudflare.com/ssl/edge-certificates/ech/){target="_blank"} - Cloudflare Docs。
 [^foci-ech]: [Encrypted Client Hello (ECH) in Censorship Circumvention](https://petsymposium.org/foci/2025/foci-2025-0016.php){target="_blank"} - Niere et al., FOCI 2025。

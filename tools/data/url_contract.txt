@@ -163,10 +163,13 @@
 	#封鎖的確認方式
 	#斷網與限速
 	#本頁的來源與核對
+	#正常網站的誤擋
+	#此網域已經遭到封鎖的畫面
 	#相關閱讀
 	#網路封鎖的手法與繞過方式
 	#繞過工具本身的風險
 	#繞過的方法
+	#詐騙網站的封鎖
 	#通訊軟體的-Proxy
 	#關鍵字過濾
 /basics/payments-anonymity/
@@ -684,6 +687,7 @@
 	#How-network-blocking-works-and-how-to-get-around-it
 	#Risks-of-circumvention
 	#Sources-and-review
+	#Taiwans-This-Domain-Name-Has-Been-Blocked-page
 	#Ways-around-blocking
 	#Where-blocking-happens
 	#Where-to-go-from-here
@@ -3894,15 +3898,18 @@
 	#关键字过滤
 	#加密-DNS
 	#协议与端口封锁
+	#台湾的此網域已經遭到封鎖页面
 	#封锁发生的位置
 	#封锁的手法
 	#封锁的确认方式
 	#断网与限速
 	#本页的来源与核对
+	#正常网站的误挡
 	#相关阅读
 	#绕过工具本身的风险
 	#绕过的方法
 	#网络封锁的手法与绕过方式
+	#诈骗网站的封锁
 	#通信软件的-Proxy
 /zh-cn/basics/payments-anonymity/
 	#为什么匿名支付重要
