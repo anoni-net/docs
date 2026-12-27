@@ -1,13 +1,13 @@
 ---
 title: A contact plan with family and colleagues
-description: What to agree before a relative's voice asks for money, a traveler goes quiet, or the network drops, covering how to confirm it is really them, six things to settle, what to put on paper, and rules for group chats.
+description: What to agree before a relative's voice asks for money, a traveler goes quiet, or the network drops, covering how to confirm it is really them, what to settle, what to put on paper, and rules for group chats.
 icon: material/account-check-outline
 region: [tw]
 ---
 
 # :material-account-check-outline: A contact plan with family and colleagues
 
-When a call sounds like a relative asking for money, a traveler stops replying, or someone at a protest cannot be reached, what you agreed beforehand decides what happens next. If scam calls are your only worry, [confirming it is really them](#Confirming-it-is-really-them) is enough. If you are traveling, joining an action or preparing for an outage, go on to the six things to agree.
+When a call sounds like a relative asking for money, a traveler stops replying, or someone at a protest cannot be reached, what you agreed beforehand decides what happens next. If scam calls are your only worry, [confirming it is really them](#Confirming-it-is-really-them) is enough. If you are traveling, joining an action or preparing for an outage, go on to [what to agree](#What-to-agree).
 
 !!! danger "If the person you worry about is a partner or someone you live with"
 
@@ -17,7 +17,7 @@ When a call sounds like a relative asking for money, a traveler stops replying, 
 
 Caller ID can be faked, messaging accounts get taken over, and AI can imitate a voice. Check whenever someone presses you for money, asks for a verification code, wants to move to a new platform, or suddenly sounds different.
 
-### Three steps to share with older relatives
+### Steps to share with older relatives
 
 Read these aloud to them, or put them on a card next to the phone:
 
@@ -43,7 +43,7 @@ When you change numbers or accounts, say so once on the old channel. Anyone rece
 
 A changed safety number in Signal may mean a new phone or a hijacked account. Confirm in person or with the agreed question before discussing anything sensitive (see [safety number checks](../basics/e2ee.md#Safety-number-checks)).
 
-## Six things to agree
+## What to agree
 
 Keep the list to three to five people, and settle these with each of them:
 

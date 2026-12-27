@@ -113,7 +113,7 @@ The household also needs information you can read without turning anything on: e
 
 ## Agreeing things with other people in advance
 
-During an outage the numbers in your contact list may not connect, so settle other ways to reach the people who matter. Whom to include, the six things to agree and how to confirm someone's identity are in [a contact plan with family and colleagues](../tools/contact-plan.md). Make one with that page, then add what is specific to an outage.
+During an outage the numbers in your contact list may not connect, so settle other ways to reach the people who matter. Whom to include, what to agree and how to confirm someone's identity are in [a contact plan with family and colleagues](../tools/contact-plan.md). Make one with that page, then add what is specific to an outage.
 
 ### What an outage adds { #One-the-six-things-to-agree-on }
 

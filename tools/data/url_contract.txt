@@ -1572,9 +1572,9 @@
 	#Confirming-it-is-really-them
 	#New-accounts-and-numbers
 	#Rules-for-group-chats
-	#Six-things-to-agree
 	#Sources-and-limits
-	#Three-steps-to-share-with-older-relatives
+	#Steps-to-share-with-older-relatives
+	#What-to-agree
 	#What-to-put-on-paper
 	#Where-to-go-from-here
 /en/tools/crypto-privacy-spectrum/
@@ -2939,10 +2939,10 @@
 	#求救的暗語
 	#相關閱讀
 	#約定之後的核對
-	#約定的六件事
+	#約定的內容
 	#紙本的保管
+	#給長輩的做法
 	#群組的規則
-	#要跟長輩說的三個步驟
 	#親友與夥伴的聯絡約定
 /tools/crypto-privacy-spectrum/
 	#CoinJoin-與-mixers為什麼社群不再主推
@@ -4887,9 +4887,9 @@
 	#求救的暗语
 	#相关阅读
 	#约定之后的核对
-	#约定的六件事
+	#约定的内容
+	#给长辈的做法
 	#群组的规则
-	#要跟长辈说的三个步骤
 /zh-cn/tools/crypto-privacy-spectrum/
 	#CoinJoin-与-mixers为什么社群不再主推
 	#monero
