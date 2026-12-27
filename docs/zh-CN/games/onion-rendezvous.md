@@ -17,7 +17,7 @@ og:
 
 不用操作也能看的一件作品。画面上呈现的是 Tor 的两种流量路径，用细小的发光粒子与残影画出来，看得出数据包在哪几站之间移动。
 
-<a href="../../games/onion-rendezvous/play/index.html?lang=zh-cn" class="md-button md-button--primary">:octicons-arrow-right-24: 开始观看</a>
+<a href="../../../games/onion-rendezvous/play/index.html?lang=zh-cn" class="md-button md-button--primary">:octicons-arrow-right-24: 开始观看</a>
 
 ## 两种路径
 

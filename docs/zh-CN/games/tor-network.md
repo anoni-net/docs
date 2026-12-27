@@ -17,11 +17,11 @@ og:
 
 三件作品之中数据最多的一件。它把散落在不同机构的公开数据放到同一颗球上，让「哪里架得起中继」与「哪里连得上 Tor」两件事得以并置对照。放大到台湾之后还多出一层，那些连线实际上依赖哪些实体设施。
 
-<a href="../../games/tor-network/play/index.html?lang=zh-cn" class="md-button md-button--primary">:octicons-arrow-right-24: 开始探索</a>
+<a href="../../../games/tor-network/play/index.html?lang=zh-cn" class="md-button md-button--primary">:octicons-arrow-right-24: 开始探索</a>
 
 ## 不知道从哪看起就走一遍导览
 
-按左侧面板上的「开始导览」，或直接开<a href="../../games/tor-network/play/index.html?lang=zh-cn#tour">带 <code>#tour</code> 的网址</a>，画面会依序走过七站：全球的中继分布、台数与共识权重的落差、连线受阻的地方、使用者估计、台湾的位置、台湾那几层实体设施，最后收在延伸阅读。空格键往下一站，左右键来回，Esc 离开。
+按左侧面板上的「开始导览」，或直接开<a href="../../../games/tor-network/play/index.html?lang=zh-cn#tour">带 <code>#tour</code> 的网址</a>，画面会依序走过七站：全球的中继分布、台数与共识权重的落差、连线受阻的地方、使用者估计、台湾的位置、台湾那几层实体设施，最后收在延伸阅读。空格键往下一站，左右键来回，Esc 离开。
 
 这一段是为工作坊与教学现场做的。作品连同数据都在[离线阅读](../offline.md)的自动存档清单里，事先开过一次页面把东西存进设备，现场没有网络也打得开。导览途中随时可以自己拖曳地球，按下一站镜头就回到脚本上的位置。
 
