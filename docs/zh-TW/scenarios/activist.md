@@ -2,6 +2,7 @@
 title: 社運行動者的數位準備
 description: 動員前的帳號清理、行動中的通訊與裝置設定、被盤查時的應對。
 icon: material/bullhorn-outline
+region: [tw, hk]
 ---
 
 # :material-bullhorn-outline: 社運行動者的數位準備

@@ -4,13 +4,14 @@ description: 兩台裝置連上同一個網路，檔案直接從一台到另一�
 icon: material/lan-connect
 search:
   exclude: true
+status: experimental
 ---
 
 # :material-lan-connect: 裝置之間直接傳檔
 
 兩台裝置連上同一個網路，檔案直接從一台到另一台。中間沒有伺服器，文件站這一側拿不到任何一個位元組。
 
-這一頁屬於[實驗區](index.md)，目的是量數字，不是拿來日常用的工具。
+這一頁屬於[實驗區](index.md)，目的是量數字。
 
 <div id="webrtc-lab">
 <noscript>

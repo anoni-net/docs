@@ -2,6 +2,7 @@
 title: Speaking online from Singapore and Malaysia
 description: The Singapore–Malaysia online-speech environment (POFMA, FICA, CMA Section 233, sedition) and real-name identity layers, and how to reduce legal and identification exposure, for the Sinophone community and diaspora.
 icon: material/comment-alert-outline
+status: unverified
 ---
 
 # :material-comment-alert-outline: Speaking online from Singapore and Malaysia
@@ -10,7 +11,7 @@ Most English-language guidance on online speech assumes a US or European legal f
 
 It is a regional companion, not a full playbook: the general operational security lives in [how to build a threat model](../basics/threat-model.md), [activists and protest digital safety](./activist.md), and [journalists and source protection](./journalist.md), and this page adds the Singapore–Malaysia layer that those pages assume you already have.
 
-!!! warning "In-region verification wanted before this page is treated as settled"
+??? note "Points that need confirmation from local partners"
 
     We follow Singapore and Malaysia through public sources and diaspora contacts, not first-hand local practice, and these laws move fast. Read the descriptions below as a map of where to look, current at the time of writing, and not as legal advice. Before anyone relies on this page, a Singapore or Malaysia partner should confirm the current position on:
 

@@ -1,0 +1,19 @@
+{#-
+  上游 partials/content.html（mkdocs-material 9.7.7）的 fork，只多了一件事：第一個
+  H1 後面插入 partials/page-info.html 的頁面資訊。H1 寫在 Markdown 裡，屬於
+  page.content 的一部分，模板沒有別的位置可以放到標題正下方。三個語系共用這一份，
+  另外兩個語系是符號連結。
+-#}
+{% set info %}{% include "partials/page-info.html" %}{% endset %}
+{% include "partials/tags.html" %}
+{% include "partials/actions.html" %}
+{% if "\u003ch1" not in page.content %}
+  <h1>{{ page.title | d(config.site_name, true)}}</h1>
+  {{ info }}
+  {{ page.content }}
+{% else %}
+  {{ page.content | replace("</h1>", "</h1>" ~ info, 1) }}
+{% endif %}
+{% include "partials/source-file.html" %}
+{% include "partials/feedback.html" %}
+{% include "partials/comments.html" %}

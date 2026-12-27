@@ -2,6 +2,7 @@
 title: LGBTQ+ 與性少數的匿名社交
 description: 在不友善環境中如何保留連結，控管出櫃節奏，與身分區隔。
 icon: material/heart-multiple-outline
+region: [tw, hk]
 ---
 
 # :material-heart-multiple-outline: LGBTQ+ 與性少數的匿名社交

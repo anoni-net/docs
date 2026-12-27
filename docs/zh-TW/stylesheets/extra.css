@@ -493,6 +493,31 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
   background-color: var(--ui-stop-fg);
 }
 
+/* ==========================================================================
+   標題下方的頁面資訊，由 overrides/partials/page-info.html 輸出
+   .page-region 是一行次要文字，.page-status 只在例外狀態出現，屬於「有條件」所以
+   用琥珀。用法見 docs/VISUAL_GUIDE.md 的「頁面資訊」
+   ========================================================================== */
+
+.md-typeset .page-region {
+  color: var(--ui-muted);
+  font-size: 0.7rem;
+  margin: -0.75rem 0 1.25rem;
+}
+
+.md-typeset .page-status {
+  background-color: var(--ui-caution-bg);
+  border-radius: 0.4rem;
+  font-size: 0.75rem;
+  margin: -0.5rem 0 1.25rem;
+  padding: 0.6rem 0.8rem;
+}
+
+.md-typeset .page-status strong {
+  color: var(--ui-caution-fg);
+  margin-right: 0.4em;
+}
+
 /* 索引頁卡片的圖示。cyan 留給可以點的標題 */
 .md-typeset .grid.cards .twemoji.lg {
   color: var(--ui-muted);

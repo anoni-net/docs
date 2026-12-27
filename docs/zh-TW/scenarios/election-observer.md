@@ -2,6 +2,7 @@
 title: 選舉觀察員的自保
 description: 投開票所現場與跨境選舉觀察任務的數位準備：記錄工具、回報通道、設備出入境、被盤查時的應對，以及任務結束後的資料銷毀政策。對應 OSCE/ODIHR、Carter Center 國際標準的在地版本。
 icon: material/vote-outline
+region: [tw]
 ---
 
 # :material-vote-outline: 選舉觀察員的自保

@@ -210,6 +210,19 @@ extra:
   variant_label_onion: !ENV [VARIANT_LABEL_ONION, "Onion 版本"]
   variant_label_standard: !ENV [VARIANT_LABEL_STANDARD, "標準網站"]
   variant_label_ipfs: !ENV [VARIANT_LABEL_IPFS, "IPFS 鏡像"]
+  # 标题下方的页面信息，由 partials/page-info.html 输出，说明见 mkdocs.yml 同一段。
+  page_regions:
+    tw: 台湾
+    hk: 香港
+    cn: 中国大陆
+  page_region_sep: "、"
+  page_region_text: "法规与求助渠道以{}为例"
+  status:
+    experimental: 实验中
+    unverified: 当地查核未完成
+  page_status_notes:
+    experimental: 用来测试做法，功能与数据格式随时会改，不适合日常使用。
+    unverified: 内容依公开资料整理，尚未由当地伙伴确认，也不是法律意见。采取行动之前，先向当地组织查证。
   # 窄屏幕设置抽屉的文案。partials/header.html 与 partials/palette.html 是三个
   # 语系共用的符号链接，文字只能走设置，跟上面 variant_label_* 是同一个理由。
   # settings_appearance_options 的顺序要跟 theme.palette 一致，目前是跟随系统、

@@ -46,6 +46,7 @@ offline_assets:
   - utils/vendor/age/scure-base/index.js
   - js/vault.js
   - js/vault-lab.js
+status: experimental
 ---
 
 # 加密暫存區（實驗）

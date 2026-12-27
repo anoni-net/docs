@@ -2,6 +2,7 @@
 title: 一般人平常该做到什么
 description: 没有特殊身分的人，日常数字防护的有效性排序。今天先做哪四件事、第二层值得花时间做什么、哪些做法被高估，以及什么时候该把标准拉高。
 icon: material/account-outline
+region: [tw]
 ---
 
 # :material-account-outline: 一般人平常该做到什么

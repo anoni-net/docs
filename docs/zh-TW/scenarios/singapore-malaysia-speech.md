@@ -2,6 +2,7 @@
 title: 在新加坡與馬來西亞的網路發言
 description: 新加坡與馬來西亞的網路言論法規（POFMA、FICA、CMA 第 233 條、煽動法）與實名身分層，以及華語社群與離散社群怎麼降低法律風險與被指認的機會。
 icon: material/comment-alert-outline
+status: unverified
 ---
 
 # :material-comment-alert-outline: 在新加坡與馬來西亞的網路發言
@@ -10,7 +11,7 @@ icon: material/comment-alert-outline
 
 本頁是在地脈絡的補充，不涵蓋完整的操作流程。通用的操作安全在 [威脅模型如何建立](../basics/threat-model.md)、[社運行動者的數位準備](./activist.md) 與 [記者保護消息來源](./journalist.md)，本頁補上那幾頁預設你已經具備的新馬層次。
 
-!!! warning "在地夥伴的查核尚未完成"
+??? note "需要在地夥伴確認的項目"
 
     我們透過公開資料與離散社群的聯繫追蹤新加坡與馬來西亞，沒有第一手的在地實務經驗，而兩地的法規變動很快。以下的描述請當成查找的地圖，內容以撰寫當時為準，並非法律意見。在有人依賴本頁做判斷之前，需要新加坡或馬來西亞的夥伴確認幾項現況：
 

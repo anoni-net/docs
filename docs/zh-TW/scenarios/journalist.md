@@ -2,6 +2,7 @@
 title: 記者保護消息來源
 description: 從第一次接觸、引用層級與知情同意、檔案交換到多來源區隔與報導刊出後的數位足跡處理，含台灣、香港與中國大陸的脈絡。
 icon: material/newspaper-variant-outline
+region: [tw, hk, cn]
 ---
 
 # :material-newspaper-variant-outline: 記者保護消息來源

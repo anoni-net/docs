@@ -2,6 +2,7 @@
 title: Privacy for students
 description: School-issued tablets, school accounts, campus networks, and student ID cards all leave records. Written for secondary and university students in Taiwan, this page covers what schools and education authorities can actually see, how to keep school and personal life apart, the rules on searching bags and phones, and how to raise concerns.
 icon: material/school-outline
+region: [tw]
 ---
 
 # :material-school-outline: Privacy for students
