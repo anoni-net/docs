@@ -210,7 +210,7 @@ Each block is one question. None of them repeats the destination, because the AI
     WebTunnel)? Give me an on-arrival connection plan with a fallback order.
     ```
 
-    !!! tip "(advanced) Want real Tor relay numbers? Connect the community's Tor relay lookup for AI assistants"
+    !!! note "(advanced) Want real Tor relay numbers? Connect the community's Tor relay lookup for AI assistants"
         With no external data source, an AI will often invent the relay/bridge counts and bandwidth this question asks for (exactly the failure warned about above). If your assistant supports MCP (a standard interface that lets an AI connect to external live data sources), such as claude.ai, you can connect our community-run [Tor relay lookup for AI assistants](https://anoni.net/en/projects/onionoo-mcp/){target="_blank"} (onionoo MCP). It wraps Tor Project's public Onionoo data behind a single URL, so the AI can pull real, citable numbers as of the moment you ask, instead of guessing. If you only use the ChatGPT web app, skip this and cross-check the AI's answer against Tor Metrics in the primary sources at the end of this section.
 
     ```text

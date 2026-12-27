@@ -11,7 +11,7 @@ The other scenarios in this section are written for people with a named adversar
 
 The common advice is ordered below by how much it actually blocks, and each item states what it does not block. Measures that are technically strong but rarely relevant sit lower, which is a statement about priority rather than about whether they work.
 
-!!! tip "If something has already happened"
+!!! danger "If something has already happened"
 
     An account compromised, a device lost, ongoing stalking, money already transferred — this page is not what you need right now. Go to [emergency help](../help/index.md), or contact the [Access Now Digital Security Helpline](https://www.accessnow.org/help/){target="_blank"} (24/7, multilingual).
 
@@ -38,7 +38,7 @@ They differ in intensity, in how often they show up, and in what they cost you, 
 
 Putting all your effort into the third adversary does nothing about the losses the second one causes, and the reverse holds too.
 
-??? warning "Where the third adversary is cheap, this ordering changes"
+!!! warning "Where the third adversary is cheap, this ordering changes"
 
     The ranking below assumes targeted investigation is expensive and therefore rare. In mainland China, mandatory real-name registration, statutory data retention, and content moderation built into the platform layer drop that threshold sharply, and public speech alone can trigger it. Hong Kong has measured national-security sentences in years since the 2020 National Security Law and the 2024 Safeguarding National Security Ordinance, and since March 2026 refusing to surrender a device password during a national-security investigation is itself an offense. The first two tiers still apply, but the premise that "most people are not on the list" needs re-examining. See [posting on mainland Chinese platforms](./mainland-speech.md), [speaking online from Singapore and Malaysia](./singapore-malaysia-speech.md), and the Hong Kong section of [cross-border travel and device searches](./asia-travel.md).
 

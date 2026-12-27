@@ -105,9 +105,9 @@ The full reasoning and who each suits is in [Tails vs Whonix vs Qubes](https://a
 
 ## Installing
 
-A Tails USB can be made from Windows, macOS, or Linux, with step-by-step instructions on the [official install page](https://tails.net/install/index.en.html){target="_blank"}. The download is around 1.9 GB. Once the USB is ready, most computers need F12 or Esc at power-on to reach the boot menu, or a BIOS change to the boot order. That is the step people get stuck on.
+A Tails USB can be made from Windows, macOS, or Linux, with step-by-step instructions on the [official install page](https://tails.net/install/index.en.html){target="_blank"}. The download is around 1.9 GB. Installation erases everything on the USB stick, so back up anything you want to keep first. Once the USB is ready, most computers need F12 or Esc at power-on to reach the boot menu, or a BIOS change to the boot order. That is the step people get stuck on.
 
-??? warning "Hardware compatibility"
+!!! warning "Hardware compatibility"
 
     Tails runs on most computers with Intel processors under about 10 years old.
 
@@ -124,9 +124,9 @@ A Tails USB can be made from Windows, macOS, or Linux, with step-by-step instruc
 
     The current [known issues](https://tails.net/support/known_issues/index.en.html){target="_blank"} list has more.
 
-??? info "Recommended hardware"
+!!! info "Recommended hardware"
 
-    - A USB stick of at least 8 GB. Everything on it is erased during installation
+    - A USB stick of at least 8 GB
     - A device that can boot from USB
     - A 64-bit x86-64 processor
     - At least 3 GB of memory for smooth operation, below which it may be unstable

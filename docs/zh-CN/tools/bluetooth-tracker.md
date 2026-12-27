@@ -12,7 +12,7 @@ iPhone 与 Android 都内建检测功能，有不明追踪器跟着你移动一�
 
 本页依 EFF Surveillance Self-Defense 的〈How to: Detect Bluetooth Trackers〉改写，并依 Apple 与 Google 2026 年的官方说明更新步骤（出处与差异见[本页的来源与核对](#本页的来源与核对)）。
 
-!!! warning "怀疑是伴侣、前任或家人放的"
+!!! danger "怀疑是伴侣、前任或家人放的"
 
     停用追踪器之后，对方会发现位置不再更新，可能改用更危险的方式。处理之前先读 [家暴受害者的数字准备](../scenarios/domestic-violence.md) 的〈离开是风险最高的时刻〉，或联系当地的求助热线讨论安全计划（各地热线见该页的〈在地脉络〉）。
 

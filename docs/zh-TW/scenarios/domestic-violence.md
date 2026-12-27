@@ -7,7 +7,7 @@ region: [tw, hk]
 
 # :material-shield-account-outline: 家暴受害者的數位準備
 
-!!! warning "人身安全永遠優先"
+!!! danger "人身安全永遠優先"
 
     如果情況急迫，請先撥打 `110` 或 `113` 求助，再回頭看本頁。這頁不取代專業協助。
 

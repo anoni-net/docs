@@ -12,7 +12,7 @@ This page puts the settings worth changing into ten steps, with matching paths f
 
 Why these settings matter, and which ones make the biggest difference, is in [what an ordinary person should actually do](../scenarios/everyday-baseline.md). This page only covers where to tap.
 
-!!! warning "Does a partner or family member look through your phone?"
+!!! danger "Does a partner or family member look through your phone?"
 
     Turning off location sharing or removing a device you don't recognize may be noticed by the other person. If that is a concern, do only steps 1 and 3 for now, and read [checking for monitoring without alerting the abuser](../scenarios/domestic-violence.md#Checking-for-monitoring-without-alerting-the-abuser) before deciding on the rest.
 
