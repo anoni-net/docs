@@ -12,7 +12,7 @@ offline_assets:
 <noscript>
 <div class="admonition warning">
 <p class="admonition-title">这个工具需要 JavaScript</p>
-<p>运算在你的设备上进行，所以需要浏览器执行程序。Tor Browser 调到 Safest 会把 JavaScript 全部关掉，工具就不会出现。处理方式见<a href="../#用-Tor-Browser-的话有一个冲突要知道">小工具区的说明</a>。</p>
+<p>运算在你的设备上进行，所以需要浏览器执行程序。Tor Browser 调到 Safest 会把 JavaScript 全部关掉，工具就不会出现。处理方式见<a href="../#用-Tor-Browser-的话有一个冲突要知道">浏览器工具区的说明</a>。</p>
 </div>
 </noscript>
 </div>
@@ -82,7 +82,7 @@ Diceware 原本就是掷骰子的方法。词表的顺序本身就是编码：�
 
 ## Gears 文件工作台
 
-社区另外开发的[Gears 文件工作台](https://anoni.net/gears/zh-cn/passphrase/){target="_blank"}也有密语与密码生成器，用的是同一份 asian-diceware 词表（Gears 跟这一区的差别见[小工具首页](index.md#Gears-文件工作台)）。
+社区另外开发的[Gears 文件工作台](https://anoni.net/gears/zh-cn/passphrase/){target="_blank"}也有密语与密码生成器，用的是同一份 asian-diceware 词表（Gears 跟这一区的差别见[浏览器工具首页](index.md#Gears-文件工作台)）。
 
 ## 离线可用
 

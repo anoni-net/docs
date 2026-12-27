@@ -17,7 +17,7 @@ offline_assets:
 <noscript>
 <div class="admonition warning">
 <p class="admonition-title">這個工具需要 JavaScript</p>
-<p>運算在你的裝置上進行，所以需要瀏覽器執行程式。Tor Browser 調到 Safest 會把 JavaScript 全部關掉，工具就不會出現。處理方式見<a href="../#用-Tor-Browser-的話有一個衝突要知道">小工具區的說明</a>。</p>
+<p>運算在你的裝置上進行，所以需要瀏覽器執行程式。Tor Browser 調到 Safest 會把 JavaScript 全部關掉，工具就不會出現。處理方式見<a href="../#用-Tor-Browser-的話有一個衝突要知道">瀏覽器工具區的說明</a>。</p>
 </div>
 </noscript>
 </div>
@@ -86,7 +86,7 @@ offline_assets:
 
 ## Gears 檔案工作台
 
-社群另外開發的[Gears 檔案工作台](https://anoni.net/gears/redact/){target="_blank"}也有遮蔽，另外接受 PDF（每一頁轉成圖片再塗黑，原本的文字層不會留下），也能用本機的文字辨識找出畫面上的電話、Email 與身分證字號，一樣只畫出框、由你決定。照片要當成證據時，可以選擇保留拍攝的時間與地點（Gears 跟這一區的差別見[小工具首頁](index.md#Gears-檔案工作台)）。
+社群另外開發的[Gears 檔案工作台](https://anoni.net/gears/redact/){target="_blank"}也有遮蔽，另外接受 PDF（每一頁轉成圖片再塗黑，原本的文字層不會留下），也能用本機的文字辨識找出畫面上的電話、Email 與身分證字號，一樣只畫出框、由你決定。照片要當成證據時，可以選擇保留拍攝的時間與地點（Gears 跟這一區的差別見[瀏覽器工具首頁](index.md#Gears-檔案工作台)）。
 
 ## 離線可用
 

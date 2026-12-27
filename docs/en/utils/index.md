@@ -1,11 +1,11 @@
 ---
-title: Utilities
+title: Browser tools
 subtitle: Offline browser tools and 3D interactives
 description: Small tools that run in your browser. Nothing is sent anywhere, and once stored on your device they work with the network off.
 icon: material/tools
 ---
 
-# :material-tools: Utilities
+# :material-tools: Browser tools { #Utilities }
 
 The articles on this site explain how to protect yourself. This section holds the tools you can use directly. Four rules apply to all of them:
 
@@ -131,7 +131,7 @@ Each tool above covers one action, and one thing on your plate usually runs thro
 | A file travelling by courier or on a USB stick | [Passphrase and password generator](passphrase.md) for a passphrase, [Local file encryption](age.md) to seal it, [File hash comparison](hash.md) so the recipient can verify |
 | A password you need now and again later | [Passphrase and password generator](passphrase.md) to draw one, [Passkey as your key](passkey.md) to hold it, [My preparation checklist](checklist.md) to record where you got to |
 
-[Utilities in practice](cases.md) walks through nine concrete situations, each following one of these paths from start to finish. The everyday group assumes no particular role or threat. The group at work is written against the kinds of work this site serves.
+[Browser tools in practice](cases.md) walks through nine concrete situations, each following one of these paths from start to finish. The everyday group assumes no particular role or threat. The group at work is written against the kinds of work this site serves.
 
 ### Everyday cases
 

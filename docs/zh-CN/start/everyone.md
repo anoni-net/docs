@@ -69,7 +69,7 @@ icon: material/account-outline
 ## 带得走的东西
 
 - [威胁模型清单](../utils/threat-model.md)：三题答完会知道自己该把力气放在哪，答案默认不存，要留可以用 passkey 加密存在设备上
-- 小工具区的页面都可以离线使用，见[离线阅读](../offline.md)
+- 浏览器工具区的页面都可以离线使用，见[离线阅读](../offline.md)
 - 想聊聊到 [Matrix 公开 room](https://anoni.net/zh-cn/services/){target="_blank"}
 
 ## 这条路径没有处理的

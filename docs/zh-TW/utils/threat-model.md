@@ -81,7 +81,7 @@ offline_assets:
 <noscript>
 <div class="admonition warning">
 <p class="admonition-title">這個工具需要 JavaScript</p>
-<p>運算在你的裝置上進行，所以需要瀏覽器執行程式。Tor Browser 調到 Safest 會把 JavaScript 全部關掉，工具就不會出現。處理方式見<a href="../#用-Tor-Browser-的話有一個衝突要知道">小工具區的說明</a>。</p>
+<p>運算在你的裝置上進行，所以需要瀏覽器執行程式。Tor Browser 調到 Safest 會把 JavaScript 全部關掉，工具就不會出現。處理方式見<a href="../#用-Tor-Browser-的話有一個衝突要知道">瀏覽器工具區的說明</a>。</p>
 </div>
 </noscript>
 </div>
@@ -129,7 +129,7 @@ offline_assets:
 
 答完之後照著建議的頁面往下讀。要挑具體工具時，[工具層](../tools/index.md)每一篇都會回頭對應到三題的答案。
 
-小工具區的其他頁面也對得上答案：
+瀏覽器工具區的其他頁面也對得上答案：
 
 - 第一題選了「誰是我的消息來源」，接[隱形字元偵測](invisible.md)，裡面有一節寫記者查證時怎麼不燒掉來源
 - 第二題選了「親密關係」，接[你的瀏覽器透露了什麼](leaks.md)看換裝置之後還剩下什麼線索

@@ -18,7 +18,7 @@ offline_assets:
 <noscript>
 <div class="admonition warning">
 <p class="admonition-title">這個工具需要 JavaScript</p>
-<p>運算在你的裝置上進行，所以需要瀏覽器執行程式。Tor Browser 調到 Safest 會把 JavaScript 全部關掉，工具就不會出現。處理方式見<a href="../#用-Tor-Browser-的話有一個衝突要知道">小工具區的說明</a>。</p>
+<p>運算在你的裝置上進行，所以需要瀏覽器執行程式。Tor Browser 調到 Safest 會把 JavaScript 全部關掉，工具就不會出現。處理方式見<a href="../#用-Tor-Browser-的話有一個衝突要知道">瀏覽器工具區的說明</a>。</p>
 </div>
 </noscript>
 </div>
@@ -85,7 +85,7 @@ offline_assets:
 
 ## Gears 檔案工作台
 
-只想交出 PDF 的其中幾頁時，社群另外開發的[Gears 檔案工作台](https://anoni.net/gears/pdf-pages/){target="_blank"}會一併拿掉其他頁留在連結、書籤與表單裡的參照，選中與拿掉的頁面共用字型時也會提醒，可以改成轉成圖片再交出去（Gears 跟這一區的差別見[小工具首頁](index.md#Gears-檔案工作台)）。
+只想交出 PDF 的其中幾頁時，社群另外開發的[Gears 檔案工作台](https://anoni.net/gears/pdf-pages/){target="_blank"}會一併拿掉其他頁留在連結、書籤與表單裡的參照，選中與拿掉的頁面共用字型時也會提醒，可以改成轉成圖片再交出去（Gears 跟這一區的差別見[瀏覽器工具首頁](index.md#Gears-檔案工作台)）。
 
 ## 離線可用
 

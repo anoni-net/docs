@@ -206,7 +206,7 @@ Bluetooth and local networks do not pass through an operator, so they keep worki
 
 For a file going to someone who is not in front of you, on a USB stick or a memory card or carried by hand, seal it first with [local file encryption](../utils/age.md). The output is the age format, so whoever receives it can open it with the command-line tool without coming back to this site.
 
-The four pages above and the utilities index are stored on the device automatically along with the core chapters, and they show up in the list on [Offline reading](../offline.md). Local file encryption and the rest of the utilities have to be ticked yourself, and remembering after the network drops is too late.
+The four pages above and the browser tools index are stored on the device automatically along with the core chapters, and they show up in the list on [Offline reading](../offline.md). Local file encryption and the rest of the utilities have to be ticked yourself, and remembering after the network drops is too late.
 
 Exchanging things by camera and screen means one device's screen has to stay on and the other's camera has to stay running, which drains far more power than typing a message. When the battery is low, weigh whether the exchange is worth it first, especially at level four.
 
@@ -319,7 +319,7 @@ So the honest description of "Agreeing things with other people in advance" is a
 - [Journalists and source protection](./journalist.md): the full workflow for filing during an outage while protecting sources
 - [Activists and protest digital safety](./activist.md): another emergency contact and missing-person workflow, shaped by field conditions
 - [Offline reading](../offline.md): storing this site on your device, and managing what is kept there
-- [Utilities](../utils/index.md): everything computes in your browser, and they work with no network once stored
+- [Browser tools](../utils/index.md): everything computes in your browser, and they work with no network once stored
 - [Tor relay globe](../games/tor-network.md): zoom to Taiwan for cable landing points, substations, power plants and the 345kV backbone
 - [ASN Diversity and Gaps in Taiwan's OONI Coverage](https://anoni.net/en/projects/asn-coverage/asn-diversity/){target="_blank"}: which autonomous systems are actually being measured
 - [Threat modelling](../basics/threat-model.md): deciding how far to prepare based on your own situation

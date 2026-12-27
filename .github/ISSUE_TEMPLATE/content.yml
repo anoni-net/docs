@@ -28,7 +28,7 @@ body:
         - basics 概念 / concepts
         - tools 工具 / tools
         - scenarios 場景 / scenarios
-        - utils 小工具 / utilities
+        - utils 瀏覽器工具 / browser tools
         - 不確定 / not sure
     validations:
       required: false

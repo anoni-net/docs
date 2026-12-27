@@ -12,7 +12,7 @@ Everything below was available to this site the moment you opened the page, with
 <noscript>
 <div class="admonition warning">
 <p class="admonition-title">This tool needs JavaScript</p>
-<p>The work happens on your own device, so the browser has to run the code. Tor Browser at the Safest level turns JavaScript off and the tool will not appear. The utilities index explains <a href="../#One-conflict-to-know-about-if-you-use-Tor-Browser">how to work around that</a>.</p>
+<p>The work happens on your own device, so the browser has to run the code. Tor Browser at the Safest level turns JavaScript off and the tool will not appear. The browser tools index explains <a href="../#One-conflict-to-know-about-if-you-use-Tor-Browser">how to work around that</a>.</p>
 </div>
 </noscript>
 </div>
@@ -93,7 +93,7 @@ The cost, stated plainly: few people install a site as an app, so the value on i
 
 #### How the tools are used
 
-The Utilities section sends seven further events. They all serve the same purpose: knowing what is broken and where to spend effort. What goes out is always a fixed code, never a filename, a URL, or anything you typed or decoded.
+The Browser tools section sends seven further events. They all serve the same purpose: knowing what is broken and where to spend effort. What goes out is always a fixed code, never a filename, a URL, or anything you typed or decoded.
 
 | Event | When | Value |
 |---|---|---|

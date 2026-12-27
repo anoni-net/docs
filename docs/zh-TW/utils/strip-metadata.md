@@ -14,7 +14,7 @@ offline_assets:
 <noscript>
 <div class="admonition warning">
 <p class="admonition-title">這個工具需要 JavaScript</p>
-<p>運算在你的裝置上進行，所以需要瀏覽器執行程式。Tor Browser 調到 Safest 會把 JavaScript 全部關掉，工具就不會出現。處理方式見<a href="../#用-Tor-Browser-的話有一個衝突要知道">小工具區的說明</a>。</p>
+<p>運算在你的裝置上進行，所以需要瀏覽器執行程式。Tor Browser 調到 Safest 會把 JavaScript 全部關掉，工具就不會出現。處理方式見<a href="../#用-Tor-Browser-的話有一個衝突要知道">瀏覽器工具區的說明</a>。</p>
 </div>
 </noscript>
 </div>
@@ -172,7 +172,7 @@ PDF 裡的註解與附件各自可能帶著作者與時間，頁面只處理文�
 
 ## Gears 檔案工作台
 
-社群另外開發的[Gears 檔案工作台](https://anoni.net/gears/strip-metadata/){target="_blank"}也能清除 metadata，支援的格式比這一頁多，包含 iPhone 的 HEIC、AVIF、TIFF、MKV、WebM、AVI、FLAC、Ogg 與 OpenDocument，ZIP 壓縮檔裡的檔案也會一起處理（Gears 跟這一區的差別見[小工具首頁](index.md#Gears-檔案工作台)）。
+社群另外開發的[Gears 檔案工作台](https://anoni.net/gears/strip-metadata/){target="_blank"}也能清除 metadata，支援的格式比這一頁多，包含 iPhone 的 HEIC、AVIF、TIFF、MKV、WebM、AVI、FLAC、Ogg 與 OpenDocument，ZIP 壓縮檔裡的檔案也會一起處理（Gears 跟這一區的差別見[瀏覽器工具首頁](index.md#Gears-檔案工作台)）。
 
 ## 離線可用
 

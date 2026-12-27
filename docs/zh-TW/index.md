@@ -1,6 +1,6 @@
 ---
 title: 首頁
-description: 寫給一般人的個人隱私手冊，從手機、帳號到上網紀錄，整理成可以照著做的步驟，另有依處境的準備、瀏覽器裡直接用的小工具與緊急求救，整站可以存進手機離線閱讀。
+description: 寫給一般人的個人隱私手冊，從手機、帳號到上網紀錄，整理成可以照著做的步驟，另有依處境的準備、可以直接使用的瀏覽器工具與緊急求救，整站可以存進手機離線閱讀。
 icon: material/home-circle
 hide:
   - navigation
@@ -73,7 +73,7 @@ hide:
 
 </div>
 
-## 直接使用的小工具 { #實際操作看看 }
+## 直接使用的瀏覽器工具 { #實際操作看看 }
 
 在瀏覽器裡執行，檔案與文字不會離開你的裝置。
 
@@ -84,7 +84,7 @@ hide:
 - [:material-marker: <span>**截圖遮蔽**<small>遮掉姓名、電話與臉</small></span>](./utils/redact.md)
 - [:material-link-variant-remove: <span>**清理網址**<small>拿掉追蹤參數再轉貼</small></span>](./utils/clean-url.md)
 - [:material-dice-multiple-outline: <span>**產生密語與密碼**<small>好記又夠強的主密碼</small></span>](./utils/passphrase.md)
-- [:material-toolbox-outline: <span>**全部小工具**<small>加密、QR code、連線檢查</small></span>](./utils/index.md)
+- [:material-toolbox-outline: <span>**全部瀏覽器工具**<small>加密、QR code、連線檢查</small></span>](./utils/index.md)
 
 </div>
 

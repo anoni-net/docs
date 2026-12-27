@@ -89,7 +89,7 @@ nav:
           - scenarios/asia-travel.md
           - scenarios/travel-connectivity.md
           - scenarios/shutdown.md
-  - !ENV [NAV_UTILS, "小工具"]:
+  - !ENV [NAV_UTILS, "浏览器工具"]:
       - utils/index.md
       # 十四支工具排成一列，手机的左侧抽屉要 732px 才装得下，390x844 刚好塞满、
       # 375x667 一眼只看得到十一列。分成五组之后第一层剩六列。
