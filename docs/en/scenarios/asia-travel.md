@@ -349,7 +349,7 @@ Treat a device that was taken away, even briefly, as possibly tampered with. Onc
 
 ### A device is lost or seized
 
-Lock it remotely and mark it lost from another device, report the SIM to the carrier, and change passwords for every service signed in on it, following [lost or stolen device](../help/index.md#Lost-or-stolen-device). That is for loss or theft. If local authorities are holding it, changing passwords or wiping it remotely can be treated as obstruction, so contact your embassy or representative office and a lawyer before you decide. See [Preparing for a device to be searched or taken](../tools/device-checks.md#Still-held-by-the-authorities).
+Lock it remotely and mark it lost from another device, report the SIM to the carrier, and change passwords for every service signed in on it, following [lost or stolen device](../help/index.md#Lost-or-stolen-device). Do not follow those steps if local authorities are holding it. Changing passwords or wiping it remotely can be treated as obstruction, so contact your embassy or representative office and a lawyer before you decide. See [Preparing for a device to be searched or taken](../tools/device-checks.md#Still-held-by-the-authorities).
 
 ### You are detained, out of contact, or questioned over something you posted
 

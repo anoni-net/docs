@@ -63,7 +63,7 @@ Treat it as possibly tampered with. Do not sign in on it. From another trusted d
 
 ### Lost or stolen
 
-Here speed matters. Lock it remotely, report the SIM and change passwords, following [lost or stolen device](../help/index.md#Lost-or-stolen-device).
+Lock it remotely, report the SIM and change passwords as soon as you can, following [lost or stolen device](../help/index.md#Lost-or-stolen-device).
 
 ## Sources and checks
 
