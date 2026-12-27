@@ -2,6 +2,9 @@
 title: Signal 的設定與群組管理
 description: Signal 裝好就能用，但註冊鎖、電話號碼的顯示、自動銷毀訊息、通知內容與備份這幾項值得花十分鐘調整。本頁依序說明安裝、建議調整的設定、情況比較敏感時的設定，以及大型群組的權限、管理員與群組規則。
 icon: material/message-lock-outline
+reviewed:
+  date: 2026-11
+  scope: 選單名稱
 ---
 
 # :material-message-lock-outline: Signal 的設定與群組管理

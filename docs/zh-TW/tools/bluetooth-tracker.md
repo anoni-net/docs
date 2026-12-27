@@ -2,6 +2,9 @@
 title: 藍牙追蹤器的偵測與處理
 description: AirTag 這類藍牙追蹤器被偷放進包包或車上時，iPhone 與 Android 可以自動警示，也可以手動掃描。本頁說明兩種手機各自偵測得到哪些追蹤器、收到警示後如何找出來，以及找到之後先顧安全、再決定是否停用。
 icon: material/bluetooth
+reviewed:
+  date: 2026-11
+  scope: 操作步驟
 ---
 
 # :material-bluetooth: 藍牙追蹤器的偵測與處理

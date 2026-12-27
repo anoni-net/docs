@@ -2,6 +2,9 @@
 title: 網路銀行盜轉的防範
 description: 2026 年下半年的網銀盜轉與攻擊有三種不同的情形，讀者能防範的程度也不同。本頁整理銀行與金管會正在調整的驗證方式、變更密碼與重新綁定手機的規定、現在可以更改的設定，以及帳戶出現異常時的處理順序。
 icon: material/bank-outline
+reviewed:
+  date: 2026-12
+  scope: 各家銀行的做法
 ---
 
 # :material-bank-outline: 網路銀行盜轉的防範

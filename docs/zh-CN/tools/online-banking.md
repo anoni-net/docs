@@ -2,6 +2,9 @@
 title: 网上银行盗转的防范
 description: 2026 年下半年的网银盗转与攻击有三种不同的情形，读者能防范的程度也不同。本页整理银行与金管会正在调整的验证方式、变更密码与重新绑定手机的规定、现在可以更改的设置，以及账户出现异常时的处理顺序。
 icon: material/bank-outline
+reviewed:
+  date: 2026-12
+  scope: 各家银行的做法
 ---
 
 # :material-bank-outline: 网上银行盗转的防范

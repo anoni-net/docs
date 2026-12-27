@@ -217,6 +217,8 @@ extra:
     cn: 中国大陆
   page_region_sep: "、"
   page_region_text: "法规与求助渠道以{}为例"
+  page_review_date: "{y} 年 {m} 月"
+  page_review_text: "{scope} {date}核对"
   status:
     experimental: 实验中
     unverified: 当地查核未完成

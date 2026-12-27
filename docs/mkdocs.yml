@@ -211,7 +211,7 @@ extra:
   variant_label_standard: !ENV [VARIANT_LABEL_STANDARD, "標準網站"]
   variant_label_ipfs: !ENV [VARIANT_LABEL_IPFS, "IPFS 鏡像"]
   # 標題下方的頁面資訊，由 partials/page-info.html 輸出。頁面在 front matter 寫
-  # region（清單）或 status，用法見 VISUAL_GUIDE.md 的「頁面資訊」。status 的短名稱
+  # region（清單）、reviewed 或 status，用法見 VISUAL_GUIDE.md 的「頁面資訊」。status 的短名稱
   # 同時是 Material 側欄狀態圖示的提示文字，新增一種要連 page_status_notes 一起補。
   page_regions:
     tw: 台灣
@@ -219,6 +219,9 @@ extra:
     cn: 中國大陸
   page_region_sep: "、"
   page_region_text: "法規與求助管道以{}為例"
+  # reviewed 的格式，{y}、{m} 是年月，{month} 取 page_months 的月份名稱
+  page_review_date: "{y} 年 {m} 月"
+  page_review_text: "{scope} {date}核對"
   status:
     experimental: 實驗中
     unverified: 在地查核未完成

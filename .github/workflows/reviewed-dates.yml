@@ -1,0 +1,64 @@
+# 每月列出太久沒有核對的頁面。
+#
+# 頁面標題下方的核對日期來自 front matter 的 reviewed。軟體改版之後步驟會失效，頁面
+# 本身看不出來，滿 6 個月的在這裡提醒維護者，讀者不會看到過期的提示。
+#
+# 有超過期限的頁面時開一張 issue，已經有一張開著就更新它的內文，不會每月多一張。
+# 做法跟 changelog-kev.yml 相同。
+name: reviewed-dates
+
+on:
+  schedule:
+    # 每月 1 日 02:40 UTC，台北時間早上十點四十分
+    - cron: "40 2 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: reviewed-dates
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: 列出超過期限的頁面
+        id: reviewed
+        run: |
+          set +e
+          python3 tools/check_reviewed.py --output reviewed-report.md
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+
+      # 結束碼 1 代表有超過期限的頁面，其他非零值是寫法有錯或腳本壞了
+      - name: 腳本失敗
+        if: steps.reviewed.outputs.status != '0' && steps.reviewed.outputs.status != '1'
+        run: exit 1
+
+      - name: 開或更新提醒 issue
+        if: steps.reviewed.outputs.status == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: "需要重新核對的頁面：核對日期已滿 6 個月"
+        run: |
+          existing=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --body-file reviewed-report.md
+            echo "更新了 #$existing"
+          else
+            gh issue create --title "$TITLE" --body-file reviewed-report.md
+          fi
+
+      - name: 結果寫進 job summary
+        if: always()
+        run: |
+          [ -f reviewed-report.md ] && cat reviewed-report.md >> "$GITHUB_STEP_SUMMARY" || true

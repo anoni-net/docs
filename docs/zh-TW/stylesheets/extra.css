@@ -495,11 +495,11 @@ html.js-focus-visible.js body header.md-header.md-header--shadow nav.md-header__
 
 /* ==========================================================================
    標題下方的頁面資訊，由 overrides/partials/page-info.html 輸出
-   .page-region 是一行次要文字，.page-status 只在例外狀態出現，屬於「有條件」所以
+   .page-facts 是一行次要文字，.page-status 只在例外狀態出現，屬於「有條件」所以
    用琥珀。用法見 docs/VISUAL_GUIDE.md 的「頁面資訊」
    ========================================================================== */
 
-.md-typeset .page-region {
+.md-typeset .page-facts {
   color: var(--ui-muted);
   font-size: 0.7rem;
   margin: -0.75rem 0 1.25rem;

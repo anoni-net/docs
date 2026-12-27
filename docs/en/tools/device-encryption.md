@@ -2,6 +2,9 @@
 title: Device encryption and data erasure
 description: Full-disk encryption keeps a lost, stolen, or seized computer or phone unreadable, and it is the only reliable way to delete data from a solid-state drive. This page covers where to keep the recovery key, how to turn on encryption on each platform, and what to do before discarding files or giving a device away.
 icon: material/harddisk
+reviewed:
+  date: 2026-11
+  scope: Steps
 ---
 
 # :material-harddisk: Device encryption and data erasure

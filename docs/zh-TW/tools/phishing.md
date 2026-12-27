@@ -2,6 +2,9 @@
 title: 網路釣魚的辨識與防範
 description: 釣魚訊息會從 email、簡訊、通訊軟體或電話找上你，目標是騙走密碼或讓你裝上惡意軟體。本頁說明假登入頁與魚叉式釣魚如何運作，以及更新、密碼管理器、passkey、附件與郵件圖片這幾項可以先做好的防範。
 icon: material/hook
+reviewed:
+  date: 2026-11
+  scope: Gmail 與 iPhone 的設定步驟
 ---
 
 # :material-hook: 網路釣魚的辨識與防範

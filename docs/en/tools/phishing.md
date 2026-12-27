@@ -2,6 +2,9 @@
 title: Recognizing and preventing phishing
 description: Phishing reaches you by email, text message, chat app, or phone, and aims to steal your password or get you to install malware. This page explains how fake login pages and spearphishing work, and the defenses worth setting up ahead of time.
 icon: material/hook
+reviewed:
+  date: 2026-11
+  scope: Gmail and iPhone settings
 ---
 
 # :material-hook: Recognizing and preventing phishing

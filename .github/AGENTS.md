@@ -34,6 +34,9 @@ GitHub Actions 各個 workflow 的觸發條件、建置與部署流程，以及�
 - **changelog-kev.yml**: 每週一執行 `tools/check_changelog_kev.py`，有已被利用、更新日誌還沒寫的漏洞時開一張 issue，已經有開著的就更新內文
   - 結束碼 1 代表有要補的項目，其他非零值代表腳本本身失敗（例如抓不到 KEV），那種情況 job 變紅、不開 issue
 
+- **reviewed-dates.yml**: 每月 1 日執行 `tools/check_reviewed.py`，有核對日期滿 6 個月的頁面時開一張 issue，已經有開著的就更新內文
+  - 結束碼 1 代表有超過期限的頁面，2 代表 front matter 的寫法有錯，那種情況 job 變紅、不開 issue。寫法在 PR 就由 `docs-style-lint.yml` 擋下
+
 - **check-ripe.yml** 與 **lookback-ooni.yml**：2026-10 隨 ASN Coverage 搬到 [`anoni-net/asn-coverage`](https://github.com/anoni-net/asn-coverage)。搬之前限定觸發路徑、加上 timeout 的經過寫在那兩支 workflow 的註解與本檔的 git 歷史
 
 - **games-checks.yml**: 「Tor 中繼地球儀」的互動與版面檢查（headless Chrome）

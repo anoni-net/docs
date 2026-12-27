@@ -228,6 +228,9 @@ extra:
     cn: mainland China
   page_region_sep: " and "
   page_region_text: "Laws and support services use {} as the example"
+  page_review_date: "{month} {y}"
+  page_review_text: "{scope} checked {date}"
+  page_months: [January, February, March, April, May, June, July, August, September, October, November, December]
   status:
     experimental: Experimental
     unverified: Local review pending

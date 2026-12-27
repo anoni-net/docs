@@ -2,6 +2,9 @@
 title: 设备加密与数据抹除
 description: 全盘加密让遗失、被偷或被拿走的电脑与手机读不出数据，也是固态硬盘唯一可靠的删除方式。本页说明恢复密钥该存在哪里、Windows、Mac、Linux、iPhone、Android 如何打开加密，以及丢弃文件、出售或送出设备之前要做的事。
 icon: material/harddisk
+reviewed:
+  date: 2026-11
+  scope: 设置步骤
 ---
 
 # :material-harddisk: 设备加密与数据抹除

@@ -2,6 +2,9 @@
 title: Signal 的设置与群组管理
 description: Signal 装好就能用，但注册锁、电话号码的显示、阅后即焚消息、通知内容与备份这几项值得花十分钟调整。本页依序说明安装、建议调整的设置、情况比较敏感时的设置，以及大型群组的权限、管理员与群组规则。
 icon: material/message-lock-outline
+reviewed:
+  date: 2026-11
+  scope: 菜单名称
 ---
 
 # :material-message-lock-outline: Signal 的设置与群组管理
