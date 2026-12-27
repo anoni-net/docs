@@ -12,10 +12,34 @@ icon: material/wall-fire
 
 !!! tip "時間有限的話，先看這幾點"
 
+    - 在台灣看到「此網域已經遭到封鎖」，多數是詐騙網站，關掉即可。平常在用的網站出現這個畫面，可能是誤擋
     - 先確認是被封鎖、還是網站本身故障，OONI Probe 可以測，但在部分國家執行測試本身有風險
     - 只被 DNS 擋的話，改用加密 DNS 通常就能連上
     - VPN 與 Tor 擋得住更多種封鎖，但網路管理者通常看得出你在使用它們
     - 在中國大陸，條文禁止個人自行使用其他通道連上國際網路，有個人被罰款的案例，出發或使用前先評估
+
+## 「此網域已經遭到封鎖」的畫面
+
+在台灣看到這個畫面，代表你的電信業者依政府機關的命令，把這個網域導向一頁公告。網站本身可能還在運作，只是業者的 DNS（把網域名稱換成 IP 位址的系統）不再給你正確的位址。
+
+公告上寫明依哪一部法律封鎖、哪個機關下的命令、文號，以及有疑義時的電子郵件與電話[^block-page]。網址是 `https://` 開頭時，瀏覽器通常會先顯示憑證警告，因為公告頁沒有那個網站的憑證。看到警告就停下來，不要在接著出現的頁面輸入任何資料。
+
+### 多數是詐騙網站
+
+刑事警察局公開的名單從 2025 年 12 月到 2026 年 11 月有約 10.6 萬個網域[^165-list]。從簡訊、廣告或陌生人給的連結走到這個畫面時，關掉頁面即可，不需要想辦法連上。已經在同一個網站輸入過密碼、卡號，或已經匯款，照[網路釣魚的辨識與防範](../tools/phishing.md#已經點了連結或輸入了密碼)處理，並撥打 165。
+
+名單可以下載查詢，查不到不代表沒有被封鎖。小紅書自 2025 年 12 月起停止解析，就不在這份名單裡[^165-list]。
+
+### 正常網站被誤擋的時候
+
+2026 年 12 月 23 日傍晚，LINE Pay、SHOPLINE 與公視新聞網同時無法使用，原因是刑事警察局誤把許多網站共用的 `cloudfront.net` 列進封鎖清單，送出前也沒有跟白名單比對，當晚 6 點 25 分起才陸續恢復[^cloudfront][^pts-cloudfront]。2025 年 7 月，微軟的 `azurewebsites.net` 也因為清單出錯被擋過[^azure]。
+
+平常在用的網站突然打不開，而且好幾個不相干的網站同時出問題，比較可能是這種誤擋：
+
+- **一般讀者**：上述兩次誤擋都在當天解除，可以先等。急著使用時改用[加密 DNS](../tools/encrypted-dns.md)，通常就能連上，之後要不要換回來，考慮的是電信業者的 DNS 會替你擋掉名單上的詐騙網站
+- **網站的經營者**：用公告頁上的聯絡方式找下命令的機關，附上網域、發現的時間與畫面截圖。數位發展部的參考程序建議各機關設立申訴機制，也寫明業者可以向受影響的人出示處分書[^moda-rpz]
+
+公司、學校的網路與防毒軟體也有自己的封鎖畫面，內容寫的是該單位或軟體的名稱，要找的是網路管理者。完全沒有畫面、只是連不上時，看下方[封鎖的確認方式](#封鎖的確認方式)。
 
 ## 封鎖發生的位置
 
@@ -108,7 +132,7 @@ Signal 或 WhatsApp 被封鎖時，可以透過 Proxy 連線。訊息仍然是�
 
 本頁依 EFF [Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"} 的〈[How to: Understand and Circumvent Network Censorship](https://ssd.eff.org/module/understanding-and-circumventing-network-censorship){target="_blank"}〉改寫，該篇審閱日 2024-02-01，以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant){target="_blank"} 授權。
 
-跟原文不同的地方：加上台灣的詐騙網站封鎖制度、中國大陸的法規與罰款案例、OONI 對結果判讀與執行風險的說明、ECH 的現況、Tor Project 目前的橋接建議與 Signal Proxy 的細節，這幾項依各自註腳的來源。原文逐一說明瀏覽器與作業系統設定加密 DNS 的步驟，本頁改連到文件站的加密 DNS 頁。與原文不同之處由匿名網路社群 anoni.net 負責，不代表 EFF 的立場。
+跟原文不同的地方：加上台灣的封鎖公告頁、誤擋案例與詐騙網站封鎖制度、中國大陸的法規與罰款案例、OONI 對結果判讀與執行風險的說明、ECH 的現況、Tor Project 目前的橋接建議與 Signal Proxy 的細節，這幾項依各自註腳的來源。原文逐一說明瀏覽器與作業系統設定加密 DNS 的步驟，本頁改連到文件站的加密 DNS 頁。與原文不同之處由匿名網路社群 anoni.net 負責，不代表 EFF 的立場。
 
 2026 年 11 月核對。
 
@@ -124,6 +148,11 @@ Signal 或 WhatsApp 被封鎖時，可以透過 Proxy 連線。訊息仍然是�
 [^moda-rpz]: [運用 DNS RPZ 自律機制停止解析違法網站處理參考程序](https://www-api.moda.gov.tw/File/Get/moda/zh-tw/Qv1tZuiNEVfsLIl){target="_blank"} - 數位發展部，2025-01。
 [^xhs]: [小紅書遭依法中止連線 刑事局說明啟動處置原因](https://udn.com/news/story/124671/9185901){target="_blank"} - 聯合新聞網，2025-12-06。
 [^xhs-extend]: [Chinese Social Media App Xiaohongshu Blocked Indefinitely Amid Fraud Concerns](https://www.taiwanplus.com/news/taiwan-news/taiwan-china-relations/261201006/chinese-social-media-app-xiaohongshu-blocked-indefinitely-amid-fraud-concerns){target="_blank"} - TaiwanPlus，2026 年 12 月。
+[^block-page]: 2026-12-28 從台灣連線到被停止解析的 `xiaohongshu.com`，公告頁的標題是「此網域已經遭到封鎖」，列出《詐欺犯罪危害防制條例》、內政部警政署刑事警察局、命令的文號、電子郵件與電話。
+[^165-list]: [165反詐騙諮詢專線_遭停止解析涉詐網站](https://data.gov.tw/dataset/176455){target="_blank"} - 內政部警政署，政府資料開放平臺，2026-12-28 下載。去除重複之後是 106,020 個網域。
+[^cloudfront]: [誤停止解析AWS CloudFront 刑事局：將檢討作業流程](https://news.ltn.com.tw/news/society/breakingnews/5683144){target="_blank"} - 自由時報，2026-12-24。
+[^pts-cloudfront]: [打詐誤封共用網域波及合法服務 刑事局擬導入AI輔助檢核](https://news.pts.org.tw/article/841705){target="_blank"} - 公視新聞網，2026-12-25。
+[^azure]: [微軟子網域Azure App Service遭內政部封鎖](https://www.bnext.com.tw/article/83846/azure-down-cib){target="_blank"} - 數位時代，2025-07-11。
 [^chrome-ech]: [Encrypted Client Hello (ECH)](https://chromestatus.com/feature/6196703843581952){target="_blank"} - Chrome Platform Status。Firefox 見 [Firefox 119 release notes](https://www.mozilla.org/en-US/firefox/119.0/releasenotes/){target="_blank"}。
 [^cf-ech]: [Encrypted Client Hello](https://developers.cloudflare.com/ssl/edge-certificates/ech/){target="_blank"} - Cloudflare Docs。
 [^foci-ech]: [Encrypted Client Hello (ECH) in Censorship Circumvention](https://petsymposium.org/foci/2025/foci-2025-0016.php){target="_blank"} - Niere et al., FOCI 2025。
