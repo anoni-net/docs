@@ -5,7 +5,7 @@ icon: material/transit-connection-variant
 ---
 # :material-transit-connection-variant: Signal Proxy
 
-A Signal Proxy is a relay host that sits in a place without blocking. A user in a censored region enters it into the Signal app, the app's connection goes to that host first, and the host passes it on to Signal's real servers. On the local network, it looks like the user is visiting an ordinary HTTPS website.
+A Signal Proxy is a relay host that sits in a place without blocking. A user in a censored region enters it into the Signal app, the app's connection goes to that host first, and the host passes it on to Signal's real servers. On the local network, this connection looks much like a visit to an ordinary HTTPS website, but the ISP may still be able to tell that you use Signal. See [What to know before using one](#What-to-know-before-using-one).
 
 This page is for people who need a proxy to connect. If you want to run one for people in censored regions, the requirements, steps and risk assessment are in the [Signal Proxy setup guide](https://anoni.net/en/join/setup-signal-proxy/){target="_blank"} on the community site.
 
@@ -60,7 +60,7 @@ A proxy's IP goes on a blacklist once censors find it, so it is worth holding tw
 ## What to know before using one
 
 - **The operator can see your IP and connection times**: They cannot see message content, who you talk to, or group membership — all of that is inside end-to-end encryption. Whose proxy you use decides who holds the record that "this IP connected to Signal at this time."
-- **A proxy does not hide that you use Signal**: To your ISP the traffic looks like an ordinary website, but where using Signal at all is the risk, a proxy does not solve that problem. Hiding the behaviour itself calls for [Tor Browser](./tor-browser-advanced.md) or Orbot on mobile.
+- **A proxy does not hide that you use Signal**: The connection to the proxy looks like an ordinary website, but Signal still sends some domain lookups through the phone's usual DNS, so your ISP may see Signal's domains[^signal-dns]. If the proxy's address is public, the connection itself can also be recognized. Where using Signal at all is the risk, a proxy does not solve that problem. Hiding the behaviour itself calls for [Tor Browser](./tor-browser-advanced.md) or Orbot on mobile.
 - **Publicly posted links have short lives**: Signal's own advice is to announce publicly that you run a proxy and hand out the address by direct message. An address that circulates widely on social platforms usually gets blocked quickly.
 - **Provenance matters**: Anyone can run a proxy, so an address should come from an organization or person you recognize rather than an anonymous list.
 
@@ -120,3 +120,5 @@ Legal exposure and hosting terms are under [Legal and Hosting Risk](https://anon
 - [:material-server-network: Tor Relay Setup Guide](https://anoni.net/en/join/setup-tor-relay/){target="_blank"}
 
 </div>
+
+[^signal-dns]: Based on Signal's source code as read on 2026-12-28, not tested on a phone. [Android](https://github.com/signalapp/Signal-Android/blob/c05596c69b6af86bd7383ff32c30090f6d80d0d2/app/src/main/java/org/thoughtcrime/securesms/push/SignalServiceNetworkAccess.kt#L46){target="_blank"} looks up server names with the system DNS first, even when a proxy is set. [iOS](https://github.com/signalapp/Signal-iOS/blob/8bbac7867195482f5f91d51aa5f2d93d323adeda/SignalServiceKit/Network/OutageDetection.swift){target="_blank"} normally hands names to the proxy, but looks up `uptime.signal.org` while it cannot connect to Signal.

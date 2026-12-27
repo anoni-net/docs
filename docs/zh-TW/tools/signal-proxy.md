@@ -5,7 +5,7 @@ icon: material/transit-connection-variant
 ---
 # :material-transit-connection-variant: Signal Proxy
 
-Signal Proxy 是一台架在沒有封鎖地區的轉接伺服器。被封鎖地區的使用者把它填進 Signal App，App 的連線先送到這台伺服器，再由它轉給 Signal 的正式伺服器。在當地網路上看起來，使用者只是連上一個普通的 HTTPS 網站。
+Signal Proxy 是一台架在沒有封鎖地區的轉接伺服器。被封鎖地區的使用者把它填進 Signal App，App 的連線先送到這台伺服器，再由它轉給 Signal 的正式伺服器。這條連線在當地網路上看起來跟一般的 HTTPS 網站很像，但網路供應商仍可能看出你在用 Signal，見[使用前要知道的事](#使用前要知道的事)。
 
 這一頁寫給需要用 proxy 連線的人。想架一台提供給被封鎖地區的人，準備、步驟與風險評估寫在社群首頁的 [Signal Proxy 架設指南](https://anoni.net/join/setup-signal-proxy/){target="_blank"}。
 
@@ -60,7 +60,7 @@ https://signal.tube/#proxy.example.com
 ## 使用前要知道的事
 
 - **proxy 營運者看得到你的 IP 與連線時間**。看不到訊息內容、對象、群組成員，這些都在端對端加密裡面。用誰的 proxy，等於把「某個 IP 在某個時間連了 Signal」的紀錄交給誰保管。
-- **proxy 不隱藏「你在用 Signal」這件事**。對你的網路供應商而言，流量看起來是連到某個普通網站，不過使用 Signal 本身在當地已構成風險時，proxy 解決不了這個問題。需要連使用行為都藏起來，要看 [Tor Browser 進階設定](./tor-browser-advanced.md) 或行動裝置上的 Orbot 這類方案。
+- **網路供應商**：proxy 不會隱藏你在用 Signal。經過 proxy 的連線看起來像一般網站，但 Signal 仍會有一部分網域查詢走手機原本的 DNS，網路供應商可能會看到 Signal 的網域[^signal-dns]。位址已經公開的 proxy，連線本身也可能被認出來。使用 Signal 在當地已構成風險時，proxy 解決不了這個問題。需要連使用行為都藏起來，要看 [Tor Browser 進階設定](./tor-browser-advanced.md) 或行動裝置上的 Orbot 這類方案。
 - **公開張貼的連結壽命較短**。Signal 官方建議公開宣布自己架了 proxy，位址則透過私訊給需要的人。一個位址在社群平台被大量轉貼，通常很快就會被封。
 - **來源可信度要能追溯**。任何人都能架一台 proxy，位址最好來自你認得的組織或個人，而非來路不明的清單。
 
@@ -124,3 +124,5 @@ VPS、網域與 Docker 的條件，見[架設前的準備](https://anoni.net/joi
 - [:material-server-network: Tor Relay 架設指南](https://anoni.net/join/setup-tor-relay/){target="_blank"}
 
 </div>
+
+[^signal-dns]: 依 2026-12-28 讀到的 Signal 原始碼，沒有實機測試。[Android 版](https://github.com/signalapp/Signal-Android/blob/c05596c69b6af86bd7383ff32c30090f6d80d0d2/app/src/main/java/org/thoughtcrime/securesms/push/SignalServiceNetworkAccess.kt#L46){target="_blank"}查詢伺服器的網域時先用系統的 DNS，設了 proxy 也一樣。[iOS 版](https://github.com/signalapp/Signal-iOS/blob/8bbac7867195482f5f91d51aa5f2d93d323adeda/SignalServiceKit/Network/OutageDetection.swift){target="_blank"}平常把網域交給 proxy 處理，連不上 Signal 時會查詢 `uptime.signal.org`。

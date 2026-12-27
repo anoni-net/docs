@@ -118,7 +118,7 @@ Tor Browser 一定要從官方網站或官方管道下載。官網被封鎖時�
 
 ### 通訊軟體的 Proxy
 
-Signal 或 WhatsApp 被封鎖時，可以透過 Proxy 連線。訊息仍然是端對端加密，Proxy 的經營者讀不到內容，但看得到你的 IP[^ssd-cens]。Signal 的 Proxy 外觀就像一般的加密網頁流量，要在手機上設定，電腦版目前不支援。公開張貼的 Proxy 位址比較容易被封鎖，私下分享比較能持久[^signal-proxy]。設定與自架方式見 [Signal Proxy](../tools/signal-proxy.md)。
+Signal 或 WhatsApp 被封鎖時，可以透過 Proxy 連線。訊息仍然是端對端加密，Proxy 的經營者不能讀取內容，但會看到你的 IP[^ssd-cens]。Signal 的 Proxy 外觀就像一般的加密網頁流量，但網路業者仍可能看出你在用 Signal。Proxy 要在手機上設定，電腦版目前不支援。公開張貼的 Proxy 位址比較容易被封鎖，私下分享比較能持久[^signal-proxy]。設定與自架方式見 [Signal Proxy](../tools/signal-proxy.md)。
 
 ## 繞過工具本身的風險
 
