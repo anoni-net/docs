@@ -1,6 +1,7 @@
 ---
 title: 加密暫存區（實驗）
 description: 用 passkey 解鎖的本機加密儲存，實驗階段。建立時把資料金鑰放進 passkey 的 user.id，之後只要驗證就能解開。
+languages: [zh-TW]
 search:
   exclude: true
 hide:

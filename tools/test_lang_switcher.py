@@ -23,6 +23,10 @@ base.html 原本取 extra.alternate 的第一筆，而 mkdocs_en.yml 把 English
 的讀者打開 /docs/en/ 首頁會被轉走。三份設定各自寫明同一個值，這支測試盯著它們一致，
 而且那個語系的 link 真的是站台根。
 
+最後守只有部分語系的頁面。hreflang 與語言選單預設每一頁三個語系都有，對面沒有檔案時兩者
+都指到 404，mkdocs 不會提到。這種頁面要在 front matter 寫 `languages: [zh-TW]`，樣板才會
+略過沒有的語系。
+
 不碰網路，不需要建置產物，零外部相依。
 
 用法：
@@ -37,12 +41,15 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PARTIAL = ROOT / "docs" / "overrides" / "partials" / "alternate.html"
+HREFLANG = ROOT / "docs" / "overrides" / "partials" / "hreflang_alternate_links.html"
 BASE = ROOT / "docs" / "overrides" / "base.html"
 CONFIGS = [
     ROOT / "docs" / "mkdocs.yml",
     ROOT / "docs" / "mkdocs_cn.yml",
     ROOT / "docs" / "mkdocs_en.yml",
 ]
+
+LANG_DIRS = ("zh-TW", "zh-CN", "en")
 
 failures: list[str] = []
 
@@ -203,6 +210,44 @@ def test_base_html_reads_default_lang() -> None:
         )
 
 
+def test_hreflang_is_absolute() -> None:
+    """hreflang 要是完整網址並帶 x-default。2026-12 之前輸出的是 /docs/ 開頭的路徑。"""
+    text = HREFLANG.read_text(encoding="utf-8")
+    if "config.site_url" not in text:
+        fail(f"{HREFLANG.name}: 主機沒有取自 config.site_url，hreflang 會變成相對路徑")
+    if 'hreflang="x-default"' not in text:
+        fail(f"{HREFLANG.name}: 沒有 x-default")
+
+
+def declared_languages(text: str) -> list[str] | None:
+    """front matter 的 `languages: [..]`，沒寫回傳 None。"""
+    front = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    found = front and re.search(r"^languages:\s*\[(.*?)\]\s*$", front.group(1), re.M)
+    return [lang.strip() for lang in found.group(1).split(",")] if found else None
+
+
+def test_partial_translations_declare_languages() -> None:
+    """languages 要跟實際有檔案的語系一致，三個語系都有的頁面不必寫。"""
+    docs = ROOT / "docs"
+    pages = {
+        lang: {p.relative_to(docs / lang).as_posix() for p in (docs / lang).rglob("*.md")}
+        for lang in LANG_DIRS
+    }
+    for name in sorted(set().union(*pages.values())):
+        have = [lang for lang in LANG_DIRS if name in pages[lang]]
+        for lang in have:
+            declared = declared_languages((docs / lang / name).read_text(encoding="utf-8"))
+            if declared is None and len(have) == len(LANG_DIRS):
+                continue
+            if sorted(declared or []) != sorted(have):
+                fail(
+                    f"{lang}/{name}: 只有 {', '.join(have)} 有這一頁，"
+                    f"front matter 要寫 languages: [{', '.join(have)}]"
+                    if len(have) < len(LANG_DIRS)
+                    else f"{lang}/{name}: 三個語系都有這一頁，languages 可以拿掉"
+                )
+
+
 def main() -> int:
     for fn in [
         test_menu_renders_every_language,
@@ -212,6 +257,8 @@ def main() -> int:
         test_default_lang_is_the_same_everywhere,
         test_default_lang_sits_at_the_site_root,
         test_base_html_reads_default_lang,
+        test_hreflang_is_absolute,
+        test_partial_translations_declare_languages,
     ]:
         fn()
     if failures:
