@@ -63,6 +63,8 @@ TRACKS = (
 # 才不必回頭重新判斷一次。
 EXCLUDED = {
     "zh": {
+        # 兩個中文語系共用同一份清單。簡體版補上之後改收進 CORE_PAGES_ZH（#777）
+        "tools/device-checks/": "簡體版還沒有這一頁，收進清單會讓簡體讀者抓到 404",
         "tools/taiwan-news-over-tor/": "內容是外部網站的連結，離線時一個都打不開",
     },
     "en": {
