@@ -20,11 +20,11 @@ iOS 上沒有官方版本。Apple 要求 iOS 上所有瀏覽器都用 WebKit 算
 |---|---|---|
 | 官方版本 | 有，Tor Project 發布 | 沒有 |
 | App 名稱 | Tor Browser for Android | Onion Browser |
-| 流量走 Tor | 是 | 是 |
+| 流量走 Tor | 是 | 多數是，影音與部分連線例外 |
 | 指紋抗性 | 接近桌面版 | 做不到，受 WebKit 限制 |
 | 系統需求 | Android 8.0 以上 | 依 App Store 標示 |
 
-兩邊的共同點是流量都真的走 Tor，所以要打開一個 `.onion` 位址，Android 與 iOS 都做得到。差別在你能不能同時抵抗指紋追蹤。
+要打開一個 `.onion` 位址，Android 與 iOS 都可以。差別是 iOS 抵抗不了指紋追蹤，部分連線還可能露出你的真實 IP（見 [iOS 只有 Onion Browser](#iOS-只有-Onion-Browser)）。
 
 ## Android 有四個取得管道
 
@@ -40,7 +40,7 @@ Tor Project 列出的管道是 Google Play、F-Droid、官方網站與 GetTor。
 
 選哪一個取決於你的處境。平常在台灣，前兩個都可以，想避開 Google 帳號就用 F-Droid。所在地封鎖較嚴重時，Google Play 與 F-Droid 可能都連不上，往官方網站與 GetTor 找。
 
-Tor Project 的簽章驗證說明只涵蓋 Windows、macOS 與 Linux，沒有 Android 的步驟，[^4] 你取得 APK 之後很難用官方文件教的方式確認它沒被動過。能用 F-Droid 或 Google Play 就用，那兩個管道的完整性由商店負責，直接下載 APK 是它們都連不上時的備案。
+Tor Project 的簽章驗證說明只涵蓋 Windows、macOS 與 Linux，沒有 Android 的步驟[^4]。官方下載目錄替每個 APK 附了簽章檔（`.apk.asc`），熟悉桌面版驗證步驟的人可以在電腦上驗證。能用 F-Droid 或 Google Play 就用，那兩個管道的完整性由商店負責，直接下載 APK 是它們都連不上時的備案。
 
 ## 第一次啟動要處理的事
 
@@ -52,18 +52,22 @@ Tor Project 的簽章驗證說明只涵蓋 Windows、macOS 與 Linux，沒有 An
 
 ## iOS 只有 Onion Browser
 
-!!! warning "2026 年 8 月公開的 iOS IP 洩漏問題"
+!!! warning "iOS 上可能露出真實 IP 的情況"
 
-    研究人員在 2026 年 8 月公開 WebKit 的三個行為（DNS 預先擷取、passkey 相關的驗證請求、WebTransport）會繞過瀏覽器設定的代理直接連線，讓網站取得真實的 IP 位址，Onion Browser 也受影響。Onion Browser 的 Silver 安全等級會開啟 WebKit 的封閉模式、關掉 WebTransport，但另外兩個問題的報導沒有說明可以靠設定避開[^webkit-leak]。EFF 建議在 Apple 修補之前，不要在 iOS 上用 Onion Browser 做高度敏感的瀏覽[^ssd-mobile]。截至 2026 年 11 月，我們沒有查到 Apple 修補的確認，Apple 的修補狀態見[安全性更新發布頁](https://support.apple.com/en-us/100100){target="_blank"}，已遭利用的 iOS 漏洞整理在[作業系統與瀏覽器的已遭利用漏洞](../changelog/os-browsers.md)。
+    iOS 的瀏覽器都建立在 Apple 的 WebKit 上，部分連線會繞過 Tor，讓網站取得你的真實 IP 位址。敏感的瀏覽改用電腦或 Android，EFF 也建議在 Apple 修正之前，不要在 iOS 上用 Onion Browser 做高度敏感的瀏覽[^ssd-mobile]。
 
+    - **使用 App 內建的 Tor 時**：網站可以透過 WebRTC（網頁視訊通話用的技術）取得你的真實 IP，影音也不會走 Tor。Onion Browser 的開發者說明搭配 Orbot 比較安全，Orbot 會讓整支手機的連線都走 Tor[^ob-faq]
+    - **2026 年 8 月公開的三個問題**：DNS 預先擷取已經在 Onion Browser 3.4.1 修正。另外兩個（passkey 相關的驗證請求、WebTransport）依開發者的說明，在 Silver 與 Gold 安全等級會擋下[^ob-341][^webkit-leak]
+
+    一定要用 iOS 時，把 Onion Browser 與 iOS 更新到最新版，安全等級維持 Silver 或改成 Gold，不要用 Bronze，並安裝 Orbot 搭配使用。已遭利用的 iOS 漏洞整理在[作業系統與瀏覽器的已遭利用漏洞](../changelog/os-browsers.md)。
 
 Onion Browser 在 App Store 上架，開源，貢獻者包含 Mike Tigas、Benjamin Erhart 與 Guardian Project。它不是 Tor Project 的官方產品。
 
-- 流量走 Tor，`.onion` 位址打得開，你的網路業者看不到你連了哪個站
+- 網頁的流量走 Tor，可以開啟 `.onion` 位址，例外的情況見上方
 - 指紋抗性做不到桌面版的程度。同一個網站在不同時間把你的瀏覽器指紋比對成同一人的機率，比在桌面版 Tor Browser 上高
 - 更新節奏跟 Tor Project 的桌面版與 Android 版各自獨立
 
-在 iOS 上只想讀一個 `.onion` 頁面，Onion Browser 夠用，但在上方的 IP 洩漏問題修補之前，敏感的瀏覽請改用電腦或 Android。想在手機上維持一個不被關聯的身分，iOS 給不了那個保證。
+在 iOS 上只想讀一個 `.onion` 頁面，Onion Browser 夠用，敏感的瀏覽請改用電腦或 Android。想在手機上維持一個不被關聯的身分，iOS 給不了那個保證。
 
 ## 怎麼確認真的走在 Tor 上
 
@@ -77,7 +81,7 @@ Onion Browser 在 App Store 上架，開源，貢獻者包含 Mike Tigas、Benja
 
 ## 用手機幫別人連上 Tor 是另一回事
 
-自己讀 Tor 跟幫審查地區的人連上 Tor 是兩件事，後者手機做得到。瀏覽器分頁版的 [Snowflake](https://anoni.net/join/tor-snowflake/){target="_blank"} 在手機上效果有限，分頁進到背景之後 Android 經常直接中斷 WebRTC 連線。Tor Project 另外推出獨立的 Snowflake Volunteer App，用的是背景服務，可以設定只在 Wi-Fi 或只在充電時運作，那才是手機長期貢獻的做法。
+自己讀 Tor 跟幫審查地區的人連上 Tor 是兩件事，後者用手機就能做。瀏覽器分頁版的 [Snowflake](https://anoni.net/join/tor-snowflake/){target="_blank"} 在手機上效果有限，分頁進到背景之後 Android 經常直接中斷 WebRTC 連線。另有獨立的 Snowflake Volunteer App，由葡萄牙的 Bloco 開發、Tor Project 介紹[^snowflake-app]，用的是背景服務，可以設定只在 Wi-Fi 或只在充電時運作，那才是手機長期貢獻的做法。
 
 ## 接下來
 
@@ -107,5 +111,8 @@ Onion Browser 在 App Store 上架，開源，貢獻者包含 Mike Tigas、Benja
 [^2]: [Tor Browser for Android](https://support.torproject.org/mobile-tor/){target="_blank"} - Tor Project Support。原文列出 the Play Store, F-Droid, the Tor Project website and GetTor，系統需求是 Android 8.0 以上。
 [^3]: [How do I install Tor Browser for Android from F-Droid?](https://support.torproject.org/tormobile/tormobile-7/){target="_blank"} - Tor Project Support，含加入 Guardian Project 儲存庫的完整流程。
 [^4]: [How can I verify Tor Browser's signature?](https://support.torproject.org/tbb/how-to-verify-signature/){target="_blank"} - Tor Project Support，該頁只涵蓋 Windows、macOS 與 GNU/Linux。
+[^ob-faq]: [FAQs](https://onionbrowser.com/faqs){target="_blank"} - Onion Browser，2026-12-28 查看，頁面沒有標示日期。
+[^ob-341]: [Onion Browser 3.4.1](https://github.com/OnionBrowser/OnionBrowser/releases/tag/v3.4.1){target="_blank"} - Onion Browser，2026-08-11。
+[^snowflake-app]: [Snowflake Volunteer](https://blog.torproject.org/snowflake-volunteer-standalone-app-to-help-people-bypass-censorship/){target="_blank"} - Tor Project Blog。
 [^webkit-leak]: [Apple WebKit privacy leaks impact Tor, Psylo, and iCloud Private Relay](https://cyberinsider.com/apple-webkit-privacy-leaks-impact-tor-psylo-and-icloud-private-relay/){target="_blank"} - CyberInsider，2026-08-05。
 [^ssd-mobile]: [How to: Use Tor on Android and iPhone](https://ssd.eff.org/module/how-to-use-tor-on-android-and-iphone){target="_blank"} - EFF Surveillance Self-Defense，頁首的提醒。
