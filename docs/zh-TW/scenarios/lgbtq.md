@@ -60,8 +60,9 @@ region: [tw, hk]
 - **位置**：在手機的設定裡關閉 App 的「精確位置」，並在 App 裡隱藏距離。Grindr 隱藏距離之後仍會依距離排列使用者，對方可能推算出你的位置[^grindr-privacy]，所以不要在家裡、學校或公司打開 App
 - **照片**：先用看不到臉的照片，露臉的照片等建立信任之後再私下傳送。不要選日常帳號出現過的照片，傳送之前清除位置，並檢查背景裡的門牌、制服與窗景（見[檔案與照片交出前的處理](../tools/share-files.md)）
 - **自我介紹**：職業、學校、社團與常去的地方合在一起，就可以認出是誰。不要寫上 IG 等日常帳號，HIV 狀態這類健康資訊在填寫之前，先想過被截圖的後果
-- **付費**：信用卡帳單可能出現商店或 App 的名稱，可以改用 App Store 或 Google Play 的禮品卡
+- **付費**：信用卡帳單可能出現商店或 App 的名稱，可以改用 App Store 或 Google Play 的禮品卡。加入 Apple 的「家人共享」群組，而且群組開啟購買項目共享時，餘額不足的部分會向組織者收費[^apple-family-pay]，組織者通常是家長。還沒有準備讓家人知道的話，先不要在這個帳號上付費
 - **通訊錄**：不要允許 App 讀取，以免被推薦給認識的人
+- **帳號的刪除**：移除手機上的 App 不會刪除個人檔案，別人可能仍然看得見你。Grindr 要在 App 裡刪除個人檔案，付費訂閱另外取消[^grindr-delete]。9monsters 要到[官方的退出頁面](https://ninemonsters.com/zh-TW/withdrawal/form){target="_blank"}填寫註冊的信箱，並在一分鐘內按下確認信裡的按鈕，信箱跟家人共用時對方會看到這封信
 - **上線時間**：App 提供隱藏上線狀態的選項時就開啟，避免別人比對你的作息
 
 <span class="moved-anchor" id="常見-app-的提醒"></span><span class="moved-anchor" id="在地實務"></span>使用者較少的縣市或特定地區的 App，更容易遇到認識的人。擔心被認出時，可以把搜尋範圍設在平常不會去的地區，看到認識的人就先封鎖。各 App 的設定經常改版，安裝時把隱私與安全的選項逐項看過一次。
@@ -106,7 +107,7 @@ region: [tw, hk]
 聯合國會員國裡有 65 國把同性親密行為入罪，其中 7 國的法律定有死刑，另有 5 國是否適用死刑並不明確。至少 63 國另外限制談論性傾向與性別認同的言論[^1]，所以貼文、彩虹標誌與遊行的照片也可能有風險。部分國家處罰的對象包含跨性別者的穿著與外表。
 
 - <span class="moved-anchor" id="行前盤點目的地法律"></span><span class="moved-anchor" id="跟威脅模型結合"></span>**法律**：查 [ILGA World 的法律地圖](https://database.ilga.org/){target="_blank"}，轉機的國家也要查，因為班機取消時可能需要入境。外交部旅遊警示的燈號不代表同性親密行為是否合法。目的地在東亞或東南亞時，另外看[出差與研討會的數位準備](./asia-travel.md)
-- <span class="moved-anchor" id="入境前的裝置準備"></span><span class="moved-anchor" id="iMessage-與-Signal-雲端備份的兩面刃"></span><span class="moved-anchor" id="海關搜手機的法律灰區"></span>**手機**：照[裝置被檢查或拿走時的準備](../tools/device-checks.md)依序備份、暫停雲端同步，再登出用不到的帳號，刪除交友 App、相關的對話與照片、瀏覽紀錄與下載的檔案，並清空「最近刪除」。另外檢查信件簽名檔、行事曆的活動名稱、通訊軟體的群組名稱，以及皮夾或手機裡的會員卡
+- <span class="moved-anchor" id="入境前的裝置準備"></span><span class="moved-anchor" id="iMessage-與-Signal-雲端備份的兩面刃"></span><span class="moved-anchor" id="海關搜手機的法律灰區"></span>**手機**：照[裝置被檢查或拿走時的準備](../tools/device-checks.md)依序備份、暫停雲端同步，再登出用不到的帳號，刪除交友 App、相關的對話與照片、瀏覽紀錄與下載的檔案，並清空「最近刪除」。只刪除 App 時個人檔案仍在平台上，不想在旅途中被找到的話，出發前另外處理[帳號](#交友-app-與位置-metadata)。另外檢查信件簽名檔、行事曆的活動名稱、通訊軟體的群組名稱，以及皮夾或手機裡的會員卡
 - <span class="moved-anchor" id="乾淨手機策略"></span>**另一支手機**：目的地會對同性親密行為判刑，或你的身分在當地有風險時，日常的手機留在家裡，帶一支用新帳號設定、只裝這一趟需要的 App 的手機，例如地圖、翻譯、訂房與 Signal（見[另一支手機的準備](../tools/device-checks.md#另一支手機的準備)）
 - **公開的帳號**：掛本名的社群帳號有相關內容時，出發前改成不公開
 - **證件**：證件上的性別或照片跟外表不一致的人，先向本國派駐當地的館處，或熟悉當地情況的跨性別團體詢問風險，以及是否適合隨身攜帶醫療文件
@@ -164,3 +165,5 @@ region: [tw, hk]
 [^hk-stalking]: [Stalking](https://familyclic.hk/en/category/topics/daily-lives-legal-issues/stalking/){target="_blank"} - Family CLIC。
 [^apple-purchase]: [「家人共享」運作機制](https://support.apple.com/zh-tw/105062){target="_blank"} - Apple 支援。
 [^hk-dcrvo]: [家庭暴力受害者的保障](https://www.clic.org.hk/zh/topics/familyMatrimonialAndCohabitation/protectionForVictimsInDomesticViolence){target="_blank"} - 社區法網（CLIC）。
+[^apple-family-pay]: [在 iPhone 或 iPad 上透過「家人共享」共享 App 和購買項目](https://support.apple.com/zh-tw/108774){target="_blank"} - Apple 支援，查證日 2026-12。
+[^grindr-delete]: [How to delete your account](https://help.grindr.com/hc/en-us/articles/1500008669141-How-to-delete-your-account){target="_blank"} - Grindr，依 2026-11-25 的網頁存檔查證。
