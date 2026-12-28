@@ -10,7 +10,7 @@ icon: material/currency-btc
 
 There is no neutral place that lays these assets out side by side. Privacy Guides covers Monero well and stops there, because for its threat model that is the honest answer. The "X versus Y coin" results that fill a search are mostly exchange marketing. This page builds the axis the comparison is missing: a single line from fully transparent to private by default, with each asset placed on it, and a clear statement of what is actually exposed at each point.
 
-This is a properties-and-risk explainer. It describes what each design reveals and conceals, and the legal, seizure, and delisting risks that come with each. It is not a guide to evading law enforcement, sanctions, or money-laundering controls, and it does not give operational steps for doing so. Mixing and coordination services in particular carry real criminal exposure in many jurisdictions; the enforcement cases are summarized below.
+This is a properties-and-risk explainer. It describes what each design reveals and conceals, and the legal, seizure, and delisting risks that come with each. It is not a guide to evading law enforcement, sanctions, or money-laundering controls, and it does not give operational steps for doing so. Nor does it recommend an asset or a wallet: for small payments and donations, cash is usually simpler (see [why anonymous payments matter](../basics/payments-anonymity.md)). Mixing and coordination services in particular carry real criminal exposure in many jurisdictions; the enforcement cases are summarized below.
 
 !!! info "Why this page exists"
 
@@ -78,7 +78,7 @@ The chain shows "a one-time address received a hidden amount, spent by one of 16
 The trade-off is acquisition friction and shrinking exchange support. Privacy by default is precisely what makes Monero hard for a regulated exchange to keep listed:
 
 - Major KYC exchanges have moved to delist XMR. **Binance** completed a global delisting in early 2024; **Kraken** removed Monero for European Economic Area customers in late 2024 under MiCA-driven anti-money-laundering pressure, converting leftover balances to BTC; **OKX** delisted it alongside other privacy assets in January 2024.[^6]
-- That pressure is why getting Monero increasingly happens through DEX (such as Haveno), P2P platforms, or atomic swaps from BTC, rather than a mainstream exchange order. The strength of the design and the narrowness of the legal on-ramp are the same fact seen from two sides.
+- Buying, holding, and selling it all take more effort than most people need. Everyday small payments and donations do not call for it, so this page does not cover how to acquire it.
 
 ## Pointers: Lightning, CoinJoin, and mixers
 
@@ -111,7 +111,7 @@ None of this is legal advice. It is a map of where the exposure sits so the choi
 
 ## Where to go from here
 
-- [Privacy Guides on cryptocurrency](https://www.privacyguides.org/en/cryptocurrency/){target="_blank"} for the canonical, regularly updated recommendation on which asset and wallet to use, and why.
+- [Privacy Guides on cryptocurrency](https://www.privacyguides.org/en/cryptocurrency/){target="_blank"} for a regularly updated technical assessment of each asset.
 - The [Monero technical specification](https://docs.getmonero.org/technical-specs/){target="_blank"} and the Electric Coin Company's [Halo on Zcash explainer](https://electriccoin.co/blog/technical-explainer-halo-on-zcash/){target="_blank"} for the cryptography behind the privacy-by-default and privacy-optional ends of the axis.
 - [Anonymity, privacy, pseudonymity, and confidentiality](../basics/anonymity-vs-privacy.md) for why "pseudonymous" (an address is not a name until it is) is the right word for a public chain, not "anonymous."
 - [Why metadata matters](../basics/metadata.md) for the network-layer dimension that no choice of asset addresses on its own.
