@@ -27,7 +27,7 @@ Cell-site simulators (IMSI catchers, or Stingrays) are portable fake towers that
 
 ## Wi-Fi and Bluetooth
 
-Both broadcast hardware (MAC) addresses that nearby receivers can see. Modern iOS and Android randomize the address used when scanning, but phones often keep a stable address with networks they join, so a network operator can recognize a returning device. iOS 18 and later rotate it roughly every two weeks, and Android offers randomized MACs per network. If this worries you, turn Wi-Fi and Bluetooth off temporarily[^ssd-loc]. Trackers planted on you are a separate problem, covered in [detecting and handling Bluetooth trackers](../tools/bluetooth-tracker.md).
+Both broadcast hardware (MAC) addresses that nearby receivers can see. Modern iOS and Android randomize the address used when scanning, but phones often keep a stable address with networks they join, so a network operator can recognize a returning device. An iPhone keeps one fixed private address on networks that use WPA2 or stronger, and by default rotates it every two weeks only on open or weakly secured ones. You can set Private Wi-Fi Address to Rotating for each network[^apple-wifi]. Android offers randomized MACs per network. If this worries you, turn Wi-Fi and Bluetooth off temporarily[^ssd-loc]. Trackers planted on you are a separate problem, covered in [detecting and handling Bluetooth trackers](../tools/bluetooth-tracker.md).
 
 ## Apps, ads, and web browsing
 
@@ -45,7 +45,11 @@ Fingerprint and face data stay encrypted in isolated hardware on the phone and d
 
 ## Malware, burners, and seized phones
 
-Phone malware can read messages, turn on the microphone or camera, and read Signal or WhatsApp messages as they are displayed. Lockdown Mode and Google's Advanced Protection Program raise the bar, and a Faraday bag blocks every signal even from a compromised phone[^ssd-other]. See [preventing and handling malware](../tools/malware.md).
+Phone malware can read messages, turn on the microphone or camera, and read Signal or WhatsApp messages as they are displayed. Lockdown Mode on iPhone and Advanced Protection in the system settings of Android 16 and later raise the bar. Advanced Protection blocks apps from unknown sources, stops apps installed from an APK from updating, and turns off 2G[^android-ap]. Google's similarly named Advanced Protection Program protects your Google account and does not harden the phone. A Faraday bag blocks every signal even from a compromised phone[^ssd-other]. See [preventing and handling malware](../tools/malware.md).
+
+Your phone usually will not show that someone is looking up its location. You can check app permissions and location sharing yourself (steps 4 and 7 of [phone privacy settings](../tools/phone-privacy-settings.md)), and phones alert you to compatible [Bluetooth trackers](../tools/bluetooth-tracker.md). Location through cell towers happens on the carrier's side and leaves no sign on the phone. If you suspect a partner or family member, do not turn off sharing or remove a tracker yet. Read [domestic violence and digital safety](../scenarios/domestic-violence.md) first.
+
+If Apple believes someone is being targeted by mercenary spyware, it shows a threat notification on the Lock Screen and in Settings and sends an email. A real notification never asks you to click a link, install an app, or give a password. To check one, sign in at account.apple.com, where a real one also appears at the top of the page[^apple-threat]. Then contact the [Access Now Digital Security Helpline](https://www.accessnow.org/help/){target="_blank"}.
 
 Burner phones are hard to use well: carriers see which SIM was in which handset (eSIMs too), devices that travel together can be linked, and calling the same people from a new number gives it away. At minimum, never reuse SIMs or handsets, never carry devices together or use them in the same places, and never call the same contacts[^ssd-other]. In Taiwan, prepaid SIM cards also require real-name registration.
 
@@ -68,3 +72,6 @@ Adapted from five guides in EFF's [Surveillance Self-Defense](https://ssd.eff.or
 [^ssd-other]: [Mobile Phones: Other Surveillance Techniques](https://ssd.eff.org/module/mobile-phones-malware){target="_blank"} - EFF Surveillance Self-Defense, last reviewed 2024-11-05.
 [^cna]: [刑事局破首宗假冒「111」政府簡訊騙個資 逮2嫌](https://www.cna.com.tw/news/asoc/202411220166.aspx){target="_blank"} - Central News Agency (Chinese), 2024-11-22.
 [^aosp-2g]: [Disable 2G](https://source.android.com/docs/security/features/cellular-security/disable-2g){target="_blank"} - Android Open Source Project.
+[^apple-wifi]: [Use private Wi-Fi addresses on Apple devices](https://support.apple.com/en-us/102509){target="_blank"} - Apple Support.
+[^android-ap]: [Improve device security with Advanced Protection for Android](https://support.google.com/android/answer/16339980?hl=en){target="_blank"} - Android Help.
+[^apple-threat]: [About Apple threat notifications and protecting against mercenary spyware](https://support.apple.com/en-us/102174){target="_blank"} - Apple Support.

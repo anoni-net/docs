@@ -61,16 +61,16 @@ There is an irony worth naming: GrapheneOS runs only on Google's own hardware wh
 
 ## What this looks like in the Asia-Pacific
 
-- **Getting the hardware**: Pixel is sold officially in Taiwan through the Google Store and local carriers, and availability across the rest of the region varies considerably, with parallel imports still the route in several markets. Check the official [FAQ](https://grapheneos.org/faq){target="_blank"} that the model is supported before buying, and with a used device confirm the bootloader is not permanently locked, which carrier-contract phones commonly are and which cannot be undone
+- **Getting the hardware**: Pixel is sold officially in Taiwan through the Google Store and local carriers, and availability across the rest of the region varies considerably, with parallel imports still the route in several markets. Check the official [FAQ](https://grapheneos.org/faq){target="_blank"} for the model and how long it will be supported. The project recommends buying only a Pixel 8 or later. Updates end in July 2027 for the Pixel 6a and in October 2027 for the Pixel 7 and 7 Pro, so skip those when buying used[^gos-devices]. Pixel 11 models have experimental support for now. With a used phone, also confirm that the bootloader can be unlocked, which some carrier phones, mostly from the US, do not allow
 - **App lockout in practice**: banking, government, and enterprise verification apps increasingly use attestation, a background check that the phone is in a manufacturer-approved state, so some will refuse to run. For anyone whose phone is their primary internet device, the move is worth planning around a list of daily-essential apps first
-- **Sideloading restrictions are approaching**: Google is introducing a developer verification requirement for sideloaded applications, announced in August 2025 and enforced through a Play services component on certified devices running Android 7 or later rather than through any single OS version. Requirements take effect on 30 September 2026 in Brazil, Indonesia, Singapore, and Thailand, expanding globally in 2027. Two of the four first-wave countries are in this region, and while Taiwan is not among them, policies like this tend to widen to neighbouring markets
+- **Sideloading restrictions are approaching**: Google is introducing a developer verification requirement for sideloaded applications, announced in August 2025 and enforced through a Play services component on certified devices running Android 8 or later[^android-verify]. Requirements took effect on 30 September 2026 in Brazil, Indonesia, Singapore, and Thailand. The global rollout starts in January 2027 and widens to all installation sources over the following months[^android-verify-2027]
 - All three point at the same question: who decides what system runs on a phone you bought, and what you may install on it. GrapheneOS keeps an option open outside the manufacturer's system
 
 ## Common questions
 
 ??? question "Do I have to buy a Pixel?"
 
-    In practice, currently yes. Only Pixel meets the re-lockable bootloader, secure element, full verified boot, and long-term update requirements together. The Motorola partnership announced in March 2026 may provide options later, without announced models or dates, so using GrapheneOS today means a supported Pixel.
+    In practice, currently yes. Only Pixel meets the re-lockable bootloader, secure element, full verified boot, and long-term update requirements together. The first Motorola model is the Signature 27. The phone is already on sale, but official GrapheneOS support is due in early 2027[^gos-moto], so you cannot install it on one yet.
 
 ??? question "Can I still use Google Maps and Gmail?"
 
@@ -82,7 +82,9 @@ There is an irony worth naming: GrapheneOS runs only on Google's own hardware wh
 
 ??? question "Do banking and government apps work?"
 
-    It depends on the category. Messaging, browsing, and most general apps work through sandboxed Google Play. The ones most likely to be blocked are banking, government, and payment apps using attestation such as Play Integrity, which may treat GrapheneOS as failing and refuse to run. Community reports on apps specific to Taiwan are still thin, so the reliable approach is listing the apps you cannot do without, searching the [GrapheneOS forum](https://discuss.grapheneos.org/){target="_blank"} for existing reports, and keeping an old phone available until the critical ones are confirmed working.
+    It depends on the category. Messaging, browsing, and most general apps work through sandboxed Google Play. The ones most likely to be blocked are banking, government, and payment apps using attestation such as Play Integrity, which may treat GrapheneOS as failing and refuse to run. 
+
+    PrivSec maintains a [banking app compatibility list](https://privsec.dev/posts/android/banking-applications-compatibility-with-grapheneos/){target="_blank"} by country, including Taiwan. The reports come from users, GrapheneOS does not guarantee them[^gos-bank], and an app update can change the result. List the apps you use every day and look each one up. Search the [GrapheneOS forum](https://discuss.grapheneos.org/){target="_blank"} for anything missing, and keep an old phone until you have confirmed that transfers and payments work.
 
 ??? question "How does it compare with LineageOS, CalyxOS, and /e/OS?"
 
@@ -90,7 +92,7 @@ There is an irony worth naming: GrapheneOS runs only on Google's own hardware wh
 
 ## Next steps
 
-Installation flashes a Pixel from a computer using the official [web installer](https://grapheneos.org/install/web){target="_blank"}, which walks through the steps in the browser, can be retried if something fails partway, will not brick the phone if you follow the steps, and guides you through re-locking the bootloader. Work out your threat model first, then decide whether and how to use sandboxed Google Play.
+Installation flashes a Pixel from a computer using the official [web installer](https://grapheneos.org/install/web){target="_blank"}, which walks through the steps in the browser and guides you through re-locking the bootloader. Unlocking and re-locking the bootloader each erase everything on the phone, so back it up first[^gos-install]. You need a USB cable and a computer with a Chromium-based browser such as Chrome or Edge. Do not use an incognito window, which usually lacks the storage to unpack the system files. Turn on OEM unlocking in the phone's developer options before you start[^gos-install]. Work out your threat model first, then decide whether and how to use sandboxed Google Play.
 
 Hardening the mobile OS is one part of a whole. [Tor](./what-is-tor.md) at the connection layer, [secure messaging compared](./messaging-comparison.md) at the communication layer, and [getting started with password managers](./password-manager.md) at the account layer combine according to your own threat model.
 
@@ -112,3 +114,9 @@ Hardening the mobile OS is one part of a whole. [Tor](./what-is-tor.md) at the c
 - [:material-key-outline: Getting started with password managers](./password-manager.md)
 
 </div>
+[^gos-devices]: [Frequently Asked Questions](https://grapheneos.org/faq){target="_blank"} - GrapheneOS; recommended models and end-of-support dates, checked December 2026.
+[^gos-moto]: [Support timeline for the Signature 27](https://grapheneos.social/@GrapheneOS/117810180710232363){target="_blank"} - GrapheneOS, 2026-12-19.
+[^gos-bank]: [Usage guide](https://grapheneos.org/usage){target="_blank"} - GrapheneOS; says the list is maintained by a third party and is not guaranteed.
+[^gos-install]: [Web installer](https://grapheneos.org/install/web){target="_blank"} - GrapheneOS, checked December 2026.
+[^android-verify]: [Developer verification FAQ](https://developer.android.com/developer-verification/guides/faq){target="_blank"} - Android Developers.
+[^android-verify-2027]: [Global timeline for Android developer verification](https://developer.android.com/blog/posts/android-developer-verification-2027){target="_blank"} - Android Developers Blog, 2026-11-19.

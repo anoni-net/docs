@@ -15,7 +15,7 @@ icon: material/email-multiple-outline
     - 一个信箱底下产生多个对外地址，每个服务给一个。泄露时看收件地址就知道是哪一家流出去的
     - 加号子地址（`you+shop@gmail.com`）挡不住任何人，把加号后面删掉就还原成本尊
     - 转发服务把往来记录集中到一家运营商手上，信任的总量没有变少，换了受托对象
-    - 自有域名的 catch-all 门槛最高，而且域名注册资料公开可查，等于把真名贴在所有别名旁边
+    - 自有域名的 catch-all 门槛最高，而且域名注册资料可能公开，真名会跟所有别名连在一起
     - 银行、券商、政府这类已经掌握你实名资料的服务，别名换不到身分隔离
 
 ## 别名运作起来是什么样子
@@ -67,11 +67,11 @@ icon: material/email-multiple-outline
 |---|---|---|---|---|
 | [DuckDuckGo Email Protection](https://duckduckgo.com/email/){target="_blank"} | 不限数量，地址在 `@duck.com` | 没有付费方案 | 没有，改以不保存信件与标头的声明代替[^ddg-privacy] | DuckDuckGo，美国 |
 | [SimpleLogin](https://simplelogin.io/){target="_blank"} | 10 个别名、1 个收件信箱 | 解锁无限别名、自有域名、catch-all[^sl-pricing] | 付费方案支持 PGP | Proton，瑞士 |
-| [addy.io](https://addy.io/){target="_blank"} | 10 个别名、每月 10 MB 转发流量 | 分 Lite 与 Pro 两级，额度见官网 | 所有方案都支持[^addy-faq] | 准据法英格兰与威尔士，服务器在荷兰[^addy-legal] |
-| [Firefox Relay](https://relay.firefox.com/){target="_blank"} | 5 个遮罩地址 | 分两级，低阶给无限遮罩与自定子域名，高阶再加号码遮罩。供应范围 34 个国家与地区，不含台湾[^relay] | 没有 | Mozilla，美国 |
+| [addy.io](https://addy.io/){target="_blank"} | 自己子域名上的别名不限数量，共用域名的随机别名 10 个，每月 10 MB 转发流量，不能用别名回信[^addy-faq] | 分 Lite 与 Pro 两级，额度见官网 | 所有方案都支持[^addy-faq] | 准据法英格兰与威尔士，服务器在荷兰[^addy-legal] |
+| [Firefox Relay](https://relay.firefox.com/){target="_blank"} | 5 个遮罩地址，不能用别名回信[^relay-faq] | 分两级，低阶给无限遮罩与自定子域名，高阶再加号码遮罩。供应范围 34 个国家与地区，不含台湾[^relay] | 没有 | Mozilla，美国 |
 | Apple Hide My Email | 没有，需要 iCloud+ 订阅 | 随 iCloud+ 提供[^apple-hme] | 没有 | Apple，美国 |
 
-免费额度够不够用，DuckDuckGo 不限数量，其余是 5 到 10 个。要不要加密转发，addy.io 免费方案就有，SimpleLogin 要付费，其余三家没有。受托对象落在哪一国，担心对手走司法途径调数据的话，这一栏比价格重要。
+免费额度够不够用，DuckDuckGo 不限数量，addy.io 只限制共用域名的别名，其余是 5 到 10 个。addy.io 自己子域名上的别名都带着同一个用户名，彼此可以连在一起，需要隔离身份时改用共用域名。要不要加密转发，addy.io 免费方案就有，SimpleLogin 要付费，其余三家没有。受托对象落在哪一国，担心对手走司法途径调数据的话，这一栏比价格重要。
 
 DuckDuckGo 另外会移除信件里的追踪像素，也就是嵌在信里的一张看不见的图片，用来回报你有没有打开信件。addy.io 官方声明里「不留存」的对象是信件内容，转发服务要运作就得知道哪个别名收到谁寄来的信，收发记录那一层的保留期限要另外看隐私政策。addy.io 也能自建，前提是你维护得动一台装了 Postfix（处理收发信的服务器软件）的机器，官方另提供 Docker 容器版本，没有服务器经验就用官方托管的版本，功能一样。
 
@@ -87,7 +87,7 @@ Apple 的 Hide My Email 整合在 Safari 的表单自动填入、Mail 与「用 
 
 catch-all 对还没被使用的地址一律照收，机器人随机猜测的地址寄来的信会全数落地，垃圾信量通常比原本的信箱高出一截。原本的困扰就是收件箱太吵的话，catch-all 会让情况变糟。
 
-域名注册资料（WHOIS）默认公开可查，注册人姓名、地址与联络信箱都在里面，等于把真名贴在所有别名旁边。需要隐藏身分的话，注册时务必加购注册商提供的隐私保护，或改用默认就代为隐码的注册商，确认过再开始用。
+域名注册资料（WHOIS）里有注册人的姓名、地址与联系邮箱，公开多少依域名种类与注册商而不同，`.com` 这类域名由注册商依规定与法律决定是否隐藏[^icann-rdds]。注册之后先查一次自己的域名，仍然显示姓名的话，打开注册商的隐私保护再开始使用。注册商一定持有真实资料，依法调取时仍会交出。
 
 同一个域名底下的别名彼此可连。`bank@example.com` 与 `dating@example.com` 共用一个域名，看到其中一个的人就知道另一个存在，加上公开的注册资料与有服务专门保存的域名设置变更历史，整组地址可以连回同一个人。抗垃圾信与泄露溯源时无所谓，做身分隔离时会直接毁掉隔离。[怎么维持多个网络身分](../basics/multiple-identities.md) 的次要层要用自有域名的话，域名必须另外注册、注册人资料独立、且不与长期层共用。
 
@@ -104,7 +104,7 @@ catch-all 对还没被使用的地址一律照收，机器人随机猜测的地�
 | 搬家难度 | 换转发商等于换掉所有地址 | 改 MX 指向新服务 | 别名跟着账号一起消失 |
 | 被服务商挡掉 | 常见，共用域名被个别网站误判 | 少见 | 视域名而定 |
 | 别名彼此可连 | 随机字符串产生时不易连 | 同域名，可连 | 视产生方式而定 |
-| 注册资料是否公开 | 否 | 是，WHOIS 查得到注册人姓名与地址 | 否 |
+| 注册资料是否公开 | 否 | 依域名种类与注册商而不同，注册后先查一次 | 否 |
 | 适合 | 一般日常账号隔离 | 长期经营且能管 DNS 的人 | 已在该生态系内的使用者 |
 
 ## 加号子地址挡不住任何人
@@ -138,7 +138,7 @@ catch-all 对还没被使用的地址一律照收，机器人随机猜测的地�
 - **需要验证身分的服务**：银行、券商、电信、政府系统本来就掌握你的身分证号与手机号（金融业把这套查验称为 KYC，认识你的客户），别名在这些地方换不到身分隔离，顶多帮你抓出泄露是从哪一家来的
 - **有强制力的对手**：法院命令、检警调查或公司内部调查可以直接向转发商索取数据，别名挡不住。要看的是转发商在哪个司法管辖地、有没有开加密转发，见上一节
 - **被服务商挡掉**：转发服务的共用域名常被误判为一次性信箱。SimpleLogin 为此设了回报管道，收到回报后逐一与网站联系要求解除封锁，官方文件里写的绕法是改用自己的子域名或自有域名[^sl-block]。主流的 `disposable-email-domains` 封锁清单有意区隔两者，收录的 8,347 个域名里（2026-08-24 查）不含 `duck.com`、`addy.io`、`mozmail.com` 等转发域名。该项目要求提交者附上「该域名可产生一次性地址」的截图才收[^ded]。挡人的是各家自定的规则，不是这份公开清单
-- **回信路径**：直接在自己的信箱按回复会露出真实地址。转发商的做法是给每个通信对象一组代发地址（reverse-alias），你回信给它、它再用你的别名转出去，位置在转发商的别名管理页面，转发进来的信件里通常也附了一个可直接回复的地址
+- **回信路径**：SimpleLogin、DuckDuckGo 与 Apple 转发进来的邮件可以直接按回复，对方看到的是别名[^reply]。addy.io 的免费方案无法用别名回信，邮件不会送达[^addy-faq]。Firefox Relay 只有付费方案可以回信，而且回复时加上抄送或密送会露出真实地址[^relay-faq]。从自己的邮箱另外写一封新邮件给对方，不管用哪一家都会露出真实地址，要主动发邮件时，先到转发商的别名管理页面取得代发地址（reverse-alias）
 - **账号救援**：拿别名当救援信箱的服务，别名一关就救不回账号。关闭之前先确认没有服务依赖它
 - **转发商本身的存续**：服务停止运营或封锁你的账号时，共用域名的地址全部失效。长期经营的身分放自有域名比较安全
 
@@ -146,7 +146,7 @@ catch-all 对还没被使用的地址一律照收，机器人随机猜测的地�
 
 电子发票手机条码申请时要填手机号与 email 两项，email 收验证信[^einvoice]。手机号在台湾已经实名，别名在这里换不到身分隔离，换到的是财政部系统泄露时你知道是它流出去的。对方已经握有你的实名资料，别名剩下的价值就是溯源。
 
-个资法 2025 修法给了个人更明确的查询、更正、删除权，以及向个保会申诉的管道（见社区首页的 [台湾个资法 2025 修法](https://anoni.net/zh-cn/join/privacy-guide/pdpa/){target="_blank"}）。查询、更正、删除权要行使得出来，前提是你说得出对象是谁。别名把「我的地址不知道被谁卖了」变成「这个地址只给过某某公司」，是行使权利时拿得出来的具体事证。
+依台湾《个人资料保护法》第 3 条，你可以向业者查询、更正，并要求删除自己的资料[^pdpa]。2025 年的修正条文还没有指定施行日期，独立的主管机关也还没有成立（见社区首页的 [台湾个资法 2025 修法](https://anoni.net/zh-cn/join/privacy-guide/pdpa/){target="_blank"}）。要行使这些权利，前提是知道该找哪一家业者。别名把「我的地址不知道被谁卖了」变成「这个地址只给过某某公司」，是行使权利时拿得出来的具体事证。
 
 电商、外卖、购票、健身房会员这类会发促销信也会泄露的服务，每家一个别名收益最高。银行、券商、报税、医保这类需要长期稳定且不能失联的服务，用本尊地址，别为了隔离让自己收不到重要通知。
 
@@ -190,7 +190,7 @@ Proton 有非营利组织折扣，涵盖 Mail、Drive、VPN、Pass 的商务版�
 
 1. 先查有没有其他服务拿它当救援信箱或两步验证的备援管道。查法是在信箱里搜索这个地址收过的验证信与密码重设信，发件方就是依赖它的服务，逐一登录把联络地址换掉
 2. 到该服务把账号地址改成新别名，完成验证信确认新地址真的收得到
-3. 回转发商把旧别名设成停用，不要删除。停用的别名继续挡住寄信，删除之后共用域名的字符串有机会被别人重新注册
+3. 回转发商把旧别名设成停用，不要删除。停用的别名可以随时重新打开，删除之后多半无法恢复[^alias-delete]，日后才发现有服务依赖它就来不及了
 4. 自有域名的话，到信箱服务的收件规则设置加一条把该地址丢进垃圾箱，catch-all 不会因为你不再使用就停止接收
 
 [家暴幸存者的数字准备](../scenarios/domestic-violence.md) 描述的离开后重建身分，用得上同一套流程。停用别名时，服务不会主动通知对方。之后的邮件有的服务直接丢弃，有的会退信，对方收到退信就可能察觉你更换了地址，所以停用的时机要跟其他更动一起排进安全计划。
@@ -247,3 +247,8 @@ Proton 有非营利组织折扣，涵盖 Mail、Drive、VPN、Pass 的商务版�
 [^proton-nonprofit]: [Nonprofit discount](https://proton.me/business/nonprofit-discount){target="_blank"} - Proton 商务方案的非营利折扣页，资格叙述与需联系业务取得报价在此页。
 [^proton-vault]: [Share vaults in Proton Pass](https://proton.me/support/pass-browser-share){target="_blank"} - Proton 支持文件，共享密钥库拥有者删除账号会连带删除整个密钥库的说明在此页。
 [^bw-gen]: [Username Generator](https://bitwarden.com/help/generator/){target="_blank"} - Bitwarden 说明文件，六家转发服务的整合清单在此页。
+[^relay-faq]: [Firefox Relay FAQ](https://relay.firefox.com/faq/){target="_blank"} - Mozilla，回信限制与抄送的说明，查证日 2026-12。
+[^reply]: [SimpleLogin FAQ](https://simplelogin.io/faq/){target="_blank"}、[DuckDuckGo 的回信说明](https://duckduckgo.com/duckduckgo-help-pages/email-protection/duck-addresses/how-do-i-reply-from-my-duck-address){target="_blank"}与 [Apple 的隐藏邮件地址说明](https://support.apple.com/guide/icloud/what-you-can-do-with-icloud-and-hide-my-email-mme38e1602db/icloud){target="_blank"}，查证日 2026-12。
+[^icann-rdds]: [Registration Data Policy](https://www.icann.org/en/contracted-parties/consensus-policies/registration-data-policy){target="_blank"} - ICANN。
+[^pdpa]: [個人資料保護法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021){target="_blank"} - 台湾全国法规数据库，查证日 2026-12。
+[^alias-delete]: [Delete an alias](https://simplelogin.io/docs/getting-started/delete-alias/){target="_blank"} - SimpleLogin，删除之后同一个地址不能再使用。

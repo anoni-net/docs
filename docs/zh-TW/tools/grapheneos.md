@@ -26,7 +26,7 @@ GrapheneOS 的功能可以分成三組：縮減攻擊面、減少對 Google 的�
 ### 縮減攻擊面
 
 - **hardened_malloc**：GrapheneOS 自製的記憶體分配器，針對最常見的一類漏洞（記憶體破壞）做防禦，從底層降低被攻破的機會。
-- **MTE（Memory Tagging Extension，記憶體標記）**：ARM 的硬體功能，能在程式誤用記憶體時當場攔截，把可能的入侵擋在造成傷害之前。需要 Pixel 8 系列之後的 ARMv9 晶片才支援。在支援的機型上，系統層預設啟用。含原生程式碼（native code）的第三方 app 則預設不開，使用者可自行到 Settings 開啟。
+- **MTE（Memory Tagging Extension，記憶體標記）**：ARM 的硬體功能，能在程式誤用記憶體時當場攔截，把可能的入侵擋在造成傷害之前。需要 Pixel 8 系列之後的 ARMv9 晶片才支援。在支援的機型上，系統層預設啟用。自行安裝的 app 只對已知相容的預設啟用，其他的可以到 Settings 開啟。
 - **Vanadium 瀏覽器**：強化版的 Chromium，預設關閉 JavaScript JIT（一種把網頁程式即時編譯加速的機制，也是常見的攻擊入口），可逐站打開。少數互動密集的網頁速度會略慢，可針對該網站單獨開啟。
 - **verified boot 與重鎖 bootloader**：安裝完成後，GrapheneOS 會引導你把 bootloader 重新鎖回並關掉 OEM 解鎖，完整啟用 verified boot（開機時逐層驗證系統沒被竄改）。
 - **Auditor app**：用手機的安全晶片，對韌體與系統的真偽和完整性做硬體層級的驗證，確認沒被動過手腳。
@@ -63,16 +63,16 @@ GrapheneOS 目前只能運作於 Google 自家的 Pixel 上，但它要對付的
 
 ## 在台灣與正體中文社群的補充
 
-- **取得管道**：Pixel 在台灣有官方銷售，Google 商店與中華電信、台灣大哥大、神腦、momo、PChome、蝦皮等通路都買得到。區域內其他市場的供應狀況差異不小，中國大陸與港澳沒有行貨，仍需仰賴水貨、海外代購或出國時自行購入。買之前先到官方 [FAQ](https://grapheneos.org/faq){target="_blank"} 確認那台是 GrapheneOS 支援的型號，二手機要特別確認 bootloader 沒有被鎖死（電信商綁約機常鎖住 bootloader，一旦鎖住就無法解鎖刷機）。
+- **取得管道**：Pixel 在台灣有官方銷售，Google 商店與中華電信、台灣大哥大、神腦、momo、PChome、蝦皮等通路都有販售。區域內其他市場的供應狀況差異不小，中國大陸與港澳沒有行貨，仍需仰賴水貨、海外代購或出國時自行購入。買之前先到官方 [FAQ](https://grapheneos.org/faq){target="_blank"} 確認型號與支援期限。官方只建議購買 Pixel 8 以後的機型，Pixel 6a 的更新到 2027 年 7 月、Pixel 7 與 7 Pro 到 2027 年 10 月為止，買二手機時不要選[^gos-devices]。Pixel 11 系列目前屬於實驗性支援。二手機另外要確認 bootloader 可以解鎖，部分國外的電信商綁約機無法解鎖。
 - **app 鎖定的實際衝擊**：銀行、政府、企業驗證類 app 越來越常用 attestation（裝置認證，檢查手機是否處於原廠認可的狀態）檢查裝置，GrapheneOS 使用者可能遇到某些 app 拒絕執行。對把手機當主要上網裝置的在地使用者，轉用前要先確認每天必用的 app 有哪些可能受影響、自己能否接受，再決定是否轉移。
-- **側載限制正在逼近**：Google 在 2025 年 8 月宣布對側載應用程式要求「開發者驗證」，執行方式是認證裝置上的 Play services 元件，涵蓋 Android 7 以上，不綁定單一 Android 版本。2026 年 9 月 30 日先在巴西、印尼、新加坡、泰國生效，2027 年推向全球。首批四國有兩個在這個區域，台灣雖不在首批，但這類政策通常會逐步擴大到鄰近地區。
+- **側載限制正在逼近**：Google 在 2025 年 8 月宣布對側載應用程式要求「開發者驗證」，執行方式是認證裝置上的 Play services 元件，涵蓋 Android 8 以上[^android-verify]。2026 年 9 月 30 日先在巴西、印尼、新加坡、泰國生效，2027 年 1 月起推行到全球，之後的幾個月逐步擴大到所有安裝來源[^android-verify-2027]，台灣也在範圍內。
 - 取得管道、app 鎖定、側載限制，指向的都是同一件事，誰有權決定你買來的手機上能執行什麼系統、能裝什麼 app。GrapheneOS 讓使用者在原廠系統之外仍然有選擇。
 
 ## 常見問題
 
 ??? question "我一定要買 Pixel 嗎？"
 
-    目前實務上幾乎是。只有 Pixel 同時滿足 GrapheneOS 要求的可重鎖 bootloader、安全晶片、完整 verified boot 與長期更新。2026 年 3 月宣布的 Motorola 合作目標是 2027 年的硬體，具體機型還沒公布，現在要用 GrapheneOS 仍要準備一台支援的 Pixel。
+    目前實務上幾乎是。只有 Pixel 同時滿足 GrapheneOS 要求的可重鎖 bootloader、安全晶片、完整 verified boot 與長期更新。跟 Motorola 合作的第一款是 Signature 27，手機已經上市，GrapheneOS 的正式支援預定在 2027 年初[^gos-moto]，現在買來還不能安裝。
 
 ??? question "安裝 GrapheneOS 後，還能使用 Google 地圖、Gmail 嗎？"
 
@@ -84,7 +84,11 @@ GrapheneOS 目前只能運作於 Google 自家的 Pixel 上，但它要對付的
 
 ??? question "銀行 app、政府 app 能正常使用嗎？"
 
-    視 app 類別而定。通訊、瀏覽與多數一般 app 透過 sandboxed Google Play 大多正常運作。最容易被擋下的是用 Play Integrity 之類 attestation 檢查裝置的銀行、政府、支付 app，它們可能把 GrapheneOS 判為不合格而拒絕執行。台灣常用 app 的社群回報還不多，最穩的做法是先列出自己「不能沒有」的 app 清單，到 [GrapheneOS 官方論壇](https://discuss.grapheneos.org/){target="_blank"} 搜尋有沒有人回報過，或先保留一支舊手機備用，確認關鍵 app 均可正常運作後再全面轉移。
+    視 app 類別而定。通訊、瀏覽與多數一般 app 透過 sandboxed Google Play 大多正常運作。最容易被擋下的是用 Play Integrity 之類 attestation 檢查裝置的銀行、政府、支付 app，它們可能把 GrapheneOS 判為不合格而拒絕執行。
+
+    PrivSec 維護的[銀行 app 相容清單](https://privsec.dev/posts/android/banking-applications-compatibility-with-grapheneos/#taiwan){target="_blank"}有台灣專區。2026 年 12 月查看時，彰化銀行、行動郵局、將來銀行、一卡通與永豐金證券有可以使用的回報，中國信託、兆豐與玉山 Wallet 標為不相容。清單由使用者回報，多數只有一個人測過，GrapheneOS 不保證內容正確[^gos-bank]，app 改版之後結果也可能改變。
+
+    轉移之前先列出每天必用的 app 逐一查詢，沒有列在上面的到 [GrapheneOS 官方論壇](https://discuss.grapheneos.org/){target="_blank"}搜尋，並保留一支舊手機，確認轉帳與付款都正常之後再全面轉移。
 
 ??? question "與 LineageOS、CalyxOS、/e/OS 有什麼不同？"
 
@@ -92,7 +96,9 @@ GrapheneOS 目前只能運作於 Google 自家的 Pixel 上，但它要對付的
 
 ## 接下來
 
-GrapheneOS 的安裝是在電腦上用官方 [Web Installer](https://grapheneos.org/install/web){target="_blank"} 對 Pixel 刷機，整個流程在瀏覽器裡有步驟導引、中途失敗可以重來，按步驟操作不會讓手機無法開機（俗稱「變磚」），過程會引導你重鎖 bootloader。操作前先釐清自己的威脅模型，再決定是否以及如何使用 sandboxed Google Play。
+GrapheneOS 的安裝是在電腦上用官方 [Web Installer](https://grapheneos.org/install/web){target="_blank"} 對 Pixel 刷機，整個流程在瀏覽器裡有步驟導引，過程會引導你重鎖 bootloader。解鎖與重鎖 bootloader 都會清除手機裡的全部資料，開始之前先備份[^gos-install]。
+
+需要準備一條 USB 傳輸線，以及一台可以執行 Chromium 系列瀏覽器的電腦，例如 Chrome 或 Edge，不要使用無痕視窗，因為儲存空間通常不足以解壓縮系統檔。開始之前先到手機的開發人員選項開啟 OEM 解鎖[^gos-install]。操作前先釐清自己的威脅模型，再決定是否以及如何使用 sandboxed Google Play。
 
 行動端的 OS 強化只是整體隱私實踐的一塊。連線層的 [Tor](./what-is-tor.md)、通訊層的 [匿名通訊工具比較](./messaging-comparison.md)、帳號層的 [密碼管理器入門](./password-manager.md)，依你的威脅模型整體搭配。
 
@@ -114,3 +120,9 @@ GrapheneOS 的安裝是在電腦上用官方 [Web Installer](https://grapheneos.
 - [:material-key-outline: 密碼管理器入門](./password-manager.md)
 
 </div>
+[^gos-devices]: [Frequently Asked Questions](https://grapheneos.org/faq){target="_blank"} - GrapheneOS，建議購買的機型與各機型的支援期限，查證日 2026-12。
+[^gos-moto]: [Signature 27 的支援時程](https://grapheneos.social/@GrapheneOS/117810180710232363){target="_blank"} - GrapheneOS 官方帳號，2026-12-19。
+[^gos-bank]: [Usage guide](https://grapheneos.org/usage){target="_blank"} - GrapheneOS，說明清單由第三方維護、不保證正確。
+[^gos-install]: [Web installer](https://grapheneos.org/install/web){target="_blank"} - GrapheneOS，查證日 2026-12。
+[^android-verify]: [Developer verification FAQ](https://developer.android.com/developer-verification/guides/faq){target="_blank"} - Android Developers。
+[^android-verify-2027]: [Android developer verification 的全球時程](https://developer.android.com/blog/posts/android-developer-verification-2027){target="_blank"} - Android Developers Blog，2026-11-19。

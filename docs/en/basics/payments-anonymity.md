@@ -97,7 +97,7 @@ Choosing anonymity also usually means no tax-deductible receipt. How an organiza
 
 ## Accounts flagged as high-risk
 
-Taking Taiwan's Virtual Asset Service Act as an example, the Act aims at providers offering services to the public and at stablecoin issuers. An individual using a self-custody wallet and occasionally moving their own assets is generally not running a business. Holding assets for others, or managing them for a fee over time, can fall within "offering services to the public", with the boundary depending on the specific facts and the authority's determination.
+Taking Taiwan's Virtual Asset Service Act as an example, the Act was promulgated in July 2026 and, as of December 2026, has no effective date yet[^vasp-law]. For now, anyone providing virtual asset services has to register under the Money Laundering Control Act, and doing so without registering is a crime[^aml]. The new Act aims at providers offering services to the public and at stablecoin issuers. An individual using a self-custody wallet and occasionally moving their own assets is generally not running a business. Holding assets for others, or managing them for a fee over time, can fall within "offering services to the public", with the boundary depending on the specific facts and the authority's determination.
 
 Beyond the text, providers facing ambiguous rules often over-comply: they set reporting thresholds tighter than the law requires and widen what counts as suspicious. Over-compliance is itself lawful, and it reaches individuals in three ways:
 
@@ -118,3 +118,5 @@ The Act's structure, where it stands, and what it means for organizations are in
 - Community research: [the anonymous payments track](https://anoni.net/en/join/payments-research/){target="_blank"}.
 
 [^stored-value]: [Regulations Governing the Business of Electronic Payment Institutions (in Chinese)](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380245){target="_blank"} - Laws and Regulations Database, Taiwan. Stored-value cards usable for online transactions must be registered, except small purchases of transport and travel tickets. Checked December 2026.
+[^aml]: [Money Laundering Control Act (in Chinese)](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380131){target="_blank"}, Article 6 — Laws and Regulations Database, Taiwan, checked December 2026.
+[^vasp-law]: [Virtual Asset Service Act (in Chinese)](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400163){target="_blank"} — Laws and Regulations Database, Taiwan, checked December 2026.
