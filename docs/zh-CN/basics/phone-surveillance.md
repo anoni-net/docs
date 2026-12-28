@@ -41,7 +41,7 @@ icon: material/cellphone-marker
 
 Wi-Fi 与蓝牙的信号传得比移动网络近，通常在同一个房间或同一栋建筑内收得到。两者的信号都带有设备的硬件地址（MAC 地址），开着 Wi-Fi 的手机会不时发出搜索网络的信号，零售商店过去就用这些地址追踪顾客的动线[^ssd-loc]。
 
-新版的 iOS 与 Android 在搜索网络时默认使用随机的 MAC 地址，追踪变得困难许多，但实作可能有漏洞。连上某个网络时，手机通常会对该网络使用固定的地址，网络的经营者就能认出你是不是之前来过的那台设备，不需要你输入任何姓名或 email。iOS 18 以后大约每两周更换一次地址，Android 可以在各 Wi-Fi 网络的隐私设置里选择使用随机的 MAC 地址。在意这类追踪时，可以暂时关闭 Wi-Fi 与蓝牙[^ssd-loc]。
+新版的 iOS 与 Android 在搜索网络时默认使用随机的 MAC 地址，追踪变得困难许多，但实作可能有漏洞。连上某个网络时，手机通常会对该网络使用固定的地址，网络的经营者就能认出你是不是之前来过的那台设备，不需要你输入任何姓名或 email。iPhone 连上 WPA2 以上的网络时，默认使用固定的私有地址，不会更换，连上没有密码或安全性较弱的网络才默认每两周更换一次，可以在该网络的设置里把「私有无线局域网地址」改成「轮替」[^apple-wifi]。Android 可以在各 Wi-Fi 网络的隐私设置里选择使用随机的 MAC 地址。在意这类追踪时，可以暂时关闭 Wi-Fi 与蓝牙[^ssd-loc]。
 
 别人放在你身上的蓝牙追踪器是另一回事，检测方式见 [蓝牙追踪器的检测与处理](../tools/bluetooth-tracker.md)。
 
@@ -66,7 +66,7 @@ iPhone 的 App 要先取得你的同意才能读取广告标识符，Android 默
 ## 手机里的组件与传感器
 
 - **GPS**：GPS 卫星只发送信号，不接收任何东西，卫星不知道谁在使用。所谓的「GPS 追踪」是手机上的 App 读取位置再传出去。执法机关可以向 App 业者调取特定人的 GPS 数据，也有要求业者列出某时某地所有设备的「地理围栏」调取[^ssd-sensors]
-- **NFC**：感应距离大约四厘米，用在移动支付、门禁与酒店房卡。它不会知道你在世界上的哪里，但每次感应付款或进出建筑都可能留下记录。Android 可以关闭 NFC，iPhone 的 NFC 只开放给 Apple Pay 与 AirDrop 这类功能[^ssd-sensors]
+- **NFC**：感应距离大约四厘米，用在移动支付、门禁与酒店房卡。它不会知道你在世界上的哪里，但每次感应付款或进出建筑都可能留下记录。Android 可以关闭 NFC，iPhone 没有单独的 NFC 开关，部分国家与地区从 iOS 18.4 起也开放取得 Apple 授权的 App 用于感应交易[^ssd-sensors][^apple-nfc]
 - **动作与环境传感器**：加速度计与陀螺仪用来计步、导航，研究显示加速度计可以从振动推测附近电脑键盘的按键，陀螺仪可以当作粗糙的麦克风。实际被这样利用的机会很低，把手机收进包包或口袋就能降低风险。其他还有磁力计、气压计、距离传感器、环境光传感器、LiDAR，以及 iPhone 用来跟 AirTag 等 Apple 设备沟通的 U1、U2 芯片[^ssd-sensors]
 
 ## 生物辨识解锁
@@ -77,9 +77,19 @@ iPhone 的 App 要先取得你的同意才能读取广告标识符，Android 默
 
 数字身份或年龄验证要你扫脸、上传自拍时，数据送去哪里、存在哪里，跟手机本身的生物辨识完全不同，第三方服务读不到你手机上用来解锁的生物辨识数据[^ssd-bio]。台湾的行动自然人凭证则走 FIDO 标准，搭配手机本身的生物辨识（见 [一般人平常该做到什么](../scenarios/everyday-baseline.md)）。
 
+## 被定位的迹象
+
+手机本身多半不会显示位置被查看，能确认的程度依追踪的方式而不同：
+
+- **App 与亲友的位置共享**：可以在设置里查看，步骤见 [手机隐私设置逐步指引](../tools/phone-privacy-settings.md) 的第 4 步与第 7 步
+- **蓝牙追踪器**：iPhone 与部分 Android 手机会对兼容的追踪器发出提醒，见 [蓝牙追踪器的检测与处理](../tools/bluetooth-tracker.md)
+- **基站与伪基站**：定位发生在运营商或基站那一端，手机上多半看不出来
+
+怀疑是伴侣或家人在追踪时，先不要关闭共享或移除追踪器，先读 [家暴受害者的数字准备](../scenarios/domestic-violence.md)。
+
 ## 恶意软件与关机
 
-手机上的恶意软件可以读取短信与照片，偷偷打开麦克风、相机与 GPS，也可以在 Signal、WhatsApp 的消息于手机上解密显示时读取内容[^ssd-other]。iPhone 的锁定模式能挡下部分恶意软件，Google 的高级保护计划替整个 Google 账号加上保护[^ssd-other]。一般恶意软件的防范见 [恶意软件的防范与处理](../tools/malware.md)。
+手机上的恶意软件可以读取短信与照片，偷偷打开麦克风、相机与 GPS，也可以在 Signal、WhatsApp 的消息于手机上解密显示时读取内容[^ssd-other]。iPhone 的锁定模式能挡下部分恶意软件，Android 16 以上的手机可以在系统设置里打开「高级保护」，效果是禁止安装未知来源的 App 并禁用 2G，用 APK 安装的 App 也无法再更新[^android-ap]，需要靠 APK 更新通讯或翻墙工具的人不适合打开。名称相近的 Google「高级保护计划」保护的是 Google 账号，只注册计划不会加固手机[^ssd-other]。Apple 发现有人可能被雇佣兵间谍软件锁定时，会在锁定屏幕与「设置」显示威胁通知，并发送 email。真正的通知不会要求你点链接、安装 App 或提供密码，收到时先登录 account.apple.com，页面最上方也有通知才是真的[^apple-threat]。确认之后，联系 [Access Now 数字安全热线](https://www.accessnow.org/help/){target="_blank"}协助处理。一般恶意软件的防范见 [恶意软件的防范与处理](../tools/malware.md)。
 
 有人建议谈敏感的事情前把手机关机，甚至拔掉电池，因为有些恶意软件会让手机看起来关机、实际上仍在监听。现在的手机多半拆不了电池，比较好的做法是把手机放进法拉第袋，2G 到 5G、蓝牙、Wi-Fi 与 GPS 的信号都会被挡住，即使手机已经被入侵也一样[^ssd-other]。
 
@@ -125,3 +135,7 @@ iPhone 的 App 要先取得你的同意才能读取广告标识符，Android 默
 [^ssd-other]: [Mobile Phones: Other Surveillance Techniques](https://ssd.eff.org/module/mobile-phones-malware){target="_blank"} - EFF Surveillance Self-Defense，审阅日 2024-11-05。
 [^cna]: [刑事局破首宗假冒「111」政府短信骗个资 逮2嫌](https://www.cna.com.tw/news/asoc/202411220166.aspx){target="_blank"} - 中央社，2024-11-22。
 [^aosp-2g]: [禁用 2G](https://source.android.com/docs/security/features/cellular-security/disable-2g?hl=zh-cn){target="_blank"} - Android 开放源代码项目。
+[^apple-wifi]: [在 Apple 设备上使用私有无线局域网地址](https://support.apple.com/zh-cn/102509){target="_blank"} - Apple 支持。
+[^apple-nfc]: [NFC & SE Platform](https://developer.apple.com/support/nfc-se-platform/){target="_blank"} - Apple Developer。
+[^android-ap]: [通过 Android 的“高级保护”功能提高设备安全性](https://support.google.com/android/answer/16339980?hl=zh-Hans){target="_blank"} - Android 帮助。
+[^apple-threat]: [About Apple threat notifications and protecting against mercenary spyware](https://support.apple.com/en-us/102174){target="_blank"} - Apple 支持。

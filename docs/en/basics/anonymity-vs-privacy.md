@@ -53,9 +53,9 @@ The key distinction here: **anonymity versus pseudonymity is about whether actio
 
 A quick look at which property each tool leans toward; the terms are covered in depth in the tools section, so don't worry if they're unfamiliar:
 
-- **Signal** is strong on **confidentiality**: messages are end-to-end encrypted and the server cannot read them. It is **weak on anonymity**: registration is bound to a phone number, and who-contacts-whom (metadata) is still visible to whoever controls the connection. In much of Asia-Pacific this is sharper than it sounds, because SIM registration is tied to a real identity by law in many jurisdictions[^1], so the phone number behind the account often *is* the legal identity.
+- **Signal** is strong on **confidentiality**: messages are end-to-end encrypted and the server cannot read them. It is **weak on anonymity**: registration is usually bound to a phone number, and your carrier can tell that you use Signal. Who you talk to is much harder to get: when Signal answered a subpoena in October 2026, all it could hand over was when the account was created and the date it last connected[^signal-subpoena]. Its servers still handle the IP address and timing of each connection, and Signal does not promise protection against that kind of correlation[^sealed-sender]. In much of Asia-Pacific this is sharper than it sounds, because SIM registration is tied to a real identity by law in many jurisdictions[^1], so the phone number behind the account often *is* the legal identity.
 - **Onion services** (sites that run inside the Tor network, with addresses ending in `.onion`) are strong on **anonymity**: it is hard to trace who visited what. The moment a service requires a login, **pseudonymity** enters: actions get attached to an account and become linkable.
-- A **PGP-encrypted email** (a common way to encrypt mail) is strong on **confidentiality**: the content is encrypted. It is **weak on anonymity**: the sender and recipient addresses sit in the message headers, so who-talks-to-whom is in the open.
+- A **PGP-encrypted email** (a common way to encrypt mail) is strong on **confidentiality**: the content is encrypted. It is **weak on anonymity**: the sender and recipient addresses and the subject line are not encrypted, so the mail servers along the way can see who talks to whom.
 
 ## The most common mistake: treating confidential as anonymous
 
@@ -90,3 +90,5 @@ Before choosing a tool, ask what *this* task needs to protect, then decide the t
 - For how anoni.net frames all of this regionally, see [Why networked freedom matters](https://anoni.net/en/about/internet-freedom/){target="_blank"}.
 
 [^1]: Mandatory SIM-card registration tied to identity is in force across much of the region — for example Thailand, Vietnam, Indonesia, Malaysia, and the Philippines (under the 2022 SIM Registration Act). See the GSMA overview of [mandatory SIM registration](https://www.gsma.com/public-policy/wp-content/uploads/2021/08/GSMA-Mandatory-Registration-of-Prepaid-SIM-Cards-2021.pdf){target="_blank"} for the regional picture.
+[^signal-subpoena]: [Grand jury subpoena, District of Columbia](https://signal.org/bigbrother/district-of-columbia-2/){target="_blank"} — Signal, October 2026.
+[^sealed-sender]: [Technology preview: Sealed sender for Signal](https://signal.org/blog/sealed-sender/){target="_blank"} — Signal Blog, October 2018.

@@ -15,7 +15,7 @@ Aliases address two things: the same address being correlated across services, a
     - One mailbox, many outward addresses, one per service. When a leak happens, the address it arrives at tells you which company leaked it
     - Plus-addressing (`you+shop@gmail.com`) protects nobody: delete everything after the plus sign and you have the real address
     - A forwarding service concentrates your correspondence record with one operator. The total amount of trust does not shrink, it changes hands
-    - Catch-all on your own domain has the highest barrier, and domain registration data is public by default, which pins your legal name next to every alias
+    - Catch-all on your own domain has the highest barrier, and domain registration data may be public, which ties your legal name to every alias
     - For banks, brokerages, and government systems that already hold your verified identity, an alias buys no separation
 
 ## What using an alias actually looks like
@@ -67,11 +67,11 @@ Operated by a third party. You generate an alias in their interface, mail sent t
 |---|---|---|---|---|
 | [DuckDuckGo Email Protection](https://duckduckgo.com/email/){target="_blank"} | Unlimited, addresses at `@duck.com` | No paid tier | None; instead a stated policy of not storing messages or headers[^ddg-privacy] | DuckDuckGo, United States |
 | [SimpleLogin](https://simplelogin.io/){target="_blank"} | 10 aliases, 1 receiving mailbox | Unlimited aliases, custom domains, catch-all[^sl-pricing] | PGP on the paid tier | Proton, Switzerland |
-| [addy.io](https://addy.io/){target="_blank"} | 10 aliases, 10 MB/month forwarding bandwidth | Two tiers, Lite and Pro; limits on their site | All tiers[^addy-faq] | Terms governed by the law of England and Wales, servers in the Netherlands[^addy-legal] |
-| [Firefox Relay](https://relay.firefox.com/){target="_blank"} | 5 email masks | Two tiers: the lower gives unlimited masks and a custom subdomain, the higher adds phone masking. Available in 34 countries and territories, not including Taiwan[^relay] | None | Mozilla, United States |
+| [addy.io](https://addy.io/){target="_blank"} | Unlimited aliases on your own subdomain, 10 random aliases on shared domains, 10 MB/month forwarding bandwidth, no replies from an alias[^addy-faq] | Two tiers, Lite and Pro; limits on their site | All tiers[^addy-faq] | Terms governed by the law of England and Wales, servers in the Netherlands[^addy-legal] |
+| [Firefox Relay](https://relay.firefox.com/){target="_blank"} | 5 email masks, no replies from a mask[^relay-faq] | Two tiers: the lower gives unlimited masks and a custom subdomain, the higher adds phone masking. Available in 34 countries and territories, not including Taiwan[^relay] | None | Mozilla, United States |
 | Apple Hide My Email | None, requires an iCloud+ subscription | Included with iCloud+[^apple-hme] | None | Apple, United States |
 
-Three things separate them. Whether the free tier is enough: DuckDuckGo is unlimited, the rest give 5 to 10. Whether you need encrypted forwarding: addy.io includes it on the free tier, SimpleLogin charges for it, the other three do not offer it. And which jurisdiction the trustee sits in, which matters more than price if you are worried about an adversary with legal process available to them.
+Three things separate them. Whether the free tier is enough: DuckDuckGo is unlimited, addy.io limits only aliases on shared domains, and the rest give 5 to 10. Aliases on your addy.io subdomain all carry the same username and can be linked to each other, so use a shared domain when you need to keep identities apart. Whether you need encrypted forwarding: addy.io includes it on the free tier, SimpleLogin charges for it, the other three do not offer it. And which jurisdiction the trustee sits in, which matters more than price if you are worried about an adversary with legal process available to them.
 
 DuckDuckGo also strips tracking pixels, the invisible images embedded in a message that report back whether you opened it. What addy.io's "not stored" statement covers is message content; a forwarding service has to know which alias received mail from whom in order to work at all, and how long that layer of records is kept is a separate question for each provider's privacy policy. addy.io can also be self-hosted, provided you can maintain a machine running Postfix (the mail server software that handles delivery); an official Docker image exists, and without server experience the hosted version is identical in function.
 
@@ -87,7 +87,7 @@ The advantage is independence from any forwarder. A provider shutting down or su
 
 Catch-all accepts mail for addresses that were never issued, so messages to bot-guessed addresses land too, and the spam volume is usually noticeably higher than an ordinary mailbox. If a noisy inbox was the problem you came here to solve, catch-all makes it worse.
 
-Domain registration data (WHOIS) is public by default, including the registrant's name, address, and contact email, which effectively pins your legal name next to every alias on that domain. If you need the identity hidden, buy the registrar's privacy protection at registration or use a registrar that redacts by default, and confirm it before you start using the domain.
+Domain registration data (WHOIS) includes the registrant's name, address, and contact email. How much of it is public depends on the domain and the registrar. For `.tw`, contact details have been hidden by default since 2023[^twnic-whois]. For domains such as `.com`, the registrar decides what to redact under ICANN policy and local law[^icann-rdds]. Look up your own domain after you register it, and if your name still shows, turn on the registrar's privacy protection before you start using the domain. The registrar always holds the real data and will hand it over when the law requires.
 
 Aliases under one domain are also linkable to each other. `bank@example.com` and `dating@example.com` share a domain, so anyone who sees one knows the other exists; add public registration data and the DNS history that specialist services archive, and the whole set traces back to one person. That is harmless for spam control and leak attribution and fatal for identity separation. If a secondary layer from [keeping several online identities apart](../basics/multiple-identities.md) is going to use its own domain, that domain has to be registered separately, with separate registrant data, and never shared with the long-term layer.
 
@@ -104,7 +104,7 @@ Some mail and password-manager products include the feature directly: Fastmail's
 | Cost of moving | Changing forwarders replaces every address | Repoint MX | Aliases die with the account |
 | Blocked at signup | Common; shared domains get misjudged by individual sites | Rare | Depends on the domain |
 | Aliases linkable to each other | Not easily, with random strings | Yes, same domain | Depends on how they are generated |
-| Registration data public | No | Yes, WHOIS shows registrant name and address | No |
+| Registration data public | No | Depends on the domain and registrar; look it up after registering | No |
 | Suits | Everyday account separation | Long-term use by someone who can manage DNS | People already inside that ecosystem |
 
 ## Plus-addressing protects nobody
@@ -138,7 +138,7 @@ For a public intake channel, an email alias sits above handing out your main add
 - **Services that verify identity**: banks, brokerages, telecoms, and government systems already hold your national ID number and phone number (the financial-sector term for this vetting is KYC, know your customer), so an alias buys no separation there and at most tells you which of them leaked
 - **Adversaries with compulsion available**: a court order, a criminal investigation, or a corporate internal investigation can obtain records from the forwarder directly, and an alias does not stop that. What matters is the forwarder's jurisdiction and whether encrypted forwarding is on, as covered above
 - **Being blocked at signup**: shared forwarding domains get misclassified as disposable mailboxes. SimpleLogin runs a reporting channel for this, contacts the sites individually to ask for removal, and its documentation suggests a custom subdomain or your own domain as the workaround[^sl-block]. The widely used `disposable-email-domains` blocklist deliberately separates the two categories: of the 8,347 domains it listed when checked on 2026-08-24, `duck.com`, `addy.io`, and `mozmail.com` were absent, and the project requires a screenshot proving a domain can generate disposable addresses before adding it[^ded]. What blocks people is each site's own rules, not that public list
-- **Replying**: hitting reply from your own mailbox exposes your real address. Forwarders instead issue a per-correspondent relay address (a reverse-alias); you reply to that and it re-sends from your alias. It lives in the forwarder's alias management page, and forwarded messages usually carry a directly usable reply address too
+- **Replying**: with SimpleLogin, DuckDuckGo, and Apple you can simply reply to a forwarded message, and the other person sees the alias[^reply]. On addy.io's free plan you cannot reply from an alias, and the message will not be delivered[^addy-faq]. Firefox Relay allows replies only on paid plans, and adding a CC or BCC when you reply exposes your real address[^relay-faq]. Writing a new message from your own mailbox exposes your real address with every provider. To write first, get a relay address (a reverse-alias) from the forwarder's alias management page
 - **Account recovery**: any service using the alias as its recovery address becomes unrecoverable once the alias is off. Confirm nothing depends on it before switching it off
 - **The forwarder's own survival**: if the service shuts down or suspends your account, every address on its shared domains dies. Identities meant to last belong on your own domain
 
@@ -146,7 +146,7 @@ For a public intake channel, an email alias sits above handing out your main add
 
 **Taiwan**: applying for the Ministry of Finance's mobile barcode, the carrier that consolidates electronic invoices, requires both a phone number and an email address, with a verification message sent to the address[^einvoice]. Phone numbers in Taiwan are already identity-linked, so an alias buys no separation here; what it buys is knowing that a leak came from that system specifically. The general rule holds: once the other party already holds your verified identity, attribution is the only remaining value.
 
-Taiwan's 2025 amendments to the Personal Data Protection Act give individuals clearer rights of access, correction, and deletion, plus a complaint route to the forthcoming data protection commission (see [Taiwan's PDPA 2025 amendments](https://anoni.net/en/join/privacy-guide/pdpa/){target="_blank"}). Exercising any of them requires being able to name the party responsible. An alias turns "someone sold my address" into "this address only ever went to one company," which is the concrete evidence those rights need.
+Article 3 of Taiwan's Personal Data Protection Act lets you ask a company for access to your data, correction, and deletion[^pdpa]. The 2025 amendments have no effective date yet, and the independent authority has not been established (see [Taiwan's PDPA 2025 amendments](https://anoni.net/en/join/privacy-guide/pdpa/){target="_blank"}). To use these rights, you have to know which company to ask. An alias turns "someone sold my address" into "this address only ever went to one company," which is the concrete evidence those rights need.
 
 Across the region, the same split applies: e-commerce, food delivery, ticketing, and gym memberships send promotions and get breached, so one alias each pays off most. Banks, brokerages, tax filing, and national health insurance need to stay stable and reachable, so use the real address there rather than risking a missed notice for the sake of separation.
 
@@ -190,7 +190,7 @@ Get the order wrong and you lock yourself out:
 
 1. Check whether any other service uses it as a recovery address or a two-factor fallback. Search the mailbox for verification and password-reset messages sent to that address; the senders are the services depending on it. Log into each and change the contact address
 2. Change the account address at the service to a new alias and complete the verification message to confirm the new one actually arrives
-3. Set the old alias to disabled at the forwarder rather than deleting it. A disabled alias keeps rejecting mail, whereas deletion frees the string on a shared domain for someone else to register
+3. Set the old alias to disabled at the forwarder rather than deleting it. You can turn a disabled alias back on at any time, but a deleted one usually cannot be recovered[^alias-delete], which is too late if you find out afterwards that a service depended on it
 4. On your own domain, add a rule at the mail provider sending that address to the trash. Catch-all does not stop accepting mail just because you stopped using an address
 
 The rebuilding-afterwards stage in [digital preparation for domestic violence survivors](../scenarios/domestic-violence.md) uses the same procedure. The service does not notify the other person when you disable an alias. After that, some services discard the mail silently and some bounce it, and a bounce can tell them that you changed your address, so time it with the other changes in your safety plan.
@@ -247,3 +247,9 @@ Back up the vault itself. When aliases are scattered and you only remember a few
 [^proton-nonprofit]: [Nonprofit discount](https://proton.me/business/nonprofit-discount){target="_blank"} — Proton's nonprofit discount page for business plans; the eligibility wording and the requirement to contact sales for pricing.
 [^proton-vault]: [Share vaults in Proton Pass](https://proton.me/support/pass-browser-share){target="_blank"} — Proton support; deleting a shared vault owner's account deletes the vault and its contents.
 [^bw-gen]: [Username Generator](https://bitwarden.com/help/generator/){target="_blank"} — Bitwarden documentation; the list of six forwarding service integrations.
+[^relay-faq]: [Firefox Relay FAQ](https://relay.firefox.com/faq/){target="_blank"} — Mozilla; reply limits and CC/BCC behavior, checked December 2026.
+[^reply]: [SimpleLogin FAQ](https://simplelogin.io/faq/){target="_blank"}, [DuckDuckGo help on replying](https://duckduckgo.com/duckduckgo-help-pages/email-protection/duck-addresses/how-do-i-reply-from-my-duck-address){target="_blank"}, and [Apple's guide to Hide My Email](https://support.apple.com/guide/icloud/what-you-can-do-with-icloud-and-hide-my-email-mme38e1602db/icloud){target="_blank"}, checked December 2026.
+[^twnic-whois]: [Notice on hiding contact details by default (in Chinese)](https://twnic.tw/dnservice/policy/contents.php?id=20&lang=zh-tw){target="_blank"} — TWNIC.
+[^icann-rdds]: [Registration Data Policy](https://www.icann.org/en/contracted-parties/consensus-policies/registration-data-policy){target="_blank"} — ICANN.
+[^pdpa]: [Personal Data Protection Act (in Chinese)](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021){target="_blank"} — Laws and Regulations Database, Taiwan, checked December 2026.
+[^alias-delete]: [Delete an alias](https://simplelogin.io/docs/getting-started/delete-alias/){target="_blank"} — SimpleLogin; a deleted address cannot be used again.

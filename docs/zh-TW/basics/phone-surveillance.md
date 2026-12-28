@@ -25,6 +25,8 @@ icon: material/cellphone-marker
 
 政府可以要求電信業者交出即時或過去的位置紀錄，也可以要求列出某個時間、某個地點出現過的所有手機（基地台資料調取，tower dump），例如查出誰出現在某一場抗議[^ssd-loc]。台灣的電信業者保存哪些紀錄、保存多久，見 [監控現在做得到什麼](./surveillance-capability.md) 的〈電信商〉。
 
+台灣的檢警調取通信紀錄，原則上要先向法院聲請調取票，詐欺等列舉的罪名與急迫情形例外[^tw-comm]。使用 GPS 等科技方法追蹤位置，或調查手機的位置與卡片號碼，另外規定在《刑事訴訟法》。連續 24 小時或累計 2 日以內的位置追蹤不必先經過法院，其他情況要取得許可，急迫時可以先實施再於三日內補聲請[^tw-cpc]。
+
 能做的事很有限，追蹤是在電信業者那一端發生的，唯一的方法是不帶手機[^ssd-loc]。
 
 ## 偽基地台
@@ -41,7 +43,7 @@ icon: material/cellphone-marker
 
 Wi-Fi 與藍牙的訊號傳得比行動網路近，通常在同一個房間或同一棟建築內收得到。兩者的訊號都帶有裝置的硬體位址（MAC 位址），開著 Wi-Fi 的手機會不時發出搜尋網路的訊號，零售商店過去就用這些位址追蹤顧客的動線[^ssd-loc]。
 
-新版的 iOS 與 Android 在搜尋網路時預設使用隨機的 MAC 位址，追蹤變得困難許多，但實作可能有漏洞。連上某個網路時，手機通常會對該網路使用固定的位址，網路的經營者就能認出你是不是之前來過的那台裝置，不需要你輸入任何姓名或 email。iOS 18 以後大約每兩週更換一次位址，Android 可以在各 Wi-Fi 網路的隱私設定裡選擇使用隨機的 MAC 位址。在意這類追蹤時，可以暫時關閉 Wi-Fi 與藍牙[^ssd-loc]。
+新版的 iOS 與 Android 在搜尋網路時預設使用隨機的 MAC 位址，追蹤變得困難許多，但實作可能有漏洞。連上某個網路時，手機通常會對該網路使用固定的位址，網路的經營者就能認出你是不是之前來過的那台裝置，不需要你輸入任何姓名或 email。iPhone 連上 WPA2 以上的網路時，預設使用固定的專用位址，不會更換，連上沒有密碼或安全性較弱的網路才預設每兩週更換一次，可以在該網路的設定裡把「專用 Wi-Fi 位址」改成「輪替」[^apple-wifi]。Android 可以在各 Wi-Fi 網路的隱私設定裡選擇使用隨機的 MAC 位址。在意這類追蹤時，可以暫時關閉 Wi-Fi 與藍牙[^ssd-loc]。
 
 別人放在你身上的藍牙追蹤器是另一回事，偵測方式見 [藍牙追蹤器的偵測與處理](../tools/bluetooth-tracker.md)。
 
@@ -66,7 +68,7 @@ iPhone 的 App 要先取得你的同意才能讀取廣告識別碼，Android 預
 ## 手機裡的元件與感測器
 
 - **GPS**：GPS 衛星只發送訊號，不接收任何東西，衛星不知道誰在使用。所謂的「GPS 追蹤」是手機上的 App 讀取位置再傳出去。執法機關可以向 App 業者調取特定人的 GPS 資料，也有要求業者列出某時某地所有裝置的「地理圍欄」調取[^ssd-sensors]
-- **NFC**：感應距離大約四公分，用在行動支付、門禁與旅館房卡。它不會知道你在世界上的哪裡，但每次感應付款或進出建築都可能留下紀錄。Android 可以關閉 NFC，iPhone 的 NFC 只開放給 Apple Pay 與 AirDrop 這類功能[^ssd-sensors]
+- **NFC**：感應距離大約四公分，用在行動支付、門禁與旅館房卡。它不會知道你在世界上的哪裡，但每次感應付款或進出建築都可能留下紀錄。Android 可以關閉 NFC，iPhone 沒有單獨的 NFC 開關，台灣從 iOS 18.4 起也開放取得 Apple 授權的 App 用於感應交易[^ssd-sensors][^apple-nfc]
 - **動作與環境感測器**：加速度計與陀螺儀用來計步、導航，研究顯示加速度計可以從振動推測附近電腦鍵盤的按鍵，陀螺儀可以當作粗糙的麥克風。實際被這樣利用的機會很低，把手機收進包包或口袋就能降低風險。其他還有磁力計、氣壓計、距離感測器、環境光感測器、LiDAR，以及 iPhone 用來跟 AirTag 等 Apple 裝置溝通的 U1、U2 晶片[^ssd-sensors]
 
 ## 生物辨識解鎖
@@ -77,9 +79,21 @@ iPhone 的 App 要先取得你的同意才能讀取廣告識別碼，Android 預
 
 數位身分或年齡驗證要你掃臉、上傳自拍時，資料送去哪裡、存在哪裡，跟手機本身的生物辨識完全不同，第三方服務讀不到你手機上用來解鎖的生物辨識資料[^ssd-bio]。台灣的行動自然人憑證則走 FIDO 標準，搭配手機本身的生物辨識（見 [一般人平常該做到什麼](../scenarios/everyday-baseline.md)）。
 
+## 被定位的跡象
+
+手機本身多半不會顯示位置被查看，能確認的程度依追蹤的方式而不同：
+
+- **App 與親友的位置分享**：可以在設定裡查看，步驟見 [手機隱私設定逐步指引](../tools/phone-privacy-settings.md) 的第 4 步與第 7 步
+- **藍牙追蹤器**：iPhone 與 Android 會對相容的追蹤器發出警示，見 [藍牙追蹤器的偵測與處理](../tools/bluetooth-tracker.md)
+- **基地台與偽基地台**：定位發生在電信業者或基地台那一端，手機上多半看不出來。在台灣，手機出現 2G 訊號是少數可以留意的線索
+
+懷疑是伴侶或家人在追蹤時，先不要關閉分享或移除追蹤器，先讀 [家暴受害者的數位準備](../scenarios/domestic-violence.md)。
+
 ## 惡意軟體與關機
 
-手機上的惡意軟體可以讀取簡訊與照片，偷偷開啟麥克風、相機與 GPS，也可以在 Signal、WhatsApp 的訊息於手機上解密顯示時讀取內容[^ssd-other]。iPhone 的封閉模式能擋下部分惡意軟體，Google 的進階保護計畫替整個 Google 帳號加上保護[^ssd-other]。一般惡意軟體的防範見 [惡意軟體的防範與處理](../tools/malware.md)。
+手機上的惡意軟體可以讀取簡訊與照片，偷偷開啟麥克風、相機與 GPS，也可以在 Signal、WhatsApp 的訊息於手機上解密顯示時讀取內容[^ssd-other]。iPhone 的封閉模式能擋下部分惡意軟體，Android 16 以上的手機可以在系統設定裡開啟「進階保護」，效果是禁止安裝不明來源的 App 並停用 2G，用 APK 安裝的 App 也無法再更新[^android-ap]。名稱相近的 Google「進階保護計畫」保護的是 Google 帳號，只註冊計畫不會加固手機[^ssd-other]。一般惡意軟體的防範見 [惡意軟體的防範與處理](../tools/malware.md)。
+
+Apple 發現有人可能被傭兵間諜軟體鎖定時，會在鎖定畫面與「設定」顯示威脅通知，並寄出 email。真正的通知不會要求你點選連結、安裝 App 或提供密碼，收到時先登入 account.apple.com，頁面最上方也有通知才是真的[^apple-threat]。確認之後，聯絡 [Access Now 數位安全熱線](https://www.accessnow.org/help/){target="_blank"}協助處理。
 
 有人建議談敏感的事情前把手機關機，甚至拔掉電池，因為有些惡意軟體會讓手機看起來關機、實際上仍在監聽。現在的手機多半拆不了電池，比較好的做法是把手機放進法拉第袋，2G 到 5G、藍牙、Wi-Fi 與 GPS 的訊號都會被擋住，即使手機已經被入侵也一樣[^ssd-other]。
 
@@ -125,3 +139,9 @@ iPhone 的 App 要先取得你的同意才能讀取廣告識別碼，Android 預
 [^ssd-other]: [Mobile Phones: Other Surveillance Techniques](https://ssd.eff.org/module/mobile-phones-malware){target="_blank"} - EFF Surveillance Self-Defense，審閱日 2024-11-05。
 [^cna]: [刑事局破首宗假冒「111」政府簡訊騙個資 逮2嫌](https://www.cna.com.tw/news/asoc/202411220166.aspx){target="_blank"} - 中央社，2024-11-22。
 [^aosp-2g]: [停用 2G](https://source.android.com/docs/security/features/cellular-security/disable-2g?hl=zh-tw){target="_blank"} - Android 開放原始碼專案。
+[^tw-comm]: [通訊保障及監察法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0060044){target="_blank"}第 11-1 條 - 全國法規資料庫，查證日 2026-12。
+[^tw-cpc]: [刑事訴訟法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=C0010001){target="_blank"}第 153-1、153-2 與 153-6 條 - 全國法規資料庫，查證日 2026-12。
+[^apple-wifi]: [在 Apple 裝置上使用專用 Wi-Fi 位址](https://support.apple.com/zh-tw/102509){target="_blank"} - Apple 支援。
+[^apple-nfc]: [NFC & SE Platform](https://developer.apple.com/support/nfc-se-platform/){target="_blank"} - Apple Developer。
+[^android-ap]: [使用 Android 進階保護功能提升裝置安全性](https://support.google.com/android/answer/16339980?hl=zh-Hant){target="_blank"} - Android 說明。
+[^apple-threat]: [關於 Apple 威脅通知與防範傭兵間諜軟體](https://support.apple.com/zh-tw/102174){target="_blank"} - Apple 支援。

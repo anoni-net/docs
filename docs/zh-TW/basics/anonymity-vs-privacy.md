@@ -49,9 +49,9 @@ icon: material/incognito-circle
 
 以下是工具層會詳談的例子，這裡先看它們各自偏向哪種屬性，名詞不熟也沒關係：
 
-- Signal 預設是**機密性**強：訊息端對端加密，伺服器看不到內容。但**匿名性弱**：註冊綁手機號碼，誰跟誰聯絡（metadata）仍會被掌握連線的一方（電信商、平台、有調閱權的單位）看到
+- Signal 預設是**機密性**強：訊息端對端加密，伺服器看不到內容。但**匿名性弱**：註冊通常要綁手機號碼，電信商也可以判斷你在使用 Signal。跟誰聯絡則不容易取得，Signal 2026 年 10 月收到傳票時，能交出的只有帳號建立的時間與最後一次連線的日期[^signal-subpoena]。Signal 的伺服器仍會經手連線的 IP 與時間，沒有承諾可以防範這類比對[^sealed-sender]
 - Tor 上的 Onion 服務（架在 Tor 網路內、網址以 .onion 結尾的網站）是**匿名性強**：很難追溯誰在訪問什麼。但若服務本身要求登入帳號，**假名性**就介入：行為會被掛在帳號下被連結
-- 一封 PGP（一種常用的郵件加密方式）加密的電子郵件**機密性強**：內容被加密。但**匿名性弱**：寄件人、收件人地址都在信頭，誰跟誰通訊是公開的
+- 一封 PGP（一種常用的郵件加密方式）加密的電子郵件**機密性強**：內容被加密。但**匿名性弱**：寄件人、收件人地址與信件主旨都沒有加密，經手的郵件伺服器可以看到誰跟誰通訊
 
 ## 一個常見的誤判：把機密當成匿名
 
@@ -86,3 +86,5 @@ icon: material/incognito-circle
 - 想把假名真的維持住，見 [怎麼維持多個網路身分](./multiple-identities.md)，處理的正是「同一個假名下的行為會被連結」的問題
 - 想看四個概念在具體場景下如何選用，可以看 [場景層](../scenarios/index.md) 的各篇文章
 - 想看「加密了」、「去中心化了」這兩種說法各自不等於匿名的具體例子，見 [常被誤認為匿名的網路](mistaken-for-anonymity.md)
+[^signal-subpoena]: [Grand jury subpoena, District of Columbia](https://signal.org/bigbrother/district-of-columbia-2/){target="_blank"} - Signal，2026 年 10 月。
+[^sealed-sender]: [Technology preview: Sealed sender for Signal](https://signal.org/blog/sealed-sender/){target="_blank"} - Signal Blog，2018 年 10 月。

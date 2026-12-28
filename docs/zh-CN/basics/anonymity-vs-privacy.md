@@ -47,9 +47,9 @@ icon: material/incognito-circle
 
 ### 加密通讯软件
 
-- Signal 默认是**机密性**强：消息端对端加密，服务器看不到内容。但**匿名性弱**：注册绑手机号码，谁跟谁联系（metadata）会被观察者掌握
+- Signal 默认是**机密性**强：消息端对端加密，服务器看不到内容。但**匿名性弱**：注册通常要绑手机号码，运营商也可以判断你在使用 Signal。跟谁联系则不容易取得，Signal 2026 年 10 月收到传票时，能交出的只有账号创建的时间与最后一次连接的日期[^signal-subpoena]。Signal 的服务器仍会经手连接的 IP 与时间，没有承诺可以防范这类比对[^sealed-sender]
 - Tor 上的 Onion 服务是**匿名性强**：很难追溯谁在访问什么。但若服务本身要求登录账号，**假名性**就介入：行为会被挂在账号下被关联
-- 一封 PGP 加密的电子邮件**机密性强**：内容被加密。但**匿名性弱**：寄件人、收件人地址都在信头，谁跟谁通讯是公开的
+- 一封 PGP 加密的电子邮件**机密性强**：内容被加密。但**匿名性弱**：发件人、收件人地址与邮件主题都没有加密，经手的邮件服务器可以看到谁跟谁通讯
 
 ## 一个常见的误判：把机密当成匿名
 
@@ -84,3 +84,5 @@ icon: material/incognito-circle
 - 想把假名真的维持住，见 [怎么维持多个网络身分](./multiple-identities.md)，处理的正是「同一个假名下的行为会被关联」这件事
 - 想看具体场景下这四个概念如何选用，可以看 [场景层](../scenarios/index.md) 的各篇文章
 - 想看「加密了」、「去中心化了」这两种说法各自不等于匿名的具体例子，见 [常被误认为匿名的网络](mistaken-for-anonymity.md)
+[^signal-subpoena]: [Grand jury subpoena, District of Columbia](https://signal.org/bigbrother/district-of-columbia-2/){target="_blank"} - Signal，2026 年 10 月。
+[^sealed-sender]: [Technology preview: Sealed sender for Signal](https://signal.org/blog/sealed-sender/){target="_blank"} - Signal Blog，2018 年 10 月。
