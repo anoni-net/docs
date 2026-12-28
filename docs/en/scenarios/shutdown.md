@@ -1,289 +1,149 @@
 ---
 title: Preparing for and responding to a network shutdown
-description: Shutdowns come in four levels, from slowdowns through blocked services and total regional outages to losing power as well. Each is judged differently and leaves you different options. Covers what to do beforehand, the risks in the moment connectivity returns, and Taiwan's undersea cable and grid context.
+description: How to tell a slow connection, a blocked service, a regional shutdown and a power cut apart, and what still works in each. Covers what to prepare, ways to stay in touch without the internet, exchanging files during an outage, and what to do first when the connection returns.
 icon: material/lan-disconnect
 ---
 
 # :material-lan-disconnect: Preparing for and responding to a network shutdown
 
-The phone shows bars and the message still will not send. The first thing to work out is which kind of outage this is.
+Your phone shows bars but messages will not send. Work out what kind of outage it is first, because one blocked app and a regional shutdown leave you with very different options. You cannot download tools or look up phone numbers once the network is down, so most of the preparation has to happen while it still works.
 
-Treating "the network is down" as a single event produces preparation that fits none of the four levels. Someone buys satellite equipment and then runs into a blocked service. Someone cycles through VPNs when the line carries no signal at all. Both are misjudged levels.
+!!! tip "If you are short of time"
 
-This page sorts outages into four levels, with how to tell them apart, what each one leaves you, and the mistake people most often make. It then works through three moments: what to finish beforehand, how to work during an outage, and the risks at the moment connectivity returns. Within the first of those, agreeing things with other people is pulled out into its own section, because it involves other people and takes the longest to complete. Taiwan's physical infrastructure context comes last.
+    - [Store this site on your device](../offline.md) so that you can read it without a connection
+    - Check that your backups open with no network, encrypted ones above all
+    - Agree a way to stay in touch without the internet, and a place and time to meet, with the three to five people you must reach (see [a contact plan](../tools/contact-plan.md))
+    - Write important phone numbers on paper, and keep a power bank charged
 
-For why the strength of your preparation should follow your own situation, see [Threat modelling](../basics/threat-model.md). To store this site on your device so you can read it during an outage, see [Offline reading](../offline.md).
+## Levels of outage { #Four-levels }
 
-!!! tip "If you are short on time, do these three"
-
-    One, store this site on your device (see [Offline reading](../offline.md)); installing it after the network drops is too late. Two, check that your backups open with no network, the encrypted ones especially. Three, find the three to five people you must be able to reach and agree one contact method that does not go over the internet, plus a place and time to meet. The rest of this page is why, and how to do it more thoroughly.
-
-## Four levels
-
-Sorting the outage into a level tells you what to do next. Get the level wrong and no amount of preparation helps.
-
-<figure markdown="span">
-    <img class="diagram-tall" src="https://assets.anoni.net/diagrams/shutdown-levels-v4.en.svg"
-        alt="Four stacked bands running from light to dark, representing the four levels of a network shutdown, with fewer options available as you move down. Level one is throttling and intermittent loss, identified by small files getting through while large ones fail, leaving text messaging and offline editing; the common misreading is blaming your own device and rebooting repeatedly. Level two is specific services being blocked, identified by other sites loading on the same connection, leaving any channel that is not blocked; the common misreading is treating one broken app as a dead line. Level three is a regional blackout, identified by switching Wi-Fi and carriers with the same result while people nearby see the same thing, leaving whatever you stored in advance, Bluetooth and local networks, and physical delivery; the common misreading is assuming Bluetooth and local networks also stop working. Level four is a shutdown that takes the power with it, obvious without any diagnosis, leaving battery time, paper, and meeting arrangements agreed in advance; the common misreading is still focusing on communication tools instead of power management.">
-    <figcaption>Read the level wrong and none of your preparation applies. What is left at each level depends on what you finished before the shutdown. Anything you did not store on the device is out of reach now.</figcaption>
-</figure>
-
-| Level | How to tell | What you still have | The most common mistake |
+| Level | How to tell | What still works | What not to do |
 |---|---|---|---|
-| One, slowdowns and intermittent drops | Small files get through, large ones do not | Text communication, editing offline and sending when conditions allow | Assuming your own device is broken, and rebooting it repeatedly |
-| Two, specific services blocked | Other sites open over the same line | The channels that are not blocked | One app fails to open and you conclude the whole line is down |
-| Three, total regional outage | Switching Wi-Fi or SIM changes nothing, and the people around you see the same | What you stored beforehand, Bluetooth and local networks, physical delivery | Assuming Bluetooth and local networks fail too |
-| Four, power is out as well | No need to tell, it is obvious | However long the batteries last, paper, meeting arrangements made in advance | Preparation still focused on communication tools, not shifted to power management |
+| <span class="moved-anchor" id="Level-one-slowdowns-and-intermittent-drops"></span>1. Slow or unstable | Text gets through, photos and videos fail | Text messages. Leave large files for later | Restart or reinstall repeatedly |
+| <span class="moved-anchor" id="Level-two-specific-services-blocked"></span>2. Some services blocked | Other sites load on the same connection | Services that are not blocked, a VPN or Tor | Treat one failed app as a full shutdown |
+| <span class="moved-anchor" id="Level-three-total-regional-outage"></span>3. The whole area offline | Mobile data and Wi-Fi both fail, for people around you too | Anything already stored, Bluetooth and local networks, handing things over in person, and possibly ordinary calls and texts | Keep retrying, which drains the battery |
+| <span class="moved-anchor" id="Level-four-power-is-out-as-well"></span>4. Power out as well | The area has no electricity | Whatever battery is left, paper, and agreed meetings | Spend power on anything that can wait |
 
-### Level one, slowdowns and intermittent drops
+If you suspect level 2, open two or three other sites, then look up recent measurements for your area on OONI Explorer (see [checking whether you are blocked](../basics/network-censorship.md#Checking-whether-you-are-blocked)). The tools that can help are in [ways around blocking](../basics/network-censorship.md#Ways-around-blocking).
 
-You are connected, and it is slow. Text messages get through, photos fail halfway, video calls connect and then break up.
+If there is nobody nearby to ask, work through these on your own phone:
 
-**How to tell:** small files get through and large ones do not. Text-only services still work, bandwidth-hungry ones do not.
+1. Turn off any VPN and Wi-Fi, then use mobile data to open two or three sites you do not normally visit. Then try Wi-Fi alone. Sites you have visited may be stored on the device, so they prove nothing
+2. If both fail, the outage may be wider than one line. If one company provides both your broadband and your mobile service, it may be only that company
+3. Make a phone call. If it connects, use calls and texts first. Count a text as delivered only when you get a reply, and remember that iMessage on iPhone needs the internet, so it does not count as a text
+4. If the call fails, try another number. If that fails too, go to the agreed place at the agreed time
 
-**What you still have:** text communication, low-bandwidth ways of working, editing offline and sending when conditions allow. There is still a lot you can do at this level, provided large transfers are pushed to the back of the queue.
+Signal bars show only how strong the reception is, not whether the network behind the tower is working.
 
-**The common mistake:** assuming the problem is your own device, and repeatedly rebooting, reinstalling apps and resetting the router. None of that helps with congestion or throttling, and it burns time and battery. Ask the person next to you whether they see the same thing first. It saves a lot of effort.
+## Before an outage { #What-to-finish-beforehand }
 
-### Level two, specific services blocked
-
-Other sites work normally, a handful of services will not connect.
-
-**How to tell:** other sites open over the same line. This is the only level you can confirm with measurement tools. Public measurement such as [OONI](../basics/network-censorship.md#Checking-whether-you-are-blocked) (a tool anyone can run to test whether a site is being blocked where they are) shows whether it is only you, and whether others in the same area see it too.
-
-**What you still have:** the channels that are not blocked, and circumvention tools. This page does not give a circumvention how-to, for reasons set out under "What this page does not do". To understand how these tools actually work, the site has [What Is Tor?](../tools/what-is-tor.md), [VPN: risks and how to choose](../tools/vpn-guide.md), and [the bridges section of Tor Browser advanced settings](../tools/tor-browser-advanced.md#Bridges-for-where-Tor-is-blocked), covering the mechanism and each one's failure conditions, not step-by-step instructions.
-
-**The common mistake:** one app fails to open, you conclude the whole line is down, and you start the preparations meant for a total outage. Open two or three different services first. It takes less than a minute.
-
-### Level three, total regional outage
-
-The line carries no connection at all.
-
-**How to tell:** switching networks (Wi-Fi to mobile, one operator's SIM to another) changes nothing, and the people around you see the same. A single device's fault does not happen to everyone at once.
-
-This level is hardest to confirm when you have only one phone and nobody nearby to ask. Signal bars do not help: they show the radio link between the phone and the tower, not whether the network beyond that tower is up, and the phone has no way to display that. That is exactly why the opening scene of this page, bars showing and nothing sending, is the classic look of a total outage. On your own there are two steps to take. First turn off Wi-Fi and try mobile data alone, then do the reverse, Wi-Fi alone with mobile data off; if neither gets through, that rules out a single line being the problem. Next, try a phone call or a text message. Voice and SMS travel a different path from data, so if either goes through, the carrier network is still up and it is only data that has been cut. That result decides which kind of backup channel to reach for next.
-
-**What you still have:**
-
-- Whatever you stored on the device beforehand. Anything you did not store is out of reach now
-- Short-range direct connections. Tools such as Briar can sync with people nearby over Bluetooth or a local network without a server. For how messaging tools differ, see [Comparing anonymous messaging tools](../tools/messaging-comparison.md)
-- Physical delivery. USB sticks, paper, telling someone face to face. Think about the destination first. Physical delivery usually means carrying data to somewhere that still has a connection, and the far end still needs a point that can get online. In a total regional outage that connected point may lie outside the affected area, and how far away depends on how wide the outage is ([CPJ, the Committee to Protect Journalists, interviewed journalists in Iran, Gaza and Sudan in April 2026](https://cpj.org/2026/04/how-middle-east-journalists-report-during-internet-blackouts/){target="_blank"} about the methods they actually used during blackouts)
-
-**The common mistake:** assuming every wireless function is dead. Bluetooth and local networks do not pass through an operator or the internet, so they keep working during a total outage. That is the biggest difference between level three and level four.
-
-### Level four, power is out as well
-
-Network and electricity are both gone.
-
-**How to tell:** you will not need to. It is obvious.
-
-**What you still have:** however long the batteries last, plus paper, plus whatever meeting arrangements you made in advance. See "Agreeing things with other people in advance" below.
-
-What separates this level from the first three is the timescale. In the first three the problem is that messages will not send. Here the problem is that your devices switch off in a few hours. Preparation therefore shifts from communication tools to power management and offline carriers of information. A power bank, a car charger, dimming the screen, turning off background sync: minor details at the other levels, and at this one they decide how much time you have left.
-
-## What to finish beforehand
-
-Across those four levels, almost every entry under "what you still have" depends on what was finished before the outage. This section is the basic device and power checklist. Agreeing things with other people gets a section of its own, below.
-
-### What needs to be on the device already
-
-- **Documents you can read offline:** This whole site can be stored on your device, see [Offline reading](../offline.md). The same goes for any other reference material you rely on. Downloading it when you need it is already too late
-- **Offline maps:** Every major mapping app supports downloading a specific area in advance
-- **A contact list:** Numbers that live only in a cloud address book, with no offline copy, are out of reach during an outage. Copy them onto paper, or into a file held locally on the device
-
-### Backups have to open without a connection
-
-A backup that exists only in the cloud does not exist during an outage. Keep at least one copy locally or on external storage, and confirm that copy opens without needing to check in with a server.
-
-Encrypted backups deserve a specific check here. Some encryption schemes verify a licence with a server when opening. You will not notice in normal times, and you will find out during the outage. Files encrypted in a public format such as [age](../tools/what-is-age.md) have no such dependency: any computer with the command-line tool opens them offline.
-
-### Power
-
-A power bank, a car charger, and knowing where there is electricity near where you live. Useful outside level four as well, because retrying repeatedly during a slowdown drains a battery faster than normal use.
-
-### Agree who does what with the people you live with
-
-Everything above is a solo job. The people you live with are different: when the outage happens they are in the same place as you, and what needs coordinating is who does what on the spot.
-
-Start by checking whether the household has anything that cannot go without power: medical equipment that needs an outlet, medication that needs refrigeration, a family member with limited mobility in a building with no working lift. These determine how long level four is survivable, and whether to move somewhere else early.
-
-Next, agree who picks up and looks after children and older relatives: what the school or care facility does when it cannot reach you, who goes to collect them, and where to wait if nobody can. The three-to-five-person list mentioned earlier solves who you can reach; this solves who does what on the ground. Keeping the two separate makes it less likely you miss something.
-
-The household also needs information you can read without turning anything on: emergency contacts, medication names and dosages, where documents and insurance papers are kept. Write it on paper, keep it in a fixed place, and make sure everyone living there knows where that is.
+- <span class="moved-anchor" id="What-needs-to-be-on-the-device-already"></span>**Offline content**: store [this site](../offline.md), an offline map of your area and any reference material you rely on. If your contacts exist only in the cloud, copy the important numbers onto paper
+- **Connection and messaging tools**: a VPN or Tor Browser carries legal risk in some places, so read [the risks of circumvention](../basics/network-censorship.md#Risks-of-circumvention) first. Then install what you need and try it once. Briar also has to be installed beforehand
+- **File tools**: on the [offline reading](../offline.md) page, select local file encryption, the file metadata stripper and screenshot redaction. None of these three is stored automatically. Select the scenario pages you need as well, then test everything with the network off
+- <span class="moved-anchor" id="Backups-have-to-open-without-a-connection"></span>**Backups**: keep at least one copy on a computer or external drive, and open it once with the network off, because some services need to go online to decrypt. Files made with [local file encryption](../utils/age.md) open offline if that page is stored on your device. Keep a separate record of the password
+- <span class="moved-anchor" id="Power"></span>**Power**: have a charged power bank, a car charger and a battery radio, and find out which places nearby keep power during a cut. A radio lets you hear news but not contact anyone
+- <span class="moved-anchor" id="Agree-who-does-what-with-the-people-you-live-with"></span>**The people you live with**: decide who collects children and older relatives, and where they wait if nobody comes. If someone depends on powered medical equipment or refrigerated medicine, or cannot move easily, ask the hospital or supplier what to do in a power cut, and decide when you would leave
+- **Paper at home**: write down emergency contacts, medicines and doses, and where documents are kept. Leave it in one place that everyone knows
 
 ## Agreeing things with other people in advance
 
-During an outage the numbers in your contact list may not connect, so settle other ways to reach the people who matter. Whom to include, what to agree and how to confirm someone's identity are in [a contact plan with family and colleagues](../tools/contact-plan.md). Make one with that page, then add what is specific to an outage.
+Use [a contact plan](../tools/contact-plan.md) to settle whom to include, what to agree, how to confirm identity and how to keep it on paper. Then add these for an outage:
 
-### What an outage adds { #One-the-six-things-to-agree-on }
+- <span class="moved-anchor" id="One-the-six-things-to-agree-on"></span>**When to meet**: the time each day, the place, how long to wait, and whether to try again the next day
+- **How long to wait before you start looking**: if you agreed to meet, count from the first time the other person does not appear. If you did not, count from when the connection returns, because people often cannot send word during a shutdown
+- <span class="moved-anchor" id="Five-three-steps-after-the-conversation"></span>**Where to meet**: walk there once at night and once on a weekend, and assume that lifts and public transport have stopped. At a protest, do not keep meeting at the same spot, because it can become a target
+- <span class="moved-anchor" id="Four-the-trade-off-in-writing-it-down"></span>**Paper**: write the plan down, except any distress phrase, so that you can read it when your phone is dead. If you may be searched, carry only code names and numbers, and memorize where and when to meet (see [what to put on paper](../tools/contact-plan.md#What-to-put-on-paper))
 
-- **Where and when to meet:** when every channel is down, meeting is all that is left. Write down the daily time window, the place, and whether to try again the next day
-- **When the clock starts:** in an outage nobody in the area has been heard from, so count the waiting time from when connectivity returns, or go by whether the person turns up
-- **Who does what at home:** see [Agree who does what with the people you live with](#Agree-who-does-what-with-the-people-you-live-with) above
+### Backup channels { #Two-the-backup-channel-has-to-fail-differently }
 
-### Two, the backup channel has to fail differently
+Two messaging apps cannot back each other up, because a shutdown takes out both. Each option below fails under different conditions, so include at least one that does not use the internet:
 
-A common mistake is to use one messaging app as the main channel and another as the backup. Both need the internet, so both go down on the same day.
+| Channel | What to know |
+|---|---|
+| Ordinary calls and texts | When Myanmar cut mobile data in February 2021, the carrier Telenor said that voice and SMS stayed open[^telenor]. In Iran's January 2026 shutdown, mobile service was cut as well[^iran], so do not count on it. Check that VoLTE is turned on, or calls may fail even on a normal day |
+| Landline | Phones on fiber or cable depend on a modem at home, and may stop in a power cut. During Taiwan's large outage in March 2022, landlines failed in some areas too[^cht]. To check in advance, unplug the power to the phone and modem and try a call |
+| Bluetooth apps | [Briar](../tools/messaging-comparison.md) syncs with contacts nearby over Bluetooth or Wi-Fi with no internet. Its phone app is Android only. Both people must install it beforehand, and can add each other in person by scanning a QR code. Bridgefy relays messages through phones in between, and researchers have twice found flaws that let others read messages, track users or send messages in their name[^bridgefy], so do not use it for anything sensitive. Neither reaches people spread across a city |
+| Satellite phone or internet | Needs power, and with satellite internet the other person must be online too. Some countries restrict it. India, for example, bans bringing in or using a satellite phone without permission[^satphone] |
+| Meeting in person | Needs no power or network, as long as you agreed the place and time |
 
-Direct Bluetooth apps, broadcasts and services that need the other person online all get mistaken for backups:
+## During an outage { #Working-during-an-outage }
 
-- **Direct Bluetooth apps such as Bridgefy:** These skip the carrier and the internet, passing a message from one nearby phone to the next. Each hop covers roughly a hundred metres and the relay depends on a dense crowd, which works at a protest and not for reaching people spread across a city. They are also less secure than an ordinary messaging app: academic work showed twice over that Bridgefy users could be tracked and messages forged, the second time after it had adopted Signal's encryption protocol ([reverse engineering in 2020](https://eprint.iacr.org/2021/214){target="_blank"}, [follow-up work in 2022](https://www.usenix.org/conference/usenixsecurity22/presentation/albrecht){target="_blank"}). Do not make it your only backup
-- **Broadcast:** Iran's data hidden in satellite television signals, the shortwave service the BBC opened during the crisis in Sudan, and the Ukrainian government's requirement that radio stations hold at least three days of power during blackouts were all genuinely used. All of them run one way. Receiving a broadcast is a different thing from reaching a person
-- **Anything that needs the other person online too:** That includes voice over IP and satellite internet terminals. A satellite terminal also needs power, so at level four it will not turn on either
+- <span class="moved-anchor" id="Break-the-work-into-units-that-finish-offline"></span>**Work**: do the writing, sorting and captioning that needs no network, and list what you have to look up later. Save files to the device, because text in an online editor may be lost if the tab closes before it syncs
+- **Power**: dim the screen and check for a connection only at set times each day, taking turns if you are in a group. Use airplane mode only when you are not waiting for a call, text or Bluetooth message, because it stops you receiving them
+- <span class="moved-anchor" id="Everything-starts-syncing-at-once"></span>**Automatic sync**: turn it off for photos and backups. Otherwise everything uploads at once when the connection returns, including photos you have not decided to share
+- <span class="moved-anchor" id="What-is-queued-may-no-longer-be-safe-to-send"></span>**Unsent messages**: go through them while you are still offline, because they send themselves as soon as a connection appears. Delete any that should no longer go out, or that must wait until you know the other person is safe, and note the content elsewhere. Things may have changed, and something you meant to publish could now reveal a location or put someone at risk
+- <span class="moved-anchor" id="When-the-outage-runs-into-days"></span>**If it lasts for days**: sort out food, water and sleep before communication. After Kashmir was cut off in 2019, thousands of people a day took trains to towns with a connection, to apply for jobs or send email[^kashmir]. Ukraine's government opens public shelters with power, heating and internet during long power cuts[^ukraine]. Find out whether your government or neighborhood has announced anything similar, and tell your family where you are going before you leave
 
-At least one backup should not go over the internet. Myanmar in early 2021 is the clearest case on record: the operator confirmed voice and SMS stayed open after the coup while data was cut. How far a landline holds up varies by event: residents in Cuba in 2021 said theirs was down for half an hour, Iran in 2019 has [measurement showing a partial shutdown of telephony services](https://netblocks.org/reports/internet-disrupted-in-iran-amid-fuel-protests-in-multiple-cities-pA25L18b){target="_blank"}, and in Kashmir in August 2019 landlines, fixed broadband and mobile went down together. A landline is not a guaranteed floor. Its value is that it fails under different conditions than the network.
+### Exchanging files with people nearby { #Exchanging-things-with-the-person-in-front-of-you }
 
-### Confirming identity once connectivity returns { #Three-whoever-checks-has-to-know-the-answer-already }
+Once stored on your device, these browser tools work with no network and send nothing out:
 
-People often change numbers or apps around an outage, so confirm who is writing before you act on a message. Call back on the original number, then ask the agreed question if it does not connect or the phone may not be with its owner. See [confirming it is really them](../tools/contact-plan.md#Confirming-it-is-really-them).
+| To do this | Use |
+|---|---|
+| Move a file to another device | [QR code frame stream](../utils/qr-stream.md). One device plays it and the other reads it with a camera. Best for small files |
+| Give someone a web address or text | [QR code generator](../utils/qrcode.md) and [QR code reader](../utils/qr-read.md) |
+| Send a file with someone on a USB stick | Encrypt it with [local file encryption](../utils/age.md) first. Agree the password with the recipient beforehand or tell them by phone, and do not give it to the person carrying the file. The recipient needs the tool stored on their device too |
+| <span class="moved-anchor" id="Get-what-you-are-sending-ready-before-connectivity-returns"></span>Prepare photos and screenshots to send later | [File metadata stripper](../utils/strip-metadata.md) and [screenshot redaction](../utils/redact.md) |
 
-### Paper copies { #Four-the-trade-off-in-writing-it-down }
+The metadata stripper cannot handle HEIC photos, the iPhone default. Before taking photos you may need to share, go to Settings > Camera > Formats and choose Most Compatible. <span class="moved-anchor" id="Where-the-tools-do-not-help"></span>Screens and cameras use a lot of power, so switch to paper or talking in person when the battery is low.
 
-Notes and password managers are out of reach once a phone is dead, lost or taken, and a long power cut will drain it, so keep the plan on paper. If you may be searched, do not carry the full version. See [what to put on paper](../tools/contact-plan.md#What-to-put-on-paper).
+## When the connection returns { #The-moment-connectivity-returns }
 
-### Trying the meeting place and the backup { #Five-three-steps-after-the-conversation }
+Queued messages and photos may go out the moment a connection appears, so deal with automatic sync and unsent messages during the outage (see above). Then go in this order:
 
-Walk to the meeting place once and check that you can reach it at night, on holidays and in a crowd. Lifts and public transport may stop in a power cut, so allow for that when you choose it.
+1. <span class="moved-anchor" id="Check-on-the-other-person-before-transferring-anything"></span><span class="moved-anchor" id="Three-whoever-checks-has-to-know-the-answer-already"></span>Open one channel only. Check that the other person is safe, that it is really them, and that the channel can still be trusted. If someone has a new number or account, call the old number first, then ask the question you agreed (see [confirming it is really them](../tools/contact-plan.md#Confirming-it-is-really-them))
+2. <span class="moved-anchor" id="Location-and-time-travel-with-the-content"></span>Photos usually carry the place and time they were taken. Remove both before you send any photo (see [before you hand over files and photos](../tools/share-files.md))
+3. Send messages and files only once you know their situation
+4. Before you turn photo sync back on, move anything that must not be uploaded to a place that does not sync. The stripper makes a new copy, so the original in your library still has its location. Also check each app that has location access, and turn off what it does not need
 
-Call the backup number once to confirm it is in service and that the person picks up. For a landline, unplug the phone and the modem and try again: handsets that need mains power, and phone service over fiber or cable, may stop working in a power cut.
+If the shutdown came during a protest or conflict and your phone may be searched, also follow [preparing for a device to be searched or taken](../tools/device-checks.md).
 
-## Working during an outage
+## In Taiwan { #Taiwan-in-context }
 
-During an outage most online tools have nothing to work with, and encryption cannot rescue a file that will not send. What this time is good for is writing things down and keeping them safe, then sending once connectivity returns.
+- **Power cuts**: Taipower's line `1911` answers 24 hours a day. It is free from landlines and mobiles, with a limit of 5 minutes per call[^taipower]
+- **Internet faults**: call your own carrier, and write its number on paper beforehand
+- **Emergencies**: `110` for the police, `119` for fire and ambulance
 
-### Break the work into units that finish offline
+Taiwan's international connections depend on undersea cables. You can zoom in on the landing points, substations and main transmission lines on the [Tor relay globe](../games/tor-network.md), and [ASN diversity and Taiwan's observation gap](https://anoni.net/en/projects/asn-coverage/asn-diversity/){target="_blank"} shows which networks are being measured. This tells you how concentrated the infrastructure is, not when an outage will happen.
 
-Writing, sorting, captioning photos: none of that needs a connection, so finish it first. Anything that needs a lookup before it can continue goes on a list to check in one pass once connectivity returns.
+## Different situations { #How-this-differs-by-role }
 
-Retrying is the most common waste of both time and battery. Retries help neither the congestion of level one nor the total outage of level three, and at level four every retry shortens the time the device has left.
+The journalist, protest and election observer pages are not stored automatically, so select the ones you need on the [offline reading](../offline.md) page.
 
-Work in progress needs to land in a local file. A cloud editor's tab still accepts typing while offline, but close the tab or let the device die and those words may not survive.
+| Situation | What to add |
+|---|---|
+| [Journalists](./journalist.md) | You may still need to file stories while protecting your sources. CPJ interviewed reporters in Iran, Gaza and Sudan about how they manage[^cpj] |
+| [Protests and actions](./activist.md) | How to reach each other when the group chat fails, and what to do when someone is missing |
+| [Election observers](./election-observer.md) | Follow the mission's reporting plan |
+| [Travel and borders](./asia-travel.md) | Parts of Myanmar are cut off often, so agree on contact methods before you go |
 
-### Exchanging things with the person in front of you
+## Sources and limits { #How-well-evidenced-this-is }
 
-Bluetooth and local networks do not pass through an operator, so they keep working during a total outage. Cameras and screens are another route, and several of the utilities on this site were written for exactly this situation. All of them compute in your browser and send nothing:
+Phone calls and travelling to a place with a connection are reported from real shutdowns, and the public shelters come from long power cuts. Contact lists on paper, agreed meetings and waiting times follow disaster-preparedness and journalist-safety advice. We looked at shutdowns in Iran, Myanmar, Kashmir, Sudan, Ethiopia, Ukraine, Cuba and Hong Kong, and found no record of individuals using these arrangements, or the browser tools on this page. The arrangements cost little, so they are still worth making. Try them once after you agree on them.
 
-- **Moving a file between two devices:** [QR code frame stream](../utils/qr-stream.md) splits a file into a run of QR codes played in sequence, and the second device reads them back with its camera and reassembles the original. No pairing, no shared network
-- **Reading a QR code off paper or someone else's screen:** [QR code reader](../utils/qr-read.md). The image never leaves the device, and when the result is a URL the host is called out on its own
-- **Handing a long string to the person in front of you:** [QR code generator](../utils/qrcode.md). Onion addresses and bridge lines are easy to mistype, so let the other person read them with a camera
-- **Needing a challenge phrase or a password on the spot:** [Passphrase and password generator](../utils/passphrase.md), for agreeing a phrase that confirms identity, or for a password for an encrypted backup
-
-For a file going to someone who is not in front of you, on a USB stick or a memory card or carried by hand, seal it first with [local file encryption](../utils/age.md). The output is the age format, so whoever receives it can open it with the command-line tool without coming back to this site.
-
-The four pages above and the browser tools index are stored on the device automatically along with the core chapters, and they show up in the list on [Offline reading](../offline.md). Local file encryption and the rest of the utilities have to be ticked yourself, and remembering after the network drops is too late.
-
-Exchanging things by camera and screen means one device's screen has to stay on and the other's camera has to stay running, which drains far more power than typing a message. When the battery is low, weigh whether the exchange is worth it first, especially at level four.
-
-### Get what you are sending ready before connectivity returns
-
-One thing that can be finished during the outage is cleaning up photos and screenshots. The [file metadata stripper](../utils/strip-metadata.md) removes GPS coordinates, device model and capture time, and [screenshot redaction](../utils/redact.md) fills names and avatars that should not leave with solid black. Both run locally.
-
-Doing it during the outage matters because the first few minutes after a connection returns are busy enough; see the next section.
-
-### When the outage runs into days
-
-Three methods have clear documented use: landlines still worked in some events, physically moving outside the affected area, and physical hubs set up by institutions. For the limits of each, see "How well evidenced this is" below.
-
-Past the first day, what gets used up shifts from power to attention. Checking for a signal every few minutes, or staying up all night by the one radio in the house, both spend tomorrow's energy today. With more than one person, take turns checking; alone, check a fixed number of times a day and leave the device off in between. At level four this is even more direct: every time the screen lights up, it takes a bite out of the time you have left.
-
-Sleep and meals need to be planned in as well. After a few days the first thing to give out is usually judgement, and no tool helps at that stage.
-
-### Where the tools do not help
-
-At level four, once the device powers down every tool above is useless, and what is left is paper plus the meeting arrangements made in advance. Real preparation happens while there is still power and still a connection.
-
-None of these utilities has documented use in a real shutdown. They sit exactly where "Agreeing things with other people in advance" sits: a plan that holds up mechanically. The methods with recorded use are the three in the previous subsection.
-
-## The moment connectivity returns
-
-This is the most overlooked stretch and the riskiest, because attention goes to what to do while it is down.
-
-### Everything starts syncing at once
-
-The moment the connection is back, every queued app on the device starts uploading and downloading together. Photo backup, the outbox, system updates, backup tools, all at the same time.
-
-Two problems follow. First, the traffic signature at that moment is distinctive, and the period right after a network returns is exactly when observation is heaviest. Second, every photo taken during the outage, including the ones you had no intention of letting out, goes up with the rest, with no confirmation prompt in between.
-
-The approach is to control the order of the return. When you notice connectivity is back, stay in flight mode or keep automatic sync off and open one channel to find out what the situation is outside. Only then decide item by item what to send.
-
-### Location and time travel with the content
-
-Among everything waiting to upload, photos carry the most attached information. Cameras write GPS coordinates and the capture time into every photo by default, and when connectivity returns, photo backup uploads those along with the image, so where you went and when during the outage ends up in the cloud regardless. Files you are handing to someone else can be cleaned first with the [file metadata stripper](../utils/strip-metadata.md); your own camera roll's automatic backup never goes through that step.
-
-The device's own location history mostly stays local. Google announced in late 2023 that [Maps Timeline would move onto the phone](https://blog.google/products/maps/updates-to-location-history-and-new-controls-coming-soon-to-maps/){target="_blank"}, in the original wording, "soon your Timeline will be saved right on your device," with cloud backup an opt-in you turn on separately. iOS's Significant Locations are likewise encrypted on-device. What actually goes out the moment connectivity returns is whichever apps hold location permission and normally report in the background.
-
-To control that, turn off automatic sync for photo backup and those apps before connectivity returns, and switch them back on one at a time once you have confirmed the situation outside.
-
-### What is queued may no longer be safe to send
-
-The messages you wrote during the outage were written against the situation as you understood it then. Hours or days later those assumptions may have moved: the person you are contacting has relocated, a channel that was safe is not, information you meant to publish would now put someone at risk.
-
-Read each one before it goes. That is worth the extra minutes.
-
-### Check on the other person before transferring anything
-
-The first action after reconnecting is to check, not to transfer. Whether they are safe, whether the channel they are using is still trustworthy, whether they are still where they were. Decide what to send after that.
-
-## Taiwan in context
-
-Taiwan's external connectivity and electricity supply can both be seen in rough outline in public data. What that data is good for is judging what an outage might look like. It is not a prediction.
-
-**Undersea cables and the grid:** The [Tor relay globe](../games/tor-network.md) zoomed to Taiwan shows cable landing points, substations, power plants and the 345kV (kilovolt, the voltage class of Taiwan's main high-voltage transmission lines) backbone, each layer labelled with its source and precision. Figures such as the number of landing points and the capacity headroom at substations give a sense of how concentrated external connectivity and power supply are.
-
-**How far network measurement reaches:** [ASN Diversity and Gaps in Taiwan's OONI Coverage](https://anoni.net/en/projects/asn-coverage/asn-diversity/){target="_blank"} sets out which autonomous systems (ASNs, blocks of the internet each administered by a single organisation such as a carrier) are actually being measured. That determines whether public data can corroborate an anomaly when one occurs.
-
-**What this data cannot be used for:** It describes the current state and the degree of concentration. It does not support any inference about whether a particular event will happen, or when. Reading high concentration as a sign that an outage is imminent is over-reading it.
-
-## How this differs by role
-
-Priorities during an outage differ by who you are:
-
-- Still filing during an outage while protecting sources, see [Journalists and source protection](./journalist.md)
-- Keeping an organisation in contact internally during an outage, see [Activists and protest digital safety](./activist.md)
-- Already living with blocked services long term, see [Sharing information on mainland Chinese platforms](./mainland-speech.md)
-- Reporting observations continuously during an election, see [Election observer self-protection](./election-observer.md)
-- No particular role, the baseline in [What everyone should be doing](./everyday-baseline.md) applies during an outage as much as at any other time
-
-## How well evidenced this is
-
-Across the documented shutdowns in Iran, Myanmar, Kashmir, Sudan, Ethiopia, Ukraine, Cuba and Hong Kong, there is no account of an individual using a paper contact list and it later being recorded as having helped. The one documented use of paper is from the Tigray shutdown in Ethiopia, where the World Health Organization fell back on paper reports carried by hand, and that was institution-to-institution reporting.
-
-The same holds for acting after a set period of silence. It is standard advice in American family preparedness templates, and none of those eight events has a first-hand account of it being carried out.
-
-What is documented as having worked is a different set of things: landlines staying up in some events, physically travelling to where there is a connection (after the 2019 Kashmir shutdown people travelled out of the restricted area on the existing regional train service to get online), and physical sites set up by institutions (Ukraine's Points of Invincibility, the media centre in Kashmir, the Red Cross satellite phone in Tigray). Points of Invincibility were emergency sites the Ukrainian government set up during power and network outages, offering electricity, heating and connectivity.
-
-Organisers in Pakistan in 2025 are recorded as having agreed meeting points in advance. But the "be water" tactic in Hong Kong in 2019 deliberately avoided fixed assembly points, on the grounds that fixed leadership and locations in 2014 had made people easier to target. The same practice cuts in opposite directions for finding family and for street protest.
-
-"Agreeing things with other people in advance" is therefore a reasonable precaution, and we have found no record of it working in a past event. It costs little and is still worth doing, as long as you go over it with everyone on the list and try it once.
-
-## What this page does not do
-
-- **No circumvention how-to:** The methods change quickly and written instructions go stale, and a specific list leads the people following it to overestimate how safe they are, while they carry the consequences
-- **No prediction of specific events:** This page describes known mechanisms and publicly verifiable infrastructure data
-- **No legal advice:** Communications controls during an outage and the law around them vary by jurisdiction, so consult a lawyer or a rights organisation locally
-- **No guarantee that anything here works:** Every backup channel has its own failure conditions, and this page tries to state them
-
-## Three things you can do now
-
-1. **Store this site on your device**, see [Offline reading](../offline.md). Installing it once the network is down is too late
-2. **Confirm your backups open without a network**, particularly the encrypted ones
-3. **Agree a second channel and a meeting point with three to five people you have to reach**, following the section above. Once agreed, go back and read it through with them. That step matters more than writing it down
+<span class="moved-anchor" id="What-this-page-does-not-do"></span>Any backup can fail, so prepare more than one. Rules on communications differ by country, so ask a local lawyer about your own case.
 
 ## Where to get help
 
-- [Taipower customer service line, 1911](https://www.taipower.com.tw/2289/2290/2317/3482/){target="_blank"}: Taiwan Power Company's line for outage status and reporting a line fault, 24/7 year-round, toll-free (except from public payphones), calls capped at 5 minutes
-- If it is the network line itself that is down, call your own carrier's customer service. Numbers differ by carrier, so write yours down on paper beforehand; you will not be able to look it up once the network is down
-- [Access Now #KeepItOn](https://www.accessnow.org/keepiton/){target="_blank"}: reporting and international assistance for network blocking and shutdowns
-- [Access Now Digital Security Helpline](https://www.accessnow.org/help/){target="_blank"}: multilingual help for urgent digital security problems
-- [Emergency help](../help/index.md): step-by-step lists for accounts, devices, harassment and outages
+- [Emergency help](../help/index.md): steps for accounts, devices and shutdowns
+- [Access Now Digital Security Helpline](https://www.accessnow.org/help/){target="_blank"}: digital security help for journalists, activists and civil society groups, 24 hours a day
+- [Access Now #KeepItOn](https://www.accessnow.org/keepiton/){target="_blank"}: reporting and tracking shutdowns around the world
 
 ## Related reading
 
-- [What everyone should be doing](./everyday-baseline.md): the shared baseline this page assumes you already have
-- [Journalists and source protection](./journalist.md): the full workflow for filing during an outage while protecting sources
-- [Activists and protest digital safety](./activist.md): what differs for organizers in the Asia-Pacific, including who vouches for each member of a group
-- [Offline reading](../offline.md): storing this site on your device, and managing what is kept there
-- [Browser tools](../utils/index.md): everything computes in your browser, and they work with no network once stored
-- [Tor relay globe](../games/tor-network.md): zoom to Taiwan for cable landing points, substations, power plants and the 345kV backbone
-- [ASN Diversity and Gaps in Taiwan's OONI Coverage](https://anoni.net/en/projects/asn-coverage/asn-diversity/){target="_blank"}: which autonomous systems are actually being measured
-- [Threat modelling](../basics/threat-model.md): deciding how far to prepare based on your own situation
+<span class="moved-anchor" id="Three-things-you-can-do-now"></span>
+
+- [A contact plan with family and colleagues](../tools/contact-plan.md): confirming identity, what to agree, and keeping it on paper
+- [Offline reading](../offline.md): storing this site and its browser tools on your device
+- [How network blocking works and how to get around it](../basics/network-censorship.md): when only some sites or apps fail
+- [Comparing anonymous messaging tools](../tools/messaging-comparison.md): how Briar and other tools behave without a network
+
+[^telenor]: [Data network restored in Myanmar](https://www.telenor.com/media/newsroom/data-network-restored-in-myanmar/){target="_blank"} — Telenor, February 2021.
+[^iran]: [Iran plunged into digital darkness](https://www.accessnow.org/press-release/keepiton-iran-digital-darkness-human-rights-abuses/){target="_blank"} — Access Now, January 2026.
+[^cht]: [Central News Agency report](https://www.cna.com.tw/news/ahel/202203030188.aspx){target="_blank"} — 3 March 2022 (in Chinese).
+[^bridgefy]: [Mesh Messaging in Large-scale Protests: Breaking Bridgefy](https://eprint.iacr.org/2021/214){target="_blank"} and [Breaking Bridgefy, again](https://www.usenix.org/conference/usenixsecurity22/presentation/albrecht){target="_blank"} (USENIX Security 2022).
+[^satphone]: [Satellite phones in India](https://www.indembassy-tokyo.gov.in/eoityo_pages/Njcz){target="_blank"} — Embassy of India, Tokyo, checked December 2026.
+[^kashmir]: [How 'Internet Express' is helping Kashmiris go online](https://www.aljazeera.com/features/2020/1/13/how-internet-express-is-helping-kashmiris-go-online){target="_blank"} — Al Jazeera, 13 January 2020.
+[^ukraine]: [Points of Invincibility operational now](https://www.kmu.gov.ua/en/news/mvs-rozpochali-robotu-punkti-nezlamnosti){target="_blank"} — Government of Ukraine, 24 November 2022.
+[^cpj]: [How Middle East journalists report during internet blackouts](https://cpj.org/2026/04/how-middle-east-journalists-report-during-internet-blackouts/){target="_blank"} — CPJ, April 2026.
+[^taipower]: [Taipei City Branch](https://service.taipower.com.tw/branch/d102/xmdoc/cont?xsmsid=0M242581318996871074&sid=0M244383200091891115){target="_blank"} — Taiwan Power Company (in Chinese), checked December 2026. Not free from public phones.

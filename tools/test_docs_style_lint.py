@@ -30,6 +30,8 @@ LINT = pathlib.Path(__file__).with_name("docs_style_lint.py")
 
 # (本文, 應該被攔下來嗎, 說明)
 CASES: list[tuple[str, bool, str]] = [
+    ('<span class="moved-anchor" id="一要談好的六件事"></span>見面的時段寫在紙上', False, "舊錨點的 id 不是內文"),
+    ('<span class="moved-anchor" id="見面的時段"></span>要談好六件事', True, "舊錨點後面的內文照樣檢查"),
     # --- bold-lead-sentence 在清單項目裡（warn）---
     ("- **這是一個完整的句子。** 後面接說明。", True, "中文清單項目裡的粗體整句"),
     ("1. **這是一個完整的句子。** 後面接說明。", True, "中文編號清單裡的粗體整句"),

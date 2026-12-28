@@ -457,6 +457,8 @@ def strip_noise(line: str, state: dict) -> str:
         idx = out.index("<!--")
         state["in_comment"] = True
         out = out[:idx] + " " * (len(out) - idx)
+    # 小標合併之後留下的舊錨點，id 是舊標題的文字，讀者看不到
+    out = re.sub(r"<span class=\"moved-anchor\"[^>]*></span>", blank, out)
     # inline code
     out = re.sub(r"`[^`]*`", blank, out)
     # Markdown 連結的 URL 部分：[text](url) → 保留 [text]，URL 換空白
