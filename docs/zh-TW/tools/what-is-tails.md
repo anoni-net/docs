@@ -8,7 +8,7 @@ icon: simple/tails
 
 [Tails](https://tails.net/){target="_blank"}（The Amnesic Incognito Live System，無記憶的匿蹤系統）是一個從 USB 隨身碟或外接硬碟啟動的作業系統。它把 Tor、加密郵件、密碼管理器、檔案 Metadata 清除工具預先打包好，關機後整個記憶體被清空，不留下任何使用痕跡。
 
-對正體中文使用者，Tails 對應的場景包括採訪敏感議題的記者要保護消息來源、研究員要處理外來檔案而不污染主機、行動現場要在不熟悉的網路環境工作、機敏檔案要審閱但不希望留在筆電上。這些場景下，日常電腦的長期使用痕跡是個大破口，Tails 把任務切到一個臨時的乾淨環境，做完抽 USB 走人。
+對正體中文使用者，Tails 對應的場景包括採訪敏感議題的記者要保護消息來源、研究員要處理外來檔案而不污染主機、行動現場要在不熟悉的網路環境工作、機敏檔案要審閱但不希望留在筆電上。這些場景下，日常電腦的長期使用痕跡是個大破口，Tails 把任務切到一個臨時的乾淨環境，做完關機，把 USB 帶走。
 
 Tails 基於 [Debian Linux](https://zh.wikipedia.org/zh-tw/Debian){target="_blank"}，原本由獨立的非營利組織開發，跟 Tor Project 長期合作。2024 年 9 月 Tails 併入 Tor Project，現在由 Tor Project 開發與維護（見 [Tor Project 的合併公告](https://blog.torproject.org/tor-tails-join-forces/){target="_blank"}）。社群在 2025 年 2 月跟 Tails、Tor 團隊在台北辦過一場 [Pre-RightsCon 工作坊](https://anoni.net/updates/2025/02/rightscon25-tor-tails-ooni/){target="_blank"}，後續會持續推。
 
@@ -48,9 +48,16 @@ Tails 完全運作於記憶體裡，不寫硬碟。關機時記憶體清空，�
     <figcaption>Tails 在網際網路上不留下蹤跡[^1]</figcaption>
 </figure>
 
-Tails 的所有網路流量都經過 [Tor](./what-is-tor.md)。任何應用程式試圖繞過 Tor 直接連網，會被防火牆攔下並顯示警告。這跟「自己裝 Tor Browser 但其他應用走一般網路」的差別很大：你在 Tails 裡看到的網站不知道你的真實 IP、你下載的 Email 不洩漏連線位置、你連的雲端硬碟看不到你在哪。
+Tails 的網路流量預設都經過 [Tor](./what-is-tor.md)，任何應用程式試圖繞過 Tor 直接連網，會被防火牆攔下。這跟「自己裝 Tor Browser 但其他應用走一般網路」的差別很大：你在 Tails 裡看到的網站不知道你的真實 IP、收發 email 時不會露出連線位置、你連的雲端硬碟看不到你在哪。
 
-審查嚴重地區的使用者，Tails 也支援開機時設定 [Tor 橋接（Bridge）](./what-is-tor.md#中繼點與橋接點)，把「正在使用 Tor」這件事本身藏起來。
+例外是 Unsafe Browser，這個瀏覽器只用來登入旅館、機場這類 Wi-Fi 的認證頁。它不走 Tor，開啟的網站會取得你的真實 IP[^unsafe]，登入完成就關掉，不要用它瀏覽其他網站，使用螢幕鍵盤時尤其要記得關。
+
+需要隱藏「正在使用 Tor」時，不要選自動連線。Tails 會先直接連公開的 Tor 節點，連不上才改用橋接，監看網路的人可以從這些嘗試看出有人在用 Tails。改照下面的順序[^tor-connection]：
+
+1. 啟動 Tails 之前，先換一個網路取得 [Tor 橋接（Bridge）](./what-is-tor.md#中繼點與橋接點)，存在另一支 USB
+2. 啟動 Tails 並連上網路。旅館、機場的 Wi-Fi 要自行打開 Unsafe Browser 登入
+3. 在「Tor Connection」選「Hide to your local network that you are connecting to Tor」（對區域網路隱藏你正在連線到 Tor），貼上橋接
+4. 連不上時，先檢查電腦的時鐘是否正確
 
 ### 三、從 USB 啟動，跟主機系統徹底分開
 
@@ -68,10 +75,13 @@ Tails 的所有網路流量都經過 [Tor](./what-is-tor.md)。任何應用程�
 Tails 運作於 USB 上，開機選擇從 USB 啟動，主機原本的硬碟不會被讀寫。這意味著：
 
 - 主機本來有惡意軟體，不會影響 Tails 工作階段（前提是惡意軟體沒滲到韌體層，也就是比作業系統更底層、開機時最先執行的那段程式）。
-- Tails 工作階段內做的事，不會留在主機上。
-- 你可以在不信任的電腦上執行高敏感任務（網咖、合作夥伴的筆電），抽 USB 走後，現場那台電腦看不到你做了什麼。
+- 可以借用別人的電腦處理事情，關機之後那台電腦上沒有你的使用紀錄（硬體被動過手腳的情況見下方）。
 
-要警告的是，Tails 對韌體層攻擊（BIOS、Intel ME 等）跟硬體鍵盤側錄器無法防禦。在最高威脅模型下，要連硬體都自己控。
+Tails 無法防禦韌體層的攻擊（BIOS、Intel ME 等）與硬體鍵盤側錄器，電腦被動過手腳時，你輸入的密碼仍可能被記錄。網咖、圖書館這類公用電腦的風險較高，不得已要用時改用螢幕鍵盤，可以避開鍵盤側錄器，但防不了韌體層的攻擊，也防不了旁人或攝影機看到畫面[^untrusted]。高敏感的任務用自己保管的電腦。
+
+平常從系統選單關機，緊急時可以直接拔掉 USB，記憶體一樣會清除，也可能比選單關機快。代價是有開永久儲存時，裡面的資料可能損壞，所以只在緊急時這樣做[^shutdown]。
+
+做好的 Tails USB 只用來開機。先把電腦關機再插上，不要在 Windows 或 macOS 執行時插入，那台電腦如果有惡意軟體，可能會改動 USB 上的 Tails[^untrusted]。要搬檔案時用另一支 USB。
 
 ## Tails 適合做什麼、不適合做什麼
 
@@ -80,7 +90,7 @@ Tails 是設計給特定情境使用的工具，不適合拿來當日常作業�
 **適合**：
 
 - 高風險的單次或短期任務：審閱外來機敏檔案、處理可疑附件、敏感主題的訪談紀錄。
-- 不信任手邊電腦的場景：在合作夥伴電腦、出差住宿提供的工作站、共用空間電腦上工作。
+- 需要借用別人的電腦，而且任務的敏感度不高：Tails 不會在那台電腦留下使用紀錄，但防不了被動過手腳的硬體（見上方）。
 - 行動現場的乾淨工作環境：抗議、選舉觀察、跨境採訪等。
 - 跟記者、爆料者的初次接觸與檔案交換（搭配 [OnionShare](./onionshare.md) 在 Tor 上傳檔）。
 - 想體驗一個強隱私預設的工作環境，不想動到日常電腦。
@@ -88,7 +98,7 @@ Tails 是設計給特定情境使用的工具，不適合拿來當日常作業�
 **不適合**：
 
 - 日常作業系統。Tails 每次開機都重置，要重裝書籤、重設定、重連 Wi-Fi。長期持續工作用 Tails 很折磨，這是它的設計目標決定的。
-- Apple Silicon（M1 到 M4）筆電。Tails 仍然不支援，要在 Mac 上用要找 Intel 時代的舊機。
+- Apple 晶片（M 系列）的 Mac。Tails 不支援，只有部分 Intel 處理器的舊款 Mac 可以使用。
 - 智慧型手機與平板。Tails 是 x86-64 設計，不在 ARM 上執行（Raspberry Pi 也不行）。
 - 需要持久狀態的工作。要寫長期專案、要持續的開發環境、要常用本機重型應用程式（例如 Adobe 全家桶、特定設計工具），就不要選 Tails。
 - 已經被韌體攻擊或硬體側錄的場景。Tails 的安全保證從 USB 開機那一刻起算，硬體層被入侵就管不著。
@@ -97,7 +107,7 @@ Tails 是設計給特定情境使用的工具，不適合拿來當日常作業�
 
 Tails、[Whonix](https://www.whonix.org/){target="_blank"}、[Qubes OS](https://www.qubes-os.org/){target="_blank"} 是匿名作業系統的三個常被比較對象，設計取捨不同：
 
-- **Tails**：USB 啟動、即用即丟、關機遺忘。適合短期任務、不信任手邊主機。
+- **Tails**：USB 啟動、即用即丟、關機遺忘。適合短期任務、不想在主機留下痕跡。
 - **Whonix**：兩台虛擬機（一台閘道走 Tor、一台工作站），運作於你日常作業系統裡。適合長期需要 Tor 環境又不想換主機。
 - **Qubes OS**：把整台電腦切成多個隔離的虛擬機，每個應用程式群組運作於自己的「qube」裡。適合最高安全需求、願意付學習成本的進階使用者。
 
@@ -109,17 +119,18 @@ Tails 可以從 Windows、macOS、Ubuntu/Linux 製作 USB 開機磁碟，[官方
 
 !!! warning "硬體相容性"
 
-    Tails 可以運行在大部分不超過 10 年的 Intel 處理器電腦上。
+    大部分不超過 10 年的 PC 都可以執行 Tails。
 
     Tails 不能運行在：
 
-    - Apple Silicon（M1 到 M4）。
+    - Apple 晶片（M 系列）的 Mac。
     - 智慧型手機與平板。
     - Raspberry Pi、ARM 或 32 位元處理器。
 
     Tails 或許不能運行在：
 
     - 記憶體不足 3 GB 的舊電腦上。
+    - Intel 處理器的舊款 Mac，只有部分機型可以使用。
     - 部分新顯示卡未被 Linux 良好支援的機型，特別是 Nvidia 與 AMD Radeon 顯示卡常有相容性問題。
 
     了解更多目前已知的[硬體問題](https://tails.net/support/known_issues/index.en.html){target="_blank"}。
@@ -149,15 +160,15 @@ Tails 內建一系列預設安全的開源工具：
 
 ??? question "可以裝在 M 系列 Mac 上嗎？"
 
-    目前不行。Tails 跟 Apple Silicon（M1 到 M4）不相容，原因是 Tails 用的 Linux 開機機制跟 Apple 的客製啟動流程不對接。要在 Mac 上執行 Tails 需要找 Intel 時代的舊機型。如果手邊沒有 Intel Mac，考慮在另一台 PC 上做這件事，或改用 Whonix（在現有作業系統裡執行虛擬機，跨平台支援好）。
+    目前不行，Tails 不支援 Apple 晶片（M 系列）的 Mac。要在 Mac 上執行 Tails，需要 Intel 處理器的舊機型，而且只有部分可以使用。官方目前沒有已知的機型能同時執行 Tails 與最新的 macOS[^requirements]。如果手邊沒有 Intel Mac，考慮在另一台 PC 上做這件事，或改用 Whonix（在現有作業系統裡執行虛擬機，跨平台支援好）。
 
 ??? question "Tails 跟 Tor Browser 的差別？"
 
-    Tor Browser 是「我這台日常電腦上多裝一個瀏覽器」，它讓你的瀏覽走 Tor，但其他應用程式（Email、雲端、IDE）仍然走一般網路、仍然會在主機上留下使用痕跡。Tails 是「整個工作階段都在獨立環境裡」，整台機器的所有流量都走 Tor、關機後所有使用紀錄消失。要保護的是「單次瀏覽」就用 Tor Browser，要保護的是「整個工作流程」就用 Tails。
+    Tor Browser 是「我這台日常電腦上多裝一個瀏覽器」，它讓你的瀏覽走 Tor，但其他應用程式（Email、雲端、IDE）仍然走一般網路、仍然會在主機上留下使用痕跡。Tails 是「整個工作階段都在獨立環境裡」，整台機器的流量預設都走 Tor、關機後使用紀錄消失。要保護的是「單次瀏覽」就用 Tor Browser，要保護的是「整個工作流程」就用 Tails。
 
 ??? question "永久儲存（Persistent Storage）安全嗎？"
 
-    永久儲存是 USB 上的一塊加密區，用 LUKS 全磁碟加密保護，需要密碼才能解鎖。設計上很堅固，但有兩個前提：你的密碼要夠強（建議用內建的 GNOME Secrets 產生，見[密碼管理器入門](./password-manager.md)）、你的 USB 不能在沒鎖定的狀態下離開你（被插上其他電腦讀取就破功）。預設不啟用，需要時再開。
+    永久儲存是 USB 上的一塊加密區，用 LUKS 全磁碟加密保護，需要密碼才能解鎖。沒有密碼的人無法讀取內容，但可以知道 USB 上有永久儲存，你可能被迫或被騙交出密碼。官方建議用 5 到 7 個隨機單字組成密碼[^persistent]，單字用工具或擲骰子產生，不要自行想。最好記在腦中，寫下來的話不要跟 USB 放在一起，也不要只存在永久儲存裡，否則下次開機無法解鎖。永久儲存預設不啟用，需要時再開。
 
 ??? question "Wi-Fi 自動連線會不會洩漏我的位置？"
 
@@ -169,7 +180,7 @@ Tails 內建一系列預設安全的開源工具：
 
 ??? question "Tails 多久更新一次？"
 
-    約兩週一個更新週期[^2]。建議定期更新，每次新版會修補 Debian、Tor、瀏覽器的安全更新。Tails 內建的更新工具會在連網時提醒你。重大版本更新有時需要手動下載新版鏡像重做 USB。
+    約兩週一個更新週期[^2]。建議定期更新，每次新版會修補 Debian、Tor、瀏覽器的安全更新。Tails 內建的更新工具會在連網時提醒你。有開永久儲存的話，升級前先備份。自動更新失敗時，照官方的[手動升級](https://tails.net/doc/upgrade/){target="_blank"}步驟處理，永久儲存的資料會保留[^upgrade]。不要改用重新安裝，那會清空整支 USB，包含永久儲存。
 
 ## 接下來
 
@@ -195,5 +206,12 @@ Tails 內建一系列預設安全的開源工具：
 
 </div>
 
+[^unsafe]: [Signing in to a network using a captive portal](https://tails.net/doc/anonymous_internet/unsafe_browser/){target="_blank"} - Tails。
+[^tor-connection]: [Connecting to the Tor network](https://tails.net/doc/anonymous_internet/tor/){target="_blank"} - Tails。
+[^untrusted]: [Reducing risks when using untrusted computers](https://tails.net/doc/about/warnings/computer/){target="_blank"} - Tails。
+[^shutdown]: [Shutting down Tails](https://tails.net/doc/first_steps/shutdown/){target="_blank"} - Tails。
+[^requirements]: [System requirements and recommended USB sticks](https://tails.net/doc/about/requirements/){target="_blank"} - Tails。
+[^persistent]: [Persistent Storage](https://tails.net/doc/persistent_storage/){target="_blank"} - Tails。
+[^upgrade]: [Upgrading a Tails USB stick](https://tails.net/doc/upgrade/){target="_blank"} - Tails。
 [^1]: [圖片來源自 tails.net](https://tails.net/){target="_blank"}
 [^2]: [Tails release schedule](https://tails.net/contribute/release_schedule/){target="_blank"}（官方說明每次跟隨 Firefox 發布、通常兩週一版，遇到嚴重漏洞會另外加發）

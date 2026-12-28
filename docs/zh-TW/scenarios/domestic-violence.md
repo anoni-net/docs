@@ -9,11 +9,15 @@ region: [tw, hk]
 
 !!! danger "人身安全永遠優先"
 
-    如果情況急迫，請先撥打 `110` 或 `113` 求助，再回頭看本頁。這頁不取代專業協助。
+    有立即危險時，直接用手邊的電話撥 `110`，不必擔心留下通話紀錄。還可以等的話，用學校、公司、診所或信任的人的電話撥 `113` 討論，因為自己的手機與電信帳單會留下撥過的號碼。這頁不取代專業協助。
+
+    正在用的手機可能被查看時，先關閉本頁，改用對方接觸不到的裝置繼續讀，並且不要在那台裝置登入你原本的 Apple 或 Google 帳號。
+
+    瀏覽紀錄只刪除本頁與相關的搜尋，全部清除容易引起注意。跟對方共用帳號，或手機上有追蹤類 App 時，刪除紀錄不一定有用。
 
 家暴情境的數位風險，多半不是來自高明的技術攻擊。加害者擁有共用裝置、共用帳號、家庭方案的存取權，知道你的密碼，看過你解鎖手機。防得住陌生人的措施，防不住一個看過你輸入 PIN 的人。
 
-本頁說明各個管道怎麼運作、怎麼在不驚動對方的前提下確認自己的處境，以及重建獨立數位身分的順序。整篇最重要的一句話寫在前面：**偵測與移除是兩個不同的決定**，第二個決定要放進安全計畫裡再做。
+本頁說明各個管道怎麼運作、怎麼在不驚動對方的前提下確認自己的處境，以及重建獨立數位身分的順序。**偵測與移除是兩個不同的決定**，移除要放進安全計畫裡再做，最好有專業工作者陪同。
 
 要先理解風險為什麼存在，可以回頭看 [威脅模型如何建立](../basics/threat-model.md) 與 [Metadata 是什麼](../basics/metadata.md)。緊急應對的整體清單見 [緊急求救](../help/index.md)。
 
@@ -37,7 +41,7 @@ region: [tw, hk]
 ### 位置追蹤
 
 - **尋找（Find My）與 Google 地圖的位置分享**：當初以「彼此都知道對方在哪」為由開啟的分享會一直持續，對方看得到你的即時位置，而且不會再有任何通知
-- **藍牙追蹤器**：AirTag、Tile 或類似裝置放進包包、車內或孩子的物品裡就能持續回報位置。2024 年 5 月起 Apple 與 Google 推出跨平台的共同標準，iPhone 與 Android 都能在偵測到不明追蹤器長時間跟著你時發出警示[^2]。iPhone 會自動偵測相容的追蹤器，Android 可以用內建的「不明追蹤器警示」或 Apple 的 Tracker Detect App。偵測與處理的步驟見 [藍牙追蹤器的偵測與處理](../tools/bluetooth-tracker.md)
+- **藍牙追蹤器**：AirTag、Tile 或類似裝置放進包包、車內或孩子的物品裡，就能持續回報位置。iPhone 與 Android 會在 AirTag 與相容的追蹤器跟著你移動一段時間後發出警示[^2]，沒有收到警示不代表沒有追蹤器。Tile 與三星 SmartTag 不一定會觸發警示，GPS 定位器則不會觸發。對方把你加進 AirTag 的共享群組，或你選過永久關閉警示時，也不會收到通知[^apple-safety]。手動掃描與找到之後的處理見 [藍牙追蹤器的偵測與處理](../tools/bluetooth-tracker.md)
 - **車聯網 App**：許多車款有對應的 App，掌握帳號的人看得到車輛即時位置與行程紀錄
 - **共用日曆與照片的地理標記**：共用日曆會透露你接下來會在哪裡。照片上傳或同步時經常帶著 GPS 座標，足以定位一個原本以為保密的新住處
 
@@ -57,17 +61,33 @@ region: [tw, hk]
 
 這是全篇最需要謹慎的地方。**移除或關閉監控本身就可能帶來危險**，刪掉追蹤類 App 或關掉位置分享，對方可能立刻收到通知，後果從爭執到肢體暴力都有可能[^5]。
 
-把偵測與移除當成兩個分開的決定，第二個決定只在安全計畫的一部分裡做，最好有專業工作者陪同。
-
 依序進行：
 
-1. **盡可能用安全的裝置查資料**。懷疑自己的手機被監控時，先在對方碰不到的裝置上研究[^1]
-2. **只看，先不要動**。在自己的手機上安靜地檢視哪些 App 有位置與無障礙權限（iOS 與 Android 都在「設定」的隱私權底下）、哪些裝置登入了你的 Apple ID 或 Google 帳號、「尋找」與 Google 地圖裡有誰在分享你的位置。把看到的記下來，先不要更動任何設定
-3. **假設移除會被看見**。刪除追蹤類 App、把某台裝置登出、關掉位置分享都可能觸發通知。Coalition Against Stalkerware 明確建議，只有在你認為安全時才嘗試移除，而且要先做好安全計畫[^5]
-4. **行動前先找專業工作者談**。家暴社工可以協助你安排更動的順序，讓對方在你安全之前不會察覺。台灣的 `113` 保護專線提供匿名諮詢與轉介
-5. **換一台乾淨的裝置往往比清理更安全**。與其清理一台已經被入侵的手機，取得一台對方從沒見過、也從沒碰過的便宜新機，用全新帳號設定，放在對方找不到的地方，可以整個繞過「他會知道我移除了」這個問題
+1. **查資料的裝置**：用對方接觸不到的裝置查資料[^1]，不要在上面登入你原本的帳號。登入時 Apple 與 Google 會通知原本的裝置，內容包含時間與地點[^apple-security] [^google-alert]
+2. **先查看，不更動**：對方知道你沒有告訴過他的事，或單獨拿過你的手機時，先不要自行查看，跳到第 3 步跟社工一起做，因為追蹤類 App 可能記錄你打開過的畫面。其他情況下，在自己的手機上查看以下幾項，不更動任何設定，結果記在對方接觸不到的地方
+    - **登入中的裝置**：哪些裝置登入了你的 Apple 或 Google 帳號
+    - **位置分享**：「尋找」與 Google 地圖正在把位置分享給誰
+    - **Android 的 App 權限**：哪些 App 可以使用位置，以及「設定」的「協助工具」或「無障礙」裡，有沒有不認得的 App 正在使用。各品牌的選單名稱不同
+    - **iPhone 的設定描述檔**：「設定」>「一般」>「VPN 與裝置管理」裡有沒有不認得的項目
+    - **iPhone 的 iCloud 備份**：備份開啟很常見，要留意的是對方是否知道你的 Apple 帳號密碼，因為部分追蹤工具從 iCloud 備份取得資料[^5]
+3. **跟專業工作者討論**：家暴社工可以協助安排更動的順序，讓對方在你安全之前不會察覺。台灣可以先撥 `113` 保護專線諮詢，擔心後續會通報或回電到家裡時，開頭就說明，並先問清楚會如何處理
+4. **移除之前的準備**：跟社工談好時機，並照[保全證據](#保全證據而不打草驚蛇)一節記錄完成之後，再刪除追蹤類 App、登出裝置或關閉位置分享。這些動作都可能觸發通知，刪除追蹤類 App 也會一併刪掉證據[^5]
+5. **改用乾淨的裝置**：清理一台已經被入侵的手機，往往不如取得一台對方沒有見過、也沒有碰過的便宜新機安全。新機用全新的帳號設定，不登入舊帳號，也不從舊手機的備份還原，並放在對方找不到的地方
 
-逐步的偵測指引，見 Safety Net Project 的 [spyware and phone surveillance](https://www.techsafety.org/spyware-and-stalkerware-phone-surveillance){target="_blank"} 與 Coalition Against Stalkerware 的 [survivor information](https://stopstalkerware.org/information-for-survivors/){target="_blank"}。
+去警局、醫院或社工辦公室時，手機的位置分享、車機與藍牙追蹤器都會顯示你到過那裡。出發前先用安全的電話問社工，能否約在你平常會去的地方，以及手機與車子要如何處理。有立即危險時不要因此延後求助。
+
+逐步的偵測指引，見 Safety Net Project 的 [spyware and phone surveillance](https://www.techsafety.org/spyware-and-stalkerware-phone-surveillance){target="_blank"} 與 Coalition Against Stalkerware 的 [偵測、移除與預防說明](https://stopstalkerware.org/stalkerware-detection-removal-and-prevention/){target="_blank"}（英文）。
+
+### iPhone 的「安全檢查」
+
+iOS 16 以上的 iPhone 可以用「安全檢查」，在同一個地方查看並停止跟其他人與 App 的分享。停止分享之後，對方可能注意到你的位置消失，系統版本較舊時還會在「訊息」收到通知，所以停止分享的時間要排進安全計畫，不要一看到就全部關閉[^apple-safety]。
+
+位置在「設定」>「隱私權與安全性」>「安全檢查」，裡面有兩個選項：
+
+- **管理分享與取用權限**：逐項檢視，可以只看不改
+- **緊急重置**：立即停止跟所有人與 App 的分享。人已經到安全的地方，或跟社工談好時機之後再使用
+
+每個畫面的右上角都有「快速結束」，點選之後立刻回到主畫面。按下之前做過的更動已經儲存，不會復原[^apple-safety]。「安全檢查」管不到 Google 帳號與多數第三方服務，這些要另外處理。
 
 ## 帳號與密碼怎麼安全地分開
 
@@ -76,27 +96,28 @@ region: [tw, hk]
 ### 先在旁邊把新身分建起來
 
 - **開一個新的信箱帳號**，在對方看不到的裝置與網路上完成，不要綁定現有的手機號碼或救援信箱。之後所有新帳號都以它為救援錨點
-- **取得一個對方不知道的門號**。預付卡或放在另一台裝置上的第二門號，可以讓即時位置與通話紀錄離開共用的電信帳戶。台灣的實名制限制見下方在地脈絡
-- **使用密碼管理器**，讓新帳號都有夠強而且不重複的密碼。工具選擇見 [密碼管理器入門](../tools/password-manager.md)。要在新身分裡設定它，不要沿用舊的那一份
+- **對方不知道的門號**：預付卡或放在另一台裝置上的第二門號，可以讓通話紀錄離開共用的電信帳戶。台灣的實名制限制見下方在地脈絡
+- **使用密碼管理器**，讓新帳號都有夠強而且不重複的密碼，工具選擇見 [密碼管理器入門](../tools/password-manager.md)。在新身分裡建立一份新的，不要沿用舊的，也不要讓它同步到對方可以登入的 Apple 或 Google 帳號
 
 ### 更換帳號的優先順序
 
 準備好、而且計畫已經就位時，依這個順序更換，因為前兩項是打開其他一切的鑰匙：
 
-1. **信箱與雲端帳號**（救援錨點）。改密碼、移除對方的裝置、換掉共用的救援手機或信箱。新的對外地址用 [郵件別名](../tools/email-alias.md) 產生，之後停用某一個別名不會發出任何通知，對方看到的只是信件退回
-2. **兩階段驗證從簡訊改成 App**。簡訊驗證碼會送到對方可能控制或看得到的號碼。改用驗證器 App（Android 的 Aegis、iOS 的 2FAS）或硬體金鑰
+1. **信箱與雲端帳號**（救援錨點）。先記下目前的裝置清單，再依序換掉共用的救援電話與信箱、更換密碼、移除對方的裝置，因為救援電話還是對方的時候，對方可以重設你剛換好的密碼。這些更動會寄出通知，原本的救援信箱與電話也可能收到，所以要在同一段時間內全部完成。新的對外地址用 [郵件別名](../tools/email-alias.md) 產生。停用別名之後，寄件人看到的情況依服務而不同，有的會退信，有的直接丟棄、不通知寄件人，所以對方可能因為退信而察覺
+2. **兩階段驗證**：從簡訊改成驗證器 App（Android 的 Aegis、iOS 的 2FAS）或硬體金鑰，因為簡訊驗證碼會送到對方可能控制或查看的號碼。2FAS 預設開啟 iCloud 同步，驗證碼會出現在登入同一個 Apple 帳號的所有裝置上[^2fas]，先確認這個 Apple 帳號只有你在使用，否則先關閉同步再加入帳號。開啟兩階段驗證時會取得備援碼，抄在紙上並放在對方找不到的地方，手機被拿走時才能登入
 3. **銀行與金融帳戶**，注意共用的帳單與聯名卡會透露新的消費與新住址
 4. **社群媒體**，接著是購物與串流
 
 ### 共用帳號留到最後，而且要小心
 
-登出共用的 Apple ID、退出家庭方案、取消位置分享，這些都是看得見的動作。可能的話，等你人身安全之後再做，或是把它們安排成跟離開同一時間的一組協調動作，不要當成零星的更動，那等於公告「我在準備離開」。
+登出共用的 Apple 帳號、退出家庭方案、取消位置分享，對方都可能發現。封鎖對方也一樣，封鎖聯絡人會立即停止「尋找」的位置分享，iOS 18 與更早的版本還會通知對方，較新的版本不會通知，對方仍可能注意到你的位置消失。同屬一個「家人共享」群組時，封鎖之後對方仍可能看到你的裝置位置[^apple-safety]。可能的話，等你人身安全之後再做，或是把它們安排成跟離開同一時間的一組協調動作，不要當成零星的更動，那等於公告「我在準備離開」。
 
 ## 保全證據而不打草驚蛇
 
 證據可以支撐保護令、監護權與刑事告訴。蒐集的方式本身不能變成新的風險。
 
 - **保留，不要刪除**。威脅訊息、位置追蹤的截圖、通話紀錄，日後都是證據。不要為了「清乾淨」而大量刪除騷擾訊息，也不要刪掉原始訊息
+- **截圖之前的同步檢查**：截圖會存進手機的相簿，照片會同步到共用的 iCloud 或 Google 相簿時，對方馬上就能看到。有這種情況，或懷疑手機裡有追蹤類 App 時，改用信任的人的手機或相機拍下螢幕
 - **完整擷取上下文**。截圖要含訊息本身、寄件者、時間戳記與前後對話。平台允許的話匯出原始檔。用另一支相機拍下螢幕也比什麼都沒有好。原始截圖留著不動，要把副本交給社工與律師以外的人，或公開求助時，先用[截圖遮蔽](../utils/redact.md)蓋掉第三人的名字與頭像
 - **不要存進共用的雲端**。證據不要備份到對方看得到的 iCloud 或 Google 帳號，放在對方碰不到的裝置或儲存空間，或交給信任的人與社工
 - **維持一份有日期的紀錄**。逐次記下事件、日期與經過，這份紀錄在法律程序上本身就有用，也比要求自己完美截圖每一件事容易維持
@@ -119,7 +140,7 @@ region: [tw, hk]
 
 ### 門號實名制
 
-亞太多數地區的預付卡都依法綁定身分，台灣也是[^6]。所謂「新的、秘密的」號碼仍然登記在真實身分底下，在對方經手家中文件或共用電信帳戶的家庭裡，新辦的門號有被發現的可能。
+在台灣申辦預付卡，電信業者要核對並登錄本人的身分證明文件[^6]。新辦的號碼仍然登記在真實身分底下，在對方經手家中文件或共用電信帳戶的家庭裡，新辦的門號有被發現的可能。
 
 這不代表另辦號碼沒有意義，而是它帶來的區隔是操作上的而非絕對的，也因此更需要熟悉在地電信實務的社工協助。
 
@@ -131,9 +152,12 @@ region: [tw, hk]
 
 ### 台灣的求助管道與法律
 
-- **`113` 保護專線**：衛生福利部的全國 24 小時專線，涵蓋家庭暴力、性侵害與性騷擾。提供匿名諮詢與社工轉介，並有多語服務（含英語、越南語、印尼語、泰語、日語），電話與線上聊天皆可，無法使用語音者可用簡訊[^7]
+- **`113` 保護專線**：衛生福利部的全國 24 小時專線，涵蓋家庭暴力、性侵害與性騷擾。提供諮詢、通報與社工轉介，也有英語、越南語、印尼語、泰語、日語的通譯。不方便說話時可以改用線上諮詢或簡訊[^7]，用之前先確認紀錄不會留在對方可以查看的裝置上。社工知悉疑似家暴時依法要通報主管機關，擔心後續聯絡被對方發現的話，開頭就說明哪些時間與電話可以聯絡你
 - **緊急保護令**：依 [家庭暴力防治法](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050071&flno=16){target="_blank"} 第 16 條，法院認被害人有受家暴急迫危險者，應於 4 小時內以書面核發緊急保護令[^8]。[第 12 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050071){target="_blank"}規定由檢察官、警察機關或直轄市、縣市主管機關聲請，本人不能直接向法院提出，要先聯絡警察或 `113`。通常保護令與暫時保護令可以由本人向地方法院家事庭聲請
-- **跟蹤騷擾防制法**：2022 年 6 月 1 日施行，對反覆或持續、與性或性別有關的跟監、守候、騷擾通訊等行為提供刑事追訴依據，含以電子方式為之者[^9]。對方是家人、現任或前任伴侶時，保護令依《家庭暴力防治法》聲請
+- **未同住的伴侶**：年滿 16 歲，遭到現任或前任、沒有同住的親密伴侶傷害時，也可以依同一部法律第 63-1 條聲請保護令，不限伴侶的性別[^8]
+- **住址的保密**：對方不知道你的新住處時，聲請書可以只寫送達處所，不寫住居所，並請求法院保密（第 12 條）[^8]。送達處所寫哪裡、孩子的學籍等其他文件會不會出現新地址，先跟社工或律師確認
+- **跟蹤騷擾防制法**：2022 年 6 月 1 日施行，處罰反覆或持續、違反你的意願、與性或性別有關，並讓你心生畏怖、足以影響日常生活或社會活動的跟監、守候與騷擾通訊，包含以電子方式進行的[^9]。警察調查後認為有犯罪嫌疑時會核發書面告誡，告誡會直接送到對方手上。沒有立即危險時，報案前先跟 `113` 或社工討論安全計畫，報案時也向警方說明你的顧慮。對方是家人、現任或前任伴侶時，保護令依《家庭暴力防治法》聲請
+- **私密影像被威脅公開或外流**：衛生福利部[性影像處理中心](https://siarc.mohw.gov.tw/){target="_blank"} `02-6605-7373`（每天 9:00 到 22:00）可以協助申請移除，先保留對話與網址再聯絡
 - **現代婦女基金會**：[https://www.38.org.tw/](https://www.38.org.tw/){target="_blank"}
 - **婦女救援基金會**：[https://www.twrf.org.tw/](https://www.twrf.org.tw/){target="_blank"}
 - **勵馨基金會**：[https://www.goh.org.tw/](https://www.goh.org.tw/){target="_blank"}
@@ -162,16 +186,20 @@ region: [tw, hk]
 - [LGBTQ+ 與性少數的匿名社交](./lgbtq.md)：家人控管下的本機痕跡管理，與共用家戶的情境高度重疊
 - [威脅模型如何建立](../basics/threat-model.md)：判斷「誰能存取什麼、後果是什麼」的整體框架
 - [Safety Net Project](https://www.techsafety.org/resources-survivors){target="_blank"}：美國 NNEDV 維運，英文世界最完整的家暴科技安全指引
-- [Coalition Against Stalkerware](https://stopstalkerware.org/information-for-survivors/){target="_blank"}：追蹤類 App 的偵測、安全移除，以及移除監控的升溫風險
+- [Coalition Against Stalkerware](https://stopstalkerware.org/stalkerware-detection-removal-and-prevention/){target="_blank"}：追蹤類 App 的偵測、安全移除，以及移除監控的升溫風險
 
-[^1]: [Information for survivors](https://stopstalkerware.org/information-for-survivors/){target="_blank"} - Coalition Against Stalkerware，關於求助時要使用加害者未曾接觸過的裝置。
+[^1]: [Stalkerware Detection, Removal and Prevention](https://stopstalkerware.org/stalkerware-detection-removal-and-prevention/){target="_blank"} - Coalition Against Stalkerware，關於求助時要使用對方沒有實際接觸過的裝置。
 [^2]: [Apple and Google deliver support for unwanted tracking alerts in iOS and Android](https://www.apple.com/newsroom/2024/05/apple-and-google-deliver-support-for-unwanted-tracking-alerts-in-ios-and-android/){target="_blank"} - Apple Newsroom，2024-05-13。
 [^3]: [Spyware and Stalkerware: Phone Surveillance](https://www.techsafety.org/spyware-and-stalkerware-phone-surveillance){target="_blank"} - Safety Net Project（NNEDV）。
-[^4]: [What is stalkerware and signs of it](https://stopstalkerware.org/information-for-survivors/){target="_blank"} - Coalition Against Stalkerware，關於偵測的困難與行為面的警訊。
-[^5]: [Information for survivors](https://stopstalkerware.org/information-for-survivors/){target="_blank"} - Coalition Against Stalkerware，關於移除追蹤類 App 的升溫風險，以及先做安全計畫的建議。
-[^6]: [Mandatory Registration of Prepaid SIM Cards](https://www.gsma.com/public-policy/wp-content/uploads/2021/08/GSMA-Mandatory-Registration-of-Prepaid-SIM-Cards-2021.pdf){target="_blank"} - GSMA，亞太地區預付卡實名登記的概況。
-[^7]: [113 Protection Hotline](https://findahelpline.com/organizations/113-protection-hotline){target="_blank"} - Find a Helpline，以及 [Taiwan's domestic abuse hotline available in 7 languages](https://www.taiwannews.com.tw/news/3984218){target="_blank"} - Taiwan News。
-[^8]: [家庭暴力防治法](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=D0050071){target="_blank"} - 全國法規資料庫，急迫危險情況下 4 小時內核發緊急保護令。
+[^4]: [Stalkerware Detection, Removal and Prevention](https://stopstalkerware.org/stalkerware-detection-removal-and-prevention/){target="_blank"} - Coalition Against Stalkerware，關於對方的行為變化是最常見的警訊。
+[^5]: [Stalkerware Detection, Removal and Prevention](https://stopstalkerware.org/stalkerware-detection-removal-and-prevention/){target="_blank"} - Coalition Against Stalkerware，關於移除可能被發現、先做安全計畫、移除會刪掉證據，以及 iCloud 備份的檢查。
+[^6]: [詐欺犯罪危害防制條例](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=D0080226){target="_blank"}第 15 條與第 16 條 - 全國法規資料庫，2026-01-21 修正公布的版本，查證日 2026-12。
+[^7]: [113 保護專線](https://dep.mohw.gov.tw/DOPS/cp-1183-6499-105.html){target="_blank"} - 衛生福利部保護服務司，查證日 2026-12。通報義務見[家庭暴力防治法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050071){target="_blank"}第 50 條。
+[^8]: [家庭暴力防治法](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=D0050071){target="_blank"} - 全國法規資料庫，緊急保護令見第 16 條，聲請書的住居所見第 12 條，未同居的親密伴侶見第 63-1 條，查證日 2026-12。
 [^9]: [跟蹤騷擾防制法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0080211){target="_blank"} - 全國法規資料庫，2022-06-01 施行。
 [^10]: [風雨蘭服務](https://rainlily.org.hk/chi/service){target="_blank"} - ACSVAW 關注婦女性暴力協會，以及 [24-Hour Harmony House Woman Hotline](https://findahelpline.com/organizations/24-harmony-house-24-hour-woman-hotline){target="_blank"} - Find a Helpline。
 [^11]: [Stalking](https://familyclic.hk/en/category/topics/daily-lives-legal-issues/stalking/){target="_blank"} - Family CLIC，關於香港缺乏專門反跟蹤罪，以及仰賴民事救濟與 2021 年起底罪的現況。
+[^apple-safety]: [人身安全使用手冊](https://help.apple.com/pdf/personal-safety/zh_TW/personal-safety-user-guide-zh_TW.pdf){target="_blank"} - Apple，2026-10-23 版。共享群組、「安全檢查」、停止分享與封鎖的說明都出自這一份。永久關閉警示的選項見 [Apple 支援](https://support.apple.com/zh-tw/119874){target="_blank"}。
+[^apple-security]: [安全性與「Apple 帳號」](https://support.apple.com/zh-tw/102614){target="_blank"} - Apple 支援。登入提示附的地圖見[人身安全使用手冊](https://help.apple.com/pdf/personal-safety/zh_TW/personal-safety-user-guide-zh_TW.pdf){target="_blank"}。
+[^google-alert]: [在發現不尋常的活動時保護帳戶安全](https://support.google.com/accounts/answer/7305876?hl=zh-Hant){target="_blank"} - Google 帳戶說明。
+[^2fas]: [How does iCloud synchronization work?](https://2fas.com/support/2fas-auth-mobile-app/how-does-icloud-synchronization-work/){target="_blank"} - 2FAS，查證日 2026-12。

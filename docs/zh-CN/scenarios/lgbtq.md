@@ -14,13 +14,17 @@ icon: material/heart-multiple-outline
 
     家人或伴侣曾经威胁、跟踪、伤害你，限制你出门或用钱，强迫你交出密码或不顾你反对查看手机，或你担心改动设置之后被赶出家门、断绝生活费时，先不要改变设置。不确定自己算不算，也先停下来。
 
-    用学校、公司、诊所或信任的人的电话求助：中国大陆 `12338`，台湾 `113`，香港 `2343 2255`，新加坡 `1800-777-0000`，马来西亚 `15999`。情况紧急时报警，中国大陆与台湾拨 `110`，香港、新加坡与马来西亚拨 `999`。之后再用对方接触不到的设备读[家暴受害者的数字准备](./domestic-violence.md)。正在用的设备可能被查看时，改用别的设备继续读，浏览记录只删除本页与相关的搜索。设备上有追踪 App 时，删除记录没有作用。
+    情况紧急时直接用手边的电话报警，中国大陆与台湾拨 `110`，香港、新加坡与马来西亚拨 `999`。还可以等的话，用学校、公司、诊所或信任的人的电话求助：中国大陆 `12338`，台湾 `113`，香港 `2343 2255`，新加坡 `1800-777-0000`，马来西亚 `15999`。
+
+    台湾 `113` 的社工知悉疑似家暴或儿少受害时依法要通报，之后可能有人联系你的家人。还不想让家人知道性倾向或性别认同时，不论拨哪一条热线，开头就说明，并先问清楚会如何处理。有立即危险时不要因此延后求助。
+
+    之后再用对方接触不到的设备读[家暴受害者的数字准备](./domestic-violence.md)。正在用的设备可能被查看时，改用别的设备继续读，浏览记录只删除本页与相关的搜索。跟对方共用账号，或设备上有追踪 App 时，删除记录不一定有用。
 
 !!! tip "跟家人同住、还没有准备让他们知道时"
 
     - 关闭交友 App 的锁屏通知，因为只隐藏内容的话，App 的名称仍会出现
     - 付费不要用家人可以看到账单或收据的方式
-    - 手机由家长管理的话，隐藏 App 的作用有限，不想让家长看到的内容不要放在里面（见[手机由家长管理的人](../tools/shared-home.md#手机由家长管理的人)）
+    - 手机由家长管理的话，先不要下载交友 App，因为按下下载时家长可能就会收到通知。隐藏 App 的作用也有限，不想让家长看到的内容不要放在里面（见[手机由家长管理的人](../tools/shared-home.md#手机由家长管理的人)）
 
 ## 常见的曝光途径 { #为什么需要这套整理 }
 
@@ -54,13 +58,16 @@ icon: material/heart-multiple-outline
 
 ## 交友 App 与位置 { #交友-app-与位置-metadata }
 
-交友 App 同时有你的位置、性倾向或性别认同、照片、对话与付费记录，任何一项外泄都可能让你曝光。<span class="moved-anchor" id="共通风险"></span><span class="moved-anchor" id="通用设定建议"></span>安装之后先处理以下几项：
+交友 App 同时有你的位置、性倾向或性别认同、照片、对话与付费记录，任何一项外泄都可能让你曝光。<span class="moved-anchor" id="共通风险"></span><span class="moved-anchor" id="通用设定建议"></span>手机加入家长的「家人共享」或 Family Link 时，先不要下载，因为未成年的账号可能要家长批准才能下载，按下下载时家长就会收到请求[^ask-to-buy]。
+
+其他人安装之后先处理以下几项：
 
 - **位置**：在手机的设置里关闭 App 的「精确位置」，并在 App 里隐藏距离。Grindr 隐藏距离之后仍会依距离排列用户，对方可能推算出你的位置[^grindr-privacy]，所以不要在家里、学校或公司开启 App
 - **照片**：先用看不到脸的照片，露脸的照片等建立信任之后再私下发送。不要选日常账号出现过的照片，发送之前清除位置，并检查背景里的门牌、制服与窗景（见[文件与照片交出前的处理](../tools/share-files.md)）
 - **自我介绍**：职业、学校、社团与常去的地方合在一起，就可以认出是谁。不要写上微信、Instagram 等日常账号，HIV 状态这类健康信息在填写之前，先想过被截图的后果
-- **付费**：信用卡账单可能出现商店或 App 的名称，可以改用 App Store 或 Google Play 的礼品卡，没有礼品卡的地区先确认账单上会出现什么名称
+- **付费**：信用卡账单可能出现商店或 App 的名称，可以改用 App Store 或 Google Play 的礼品卡，没有礼品卡的地区先确认账单上会出现什么名称。账号加入 Apple 的「家人共享」，而且群组开启购买项目共享时，先不要在这个账号上付费。余额不足的部分会向组织者收费，组织者也可以查看购买记录[^apple-family-pay]，而组织者通常是家长
 - **通讯录**：不要允许 App 读取，以免被推荐给认识的人
+- **账号的删除**：移除手机上的 App 不会删除个人资料页，别人仍可能看见你。遇到威胁或骚扰时，先保存对话再删除。Grindr 要在 App 里删除个人资料页，付费订阅另外取消[^grindr-delete]。9monsters 会寄确认信到注册的邮箱，先确认邮箱没有跟家人共用，再到[官方的退出页面](https://ninemonsters.com/zh-CN/withdrawal/form){target="_blank"}填写，并在一分钟内按下信里的按钮
 - **上线时间**：App 提供隐藏上线状态的选项时就开启，避免别人比对你的作息
 
 <span class="moved-anchor" id="常见-app-的提醒"></span>用户较少的城市或特定地区的 App，更容易遇到认识的人。担心被认出时，可以把搜索范围设在平常不会去的地区，看到认识的人就先拉黑。各 App 的设置经常改版，安装时把隐私与安全的选项逐项看过一次。
@@ -76,7 +83,7 @@ icon: material/heart-multiple-outline
 <span class="moved-anchor" id="共用装置与账号的盘点"></span><span class="moved-anchor" id="消息备份与云端同步"></span><span class="moved-anchor" id="无痕模式挡不了的记录"></span>共用账号会同步哪些内容、哪些改动会被家人发现、账号如何分开，写在[共用设备与账号的隐私](../tools/shared-home.md)。不想让性倾向或性别认同被发现时，另外留意以下几项：
 
 - <span class="moved-anchor" id="锁屏通知预览"></span>**通知**：iPhone 到「设置」>「通知」选择该 App，关闭「锁屏」。Android 长按该 App 的任一条通知，进入设置后关闭，找不到锁屏的选项时关闭该 App 的全部通知。改完请人传一条消息测试
-- <span class="moved-anchor" id="浏览记录与-Search-建议"></span>**搜索建议**：共用账号搜索过的词，会出现在其他用户的搜索建议里。查性倾向、性别认同或社区活动时用自己的账号，在共用的设备上开无痕窗口
+- <span class="moved-anchor" id="浏览记录与-Search-建议"></span>**搜索建议**：共用账号搜索过的词，会出现在其他用户的搜索建议里。查性倾向、性别认同或社区活动时，用自己的手机与自己的账号。只能用共用的设备时，开无痕窗口，不要登录账号，用完关闭所有窗口
 - **购买与收据**：不要使用 Google 家庭群组的付款方式，因为管理员会收到收据[^google-family-pay]。Apple 的家人共享开启购买项目共享时，其他成员可以看到你购买的 App，要逐个隐藏[^apple-purchase]
 - **家里的网络**：设置路由器的人可能看到你连过哪些域名，改用移动网络就不会经过家里的路由器。手机由家长管理或安装了监控软件时，更换网络没有作用
 
@@ -84,7 +91,7 @@ icon: material/heart-multiple-outline
 
 ### 家人已经发现时 { #家人翻到手机的紧急情境 }
 
-没有立即的人身危险时，离家、休学或删除账号可以缓几天再决定，也不必当场回答所有问题，可以说「我现在还没准备好谈这件事」。威胁或伤害你的消息先不要删除，截图存到家人接触不到的地方（见[要当证据的记录](../tools/share-files.md#要当证据的记录)）。
+没有立即的人身危险时，离家、休学或删除账号可以缓几天再决定，也不必当场回答所有问题，可以说「我现在还没准备好谈这件事」。威胁或伤害你的消息先不要删除，截图存到家人接触不到的地方。照片会同步到家人的设备时不要截图，请信任的人用他的手机拍下画面（见[要当证据的记录](../tools/share-files.md#要当证据的记录)）。
 
 担心受到伤害、被赶出家门或断绝生活费时，照本页开头的电话求助。想找了解同志与跨性别处境的人谈，见[各地的支持组织](#华语地区的在地脉络)。
 
@@ -93,10 +100,10 @@ icon: material/heart-multiple-outline
 有人把你的账号与本名、住处连在一起，或威胁要公开你的性倾向、性别认同或私密影像时，对方是伴侣、前任或家人的话，先读[家暴受害者的数字准备](./domestic-violence.md)，再决定是否改动账号。人在把同性亲密行为入罪的国家时，不要照以下步骤向当地警方报案，先联系律师与本国使领馆，在自己国家的人先找律师与支持组织（见[前往入罪国家的准备](#跨国旅行去到不友善法域的准备)）。其他情况依序处理：
 
 1. 不要付款，也不要赴约，因为付款之后，对方可能要求更多[^sextortion]
-2. 保留对话、账号网址与时间，做法见[要当证据的记录](../tools/share-files.md#要当证据的记录)。保留完成之后再拉黑对方
+2. 保留对话、账号网址与时间，做法见[要当证据的记录](../tools/share-files.md#要当证据的记录)。保留完成之后再拉黑对方，并把社交平台的账号改成只限朋友查看、隐藏好友名单，不要大量删除帖子
 3. 牵涉私密影像时，在台湾可以联系卫生福利部[性影像处理中心](https://siarc.mohw.gov.tw/){target="_blank"} `02-6605-7373`（每天 9:00 到 22:00），可以协助申请移除，成年人与未成年人都可以使用。其他地区先用平台的举报功能，影像里的你已满 18 岁时也可以用 [StopNCII](https://stopncii.org/){target="_blank"} 产生影像的特征值，让参与的平台比对并阻挡，影像是未满 18 岁时拍的则用 [Take It Down](https://takeitdown.ncmec.org/){target="_blank"}
 4. 需要报警时，中国大陆与台湾拨 `110`，香港与新加坡拨 `999`。在马来西亚，向警方提到同性关系或性别认同可能让自己被调查，有立即危险时仍拨 `999`，其他情况先找律师或支持组织。不想先报警时，先跟当地的支持组织或律师讨论。担心家人或公司因此知道的话，报案时先说明，并询问通知的方式与联系地址
-5. 社交平台的账号改成只限朋友查看，不要大量删除帖子。威胁牵涉伴侣或朋友时，先告诉他们
+5. 威胁牵涉伴侣或朋友时，先告诉他们，请他们不要回应对方
 
 台湾读者的其他处理见[紧急求救](../help/index.md#跟踪骚扰与线上骚扰)，其他地区的求助渠道见[家暴受害者的数字准备](./domestic-violence.md#在地脉络)。
 
@@ -105,7 +112,7 @@ icon: material/heart-multiple-outline
 联合国成员国里有 65 国把同性亲密行为入罪，其中 7 国的法律定有死刑，另有 5 国是否适用死刑并不明确。至少 63 国另外限制谈论性倾向与性别认同的言论[^1]，所以帖子、彩虹标志与游行的照片也可能有风险。部分国家处罚的对象包含跨性别者的穿着与外表。
 
 - <span class="moved-anchor" id="行前盘点目的地法律"></span><span class="moved-anchor" id="跟威胁模型结合"></span>**法律**：查 [ILGA World 的法律地图](https://database.ilga.org/){target="_blank"}，转机的国家也要查，因为航班取消时可能需要入境。外交部门的旅游提醒不代表同性亲密行为是否合法。目的地在东亚或东南亚时，另外看[出差与研讨会的数字准备](./asia-travel.md)
-- <span class="moved-anchor" id="入境前的装置准备"></span><span class="moved-anchor" id="iMessage-与-Signal-云端备份的两面刃"></span><span class="moved-anchor" id="海关搜手机的法律灰区"></span>**手机**：照[设备被检查或拿走时的准备](../tools/device-checks.md)依序备份、暂停云端同步，再退出用不到的账号，删除交友 App、相关的对话与照片、浏览记录与下载的文件，并清空「最近删除」。另外检查邮件签名、日历的活动名称、通讯软件的群组名称，以及钱包或手机里的会员卡
+- <span class="moved-anchor" id="入境前的装置准备"></span><span class="moved-anchor" id="iMessage-与-Signal-云端备份的两面刃"></span><span class="moved-anchor" id="海关搜手机的法律灰区"></span>**手机**：照[设备被检查或拿走时的准备](../tools/device-checks.md)依序备份、暂停云端同步。不想在旅途中被找到的话，先在交友 App 里删除[个人资料页](#交友-app-与位置-metadata)，再移除 App，因为只移除 App 时个人资料页仍在平台上。接着退出用不到的账号，删除相关的对话与照片、浏览记录与下载的文件，并清空「最近删除」。另外检查邮件签名、日历的活动名称、通讯软件的群组名称，以及钱包或手机里的会员卡
 - <span class="moved-anchor" id="干净手机策略"></span>**另一支手机**：目的地会对同性亲密行为判刑，或你的身份在当地有风险时，日常的手机留在家里，带一支用新账号设置、只装这一趟需要的 App 的手机，例如地图、翻译、订房与 Signal（见[另一支手机的准备](../tools/device-checks.md#另一支手机的准备)）
 - **公开的账号**：挂本名的社交账号有相关内容时，出发前改成不公开
 - **证件**：证件上的性别或照片跟外表不一致的人，先向本国派驻当地的使领馆，或熟悉当地情况的跨性别团体询问风险，以及是否适合随身携带医疗文件
@@ -176,6 +183,9 @@ icon: material/heart-multiple-outline
 [^grindr-privacy]: [Privacy Policy](https://grindr.com/privacy-policy){target="_blank"} - Grindr，查证日 2026-12。
 [^google-family-pay]: [在 Google Play 使用家庭群组付款方式](https://support.google.com/families/answer/6294544?hl=zh-Hans){target="_blank"} - Google for Families 说明。
 [^apple-purchase]: [“家人共享”的相关信息](https://support.apple.com/zh-cn/105062){target="_blank"} - Apple 支持。
+[^apple-family-pay]: [在 iPhone 或 iPad 上通过“家人共享”共享 App 和购买项目](https://support.apple.com/zh-cn/108774){target="_blank"} - Apple 支持，查证日 2026-12。
+[^grindr-delete]: [How to delete your account](https://help.grindr.com/hc/en-us/articles/1500008669141-How-to-delete-your-account){target="_blank"} - Grindr，依 2026-11-25 的网页存档查证。
+[^ask-to-buy]: [通过“购买前询问”批准孩子可以购买和下载的内容](https://support.apple.com/zh-cn/105055){target="_blank"} - Apple 支持，以及 [Google Play 购买批准设置](https://support.google.com/families/answer/7039872?hl=zh-Hans){target="_blank"} - Google for Families 帮助，查证日 2026-12。是否默认开启依年龄与地区而不同。
 [^sextortion]: [新型的视频裸聊诈骗手法](https://www.pthg.gov.tw/pcpb/News_Content.aspx?n=A58BECEB18B19997&sms=B37B36F2CFEB3E64&s=0D4E5B9A903D101D){target="_blank"} - 屏东县政府警察局，转载性影像处理中心的建议。
 [^hrw]: [Middle East, North Africa: Digital Targeting of LGBT People](https://www.hrw.org/news/2023/02/21/middle-east-north-africa-digital-targeting-lgbt-people){target="_blank"} - Human Rights Watch，2023-02-21。
 [^cross-strait]: [两岸同性伴侣在台办理结婚登记流程指引](https://www.immigration.gov.tw/5385/7229/7232/417925/cp_news){target="_blank"} - 内政部移民署，2026-08-31 公告。

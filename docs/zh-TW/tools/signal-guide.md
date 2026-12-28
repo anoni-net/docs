@@ -17,26 +17,27 @@ Signal 的預設已經相當安全，本頁整理裝好之後還值得調整的�
 
 !!! tip "時間有限的話，先看這幾點"
 
-    - 開啟「註冊鎖」，把 Signal PIN 碼記下來，別人就無法用你的號碼在另一支手機註冊
+    - 開啟「註冊鎖」，把 Signal PIN 碼記下來，別人只取得你的簡訊驗證碼時，無法用你的號碼在另一支手機註冊
+    - 驗證碼、PIN 碼與備份的恢復金鑰不要交給任何人，也不要掃描陌生人傳來的 QR code。自稱 Signal 客服來索取的都是詐騙，已經交出去的話，先看[資料交給假客服之後](#資料交給假客服之後)
     - 設定 username，確認「誰可以看到我的號碼」是「無人」，不想讓有你號碼的人搜到你，再把「誰可以透過電話號碼找到我」也改成「無人」
     - 敏感的對話開啟「自動銷毀訊息」，但對方仍然可以截圖
     - 經營大型群組時，先設好權限與管理員，群組連結開啟「需要管理員核准」
 
 ## 安裝與註冊
 
-在 Google Play 或 App Store 搜尋 Signal 安裝。Signal 也有電腦版，但要先有手機上的帳號才能連結，使用電腦版時記得替電腦設定高強度的登入密碼並開啟全碟加密（見 [裝置加密與資料抹除](./device-encryption.md)）[^ssd-signal]。
+在 Google Play 或 App Store 搜尋 Signal 安裝。Signal 也有電腦版，但要先有手機上的帳號才能連結。連結時可以選擇把過去的對話與最近 45 天的媒體一起傳到電腦[^signal-sync]，使用電腦版時記得替電腦設定高強度的登入密碼並開啟全碟加密（見 [裝置加密與資料抹除](./device-encryption.md)）[^ssd-signal]。
 
 註冊時的幾個選擇[^ssd-signal]：
 
 - **通訊錄權限**：Signal 用私密的聯絡人比對機制找出通訊錄裡誰在用 Signal，上傳的資料比對完就刪除。不想分享通訊錄可以拒絕，之後要手動輸入號碼才能開始對話
-- **電話號碼**：註冊需要一個可以收簡訊驗證碼的號碼。號碼預設不會顯示在個人資料上，除非對方的通訊錄本來就存了你的號碼。不想用主要的門號，可以另外準備一個號碼（門號實名制的影響見 [端對端加密的保護範圍](../basics/e2ee.md) 的〈Signal 的門號與免門號註冊〉）
+- **電話號碼**：註冊通常需要一個可以收簡訊驗證碼的號碼（例外見下方的[不綁門號的註冊](#不綁門號的註冊)）。號碼預設不會顯示在個人資料上，除非對方的通訊錄本來就存了你的號碼。不想用主要的門號，可以另外準備一個號碼（門號實名制的影響見 [端對端加密的保護範圍](../basics/e2ee.md) 的〈Signal 的門號與免門號註冊〉）
 - **個人資料**：名字是必填，可以用假名，照片與姓氏可以不填。名字與照片會顯示給你通訊錄裡的人、你開啟或接受對話的人，以及你加入的群組
 - **Signal PIN 碼**：換手機時用來回復設定、個人資料與聯絡人，也是後面「註冊鎖」要用的那一組
 - **誰可以透過電話號碼找到我**：預設是「每個人」，有你號碼的人都會在 Signal 上找到你。改成「無人」的話，要另外設定 username，對方才能開始跟你對話
 
 ### 不綁門號的註冊
 
-2026 年 9 月起，Signal 的 Android beta 版可以不綁門號註冊，改付一筆一次性的費用（說明頁寫 US$2.99），目前只能透過 Google Play 付款，正式版與 iOS 的時程還沒有公布[^signal-login-forum][^signal-login-support]。付款完成後會得到一組 Account ID 與一組金鑰，兩者取代門號與 Signal PIN 碼，遺失就無法復原帳號，要存進密碼管理器並另外備份。付款紀錄在 Google 與 Signal 兩端各留下什麼，見 [端對端加密的保護範圍](../basics/e2ee.md) 的〈Signal 的門號與免門號註冊〉。
+2026 年 9 月起，Signal 的 Android beta 版可以不綁門號註冊，改付一筆一次性的費用（說明頁寫 US$2.99），目前只能透過 Google Play 付款[^signal-login-forum][^signal-login-support]。iOS 在 2026 年 12 月的 8.42 beta 版可以登入既有的不綁門號帳號，還不能購買[^signal-login-ios]。Signal 沒有公告正式版開放購買的時間。付款完成後會得到一組 Account ID 與一組金鑰，兩者取代門號與 Signal PIN 碼，遺失就無法復原帳號，要存進密碼管理器並另外備份。付款紀錄在 Google 與 Signal 兩端各留下什麼，見 [端對端加密的保護範圍](../basics/e2ee.md) 的〈Signal 的門號與免門號註冊〉。
 
 要不要改用，看你要防的是哪一種追查：
 
@@ -69,7 +70,9 @@ Signal 的預設已經相當安全，本頁整理裝好之後還值得調整的�
 
 ### 註冊鎖
 
-開啟之後，別人沒有你的 Signal PIN 碼，就無法用你的號碼在另一支手機註冊 Signal。PIN 碼一定要記下來，換手機時忘了 PIN 碼，至少七天無法登入自己的帳號。位置在「帳號」>「註冊鎖」，還沒建立 PIN 碼的話先建立[^ssd-signal]。
+開啟之後，只取得你的門號或簡訊驗證碼的人，沒有 Signal PIN 碼就無法用你的號碼在另一支手機註冊 Signal。PIN 碼一定要記下來，換手機時忘了 PIN 碼，至少七天無法登入自己的帳號。位置在「帳號」>「註冊鎖」，還沒建立 PIN 碼的話先建立[^ssd-signal]。
+
+帳號超過 7 天沒有連上 Signal 的伺服器時，註冊鎖會失效[^signal-reglock]，手機遺失時，先向電信業者掛失並補發 SIM 卡，再用原本的門號在新手機註冊。手機還被警方或海關扣留時，先問過律師再重新註冊（見[還被扣留時](./device-checks.md#被扣留之後)）。備份的恢復金鑰被別人取得時，帳號也可能被接管（見下方的[備份](#備份)）。
 
 ### username 與電話號碼的顯示
 
@@ -80,7 +83,7 @@ username 的作用比較像「讓人找到你的代號」，不是社群平台�
 
 ### 自動銷毀訊息
 
-訊息在對方讀取之後經過設定的時間，會從雙方的裝置上刪除，倒數從對方打開訊息開始算。擔心家人或執法人員取得手機翻看時很有用，但對方仍然可以截圖或另外記錄，這項功能防的是裝置被取得，防不了對話的另一端[^ssd-signal]。
+訊息在對方讀取之後經過設定的時間，會從雙方的裝置上刪除，倒數從對方打開訊息開始算。擔心家人或執法人員取得手機翻看時很有用，但對方仍然可以截圖或另外記錄，這項功能防的是裝置被取得，防不了對話的另一端[^ssd-signal]。收到威脅或騷擾的訊息時，在倒數結束之前先保存畫面，做法見[要當證據的紀錄](./share-files.md#要當證據的紀錄)。
 
 - **新對話的預設**：「隱私權」>「自動銷毀訊息」，選擇時間
 - **單一對話**：在對話中點對方或群組的名字 >「自動銷毀訊息」
@@ -92,12 +95,25 @@ username 的作用比較像「讓人找到你的代號」，不是社群平台�
 
 ### 備份
 
-Signal 提供端對端加密的備份，開啟時會得到一組恢復金鑰，Signal 拿不到這組金鑰，弄丟了就無法還原備份[^ssd-signal]。
+Signal 提供端對端加密的備份，開啟時會得到一組恢復金鑰。Signal 沒有這組金鑰，遺失之後就無法還原備份[^ssd-signal]，所以要存進[密碼管理器](./password-manager.md)，不要放在相簿、備忘錄或對話裡。
 
 - **安全備份**：存在 Signal 的伺服器上，免費方案包含全部的文字訊息與最近 45 天的媒體，付費方案可以存到 100 GB 的媒體。每天備份一次，只能看一次的訊息與 24 小時內會自動銷毀的訊息不會備份
-- **裝置上備份**：只有 Android 有，備份檔存在手機上，只能還原到同一台 Android 手機
+- **裝置上備份**：備份檔存在自己的裝置或外接硬碟。2026 年 9 月起 iPhone 與電腦版也可以使用，兩種備份都能在 Android、iPhone 與電腦之間還原[^signal-backup]。同一組恢復金鑰可以解開過去所有的裝置上備份，想清除舊訊息時，舊的備份檔也要一併刪除。已經接到傳喚或知道自己牽涉案件時，先不要刪除訊息與備份，先問過律師
 
-備份是一個新的攻擊目標。曾有釣魚攻擊專門騙取 Signal 使用者的恢復金鑰，不過攻擊者光有金鑰還不夠，還要能接管帳號，所以「註冊鎖」是更重要的防線。只是擔心換手機時帶不走訊息的話，用 Signal 內建的裝置移轉也可以，但限同一種系統之間（iPhone 到 iPhone、Android 到 Android）。開了備份之後，不想被備份的對話可以設成 24 小時以內自動銷毀[^ssd-signal]。
+恢復金鑰要跟密碼一樣保管，因為取得金鑰的人可以查看備份裡的歷史訊息與群組訊息，並接管帳號。FBI 與 CISA 在 2026 年 6 月公告，有人假冒通訊軟體的客服騙取這組金鑰[^ic3]。已經交出去時，照[資料交給假客服之後](#資料交給假客服之後)處理。
+
+不使用備份時，換手機可以用 Signal 內建的裝置移轉，限同一種系統之間（iPhone 到 iPhone、Android 到 Android）。開啟備份之後，不想被安全備份收錄的對話，可以設成 24 小時以內自動銷毀[^ssd-signal]。
+
+### 資料交給假客服之後
+
+依交出去的資料處理，步驟整理自德國聯邦資訊安全局（BSI）與聯邦憲法保衛局的指引，以及 FBI 與 CISA 的公告[^bsi][^ic3]：
+
+- **掃描過對方給的 QR code，或點過連結**：到「已連結的裝置」解除所有不認得的裝置，再開啟註冊鎖
+- **交出驗證碼或 PIN 碼，帳號還能使用**：立刻更換 PIN 碼並開啟註冊鎖。接著保存需要的對話，再從 Signal 的設定刪除帳號，因為對方之後仍可能接管。只移除 App 沒有作用。之後重新註冊，設定新的 PIN 碼並開啟註冊鎖
+- **交出驗證碼或 PIN 碼，帳號已經無法使用**：指引寫明無法取回被接管的帳號，要準備新的門號與新的 PIN 碼重新註冊
+- **交出恢復金鑰**：在備份的設定裡產生新的金鑰，並檢查「已連結的裝置」。只用同一個門號重新建立帳號時，舊的金鑰仍然有效。對方已經下載的備份也無法收回，要把裡面的對話當成已經外流
+
+以上的情況都要用電話或其他管道告訴聯絡人，請他們不要相信這個帳號傳來的訊息。帳號被接管時，再請他們封鎖舊帳號，並從所有群組移除。你管理的群組要一併重置群組連結，否則對方可以用原本的連結再加入。
 
 ### 自動金鑰驗證
 
@@ -107,7 +123,7 @@ Signal 提供端對端加密的備份，開啟時會得到一組恢復金鑰，S
 
 群組聊天沒有自動驗證的入口。要確認群組成員的金鑰，只能對每個人各做一次一對一驗證，人數多的群組可以只逐一驗證負責決策的少數幾人，其他成員由信任的人當面介紹再拉進群組（分層的做法見 [社運行動者的數位準備](../scenarios/activist.md)）。
 
-已連結的裝置也不在檢查範圍內。電腦版與 iPad 版跟手機共用同一把身分金鑰，被騙掃了惡意的連結 QR code，攻擊者的裝置就會掛進你的帳號、同步收到之後的訊息，金鑰沒有改變，勾號也一直亮著。Google 的威脅情報團隊在 2025 年 2 月記錄過把連結用的 QR code 偽裝成群組邀請的攻擊[^gtig-signal]。定期打開「已連結的裝置」，確認清單上每一項都認得（見下方的〈高風險情況的設定〉）。
+已連結的裝置也不在檢查範圍內，因為電腦版與 iPad 版跟手機共用同一把身分金鑰。被騙掃描惡意的連結 QR code 時，攻擊者的裝置就會連結到你的帳號，持續收到之後的訊息，連結時選擇傳送歷史訊息的話，過去的對話也會一起外流[^signal-sync]。金鑰沒有改變，所以勾號不會消失。Google 的威脅情報團隊在 2025 年 2 月記錄過把連結用的 QR code 偽裝成群組邀請的攻擊[^gtig-signal]。定期打開「已連結的裝置」，確認清單上每一項都認得，解除之前先看下方〈高風險情況的設定〉的說明。
 
 ## 高風險情況的設定
 
@@ -115,10 +131,11 @@ Signal 提供端對端加密的備份，開啟時會得到一組恢復金鑰，S
 
 - **螢幕鎖定**：「隱私權」>「螢幕鎖定」，解鎖手機之後打開 Signal 還要再驗證一次
 - **切換 App 時的畫面**：iPhone 在「隱私權」開啟「在應用程式切換時隱藏螢幕畫面」。Android 的對應功能是「畫面安全性功能」，開啟後也無法在自己的手機上截圖，但擋不住對方截圖
-- **連結預覽**：「聊天」>「產生連結預覽」，預設關閉。開啟時網站會知道連結被分享到 Signal，帶追蹤參數的網址還可能讓人推出你在跟誰對話
-- **鍵盤**：Android 在「隱私權」可以開啟無痕鍵盤，降低部分鍵盤收集輸入內容的機會，但擋不住惡意鍵盤。也順便刪掉系統設定裡不再使用的第三方鍵盤
+- **系統 AI 的畫面讀取**：iOS 27 上的 Signal 預設阻擋截圖，Android 偵測到 AI 助理讀取畫面時也會自動阻擋。需要截圖保存證據時，可以在 Signal 的設定裡暫時關閉，或用另一支手機拍下螢幕。macOS 27 無法阻擋，使用 Mac 電腦版時可以把 Signal 加進 Siri 的排除清單[^signal-ai]
+- **連結預覽**：到「聊天」>「產生連結預覽」確認目前的狀態，不需要就關閉，新安裝的 Android 與 iPhone 版可能預設開啟[^signal-preview]。開啟時網站會知道連結被分享到 Signal，帶追蹤參數的網址還可能讓人推出你在跟誰對話
+- **鍵盤**：Android 在「隱私權」可以開啟「隱私鍵盤」，降低部分鍵盤收集輸入內容的機會，但擋不住惡意鍵盤。也順便刪掉系統設定裡不再使用的第三方鍵盤
 - **通話隱藏 IP 位址**：Signal 預設用點對點通話，可能讓對方取得你的 IP 位址，不在你通訊錄裡的人來電時才會改經 Signal 的伺服器轉送。「隱私權」>「進階」開啟「永遠轉發通話」，所有通話都經伺服器轉送，代價是通話品質可能下降
-- **已連結的裝置**：「已連結的裝置」列出連結到這個帳號的電腦與平板，定期檢查，看到不認得的就點旁邊的選單「解除連結」
+- **已連結的裝置**：列出連結到你帳號的電腦、平板與其他手機[^signal-linked]，定期檢查。伴侶或家人可能傷害你時，先不要解除，因為對方會發現，先讀[家暴受害者的數位準備](../scenarios/domestic-violence.md)。其他情況出現不認得的裝置時，先記下名稱與時間，再點旁邊的選單「解除連結」。已經傳過去的訊息仍可能留在那台裝置上
 - **限時動態**：「動態」裡可以設定誰看得到「我的限時動態」、關閉「已瀏覽標記」，或直接「關閉限時動態」
 - **變更電話號碼**：換了門號，或決定改用另一個號碼時，在「帳號」>「變更電話號碼」
 - **代理伺服器**：Signal 在當地被封鎖時，可以經由志工架設的代理伺服器連線，訊息仍然端對端加密，但代理伺服器的經營者看得到你的 IP 位址。設定方式與社群自架的代理伺服器見 [Signal Proxy](./signal-proxy.md)
@@ -176,7 +193,7 @@ Signal 常被用在社運、互助與工會的組織工作。大型群組如果�
 ### 通知與成員辨識
 
 - **靜音**：在聊天列表長按對話，點靜音圖示，大型群組可以先請成員這樣做
-- **資料夾**：Android 可以把對話分到不同的資料夾，例如工作、家人、社區
+- **資料夾**：可以把對話分到不同的資料夾，例如工作、家人、社區
 - **暱稱**：點聯絡人的頭像 >「暱稱」，替同名或用假名的人取一個只有你看得到的名字，也可以加備註。Signal 看不到這些資料，但手機被取得時，備註可能洩漏對方的身分，風險高時備註寫得籠統一點，或乾脆不用[^ssd-groups]
 
 社運組織的群組設計與隔離，見 [社運行動者的數位準備](../scenarios/activist.md) 的〈群組的分層〉。
@@ -188,7 +205,7 @@ Signal 常被用在社運、互助與工會的組織工作。大型群組如果�
 - 〈[How to: Use Signal](https://ssd.eff.org/module/how-to-use-signal){target="_blank"}〉，審閱日 2026-06-15
 - 〈[Creating and Managing Signal Groups](https://ssd.eff.org/module/creating-and-managing-signal-groups){target="_blank"}〉，審閱日 2026-04-24
 
-改寫時把兩篇的設定合併成一份清單，把原文以美國社區為例的群組管理情境改成通則，並連到文件站既有的門號、安全碼與 Signal Proxy 說明。選單名稱依 Signal 官方 Android 與 iOS 原始碼裡的正體中文介面字串，Android 的無痕鍵盤沒有在字串檔裡找到對應的設定名稱，以原文描述為準。與原文不同之處由匿名網路社群 anoni.net 負責，不代表 EFF 的立場。
+改寫時把兩篇的設定合併成一份清單，把原文以美國社區為例的群組管理情境改成通則，並連到文件站既有的門號、安全碼與 Signal Proxy 說明。選單名稱依 Signal 官方 Android 與 iOS 原始碼裡的正體中文介面字串，Android 的「隱私鍵盤」2026 年 12 月另外核對。備份的恢復金鑰、連結預覽的預設值、裝置上備份的支援範圍三處跟原文不同，依 FBI 與 CISA 的公告、Signal 的公告與原始碼改寫。與原文不同之處由匿名網路社群 anoni.net 負責，不代表 EFF 的立場。
 
 〈不綁門號的註冊〉與〈自動金鑰驗證〉兩節不出自 SSD，由社群依 Signal 的公告、說明頁與原始碼整理，出處見各節的註腳。
 
@@ -208,3 +225,12 @@ Signal 常被用在社運、互助與工會的組織工作。大型群組如果�
 [^signal-login-server]: 付款日期以憑證到期日的形式跟帳號一起存進資料庫，見 [LoginPurchaseManager.java](https://github.com/signalapp/Signal-Server/blob/main/service/src/main/java/org/whispersystems/textsecuregcm/subscriptions/LoginPurchaseManager.java){target="_blank"} 與 [Accounts.java](https://github.com/signalapp/Signal-Server/blob/main/service/src/main/java/org/whispersystems/textsecuregcm/storage/Accounts.java){target="_blank"} - signalapp/Signal-Server，2026-09 查證。
 [^signal-akv]: [Introducing Automatic Key Verification](https://signal.org/blog/automatic-key-verification/){target="_blank"} - Signal Blog，2026-08-11。設定裡的說明文字見 [values-zh-rTW/strings.xml](https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values-zh-rTW/strings.xml){target="_blank"} 的 `preferences_automatic_key_verification_body` - Signal-Android，2026-08 查證。
 [^gtig-signal]: [Signals of Trouble: Multiple Russia-Aligned Threat Actors Actively Targeting Signal Messenger](https://cloud.google.com/blog/topics/threat-intelligence/russia-targeting-signal-messenger){target="_blank"} - Google Threat Intelligence Group，2025-02-20。
+[^ic3]: [Russian Intelligence Services Continue to Target Commercial Messaging Applications](https://www.ic3.gov/PSA/2026/PSA260626){target="_blank"} - FBI 與 CISA，2026-06-26。
+[^signal-backup]: [Back to Backups: A Year in Review](https://signal.org/blog/backup-improvements/){target="_blank"} - Signal Blog，2026-09-28。
+[^signal-sync]: [A Synchronized Start for Linked Devices](https://signal.org/blog/a-synchronized-start-for-linked-devices/){target="_blank"} - Signal Blog，2025-01-27。
+[^signal-linked]: [More linked devices are on the table (and the Android tablet)](https://signal.org/blog/linked-devices-and-android-tablets/){target="_blank"} - Signal Blog，2026-08-04。
+[^signal-reglock]: [StoredRegistrationLock.java](https://github.com/signalapp/Signal-Server/blob/main/service/src/main/java/org/whispersystems/textsecuregcm/auth/StoredRegistrationLock.java){target="_blank"} 的 `REGISTRATION_LOCK_EXPIRATION_DAYS` - signalapp/Signal-Server，2026-12 查證。
+[^signal-login-ios]: [Beta feedback for the upcoming iOS 8.42 release](https://community.signalusers.org/t/77406){target="_blank"} - Signal Community Forum，2026-12-17 的公告。
+[^signal-preview]: [SettingsValues.kt](https://github.com/signalapp/Signal-Android/blob/v8.39.5/app/src/main/java/org/thoughtcrime/securesms/keyvalue/SettingsValues.kt){target="_blank"} 與 [LinkPreviewSettingStore.swift](https://github.com/signalapp/Signal-iOS/blob/main/SignalServiceKit/Messages/Interactions/LinkPreview/Manager/LinkPreviewSettingStore.swift){target="_blank"} - Signal-Android 與 Signal-iOS，2026-12 查證，沒有在實機上確認。
+[^signal-ai]: [Signal is Serious About Protecting Your Privacy](https://signal.org/blog/protecting-your-privacy/){target="_blank"} - Signal Blog，2026-11-20。
+[^bsi]: [Handlungsleitfaden bei Phishing über den Signal Support](https://www.bsi.bund.de/dok/phishing-signal-support){target="_blank"} - 德國 BSI 與聯邦憲法保衛局（BfV），德文，查證日 2026-12。

@@ -19,6 +19,8 @@ iPhone 与 Android 都内建检测功能，有不明追踪器跟着你移动一�
 
     停用追踪器之后，对方会发现位置不再更新，可能改用更危险的方式。处理之前先读 [家暴受害者的数字准备](../scenarios/domestic-violence.md) 的〈离开是风险最高的时刻〉，或联系当地的求助热线讨论安全计划（各地热线见该页的〈在地脉络〉）。
 
+    可以查看你手机或家庭方案的人，也可能发现你安装了检测用的 App。
+
 !!! tip "时间有限的话，先看这几点"
 
     - iPhone 更新到 iOS 17.5 以上、Android 6.0 以上并装有 Google Play 服务，系统就会自动提醒 AirTag 与兼容的追踪器，前提是蓝牙、定位与通知都开着
@@ -76,7 +78,7 @@ Android 的提醒功能由 Google Play 服务提供[^google]。在中国大陆�
     - **播放声音**：让追踪器发出声音。无法播放时，可能是物品已经不在身边、物主就在附近，或标识符已经更改
     - **查找附近地点**：未知的物品是 AirTag，而且你的 iPhone 支持超宽带时，屏幕会显示到 AirTag 的距离与方向
 
-    向家人借用的物品，可以在通知里把该物品的提醒关闭一天或永久关闭。之前收到的提醒列在“查找”>「物品」最下方的「检测到你携带的未知物品」[^apple]。
+    向「家人共享」群组的成员借用物品时，通知里可以把该物品的提醒关闭一天或永久关闭。怀疑追踪器是伴侣或家人放的，这两个选项都不要选。选了永久关闭，它再跟着你移动时，你不会收到任何提醒。之前收到的提醒列在“查找”>「物品」最下方的「检测到你携带的未知物品」[^apple]。
 
 === "Android"
 
@@ -97,7 +99,7 @@ Android 的提醒功能由 Google Play 服务提供[^google]。在中国大陆�
 
     「设置」>「安全和紧急情况」>「不明追踪器提醒」>「立即扫描」，大约 10 秒完成。结果只列出不在物主身边的追踪器。Android 11 以上不必开启位置信息也能扫描[^google]。
 
-    Google 的说明页没有把 Samsung SmartTag 与 Tile 列在支持范围[^google]。要检测 SmartTag，或者手机没有 Google Play 服务，可以安装 AirGuard，Android 版检测得到 AirTag、Samsung SmartTag 与“查找中心”的追踪器。除了 Google Play，AirGuard 也可以从 F-Droid 或 GitHub 的 Releases 页面下载[^airguard]。
+    Google 的说明页没有把 Samsung SmartTag 与 Tile 列在支持范围[^google]。要检测 SmartTag，三星手机用 SmartThings 内建的搜索（见「Samsung Galaxy」标签页），其他品牌的手机可以安装 AirGuard。手机没有 Google Play 服务时，也改用 AirGuard，Android 版检测得到 AirTag、Samsung SmartTag 与“查找中心”的追踪器。除了 Google Play，AirGuard 也可以从 F-Droid 或 GitHub 的 Releases 页面下载[^airguard]。
 
 === "iPhone"
 
@@ -109,7 +111,15 @@ Android 的提醒功能由 Google Play 服务提供[^google]。在中国大陆�
 
 === "Samsung Galaxy"
 
-    除了 Android 内建的提醒，Samsung 的 SmartThings App 在 SmartThings Find 的设置里有「未知标签检测」（Unknown tag detection），未知的智能标签跟着你移动时会通知你[^samsung]。中文界面的选项名称可能与此不同，找不到时用 App 里的搜索。
+    AirTag 与“查找中心”的追踪器，照上方「手机的自动提醒」与这一节的「Android」标签页操作。三星手机的菜单名称可能跟「安全和紧急情况」略有不同。
+
+    SmartTag 的提醒要另外在 SmartThings App 里打开[^samsung]：
+
+    1. 进入 Life（生活）> Find（查找），点三个点的图标，选 Settings（设置）
+    2. 点 Unknown tag detection（未知标签检测），打开 Unknown tag alerts（未知标签提醒）
+    3. 要立即搜索时，选 Search for unknown tags near you（搜索附近的未知标签），再按 Start。只能找到与 SmartThings Find 兼容的标签
+
+    中文是本站的翻译，中文界面的选项名称可能不同，找不到时用 App 里的搜索。
 
 ## 找到追踪器之后
 
@@ -117,8 +127,8 @@ Android 的提醒功能由 Google Play 服务提供[^google]。在中国大陆�
 
 ### 保留证据
 
-- 截屏保存提醒画面与地图
-- AirTag：把 iPhone 或支持 NFC 的 Android 手机顶部靠近 AirTag 白色的一面，会打开一个网页，显示序列号与注册者电话号码的最后四位。电话可能是另外办的号码[^apple][^ssd]
+- 截屏保存提醒画面与地图，不要同步到对方可以查看的 iCloud、Google 或其他云端账号
+- AirTag：把 iPhone 或支持 NFC 的 Android 手机顶部（Android 手机的感应处也可能在背面）靠近 AirTag 白色的一面，会打开一个网页，显示序列号与注册者电话号码的最后四位，把网页截屏。电话可能是另外办的号码[^apple][^ssd]
 - AirTag 的物主如果把它标记为丢失，网页会显示物主留下的联系方式[^apple]
 - 其他品牌：照手机屏幕的指示取得设备 ID，部分追踪器的机身印有序列号[^google]
 
@@ -132,7 +142,13 @@ Android 的提醒功能由 Google Play 服务提供[^google]。在中国大陆�
 
 觉得有立即危险时，先到人多的公共场所，再拨打当地的报警电话。警方可以向 Apple 等厂商调取物主的资料，会需要追踪器的序列号或设备 ID[^apple]。
 
-各地的求助热线与法律依据不同，见 [家暴受害者的数字准备](../scenarios/domestic-violence.md) 的〈在地脉络〉。以台湾为例，[跟踪骚扰防制法](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080211&flno=3){target="_blank"} 第 3 条把「监视、观察、跟踪或知悉特定人行踪」列为跟踪骚扰行为之一，要件是反复或持续、违反对方意愿、与性或性别有关，并使对方心生畏怖[^stalking]。是否构成要看个案，报警时把上面保留的证据一并带着。
+各地的求助热线与法律依据不同，见 [家暴受害者的数字准备](../scenarios/domestic-violence.md) 的〈在地脉络〉。报警时把上面保留的证据一并带着。
+
+在台湾，反复或持续用追踪器掌握你的行踪，可能构成[跟踪骚扰防制法](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080211&flno=3){target="_blank"}第 3 条的跟踪骚扰。要件是违反你的意愿、与性或性别有关，并让你心生畏怖，足以影响日常生活或社会活动[^stalking]。被跟踪的是你的配偶、直系血亲、同住亲属或关系密切的人时，与性或性别无关也可能构成。是否构成要看个案。
+
+台湾警察调查后认为有犯罪嫌疑时，会核发书面告诫（警方要求行为人停止的正式文书），你也可以主动请求[^stalking-warning]。告诫会直接送到对方手上，对方会知道有人报案。没有立即危险时，报案前先跟 `113` 或社工讨论安全计划，报案时也向警方说明你的顾虑。
+
+在台湾，对方是家人、同住的伴侣，或现在、曾经交往的对象时，保护令要依家庭暴力防治法申请，求助渠道见 [家暴受害者的数字准备](../scenarios/domestic-violence.md#台湾) 的〈台湾〉。
 
 ## 检测的限制
 
@@ -156,7 +172,7 @@ Android 的提醒功能由 Google Play 服务提供[^google]。在中国大陆�
 
 - iPhone：Apple 支持〈当你收到有 AirTag、AirPods、“查找”网络配件或兼容的蓝牙位置跟踪设备正在跟随你移动的警告时该怎么做〉，该页的发布日期是 2026-03-24
 - Android：Android 帮助中心〈查找不明追踪器〉
-- Samsung Galaxy：Samsung 美国支持页，中文界面的名称没有核对
+- Samsung Galaxy：Samsung 美国与阿联酋支持页，2026 年 12 月核对，中文界面的名称没有核对
 
 照着做却找不到选项，欢迎到社区的在线聊天室（[Matrix 公开 room](https://anoni.net/services/){target="_blank"}）告诉我们手机型号与系统版本，我们会查证后更新。
 
@@ -171,5 +187,6 @@ Android 的提醒功能由 Google Play 服务提供[^google]。在中国大陆�
 [^apple]: [当你收到有 AirTag、AirPods、“查找”网络配件或兼容的蓝牙位置跟踪设备正在跟随你移动的警告时该怎么做](https://support.apple.com/zh-cn/119874){target="_blank"} - Apple 支持，发布日期 2026-03-24。
 [^google]: [查找不明追踪器](https://support.google.com/android/answer/13658562?hl=zh-Hans){target="_blank"} - Android 帮助。支持的追踪器、手动扫描、停用后恢复出厂设置、标识符更改，以及提醒功能由 Google Play 服务提供，都写在这一页。
 [^airguard]: [AirGuard](https://github.com/seemoo-lab/AirGuard){target="_blank"} - 达姆施塔特工业大学 Secure Mobile Networking Lab，以及 App Store、Google Play 与 [F-Droid](https://f-droid.org/packages/de.seemoo.at_tracking_detection/){target="_blank"} 上的 App 说明。iPhone 版最近一次更新是 2025-05，Android 版是 2026-09。
-[^samsung]: [Use SmartThings Find with the SmartThings app](https://www.samsung.com/us/support/answer/ANS10004549/){target="_blank"} - Samsung 美国支持页。
+[^samsung]: [Use SmartThings Find with the SmartThings app](https://www.samsung.com/us/support/answer/ANS10004549/){target="_blank"} - Samsung 美国支持页。打开提醒与手动搜索的步骤见 [How to disable SmartTag 2 location tracking](https://www.samsung.com/ae/support/mobile-devices/how-to-disable-smarttag-2-location-tracking/){target="_blank"} - Samsung 阿联酋支持页，2025-06-19 更新。
 [^stalking]: [跟踪骚扰防制法 第 3 条](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080211&flno=3){target="_blank"} - 台湾全国法规数据库。
+[^stalking-warning]: [跟踪骚扰防制法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0080211){target="_blank"} 第 4 条与第 5 条 - 台湾全国法规数据库。
