@@ -75,7 +75,7 @@ Choose by what this trip needs most:
 - You must receive SMS codes on your home number, for example from your bank, or the trip is only two or three days and you don't want to think about it: roam on your home number
 - You mainly need data and want to control the cost: a travel eSIM. Whether to keep your home number on at the same time is covered in the next section
 - You need a local number for ride-hailing, restaurant bookings, or for organizers to reach you: a local SIM card, accepting passport registration as the price
-- Your destination is one where [device minimization and border crossings in Asia](./asia-travel.md) describes broad search or decryption powers: start with the preparation on that page; the choice of number is only one part of it
+- Your destination is one where [device minimization and border crossings in Asia](./asia-travel.md) recommends a separate phone: start with the preparation on that page; the choice of number is only one part of it
 
 A common combination is a travel eSIM for data with your home number left on for SMS. It covers both needs, at the cost of your home number also connecting to the local network, which may incur separate roaming charges.
 
@@ -196,7 +196,7 @@ A router left in the room all day, unattended, could in principle be tampered wi
 
 ## Where to go from here
 
-- [Device minimization and border crossings in Asia](./asia-travel.md) — device preparation for any border, plus Asia-specific border-search context and the burner question
+- [Device minimization and border crossings in Asia](./asia-travel.md) — which destinations call for a separate phone, and what to prepare for each
 - [Phone privacy settings, step by step](../tools/phone-privacy-settings.md) — get the phone's basic settings done before you leave
 - [Preparing for and responding to a network shutdown](./shutdown.md) — when a service is blocked or a whole area goes dark, how to tell which kind of outage it is and what to agree with people beforehand
 - [VPN: risks and how to choose](../tools/vpn-guide.md) — before using a VPN at the hotel or on a router, pick a provider worth trusting

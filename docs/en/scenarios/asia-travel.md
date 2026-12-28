@@ -1,152 +1,111 @@
 ---
 title: Device minimization and border crossings in Asia
-description: A general device-minimization and border OPSEC guide plus Asia-specific border-search context and the burner question (buying abroad, bringing it home), because EFF's gold-standard crossing guide describes only US law and misleads travelers in Asia. For anywhere else, prompts to brief yourself with your own AI.
+description: What to change in your preparation for borders in East and Southeast Asia. Covers which destinations call for a separate phone, VPN and SIM choices, what is blocked or risky in each place, and what to do if a phone is searched, seized or cut off. For anywhere else, prompts to brief yourself with your own AI.
 icon: material/bag-suitcase-outline
 ---
 
 # :material-bag-suitcase-outline: Device minimization and border crossings in Asia
 
-Carrying your everyday phone and laptop across a border is fine almost everywhere, almost always. The risk lives in the small set of crossings where it isn't: a destination where customs can inspect your device, where a chat history or a single app is enough to start an investigation, or where your account stays signed in and an officer scrolls through it while you stand at the desk. For journalists, human-rights defenders, NGO staff, researchers, LGBTQ+ travelers, and anyone returning to a less open jurisdiction, the safest device is the one that holds almost nothing when it crosses the line.
+On most trips your everyday phone causes no trouble. In a few places it can be searched at the border or stop connecting to the apps you rely on, and even a like you tap there can break local law. Prepare before you leave, because some tools cannot be downloaded once you arrive.
 
-This page is built in two halves. The first is general device-minimization OPSEC that applies to any border. The second is Asia-specific border-search context, jurisdiction by jurisdiction, because the rules differ sharply and the wrong assumption is dangerous here. For a destination these notes don't cover, [destinations not covered here](#ai-briefing) gives you prompts to brief yourself with your own AI.
+<span class="moved-anchor" id="Why-minimize-before-you-travel"></span>How to clean up a phone is covered in [preparing for a device to be searched or taken](../tools/device-checks.md). This page covers what changes with the destination in East and Southeast Asia. For the United States, use EFF's [guide to crossing the US border](https://ssd.eff.org/module/things-consider-when-crossing-us-border){target="_blank"}, which describes US law and does not carry over to Asia.
 
-!!! info "Why this page exists"
+!!! tip "If you are short of time"
 
-    EFF's [Things to Consider When Crossing the U.S. Border](https://ssd.eff.org/module/things-consider-when-crossing-us-border){target="_blank"} is the gold standard for this topic, and we send you there for the US. The problem: it is structurally US-law-only, and even the Thai, Vietnamese, and Burmese translations still describe US law, which misleads travelers crossing borders in Asia. anoni.net is a volunteer community in the Sinophone Asia-Pacific, so this page keeps the general OPSEC that transfers everywhere and adds the regional border context that the canonical guide does not cover.
+    - Check [your destination](#Per-jurisdiction-border-context-Asia), and whether it calls for [a separate phone](#The-clean-device-strategy)
+    - Install [a VPN](../tools/vpn-guide.md) at home and connect once to test it. For mainland China, prepare at least two with obfuscation. For Myanmar, read [that note](#Macau-and-the-rest-of-the-region) before you install one
+    - Clean up your phone and laptop, and power them off completely before the checkpoint
+    - Write the numbers of [your embassy or consulate](#You-are-detained-out-of-contact-or-questioned-over-something-you-posted), a lawyer and a colleague on paper
 
-!!! warning "General framing, not legal advice"
+!!! warning "Checked in December 2026, not legal advice"
 
-    Border-search law changes fast and varies by checkpoint, officer, and your nationality. The per-jurisdiction notes below are a starting point for your own research, not legal advice. Verify the current rules against official sources and, for real exposure, consult a lawyer or an organization on the ground before you travel. If something goes wrong once you're there, see [if something goes wrong](#If-something-goes-wrong). For what changed in each revision, see the [change log](#Change-log) at the foot of the page.
+    Blocking and entry rules can change within months. Before you leave, check [OONI Explorer](https://explorer.ooni.org/){target="_blank"} for recent measurements and official sources for SIM and entry rules. The reasoning and sources for each place are in the [full per-jurisdiction notes](https://anoni.net/en/join/privacy-guide/asia-travel-notes/){target="_blank"} on the community site.
 
-## Why minimize before you travel
+## Before you leave { #Back-up-before-you-go-and-watch-the-cloud-double-edge }
 
-The principle underneath everything on this page: an officer, a thief, or a malware-laden public network can only reach what is actually on the device. Encryption, strong passcodes, and careful conduct at the desk all matter, but the single most reliable control is having less to find.
+- <span class="moved-anchor" id="At-the-border-conduct-and-device-state"></span>**Devices**: follow [preparing for a device to be searched or taken](../tools/device-checks.md). Back up, pause sync, then sign out of accounts and delete files this trip does not need. Set a long passcode, turn off face and fingerprint unlock, and power off before a checkpoint. If your employer owns the device, ask IT whether you may clean it, or borrow one kept for travel
+- **Connection tools**: install a VPN and test it at home. For Myanmar, read [that note](#Macau-and-the-rest-of-the-region) first. Tor Browser is the backup if the VPN is blocked, with [bridges](../tools/tor-browser-advanced.md#Bridges-for-where-Tor-is-blocked) set up in advance for Thailand, Vietnam, Cambodia and mainland China. For mainland China, prepare at least two VPNs [with obfuscation](../tools/vpn-guide.md#Why-obfuscation-matters-more-and-more), which makes the traffic look like ordinary web browsing
+- **Messaging**: use an end-to-end encrypted app such as Signal, and agree with colleagues on a backup. Signal is blocked in mainland China and Myanmar
+- <span class="moved-anchor" id="SIM-eSIM-and-the-history-that-travels-with-you"></span>**Phone number**: buy a local SIM only if you need a local number, because most places tie it to your passport and some also require a face scan. Roaming, or a travel eSIM bought outside the destination, usually needs no local registration, though rules are changing and the local network still sees your phone's location and identifiers (see [phone numbers and connectivity abroad](./travel-connectivity.md))
+- **Login codes**: move them to an authenticator app or your home number, and write backup codes on paper, so that losing a local SIM or your phone does not lock you out
+- **Check-ins**: agree how often you will report in, and how long a silence should last before someone acts (see [a contact plan](../tools/contact-plan.md))
 
-A normal phone is a poor travel device for a sensitive trip. It holds years of messages, a logged-in social-media graph, photo metadata pinning where you live and who you see, saved passwords, and cloud sync that quietly pulls everything else back down. None of that needs to cross the border for the trip to work. The sections below are roughly ordered by how much they reduce, from a quick pre-trip cleanup to carrying a separate clean device.
+You can tick these off in [my preparation checklist](../utils/checklist.md). [Install this site as an offline app](../help/index.md) so that you can still read it without a connection.
 
-This is one half of [threat modeling](../basics/threat-model.md): before you decide how far to go, name the adversary (customs? a hostile destination? a colleague who borrows your laptop?), what they can reach, and the consequence if they reach it. A short threat model per trip fits on one sheet of paper and reliably catches preparation gaps.
+## A separate phone { #The-clean-device-strategy }
 
-The pre-departure steps on this page are also in [my preparation checklist](../utils/checklist.md), so you can tick them off before you leave. Ticks are encrypted with a passkey and stay on your device.
+| Destination | What to do |
+|---|---|
+| Hong Kong, mainland China, Myanmar | Take a separate phone and leave your everyday phone at home |
+| Elsewhere in East and Southeast Asia | Cleaning up your everyday phone is enough for most people |
+| Anywhere your work or identity puts you at risk, such as reporting on a sensitive subject or meeting local activists | Take a separate phone |
 
-## Back up before you go, and watch the cloud double-edge
+We found no record of routine phone inspections at the border in Thailand, Vietnam or Cambodia. Public information is thin, so this is not a guarantee.
 
-Reducing what's on your device only works if you can get it back. Make a full backup before you strip anything down, ideally an **encrypted local backup** to a drive you leave at home rather than a cloud backup you can reach from the road.
+To set up a separate phone:
 
-Cloud backups are a genuine double-edge for travel:
+1. Use a phone that still receives security updates, and factory-reset it
+2. Sign in with a new Apple or Google account, not your everyday email, social or cloud accounts
+3. Install only what the trip needs, such as maps, bookings and one messaging app. Check [your destination](#Per-jurisdiction-border-context-Asia) before you add a VPN
+4. Set a long passcode, turn off face and fingerprint unlock, and test that you can reach the people you need to
+5. Decide on the number. Roaming on your own SIM links this phone to your registered number, and a separately bought travel eSIM avoids that
 
-- They speed recovery if a device is lost or seized, which is the reason most people leave them on.
-- They also mean that signing into your account from any device, including under pressure at a border, can pull down everything the cloud holds: messages, photos, full chat history. A wiped phone with live cloud sync is not actually minimized.
+Reset it when you get back, and keep it for the next trip.
 
-Practical handling:
+### Phones and SIMs bought abroad { #Buying-a-burner-abroad-and-taking-it-home }
 
-- **Take the backup first**, verify you can restore from it, then delete the sensitive material off the travel device.
-- **Pause cloud backup before you travel**, resume after. On iPhone, audit Settings → Apple ID → iCloud for which apps sync; on Android, WhatsApp's Google Drive backup is a common surprise (WhatsApp → Settings → Chats → Chat Backup).
-- Signal's messages don't reach Apple iCloud, but an iOS device backup includes Signal's data folder if device backup is on. Signal also shipped its own end-to-end-encrypted Secure Backups (v8.0, February 2026) stored on Signal's servers; whether to opt in depends on your threat model[^1].
-- If you're worried about device loss en route, a local encrypted backup before leaving beats relying on a cloud you'd have to sign into from the road.
+Buying a phone or SIM at your destination does not make you anonymous, because local SIMs are registered to your passport almost everywhere in the region. A phone also has its own identifier (IMEI), so the carrier can still recognize it after you change the SIM. Signing in to an everyday account, or carrying both phones switched on, also links the phone to you.
 
-## The clean-device strategy
+<span class="moved-anchor" id="What-changes-when-you-take-it-home"></span>Do not put your home SIM in the separate phone when you return, because that ties it to your registered number. Tourist SIMs usually expire within 30 days to three months, so they do not work as a long-term second line.
 
-For the highest-risk trips (a destination that criminalizes your work or identity, sensitive reporting, returning to a jurisdiction with hostile inspection powers), the most reliable approach is to not bring your real device at all.
+If you live in mainland China, your phone may be inspected when you return, and a foreign number that keeps roaming there stands out. Clean up before the trip home as well.
 
-- Carry a **separate travel device**: a cheap secondhand Android, factory-reset, signed into a fresh account that isn't tied to your real email.
-- Install only what the trip needs (maps, translation, hotel booking, the one messenger you'll actually use).
-- Leave your main phone at home and sync back after the trip.
+## Destination notes { #Per-jurisdiction-border-context-Asia }
 
-The cost is real (a second device, the setup time), but it's more dependable than wiping and rebuilding your main phone before and after every crossing, where one forgotten app or cached login defeats the whole exercise.
+### United States and United Kingdom { #United-States-and-United-Kingdom-the-rules-people-already-know }
 
-If a clean device isn't practical, the fallback is a thorough pre-trip cleanup of your main device:
-
-- **Uninstall sensitive apps** rather than hiding the icon. Dating apps, community apps, anything tied to work that shouldn't travel.
-- **Sign out of all accounts**, including alt accounts on Instagram, Threads, Bluesky, and the like. Officers commonly look at what's currently signed in, which is far easier than searching a wiped device.
-- **Clear browser history, bookmarks, and cookies** across every browser on the device.
-- **Back up and delete sensitive conversations** (Signal, Telegram, LINE, WeChat) to your home backup first, then remove them from the travel device.
-- **Audit the camera roll and cloud photo libraries**: Sensitive images can be moved to encrypted storage and re-downloaded after the trip.
-- **Check the small stuff**: email signatures, wallet/loyalty cards, lock-screen wallpaper. Identity leaks through details.
-
-For LGBTQ+ travelers specifically, the [border section of our LGBTQ+ guide](./lgbtq.md) covers the same cleanup with attention to dating apps, community-app traces, and destinations that criminalize same-sex conduct.
-
-## At the border: conduct and device state
-
-How you carry the device through the checkpoint matters as much as what's on it. A few habits, none of which require special tools:
-
-- **Use a strong passcode, not biometrics, at the border**: A passcode of 8 to 12 random characters is what protects the device. Turn off Face ID and fingerprint before you reach the checkpoint. A face or finger can be applied to a phone in seconds, sometimes without your active cooperation; a passcode you have to type is harder to compel and, in some jurisdictions, better protected legally[^2].
-- **Power the device fully off before arrival**: A phone that has been unlocked since boot sits in an "after first unlock" state, where much of its data is decrypted in memory and far easier for forensic tools to extract. A full power-off returns it to the "before first unlock" state, where file-based encryption keeps data locked until the passcode is entered, and clears any in-memory unlock state[^3]. Powering off also disables biometrics on both iOS and Android until the next PIN entry.
-- **Stay calm and don't volunteer**: Don't offer to unlock, don't narrate what's on the device, don't hand over passwords unasked. Comply only with an explicit, lawful request, and know that the consequence of refusing varies enormously by jurisdiction (see below).
-- **Know the trade-off of refusing**: In some places refusal means denied entry; in others, device seizure; in a growing number, a criminal charge. Decide your line before you're at the desk, not in the moment.
-- **Have a fallback contact**: If a device is seized or you're detained, you want a way to reach a colleague, a lawyer, or a helpline. The [Access Now Digital Security Helpline](https://www.accessnow.org/help/){target="_blank"} is 24/7 and multilingual; contact them before travel if you expect real exposure.
-
-## SIM, eSIM, and the history that travels with you
-
-The SIM in your phone carries a record, and the question is who holds it and whether the destination's authorities can tie it directly to you. Three options, three different exposures:
-
-- **Local real-name SIM bought on arrival**: your passport (and, in a growing number of places, your face) is bound to a local number that sits in the local carrier's and often the government's database. Local law enforcement can query it on the spot, and the record is frequently retained long-term.
-- **Home-number roaming**: the carrier that holds your identity is back home. The destination sees a foreign roaming connection and its locations, but tying that to you usually requires a cross-border legal request.
-- **Data-only eSIM with no local number**: there's no local-SIM layer at all; your identity sits in the eSIM seller's account and your payment record. The trade-off is that traffic often exits from a third country and passes through more carriers, and sellers rarely say which.
-
-For the threat of *destination surveillance*, roaming and data-only eSIMs keep the identity mapping outside the destination, which makes on-the-spot attribution harder. A long-term personal SIM crossing into a hostile jurisdiction is the opposite: it carries your telco history and prior locations with it. Buy a local real-name SIM only when you genuinely need a local number (for example to receive a verification code), and weigh that against the on-arrival registration it triggers. One caveat to the eSIM advantage: real-name registration is spreading even to data-only eSIMs in some places, so verify the destination's current rule rather than assuming an eSIM is anonymous.
-
-Where each option's traffic actually exits, what the local network can see, and how to handle the two lines on a dual-SIM phone, hotel Wi-Fi, and travel routers are covered in [phone numbers and connectivity abroad](./travel-connectivity.md).
-
-## Buying a burner abroad, and taking it home
-
-Two questions come up often enough to answer directly: can you buy an anonymous phone or SIM while traveling, and what changes when you bring it back.
-
-**Separate the handset from the number**: "Burner" collapses two things with different exposures. The handset carries an IMEI, a hardware identifier the network sees no matter which SIM is in it. The SIM carries the registration that binds a number to a legal identity. Once you separate them, the answer for most trips is a reusable clean device plus whatever number the destination requires, rather than discarding both after every crossing.
-
-**Buying abroad is not buying anonymity**: Across this region, a SIM bought on arrival is registered to your passport in almost every jurisdiction, and in mainland China, Thailand, Malaysia, and Indonesia to your face as well — Thailand has required biometric liveness checks for SIM registration since August 2025, Malaysia's mandatory standard of February 2026 has non-citizens verify their passport by facial recognition, and since 1 July 2026 Indonesia has required foreigners registering a new number to pair a passport or residence permit with a facial biometric check[^13]. Tourist SIMs also expire quickly, anywhere from 30 days to three months. If the threat you're managing is *destination* surveillance, the move is the one already covered in the SIM section above: keep the identity mapping outside the country with roaming or a data-only eSIM. Buying locally does not buy anonymity.
-
-### What changes when you take it home
-
-- **A foreign number roaming at home** reports your location to the foreign carrier, so attribution generally requires a cross-border request. The trade-off is that a foreign roaming number sitting near your home address for months is itself a pattern.
-- **Prepaid validity** runs out. A 30-day tourist SIM is not a long-term second line.
-- **Swapping in a domestic SIM** binds that handset to your local identity, which is exactly what the clean device was avoiding.
-- **The IMEI links both numbers**: One handset that carried a foreign SIM and then a domestic one shows the carrier a single device with two numbers under it.
-- **Customs**: Carrying more than one phone is not itself unlawful in most of the region, but it invites questions. A plain reason (a work phone and a personal one) travels better than concealment.
-
-!!! warning "Returning to mainland China inverts several of these"
-
-    A foreign roaming number is not discreet there; it stands out and sits inside the same monitoring scope, and the cross-border-request threshold is not protection. The device itself may be inspected on entry: state-security officers have had explicit authority to check personal electronic devices since July 2024, and from 15 September 2026 the State Council's exit-and-entry provisions add an express power to require electronic data at the line, which puts mainland China at the top of the range described in the per-jurisdiction notes below. Swapping in a local SIM means real-name registration with a face check. Only the short prepaid validity carries over unchanged. Full context is in [posting on mainland Chinese platforms](./mainland-speech.md) and the mainland China entry in the per-jurisdiction section below.
-
-**The practical shape**: Keep the device and reuse it, resetting before each trip and not using it for daily life in between. Don't mix foreign and domestic SIMs in one handset. Get a domestic second line domestically if you need one, accepting that registration applies there too. Physical destruction is for a device that genuinely took on risk. If a case is already involved, ask a lawyer first.
-
-**What a burner does not fix**: Signing into your everyday email, social, or cloud accounts on the clean device defeats it entirely. So does contacting the same people, keeping the same hours, and appearing in the same places. Carrying both phones powered on at once lets cell-tower records pair them. The device is one layer; the account layer is in [maintaining multiple online identities](../basics/multiple-identities.md).
-
-## Per-jurisdiction border context (Asia)
-
-The notes below cover border *device-search* powers specifically, with two reference points (US and UK) that many travelers already half-know but routinely misapply to Asia. Each one keeps only what changes your preparation. The full notes, with the reasoning, the sources, and the monthly change log, are on the community site's [per-jurisdiction notes for travel in Asia](https://anoni.net/en/join/privacy-guide/asia-travel-notes/){target="_blank"}. **This is general framing as of December 2026, not legal advice.** Verify against official sources before you travel.
-
-### United States and United Kingdom (the rules people already know)
-
-- **United States**: Customs and Border Protection can search phones and laptops at the border without a warrant and can ask you to unlock them. US citizens who refuse cannot be denied entry, but the device may be held for days to weeks; non-citizens who refuse may be denied entry[^4]. For anything US-specific, use EFF's [crossing-the-US-border guide](https://ssd.eff.org/module/things-consider-when-crossing-us-border){target="_blank"}.
-- **United Kingdom**: Under Schedule 7 of the Terrorism Act 2000, officers at ports and airports can stop travelers without suspicion, examine devices, and require passwords, and refusing is itself a criminal offence[^6].
+- **United States**: border officers can search phones and laptops without a warrant. A citizen who refuses to unlock one cannot be denied entry, but the device may be held. A non-citizen may be denied entry[^4]
+- **United Kingdom**: under Schedule 7 of the Terrorism Act 2000, officers at ports and airports can stop travelers without suspicion, examine devices and require passwords. Refusing is a criminal offence[^6]
 
 ### Hong Kong
 
-Since 23 March 2026, a person under a national-security investigation, or anyone designated as knowing a seized device's password, commits a criminal offence by refusing to provide it: up to one year and HK$100,000, or up to three years and HK$500,000 for knowingly giving false information. It applies to everyone, including travelers who only transit Hong Kong International Airport and clear immigration[^7]. An ordinary crossing is unlikely to trigger a demand, but once one is made there is no "decline and be refused entry" option, so cross with a minimized device and leave sensitive material outside Hong Kong. Treat every leg between Hong Kong, Macau, mainland China, and Taiwan the same way. [Full Hong Kong notes](https://anoni.net/en/join/privacy-guide/asia-travel-notes/#Hong-Kong){target="_blank"}.
+Since 23 March 2026, anyone under a national security investigation, or believed to know the password of a device involved in one, must provide it. Refusing carries up to one year in prison, and knowingly giving false information up to three[^7]. The US State Department says this applies to everyone, including people who only change planes at the airport[^hk-transit].
+
+An ordinary crossing is unlikely to lead to a demand. If one comes, refusing is itself the offence, so take a separate phone and keep sensitive material outside Hong Kong. [Full Hong Kong notes](https://anoni.net/en/join/privacy-guide/asia-travel-notes/#Hong-Kong){target="_blank"}
 
 ### Mainland China
 
-Treat device inspection as a baseline assumption. Since 1 July 2024, state-security officers can inspect phones and computers and gather messages, documents, and app records; public traveler accounts so far concern phones[^8]. From 15 September 2026, immigration can also require *electronic data* when verifying your identity or purpose of travel, and an exit ban for export-control or technology-transfer breaches has no outer time limit. Taiwan's Mainland Affairs Council has confirmed cases of Taiwanese technology professionals barred from leaving, and advises people in that sector to carry a clean phone or meet by video[^11]. SIM registration is real-name plus face, so a clean device is the safest answer. [Full mainland China notes](https://anoni.net/en/join/privacy-guide/asia-travel-notes/#Mainland-China){target="_blank"}.
+Google, WhatsApp, Signal, Telegram, X and Wikipedia are blocked. Using a VPN is a legal grey area for individuals, and the state security ministry warned publicly in late 2025 that it would hold people to account. Install at least two VPNs with obfuscation before you go, and assume every connection is monitored. For Tor, try WebTunnel bridges first. Roaming on a foreign number usually sends traffic out through its home country, which often avoids local blocking.
+
+Since July 2024, state security officers can inspect phones and computers. Officials say this does not target ordinary people, and public accounts so far concern phones[^8]. Since 15 September 2026, entry and exit checks can also require travelers to hand over electronic data, and we found no public case of a traveler being asked under this rule. Taiwan has confirmed three cases in 2026 of its technology professionals being barred from leaving mainland China, and advises people in that field to take a clean phone or meet by video[^11]. [Full mainland China notes](https://anoni.net/en/join/privacy-guide/asia-travel-notes/#Mainland-China){target="_blank"}
 
 ### Singapore
 
-Most travelers clear immigration without a device search, and mainstream services are reachable. Search powers broadened in 2024 have a comparatively low legal threshold, so don't read "no routine search" as "no possible search." The larger practical risk is what you publish, under POFMA (the online-falsehoods law), defamation, and foreign-interference legislation. [Full Singapore notes](https://anoni.net/en/join/privacy-guide/asia-travel-notes/#Singapore){target="_blank"}.
+Most travelers are not asked to unlock a phone, but police can search without a warrant when investigating some offences. The government can order corrections to statements it considers false, or block them, under POFMA, the online falsehoods law. Defamation and foreign interference laws can also apply to what you publish. [Full Singapore notes](https://anoni.net/en/join/privacy-guide/asia-travel-notes/#Singapore){target="_blank"}
 
 ### Malaysia
 
-We could not verify a border statute compelling device unlock; the realistic threat is content-based follow-up. Material touching the monarchy, religion, race, or sedition can trigger it, and for LGBTQ+ travelers, dating-app conversations or location data on a device can become an investigative lead[^9]. Bring a minimized device and remove location-revealing data. [Full Malaysia notes](https://anoni.net/en/join/privacy-guide/asia-travel-notes/#Malaysia){target="_blank"}.
+Content about the monarchy, religion or race, or seen as seditious, can break the law. Same-sex acts are criminalized, so see [the LGBTQ+ travel section](./lgbtq.md#Preparing-to-cross-into-a-less-friendly-jurisdiction). [Full Malaysia notes](https://anoni.net/en/join/privacy-guide/asia-travel-notes/#Malaysia){target="_blank"}
 
 ### Thailand
 
-Routine checks are not deep device searches; officers may ask for proof of tourist intent, and accessing the data on your phone generally needs a court process under the Computer Crime Act[^10]. The real exposure is what you post or carry: lèse-majesté carries 3 to 15 years per offence, has been applied to foreigners, and even a like or a share can attract liability. Never carry or post anything touching the royal family. [Full Thailand notes](https://anoni.net/en/join/privacy-guide/asia-travel-notes/#Thailand){target="_blank"}.
+Insulting the monarchy carries 3 to 15 years in prison. That law and the Computer Crime Act apply to foreigners, and even a like or a share can lead to charges, so do not comment publicly on the monarchy. Messaging apps work at present, but blocking has grown, so set up Tor bridges before you go. [Full Thailand notes](https://anoni.net/en/join/privacy-guide/asia-travel-notes/#Thailand){target="_blank"}
 
-### Macau, and the rest of the region
+### Macau and the rest of the region { #Macau-and-the-rest-of-the-region }
 
-For Macau and several other Asian jurisdictions, verifiable information on border device-search powers is thin, so apply the general OPSEC above: minimized device, strong passcode, biometrics off, powered down at arrival. Myanmar is the exception: each traveler may bring at most two phones, must list each unregistered phone's IMEI on the customs declaration, and has 30 days to register it with CEIR, which ties the handset to your passport, clean device or not[^12]. For a briefing tuned to your exact destination, use the [prompts for destinations not covered here](#ai-briefing). [Full notes for Macau and the rest of the region](https://anoni.net/en/join/privacy-guide/asia-travel-notes/#Macau-and-the-rest-of-the-region){target="_blank"}.
+- **Macau**: carriers keep communication records, including location, for at least a year. If the trip passes through Hong Kong, prepare to the Hong Kong standard
+- **Vietnam**: whether Tor connects depends on the carrier, so set up bridges. You can be fined for publicly teaching people how to get around blocking. Do not move a local SIM to another phone, because the carrier restricts outgoing calls within two hours of the switch and cuts the line off after 30 days without face verification
+- **Cambodia**: independent news and human rights sites are blocked. A journalist was jailed for two years in 2026 over a Facebook video, so avoid posting about the military or the Thai border conflict
+- **Indonesia**: platforms that have not registered are blocked, so check the services you rely on. A phone used with a local SIM has to be registered with customs on arrival
+- **Philippines**: the government can block a platform by order, as it did with Discord for about a day in September 2026. Online libel is a crime
+- **Japan, South Korea and Taiwan**: everyday tools are enough. South Korea filters some categories of site, so have a VPN ready if you depend on a particular one
+- **Myanmar**: Facebook, WhatsApp, Signal and major VPNs are blocked, and Tor bridges may fail. Officers search phones for VPNs and social media content at checkpoints. The law punishes unlicensed VPN providers, and for a traveler, the risk is that officers find a VPN on the phone, so do not keep a VPN on a phone you will carry through checkpoints. Rely on the check-in times you agreed. You may bring at most two phones, must declare the IMEI of any unregistered one, and have 30 days to register it, which ties even a separate phone to your passport[^12]. Assume all communications are monitored, avoid buying a local SIM, and get advice from an organization with local experience before you go
+
+[Full notes for the rest of the region](https://anoni.net/en/join/privacy-guide/asia-travel-notes/#Macau-and-the-rest-of-the-region){target="_blank"}
 
 ## Destinations not covered here { #ai-briefing }
 
-The notes above cover a handful of crossings in Asia. For any other destination, paste the prompts below into an AI you use yourself and have it draft the same picture: censorship, legal risk, SIM registration, and emergency contacts. Then check each answer against the primary sources at the end of this section, and apply the minimization steps above at whatever depth the answers call for.
+The notes above cover a handful of crossings in Asia. For any other destination, paste the prompts below into an AI you use yourself and have it draft the same picture: censorship, legal risk, SIM registration, and emergency contacts. Then check each answer against the primary sources at the end of this section, and apply the preparation above as far as the answers call for.
 
 !!! note "Why prompts instead of an online lookup tool"
     The query itself ("I'm going to country X, I'm a journalist, I leave on date Y") is sensitive. On any server it gets logged and could be subpoenaed or leaked, so we hand you the prompts and you ask your own AI: your destination and identity never reach us. A cloud AI such as ChatGPT, Claude, or Gemini still sees what you paste. For a sensitive destination use a local model, or the low-data priming prompt below, which names only the country and leaves out your name, organization, and exact dates. How providers differ on retention and training is in [using AI at work without leaking data](../tools/ai-privacy.md).
@@ -327,61 +286,68 @@ Copy the contacts from group 4 (emergency contacts and support network) onto a c
 - [RSF Press Freedom Index](https://rsf.org/en/index){target="_blank"}, [Freedom on the Net](https://freedomhouse.org/report/freedom-net){target="_blank"}, and [CIVICUS Monitor](https://monitor.civicus.org/){target="_blank"} — press freedom, internet freedom, and civic-space ratings
 - [EFF Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"} and [Front Line Defenders](https://www.frontlinedefenders.org/){target="_blank"} — digital-security guides and support for human rights defenders
 
-## If something goes wrong
+## Conferences
 
-However thorough the preparation, things still break on the ground: a tool stops connecting, a local SIM can't be registered, or an officer asks for your phone. The situations below are in rough order of how often they happen, each with the first thing to do and a link to the page on this site that covers it in full. Before you leave, install this site as an offline app (the steps are on the [emergency help](../help/index.md) page) so this section and the help page still open when the network doesn't.
+- **Registration**: sign-up forms, badges and check-in leave a record that you attended. For a sensitive event, decide first which identity to use and whether to attend publicly
+- **Work files**: do not take a work laptop with unpublished research into Hong Kong, mainland China or Myanmar. Borrow a wiped laptop and copy only the files for this event
+- **Changing planes in Hong Kong**: prepare to the [Hong Kong](#Hong-Kong) standard even if you will not enter. If you have not booked yet, choose another connection where you can
+- **Venue and hotel Wi-Fi**: use a VPN or mobile data for work, after checking the [Myanmar note](#Macau-and-the-rest-of-the-region) if you are there. Do not sign in to your accounts on venue or borrowed computers
+- **Talks and posts**: local law can apply to your slides and social media posts. If they touch on local politics, the monarchy, religion or race, check with the organizers first
+
+## If something goes wrong
 
 ### An app or website won't connect
 
-First work out whether one service is blocked or the whole connection is down. If other sites load and only one app sits on "connecting", that is usually targeted blocking, and the VPN or Tor bridge you set up before leaving should get you through; Signal can also be pointed at a proxy ([Signal Proxy](../tools/signal-proxy.md)). To confirm a local block, run OONI Probe once or check the recent measurements on [OONI Explorer](https://explorer.ooni.org/){target="_blank"}. If an ordinary VPN fails too, switch to an obfuscated protocol or to WebTunnel or Snowflake bridges ([Tor Browser advanced settings](../tools/tor-browser-advanced.md)). If only the hotel or venue network fails while mobile data works, the problem is usually the venue's network, and switching to mobile data is quicker than fiddling with the VPN.
+If other sites load and only one app fails, that service is probably blocked. Turn on the VPN you set up at home. For a website, Tor Browser with a bridge also works, but it does not carry traffic from other apps. You can point Signal at a [Signal Proxy](../tools/signal-proxy.md). If the VPN fails too, switch to an obfuscated protocol, or to WebTunnel or Snowflake bridges. If only the hotel or venue network fails, try mobile data first.
 
 ### The whole area loses connectivity
 
-In places like Myanmar's conflict areas a whole region can go dark, and no VPN or bridge helps. What helps is what you agreed with colleagues or family before leaving: how often you check in, how long a silence counts as a problem, and which channel to fall back to (see [a contact plan with family and colleagues](../tools/contact-plan.md)). The levels of shutdown, how to keep working during one, and what not to let sync automatically when the connection returns are in [preparing for and responding to a network shutdown](./shutdown.md).
+A VPN or bridge cannot help in a shutdown. Follow the times and methods you agreed before leaving (see [preparing for and responding to a network shutdown](./shutdown.md)).
 
 ### A local SIM can't be registered or gets cut off
 
-Registration rules keep tightening. In Vietnam, a number moved to a different handset is suspended if facial verification isn't completed within 30 days; Malaysia and Indonesia now check faces for new registrations; Thailand caps foreigners at three SIMs per carrier. If registration fails or the line is cut, fall back to home-number roaming or a travel eSIM for data. Keep verification codes for important accounts on your home number or an authenticator app, so a local number is never the only way back in. How each option routes traffic is in [phone numbers and connectivity abroad](./travel-connectivity.md).
+Use home-number roaming or a travel eSIM for data. If login codes already go to the local number, change that from a device that is still signed in, or use a backup code.
 
-### Your device was out of your sight at the border
+### You are asked to unlock a device, or it is taken { #Your-device-was-out-of-your-sight-at-the-border }
 
-Treat a device that was taken away, even briefly, as possibly tampered with. Once you're somewhere safe, sign in to your important accounts from another trusted device, review recent sign-ins, sign out other sessions, and change passwords (the steps are in [account compromise](../help/index.md#account-compromise)). Don't use that device for sensitive work until you're home, and reset it if in doubt. Whatever happens at the desk, never give a false password or a false account of what's on the device: in Hong Kong, knowingly giving false information carries a heavier penalty than refusing.
+Refusing at the border commonly means being denied entry or having the device held, depending on the place. In a Hong Kong national security investigation it is a crime. Never give a false password or lie, and note the time, place and the officers' unit (see [when you are asked to unlock it](../tools/device-checks.md#When-you-are-asked-to-unlock-it)).
+
+When you get the device back, do not sign in to anything on it until you have followed [returned to you](../tools/device-checks.md#Returned-to-you).
 
 ### A device is lost or seized
 
-Lock it remotely and mark it lost from another device, report the SIM to the carrier, and change passwords for every service signed in on it, following [lost or stolen device](../help/index.md#Lost-or-stolen-device). Do not follow those steps if local authorities are holding it. Changing passwords or wiping it remotely can be treated as obstruction, so contact your embassy or representative office and a lawyer before you decide. See [Preparing for a device to be searched or taken](../tools/device-checks.md#Still-held-by-the-authorities).
+If it is lost or stolen, lock it remotely, ask your carrier to suspend the SIM and change your passwords, following [lost or stolen device](../help/index.md#Lost-or-stolen-device). If local authorities are holding it, ask a lawyer before you lock it, wipe it or change passwords, because these can be treated as obstruction in some places (see [still held by the authorities](../tools/device-checks.md#Still-held-by-the-authorities)).
 
-### You are detained, out of contact, or questioned over something you posted
+### You are detained, barred from leaving, or out of contact { #You-are-detained-out-of-contact-or-questioned-over-something-you-posted }
 
-Contact your embassy or representative office first. Look up its number and your foreign ministry's emergency line before you travel and write them on paper, because a seized phone or a dead network is exactly when you'll need them; for Taiwanese nationals, the numbers are listed under [travelling or working across borders](../help/index.md#Travelling-or-working-across-borders). For a digital-security incident, such as a compromised account or a device you no longer trust, journalists, human rights defenders, and civil-society workers can reach the [Access Now Digital Security Helpline](https://www.accessnow.org/help/){target="_blank"} around the clock. When travelling as a team, agree in advance who handles outside contact and how long a silence triggers these channels.
+Contact your embassy or consulate and a lawyer, and do not sign anything you cannot read. The same applies if you are questioned over a post. Look up your country's number before you travel and write it on paper. These cover Taiwanese and Chinese nationals:
 
-## Change log
+- **Taiwanese nationals in most countries**: Ministry of Foreign Affairs, `+886-800-085-095`[^boca]
+- **Taiwanese nationals in mainland China**: Straits Exchange Foundation, `+886-2-2533-9995`[^sef]
+- **Taiwanese nationals in Hong Kong**: Taipei Economic and Cultural Office, `+852-6143-9012`[^teco-hk]
+- **Taiwanese nationals in Macau**: Mainland Affairs Council office, `+853-6687-2557`[^boca]
+- **Chinese nationals**: consular protection hotline, `+86-10-12308`
 
-What each monthly verification pass changed is recorded in the [change log of the per-jurisdiction notes](https://anoni.net/en/join/privacy-guide/asia-travel-notes/#Change-log){target="_blank"} on the community site. For this page's own revisions, see [its commits on GitHub](https://github.com/anoni-net/docs/commits/main/docs/en/scenarios/asia-travel.md){target="_blank"}.
+Journalists, human rights defenders and civil society groups whose accounts or devices are under attack can contact the [Access Now Digital Security Helpline](https://www.accessnow.org/help/){target="_blank"} at any hour.
+
+## Updates and corrections { #Change-log }
+
+Monthly changes are recorded in the [change log of the per-jurisdiction notes](https://anoni.net/en/join/privacy-guide/asia-travel-notes/#Change-log){target="_blank"}. If something here is out of date, tell us in the [community Matrix room](https://anoni.net/en/services/){target="_blank"} or write to [whisper@anoni.net](mailto:whisper@anoni.net).
 
 ## Where to go from here
 
-- [What an ordinary person should actually do](./everyday-baseline.md) — the shared baseline underneath every scenario, which this page assumes you already have
-- [Preparing for and responding to a network shutdown](./shutdown.md) — the four levels of shutdown, what to agree with people beforehand, and how to work during and after one
-- [Emergency help](../help/index.md) — step-by-step lists for a compromised account, a lost device, and getting help across borders
-- [Phone numbers and connectivity abroad](./travel-connectivity.md) — where traffic exits with roaming, a travel eSIM, or a local SIM card, plus hotel Wi-Fi and travel routers
-- [LGBTQ+ digital safety](./lgbtq.md) — the border section there covers the same device prep with attention to dating apps and destinations that criminalize same-sex conduct.
-- [Threat modeling](../basics/threat-model.md) — the five questions to ask before deciding how far to minimize for a given trip.
-- [Maintaining multiple online identities](../basics/multiple-identities.md) — keeping business contacts, conference socializing, and personal accounts on separate layers, so one being flagged doesn't reach the others.
-- [My preparation checklist](../utils/checklist.md) — the pre-departure steps from this page, plus the everyday baseline, as a list you can tick off; encrypted with a passkey and kept on your device.
-- [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} — how completely OONI measurements cover each network in the region, on the community site.
-- [EFF — Things to Consider When Crossing the U.S. Border](https://ssd.eff.org/module/things-consider-when-crossing-us-border){target="_blank"} — the canonical US-border guide, and EFF's deeper [Digital Privacy at the U.S. Border](https://www.eff.org/wp/digital-privacy-us-border-2017){target="_blank"} whitepaper.
-- [Access Now Digital Security Helpline](https://www.accessnow.org/help/){target="_blank"} — 24/7 multilingual support if a device is seized or you're detained.
+- [Preparing for a device to be searched or taken](../tools/device-checks.md): cleaning up a phone, and what to do when you get it back
+- [Phone numbers and connectivity abroad](./travel-connectivity.md): roaming, travel eSIMs, local SIMs and hotel Wi-Fi
+- [Preparing for and responding to a network shutdown](./shutdown.md): what to agree beforehand, and how to stay in touch
+- [Emergency help](../help/index.md): compromised accounts, lost devices and helplines
 
-[^1]: [Signal — Secure Value Recovery and Secure Backups](https://signal.org/blog/introducing-secure-backups/){target="_blank"} — Signal's end-to-end-encrypted backup feature, shipped in v8.0 (February 2026).
-[^2]: [Fifth Amendment Does Not Protect Against Biometric Phone Unlock, Says 9th Circuit Appeals Court](https://idtechwire.com/fifth-amendment-does-not-protect-against-biometric-phone-unlock-says-9th-circuit-appeals-court/){target="_blank"} — ID Tech Wire, on the legal asymmetry (in the US) between compelling a passcode versus a fingerprint or face. The legal protection is US-specific; the practical point (biometrics are easier to compel physically) is general.
-[^3]: [BFU and AFU Lock States](https://blogs.dsu.edu/digforce/2023/08/23/bfu-and-afu-lock-states/){target="_blank"} — DigForCE Lab, Dakota State University, on why a powered-off "before first unlock" device resists forensic extraction far better than one that has been unlocked since boot.
 [^4]: [Border Search of Electronic Devices at Ports of Entry](https://www.cbp.gov/travel/cbp-search-authority/border-search-electronic-devices){target="_blank"} — U.S. Customs and Border Protection, official statement of CBP's warrantless device-search authority.
 [^6]: [Examined under Schedule 7 of the Terrorism Act 2000: What are my rights?](https://www.libertyhumanrights.org.uk/advice_information/examined-under-schedule-7-of-the-terrorism-act-2000-what-are-my-rights/){target="_blank"} — Liberty, on the obligation to answer questions and supply passwords, and that refusal is a criminal offence.
 [^7]: [Security Alert: Refusal to Give the Government Passwords to Personal Mobile Devices Criminalized in Hong Kong](https://hk.usconsulate.gov/security-alert-2026032601/){target="_blank"} — U.S. Consulate General Hong Kong & Macau, 26 March 2026. The amendment itself is in the [Government Gazette notice of 23 March 2026](https://www.info.gov.hk/gia/general/202603/23/P2026032300310.htm){target="_blank"}. Penalty figures follow [Hong Kong Free Press](https://hongkongfp.com/2026/03/23/hong-kong-introduces-offence-requiring-national-security-suspects-to-hand-over-passwords/){target="_blank"} (23 March 2026) and [The Standard](https://www.thestandard.com.hk/politics/article/327446/Hong-Kong-enacts-National-Security-Law-Amendments-allowing-police-to-demand-device-passwords){target="_blank"}; for the scope of who can be designated to supply a password, see [Hivos EU SEE's legal analysis](https://eusee.hivos.org/alert/hong-kong-amends-national-security-law-implementation-rules-to-expand-police-powers/){target="_blank"}, which also notes that the customs powers added at the same time cover seizure of seditious material rather than device decryption.
 [^8]: [New rules let China's state security police check people's devices](https://www.rfa.org/english/news/china/security-police-check-devices-05082024130107.html){target="_blank"} — Radio Free Asia, on the Ministry of State Security procedures effective 1 July 2024 governing inspection of personal electronic devices. The first-hand accounts of phone checks at the Futian crossing and Shanghai airport are reported by [TVBS](https://news.tvbs.com.tw/world/2479452){target="_blank"} (8 May 2024); Taiwan's Straits Exchange Foundation advises auditing both [phones and personal computers](https://www.sef.org.tw/article-1-204-16295){target="_blank"} before travel.
-[^9]: [Malaysia: Country chapter — World Report 2024](https://www.hrw.org/world-report/2024/country-chapters/malaysia){target="_blank"} — Human Rights Watch, on Section 377, state-level Islamic enforcement, and the use of app data in enforcement actions against LGBTQ+ people.
-[^10]: [Can immigration check your phone when you arrive in Thailand?](https://thethaiger.com/travel/guides-travel/can-immigration-check-your-phone-when-you-arrive-in-thailand){target="_blank"} — The Thaiger, on the warrant requirement under the Computer Crime Act for accessing internal device data, and the separate, severe lèse-majesté exposure.
 [^11]: [Provisions of the State Council on Exit and Entry Administration](https://www.gov.cn/zhengce/content/202607/content_7077172.htm){target="_blank"} — full text on the Chinese government portal, promulgated 31 July 2026 and effective 15 September 2026; Article 3 covers the electronic-data demand, Article 4 the exit bans (its third limb carries no outer limit), Article 6 the withholding of notice. Taiwan's reminders are reported in [the Straits Exchange Foundation's cross-strait trade bulletin](https://www.seftb.org/cp-1021-2753-732f6-1.html){target="_blank"} (5 August 2026) and by [CNA](https://www.cna.com.tw/news/acn/202608060280.aspx){target="_blank"} (6 August 2026, naming technology and semiconductor staff). The three exit-ban cases and the clean-phone advice are reported by [Liberty Times](https://news.ltn.com.tw/news/politics/breakingnews/5638161){target="_blank"} (12 November 2026, in Chinese).
 [^12]: [Mobile phone registration for travelers entering Myanmar](https://www.dfdl.com/insights/legal-and-tax-updates/myanmar-mobile-phone-registration-for-travelers-entering-myanmar/){target="_blank"} — DFDL, 17 July 2026, for the PD Form declaration, the 30-day CEIR deadline, and the documents required. [The Star](https://www.thestar.com.my/aseanplus/aseanplus-news/2026/07/17/passengers-entering-myanmar-limited-to-two-mobile-phones-each){target="_blank"} (17 July 2026) reports the two-phone limit, the cap of two registrations within one year of the first declaration, and that it covers land crossings and seaports as well as airports.
-[^13]: [MCMC introduces mandatory standard to tighten prepaid SIM card registration](https://www.thestar.com.my/news/nation/2026/02/26/mcmc-introduces-mandatory-standard-to-tighten-prepaid-sim-card-registration){target="_blank"} — The Star, 26 February 2026: biometric passport verification for non-citizens, two SIMs per operator, and tourist SIMs terminated after three months. [Lowyat.NET](https://www.lowyat.net/2026/384391/mcmc-enforces-prepaid-sim-registration-rules/){target="_blank"} describes the same check as facial recognition against the passport. For Indonesia, [Bisnis.com](https://teknologi.bisnis.com/read/20260701/101/1984663/registrasi-sim-card-baru-wajib-pakai-biometrik-mulai-hari-ini-berikut-ketentuannya){target="_blank"} (1 July 2026) sets out the passport-or-residence-permit plus facial-biometric requirement for foreigners under Communications and Digital Ministerial Regulation No. 7 of 2026.
+[^hk-transit]: [Hong Kong Travel Advisory](https://travel.state.gov/en/international-travel/travel-advisories/hong-kong.html){target="_blank"} — US Department of State, checked December 2026.
+[^boca]: [Emergency assistance numbers for nationals abroad](https://www.boca.gov.tw/cp-87-2121-7a5da-1.html){target="_blank"} — Bureau of Consular Affairs, Taiwan (in Chinese), checked December 2026.
+[^sef]: [Straits Exchange Foundation](https://www.sef.org.tw/){target="_blank"} — emergency line on the home page (in Chinese), checked December 2026.
+[^teco-hk]: [Taipei Economic and Cultural Office, Hong Kong](https://www.teco-hk.org/Default.aspx){target="_blank"} — emergency assistance number (in Chinese), checked December 2026.
