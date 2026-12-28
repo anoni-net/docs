@@ -72,7 +72,7 @@ A domestic-violence survivor preparing to leave may need to move money to an acc
 Beyond cash, the "more anonymous" payment options fall roughly on this spectrum:
 
 - **Prepaid gift cards and convenience-store codes** can be bought with cash, but the platform layer can still track them, and amount caps apply.
-- **Privacy coins (Monero, Zcash)** shield the transaction details in the currency's own design, but the paths to convert ordinary money into them have narrowed noticeably, as several large exchanges have delisted them.
+- **Privacy coins** shield transaction details in the protocol itself, but they are hard to acquire and use, and everyday small payments and donations do not call for them.
 - **Bitcoin and Ethereum** put every transaction on a public, traceable ledger; whether you are anonymous depends entirely on how you acquired the coins.
 - **Stablecoins** are pegged to a national currency (fiat) and convenient to pay with, but their privacy depends on the chain and how you acquired them.
 - **Multisig and tiered accounts** split funds so that no single account maps to a single person; this is a supporting practice, not anonymity in itself.
@@ -85,20 +85,15 @@ Giving to an organization working on a sensitive cause ties your money trail to 
 
 | Primary threat | Recommended | Avoid |
 |----------------|-------------|-------|
-| Hiding the money trail from family or an employer | Cash, prepaid, privacy coins | Credit card, shared bank account |
-| Hiding your identity from the organization | Cash with no email, privacy coin to self-custody | Bank transfer (the account name is recorded) |
-| Hiding from cross-border monitoring | Monero, Zcash shielded transactions | Bitcoin to a centralized exchange |
+| Hiding the money trail from family or an employer | Cash, a prepaid card bought with cash | Credit card, shared bank account |
+| Hiding your identity from the organization | Cash with no email | Bank transfer (the account name is recorded) |
 | Simple personal preference for no record | Any cash rail | Any electronic payment |
 
-Zcash only hides a transaction if you use a *shielded* (z-address) transaction; an ordinary transparent Zcash transaction is as visible as Bitcoin.
+For small domestic support, cash is the simplest. Convenience-store codes and prepaid cards can also be bought with cash, but any name or email you enter to generate a code stays with the platform. In Taiwan, stored-value cards that work for online transactions must by law be registered to a named holder[^stored-value], so paying online with one is not anonymous.
 
-For small domestic support, cash, a store code, or a prepaid card is the least trouble, and you do not need to reach for cryptocurrency. A privacy coin is for supporting an organization abroad while maximizing anonymity, and the bar is noticeably higher:
+When you support an organization abroad, cards and wire transfers both record your name and the recipient, and there is currently no anonymous option that suits most people. If that record could put you at risk, ask the organization how it accepts donations before deciding whether to give, or support it in ways other than money.
 
-1. **Acquire the coin carefully**: if you buy BTC or ETH through a KYC exchange and then convert, that purchase already ties the coins to your identity. Acquire Monero (XMR) through a decentralized exchange (Bisq or Haveno) or a peer-to-peer swap instead, or ask the organization to accept Bitcoin directly and convert it on their end.
-2. **Set up a self-custody wallet**: use Cake Wallet or Feather, write the 25-word seed down offline, and keep it out of the cloud and out of any password manager linked to your main accounts.
-3. **Send**: if the organization offers an onion mirror, confirm the address on the onion version over Tor Browser to avoid a man-in-the-middle.
-
-The first step is where most donors give up, which is why low-barrier rails like prepaid cards and cash still matter. Choosing anonymity also usually means no tax-deductible receipt. How an organization designs its receiving channels is in [anonymous donation channels for advocacy organizations](https://anoni.net/en/join/payments-research/nonprofit-donation/){target="_blank"} on the community site.
+Choosing anonymity also usually means no tax-deductible receipt. How an organization designs its receiving channels is in [anonymous donation channels for advocacy organizations](https://anoni.net/en/join/payments-research/nonprofit-donation/){target="_blank"} on the community site.
 
 ## Accounts flagged as high-risk
 
@@ -121,3 +116,5 @@ The Act's structure, where it stands, and what it means for organizations are in
 - Advanced level: [zero-knowledge identity and payments](https://anoni.net/en/articles/zk-identity-payments/){target="_blank"}.
 - Regional level: [Taiwan's Virtual Asset Service Act](https://anoni.net/en/join/payments-research/vasp/){target="_blank"}.
 - Community research: [the anonymous payments track](https://anoni.net/en/join/payments-research/){target="_blank"}.
+
+[^stored-value]: [Regulations Governing the Business of Electronic Payment Institutions (in Chinese)](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380245){target="_blank"} - Laws and Regulations Database, Taiwan. Stored-value cards usable for online transactions must be registered, except small purchases of transport and travel tickets. Checked December 2026.
