@@ -163,7 +163,7 @@ reviewed:
 
 設好鎖定之後，iPhone 與近年的 Android 手機都會加密手機裡的資料，手機遺失時，別人拆下儲存裝置也讀不出內容。當場被要求解鎖時，加密幫不上忙。
 
-回家之後，把解鎖密碼換成 8 到 12 個隨機字元的密碼，太短的密碼讓加密比較容易被暴力破解[^ssd-android]。臉部或指紋解鎖很方便，但被要求當場解鎖時比密碼更難拒絕，處境涉及執法單位時只用密碼解鎖（見 [手機的位置追蹤與監控手法](../basics/phone-surveillance.md) 的〈生物辨識解鎖〉）[^ssd-iphone]。
+回家之後，把解鎖密碼換成 8 到 12 個隨機字元的密碼，太短的密碼讓加密比較容易被暴力破解[^ssd-android]。更換之前先備份手機，並把新密碼抄在紙上收好，因為忘記密碼時只能恢復原廠設定，手機裡的資料會消失。出廠就搭載 One UI 9，或升級之後恢復過原廠設定的 Samsung 手機，輸錯 13 次就會永久鎖定[^samsung-lock]。臉部或指紋解鎖很方便，但被要求當場解鎖時比密碼更難拒絕，處境涉及執法單位時只用密碼解鎖（見 [手機的位置追蹤與監控手法](../basics/phone-surveillance.md) 的〈生物辨識解鎖〉）[^ssd-iphone]。
 
 ### 4. 位置權限
 
@@ -280,7 +280,7 @@ App 很多的話，現場先看「聯絡人」與「麥克風」兩項，其他�
     1. 打開「尋找」App，點「本人」，看「分享我的位置」是否開著
     2. 點「聯絡人」，看名單上有誰。不需要再分享的人，點進去選「停止分享我的位置」
     3. 有使用家人共享的話，打開「設定」>「家人共享」>「位置分享」，逐一看每位成員。沒有使用家人共享就看不到這一頁，跳過即可
-    4. 回家再做：「設定」>「隱私權與安全性」>「安全檢查」可以一次看完所有分享與取用權限。它需要第 9 步的雙重認證，點「管理分享與取用權限」後照畫面逐步檢視。畫面右上角的「快速離開」會立刻關掉這個畫面[^ios-safety]
+    4. 回家再做：「設定」>「隱私權與安全性」>「安全檢查」可以一次看完所有分享與取用權限。它需要第 9 步的雙重認證，點「管理分享與取用權限」後照畫面逐步檢視。畫面右上角的「快速結束」會立刻關掉這個畫面，按下之前做過的更動已經儲存，不會復原[^ios-safety]
 
 === "Android"
 
@@ -360,7 +360,7 @@ App 很多的話，現場先看「聯絡人」與「麥克風」兩項，其他�
 
 === "Android"
 
-    1. 打開「設定」>「安全性與隱私權」>「裝置遺失防護」>「失竊防護」
+    1. 打開「設定」>「Google」>「所有服務」，在「個人與裝置安全」底下點「失竊防護」。找不到時搜尋「失竊」
     2. 開啟「失竊偵測鎖定」：手機疑似被人從手中搶走、快速帶離時，自動鎖住螢幕
     3. 開啟「離線裝置鎖定」：手機在解鎖狀態下被斷網一段時間，自動鎖定
     4. 有「身分驗證」的機型一起開啟：在信任的地點以外，敏感操作只接受指紋或臉部辨識
@@ -410,13 +410,18 @@ SIM 卡被拔走插到另一支手機，對方就能收到寄給你的簡訊驗�
 
 === "Android"
 
-    打開「設定」>「網路和網際網路」>「SIM 卡」，點你的電信業者，關閉允許 2G 的選項（英文介面是 Allow 2G，名稱依系統版本不同）。同一頁如果有要求加密連線的選項，也一併開啟[^ssd-android]。
+    打開「設定」>「網路和網際網路」>「SIM 卡」，點你的電信業者，依看到的選項名稱操作，兩種名稱的方向相反[^aosp-2g]：
+
+    - 「允許 2G」：關閉
+    - 「2G 網路安全防護」：開啟。Android 16 起改用這個名稱，開關顯示關閉時，手機仍會連上 2G
+
+    同一頁如果有要求加密連線的選項，也一併開啟[^ssd-android]。
 
     選項是否出現，依系統版本、手機品牌與電信業者而定。其他品牌搜尋「2G」。
 
 === "Samsung Galaxy"
 
-    搜尋「2G」，找到允許 2G 的選項就關閉。找不到的話，代表手機或電信業者沒有開放此設定。
+    搜尋「2G」，看到允許 2G 的選項就關閉，看到防護 2G 的選項就開啟。找不到的話，代表手機或電信業者沒有開放此設定。
 
 ## 做完之後
 
@@ -424,17 +429,19 @@ SIM 卡被拔走插到另一支手機，對方就能收到寄給你的簡訊驗�
 
 - 一年回來看一次：權限清單、位置分享與登入中的裝置會慢慢長回來，[我的準備清單](../utils/checklist.md) 的「一年一次」收了這幾項
 - 要出國：門號、eSIM、旅館網路各自暴露什麼，見 [出國的門號與網路連線](../scenarios/travel-connectivity.md)
-- 備份：iPhone 的 iCloud 備份預設不是端對端加密，開啟「進階資料保護」才是（見 [端對端加密的保護範圍](../basics/e2ee.md) 的〈iCloud 的進階資料保護〉）。Android 備份到 Google 相簿的照片與影片也不是端對端加密[^ssd-android][^ssd-iphone]
+- 備份：iPhone 的 iCloud 備份預設不是端對端加密，開啟「進階資料保護」才是，開啟之後 Apple 無法替你救回資料，要先準備復原的方式（見 [端對端加密的保護範圍](../basics/e2ee.md) 的〈iCloud 的進階資料保護〉）。Android 備份到 Google 相簿的照片與影片也不是端對端加密[^ssd-android][^ssd-iphone]
 - 處境的風險比一般人高，例如可能被間諜軟體鎖定的記者與倡議工作者：iPhone 的「封閉模式」與 Android 的「進階保護」會關掉部分功能，換來更小的被攻擊範圍，一般人不需要開。要不要開，先從 [威脅模型如何建立](../basics/threat-model.md) 想清楚
 
 封閉模式在 iPhone 的「設定」>「隱私權與安全性」>「封閉模式」，開啟之後 App、網站與部分功能會受到嚴格限制[^ios-lockdown]。進階保護在 Android 16 以上的「設定」>「安全性與隱私權」，「其他設定」下方的「進階保護」，開啟「裝置保護」，需要先設好螢幕鎖定[^google-ap]。
+
+開啟進階保護之前，先確認重要的 App 從哪裡安裝。用 APK 檔安裝的通訊或翻牆工具之後無法更新，會收不到安全修補，也不能再安裝新的，先改從 Google Play 安裝[^google-ap]。進階保護還會停用 2G，並在手機鎖定超過 72 小時之後自動重新啟動。
 
 ## 本頁的核對
 
 手機系統每年改版，設定的名稱與位置會跟著變。本頁依各廠商的官方說明整理，分頁裡的路徑以下列版本為準：
 
 - iPhone：iOS 26、iOS 27，依 Apple 的 iPhone 使用手冊與支援文章，2026 年 10 月核對
-- Android：Google Pixel 的 Android 16 與 Android 17，依 Google 的 Android 說明中心、Pixel 說明中心與 Android 開放原始碼專案，2026 年 10 月核對
+- Android：Google Pixel 的 Android 16 與 Android 17，依 Google 的 Android 說明中心、Pixel 說明中心與 Android 開放原始碼專案，2026 年 10 月核對。失竊防護、2G 與進階保護在 2026 年 12 月依官方說明更新，沒有在實機上確認
 - Samsung Galaxy：One UI 8 以上，依 Samsung 的官方支援頁，2026 年 10 月核對。部分選單名稱在官方的台灣說明頁還查不到，這些步驟以搜尋關鍵字為主
 
 解鎖密碼長度、關閉 2G 與備份的建議，依 EFF Surveillance Self-Defense 的〈[How to: Get to Know Android Privacy and Security Settings](https://ssd.eff.org/module/how-to-get-to-know-android-privacy-and-security-settings){target="_blank"}〉（審閱日 2025-06-23）與〈[How to: Get to Know iPhone Privacy and Security Settings](https://ssd.eff.org/module/how-to-get-to-know-iphone-privacy-and-security-settings){target="_blank"}〉（審閱日 2025-09-15）補充，兩篇以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant){target="_blank"} 授權，補充的內容由匿名網路社群 anoni.net 負責，不代表 EFF 的立場。
@@ -466,6 +473,8 @@ SIM 卡被拔走插到另一支手機，對方就能收到寄給你的簡訊驗�
 [^google-adid]: [廣告 ID](https://support.google.com/googleplay/android-developer/answer/6048248?hl=zh-Hant){target="_blank"} - Play 管理中心說明。
 [^google-theft]: [防止個人資料遭竊](https://support.google.com/android/answer/15146908?hl=zh-Hant){target="_blank"} - Android 說明。
 [^google-ap]: [使用 Android 進階保護功能提升裝置安全性](https://support.google.com/android/answer/16339980?hl=zh-Hant){target="_blank"} - Android 說明。
+[^samsung-lock]: [One UI 9 鎖定螢幕的安全性政策](https://www.samsung.com/tw/support/mobile-devices/one-ui-9-lockscreen-security-policy/){target="_blank"} - Samsung 台灣支援頁。從舊版升級、沒有恢復過原廠設定的手機維持原本的規則。
+[^aosp-2g]: [2G 切換鈕](https://source.android.com/docs/security/features/cellular-security/toggle-2g?hl=zh-tw){target="_blank"} - Android 開放原始碼專案。
 [^samsung-theft]: [How to use security settings on your phone](https://www.samsung.com/uk/support/mobile-devices/how-to-use-security-settings/){target="_blank"} - Samsung 英國支援頁。
 [^samsung-puk]: [手機顯示需要輸入 PUK 碼](https://www.samsung.com/tw/support/mobile-devices/my-mobile-is-locked-could-you-tell-me-what-is-puk-code/){target="_blank"} - Samsung 台灣支援頁。
 [^ssd-android]: [How to: Get to Know Android Privacy and Security Settings](https://ssd.eff.org/module/how-to-get-to-know-android-privacy-and-security-settings){target="_blank"} - EFF Surveillance Self-Defense，審閱日 2025-06-23。

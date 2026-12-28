@@ -163,7 +163,7 @@ If you already have an unlock passcode, don't change it now. If the phone has no
 
 Once a lock is set, iPhones and recent Android phones encrypt the data on the device, so if the phone is lost, nobody can read its contents by pulling out the storage. Encryption is no help when you are made to unlock the phone on the spot.
 
-Later, at home, switch to an unlock passcode of 8 to 12 random characters, since short passcodes make the encryption easier to brute-force[^ssd-android]. Face and fingerprint unlock are convenient but harder to refuse when someone demands you unlock on the spot, so use a passcode alone if law enforcement is part of your situation (see [how phones are tracked and monitored](../basics/phone-surveillance.md))[^ssd-iphone].
+Later, at home, switch to an unlock passcode of 8 to 12 random characters, since short passcodes make the encryption easier to brute-force[^ssd-android]. Back up the phone first, and write the new passcode on paper and keep it somewhere safe. If you forget it, the only way back in is a factory reset, which erases the phone. Samsung phones that shipped with One UI 9, or that were factory reset after upgrading to it, lock permanently after 13 wrong attempts[^samsung-lock]. Face and fingerprint unlock are convenient but harder to refuse when someone demands you unlock on the spot, so use a passcode alone if law enforcement is part of your situation (see [how phones are tracked and monitored](../basics/phone-surveillance.md))[^ssd-iphone].
 
 ### 4. Location permissions
 
@@ -280,7 +280,7 @@ When you stop sharing, the other person can no longer see your location on their
     1. Open the **Find My** app, tap **Me**, and check whether **Share My Location** is on
     2. Tap **People** and see who is listed. For anyone you no longer need to share with, tap their name and choose **Stop Sharing My Location**
     3. If you use Family Sharing, open **Settings** → **Family** → **Location Sharing** and check each member. If you don't use Family Sharing, this screen won't exist; skip it
-    4. Later, at home: **Settings** → **Privacy & Security** → **Safety Check** lets you review all sharing and access in one pass. It requires the two-factor authentication from step 9. Tap **Manage Sharing & Access** and follow the screens. The **Quick Exit** button in the top-right corner closes it immediately[^ios-safety]
+    4. Later, at home: **Settings** → **Privacy & Security** → **Safety Check** lets you review all sharing and access in one pass. It requires the two-factor authentication from step 9. Tap **Manage Sharing & Access** and follow the screens. The **Quick Exit** button in the top-right corner closes it immediately. Changes you made before tapping it are already saved and are not undone[^ios-safety]
 
 === "Android"
 
@@ -410,13 +410,18 @@ Fake base stations lure nearby phones onto a fake 2G tower to locate them, inter
 
 === "Android"
 
-    Open **Settings** → **Network & internet** → **SIMs**, tap your carrier, and turn off **Allow 2G** (the name varies by version). If the same page offers an option to require encryption, turn it on too[^ssd-android].
+    Open **Settings** → **Network & internet** → **SIMs**, tap your carrier, and go by the name you see. The two names work in opposite directions[^aosp-2g]:
+
+    - **Allow 2G**: turn it off
+    - **2G network protection**: turn it on. This is the name from Android 16 on, and while the switch is off the phone can still connect to 2G
+
+    If the same page offers an option to require encryption, turn it on too[^ssd-android].
 
     Whether the option appears depends on the system version, phone maker, and carrier. On other brands, search for "2G".
 
 === "Samsung Galaxy"
 
-    Search for "2G" and turn off the option that allows it. If nothing comes up, this phone or carrier does not offer the setting.
+    Search for "2G". Turn off an option that allows 2G, and turn on an option that protects against it. If nothing comes up, this phone or carrier does not offer the setting.
 
 ## After the ten steps
 
@@ -424,17 +429,19 @@ With all ten steps done, most of the data flows a phone ships with turned on are
 
 - Come back once a year. Permissions, location sharing, and signed-in devices creep back over time, and the yearly review in [my preparation checklist](../utils/checklist.md) covers them
 - Traveling abroad: what your home number, a travel eSIM, and hotel Wi-Fi each expose is in [phone numbers and connectivity abroad](../scenarios/travel-connectivity.md)
-- Backups: iCloud backups on the iPhone are not end-to-end encrypted unless you turn on Advanced Data Protection (see [the scope of end-to-end encryption](../basics/e2ee.md)), and photos and videos Android backs up to Google Photos are not end-to-end encrypted either[^ssd-android][^ssd-iphone]
+- Backups: iCloud backups on the iPhone are not end-to-end encrypted unless you turn on Advanced Data Protection. Once it is on, Apple cannot recover your data for you, so set up a recovery method first (see [the scope of end-to-end encryption](../basics/e2ee.md)), and photos and videos Android backs up to Google Photos are not end-to-end encrypted either[^ssd-android][^ssd-iphone]
 - If your risk is higher than most people's, for example as a journalist or advocate who might be targeted with spyware, the iPhone's Lockdown Mode and Android's Advanced Protection switch off some features in exchange for a smaller attack surface. Most people don't need them. Work out whether you do with [threat modeling](../basics/threat-model.md) first
 
 Lockdown Mode is under **Settings** → **Privacy & Security** → **Lockdown Mode** on the iPhone; once it is on, apps, websites, and some features are strictly limited[^ios-lockdown]. Advanced Protection is on Android 16 and later under **Settings** → **Security & privacy** → **Other settings** → **Advanced Protection**, where you turn on **Device protection**. A screen lock has to be set first[^google-ap].
+
+Before you turn on Advanced Protection, check where your important apps came from. Messaging or circumvention apps you installed from an APK file can no longer be updated, so they stop getting security fixes, and you cannot install new ones that way. Switch to the Google Play version first[^google-ap]. Advanced Protection also turns off 2G and restarts the phone after it has been locked for 72 hours.
 
 ## Versions and sources checked
 
 Phone systems change every year, and setting names and locations move with them. This page follows each manufacturer's official documentation, and the paths in the tabs are based on these versions:
 
 - iPhone: iOS 26 and iOS 27, from Apple's iPhone User Guide and support articles, checked October 2026
-- Android: Android 16 and Android 17 on Google Pixel, from Google's Android Help, Pixel Help, and the Android Open Source Project, checked October 2026
+- Android: Android 16 and Android 17 on Google Pixel, from Google's Android Help, Pixel Help, and the Android Open Source Project, checked October 2026. The 2G and Advanced Protection sections were updated from official documentation in December 2026 and not confirmed on a phone
 - Samsung Galaxy: One UI 8 and later, from Samsung's official support pages, checked October 2026. Where a menu name couldn't be confirmed in official documentation, the step relies on search keywords
 
 The advice on passcode length, disabling 2G, and backups draws on EFF Surveillance Self-Defense's [How to: Get to Know Android Privacy and Security Settings](https://ssd.eff.org/module/how-to-get-to-know-android-privacy-and-security-settings){target="_blank"} (last reviewed 2025-06-23) and [How to: Get to Know iPhone Privacy and Security Settings](https://ssd.eff.org/module/how-to-get-to-know-iphone-privacy-and-security-settings){target="_blank"} (last reviewed 2025-09-15), both licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){target="_blank"}. anoni.net is responsible for these additions, which do not represent EFF's views.
@@ -465,6 +472,8 @@ If you follow along and can't find an option, search for its name in Settings fi
 [^google-timeline]: [Manage your Google Maps Timeline](https://support.google.com/maps/answer/6258979?hl=en&co=GENIE.Platform%3DAndroid){target="_blank"} - Google Maps Help.
 [^google-adid]: [Advertising ID](https://support.google.com/googleplay/android-developer/answer/6048248?hl=en){target="_blank"} - Play Console Help.
 [^google-theft]: [Protect your personal data against theft](https://support.google.com/android/answer/15146908?hl=en){target="_blank"} - Android Help.
+[^samsung-lock]: [One UI 9 lock screen security policy (in Chinese)](https://www.samsung.com/tw/support/mobile-devices/one-ui-9-lockscreen-security-policy/){target="_blank"} - Samsung Taiwan support. Phones upgraded from an earlier version and never factory reset keep the old rules.
+[^aosp-2g]: [2G toggle](https://source.android.com/docs/security/features/cellular-security/toggle-2g){target="_blank"} - Android Open Source Project.
 [^google-ap]: [Improve device security with Advanced Protection for Android](https://support.google.com/android/answer/16339980?hl=en){target="_blank"} - Android Help.
 [^samsung-theft]: [How to use security settings on your phone](https://www.samsung.com/uk/support/mobile-devices/how-to-use-security-settings/){target="_blank"} - Samsung UK support.
 [^samsung-puk]: [What is a PUK code?](https://www.samsung.com/africa_en/support/mobile-devices/what-is-a-puk-code/){target="_blank"} - Samsung Africa support.

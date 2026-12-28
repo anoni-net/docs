@@ -52,7 +52,7 @@ VPN 做不到的事：
 - **所有权不透明**：很多看似独立的品牌同属一家母集团。Kape Technologies 同时拥有 ExpressVPN、CyberGhost、Private Internet Access 等 VPN 品牌与多个 VPN 评测网站[^kape]，等于同时当球员与裁判。NordVPN 与 Surfshark 在 2022 年并进同一个母集团 Nord Security[^nord]。这不代表服务一定不安全，但「我比较了好几家才选」的安全感，可能只是同一家公司的不同招牌。
 - **免费 VPN 的商业模式**：免费 VPN 要从别处赚钱。2016 年一份分析 Google Play 上 283 个 VPN App 的学术研究发现，38% 被多家防毒引擎标记含某种恶意程序、18% 完全不加密流量、84% 会泄漏 IPv6 流量，且 75% 内嵌第三方追踪函数库[^free-vpn]。这份研究是 2016 年的数据，但免费 VPN 靠用户数据或广告获利的商业模式，至今没有改变。要免费又可信，看后面非营利导向的选项。
 - **付款会留下身分轨迹**：用绑定真实姓名的信用卡订阅 VPN，等于在业者那里留下这个账号是谁的对应。真的要把匿名性算进威胁模型，付款方式（现金，或 Monero 这种设计上难以追踪资金流的加密货币）跟注册时要不要 email 一样重要。注册用的 email 若跟其他敏感服务共用，账号之间会被串连，建议用独立 email 加上 [密码管理器](./password-manager.md) 隔离。
-- **连接泄漏**：就算开了 VPN，真实 IP 还是可能从几个缝隙漏出去。常见的是 DNS 查询（把网址转成 IP 的查询）没走进 VPN 隧道、IPv6（较新的 IP 地址格式）流量没被隧道接管、浏览器的 WebRTC（浏览器做实时通讯用的连接技术）直接暴露本机 IP。一个合格的 VPN 客户端应具备 kill switch（VPN 断线时立刻切断所有流量的开关），避免 VPN 中断的瞬间真实 IP 暴露。装好后值得用在线 leak test 工具实测一次，怎么测见最后的常见问题。
+- **连接泄漏**：就算开了 VPN，真实 IP 还是可能从几个缝隙漏出去。常见的是 DNS 查询（把网址转成 IP 的查询）没走进 VPN 隧道、IPv6（较新的 IP 地址格式）流量没被隧道接管、浏览器的 WebRTC（浏览器做实时通讯用的连接技术）直接暴露本机 IP。一个合格的 VPN 客户端应具备 kill switch（VPN 断线时立刻切断所有流量的开关），避免 VPN 中断的瞬间真实 IP 暴露。Android 上的 kill switch 挡不住恶意 App。2026 年公开的两个 Android 漏洞，让设备上的恶意 App 可以把流量送到 VPN 以外，开启系统里屏蔽非 VPN 连接的设置也一样。所有 VPN App 都受影响，公开时 Google 没有修补的计划[^android-leak]，所以只安装信任的 App。装好后值得用在线 leak test 工具实测一次，怎么测见最后的常见问题。
 - **在审查国使用 VPN 本身就是风险**：在强审查地区，VPN 流量会被 DPI（深度封包检测，逐笔分析连接判断是否放行的技术）辨识出来、进而封锁，使用本身甚至可能违法。缅甸 2025 年 1 月通过、7 月生效的 Cybersecurity Law 把未经授权提供 VPN 服务入罪化，最高可判 1 至 6 个月徒刑或并科罚款、并具域外效力。法律主要针对未授权的 VPN 服务提供者，个人使用是否适用仍有疑义[^myanmar]。中国的法规禁止个人自行使用其他信道连上国际网络，有个人被罚款的案例，2025 年底官方也公开示警翻墙会被究责[^china]（见 [网络封锁的手法与绕过方式](../basics/network-censorship.md#绕过工具本身的风险)）。这些地方需要具备混淆（obfuscation，把 VPN 流量伪装成一般 HTTPS）功能的方案，各地详情见后面的地区章节与 [亚洲出差与研讨会的数字准备](../scenarios/asia-travel.md)。
 - **把 VPN 当匿名工具是最危险的误解**：VPN 提供的是隐私（内容加密、遮蔽 IP）。要匿名请用 Tor。把 VPN 当匿名工具用于高风险情境，等于把自身安全完全托付给一家公司的诚信记录。
 
@@ -74,14 +74,14 @@ VPN 做不到的事：
 
 | 服务 | 司法管辖 | 经审计 no-log | 所有权透明 | 匿名注册/付款 | 混淆能力 | 开源 |
 |------|---------|--------------|-----------|--------------|---------|------|
-| Mullvad | 瑞典 | 是 | 高 | 无需 email，现金、Monero、BTC | 有（Shadowsocks 网桥） | 是 |
+| Mullvad | 瑞典 | 是 | 高 | 无需 email，现金、Monero、BTC | 有（Shadowsocks、QUIC、LWO） | 是 |
 | Proton VPN | 瑞士 | 是 | 高 | BTC、现金 | 有（Stealth 协议） | 是 |
 | IVPN | 直布罗陀 | 是 | 高 | Monero、现金、BTC | 有（V2Ray） | 是 |
-| Riseup VPN、CalyxVPN | 非营利维护 | 不记录（非营利） | 高 | 免费，限人权社区 | 有限 | 是（LEAP/Bitmask） |
+| Riseup VPN | 非营利维护 | 不记录（非营利） | 高 | 免费，不需账号 | 有限 | 是（LEAP/Bitmask） |
 | (对照) ExpressVPN | 英属维尔京群岛 | 是 | 低（Kape 集团） | BTC | 有（自动混淆） | 仅协议开源（Lightway） |
 | (对照) NordVPN、Surfshark | 巴拿马、荷兰 | 是 | 中（同属 Nord Security） | 加密货币 | 有 | 部分 |
 
-主流商用服务多半也做过审计，速查表把区别放在所有权透明、匿名注册与付款、开源这几栏。查证日 `2026-06`。VPN 的所有权、审计结果、各地法规都可能随时变动，最新状态以各家审计报告与当地现行规定为准，也可参考 [Privacy Guides](https://www.privacyguides.org/zh-Hant/vpn/){target="_blank"} 这类非商业索引的更新。
+主流商用服务多半也做过审计，速查表把区别放在所有权透明、匿名注册与付款、开源这几栏。查证日是 `2026-12`，两列对照是 `2026-06`。VPN 的所有权、审计结果、各地法规都可能随时变动，最新状态以各家审计报告与当地现行规定为准，也可参考 [Privacy Guides](https://www.privacyguides.org/zh-Hant/vpn/){target="_blank"} 这类非商业索引的更新。
 
 ### 混淆能力为什么越来越重要
 
@@ -91,29 +91,29 @@ VPN 做不到的事：
 
 各家产品页的营销名称各有不同，本质都是混淆技术，以下几个关键词都指向同一件事：
 
-- Shadowsocks、v2ray 类的网桥（Mullvad 提供 Shadowsocks）
+- Shadowsocks、V2Ray、QUIC 类的混淆（Mullvad 在 App 的 Anti-censorship 设置里提供 Shadowsocks、QUIC 与 LWO）
 - 把 WireGuard 包进 TLS 的伪装（Proton VPN 的 Stealth）
 - 各家自有名称：ExpressVPN 的自动混淆、NordVPN 的 NordWhisper、Surfshark 的 Camouflage Mode、Astrill 的 StealthVPN
 
 两点提醒。第一，强审查系统会主动探测（active probing，主动连向可疑服务器、测试它是不是 VPN 或 proxy，中国的防火长城就会这样做），耐得住探测的混淆才顶得住。第二，混淆没有一劳永逸，审查方会持续更新检测，今天能用的协议下个月可能就被封，所以要备两种以上并在出发前实际测试（详情见后面的地区章节）。若混淆协议也遭封锁，可改用 Tor 的 WebTunnel 或 Snowflake 网桥作为备援（设定方式见 [Tor Browser 的网桥设定](./tor-browser-advanced.md#连线Connection-Assist-与桥接)）。
 
-下面五个服务都符合上述准则，照你的威胁模型挑一个就好。没有特别技术背景、预算有限的话，从 Proton VPN 的免费方案或 Mullvad 开始最简便。前三家都有 iOS 与 Android 的官方 app，从官方网站或正规的 App 商店下载，不要用来路不明的免费 VPN App。
+下面先列出符合上述准则的四个服务，照你的威胁模型挑一个即可。没有特别技术背景、预算有限的话，从 Proton VPN 的免费方案或 Mullvad 开始最简便。前三家都有 iOS 与 Android 的官方 app，从官方网站或正规的 App 商店下载，不要用来路不明的免费 VPN App。
 
 ### Mullvad
 
-[Mullvad](https://mullvad.net/){target="_blank"} 注册不需要 email，付款接受现金邮寄与 Monero，前面提到的瑞典警方搜索案例就是它 no-log 的实证。适合把匿名性算进威胁模型的人，以及要一个经得起搜索的服务的记者与组织。限制是已经移除 port forwarding，解串流地理限制的能力也不强。
+[Mullvad](https://mullvad.net/){target="_blank"} 注册不需要 email，付款接受现金邮寄与 Monero，前面提到的瑞典警方搜索案例就是它 no-log 的实证。适合把匿名性算进威胁模型的人，以及要一个经得起搜索的服务的记者与组织。限制是已经移除 port forwarding，解串流地理限制的能力也不强。在中国，Mullvad 位于亚洲的服务器多数被封锁，官方建议改连美国的服务器并开启混淆[^mullvad-cn]，出发前先把设置改好并测试。
 
 ### Proton VPN
 
-[Proton VPN](https://protonvpn.com/){target="_blank"} 有不限流量的免费方案，加上把 WireGuard 包进 TLS、用来穿越 DPI 封锁的 Stealth 协议[^stealth]，适合预算有限、或在审查地区需要混淆的人。免费方案的服务器国家与速度受限，Stealth 到中国这类地方仍要出发前实测，不能当成确定能用。
+[Proton VPN](https://protonvpn.com/){target="_blank"} 有不限流量的免费方案，加上把 WireGuard 包进 TLS、用来穿越 DPI 封锁的 Stealth 协议[^stealth]，适合预算有限、或在审查地区需要混淆的人。免费方案可选的国家较少，Stealth 到中国这类地方仍要出发前实测，不能当成确定能用。
 
 ### IVPN
 
 [IVPN](https://www.ivpn.net/){target="_blank"} 接受 Monero 与现金、支持多跳，每年由 Cure53 审计，刻意不做联盟营销与限时促销，适合重视透明与审计记录的进阶用户。没有免费方案，WireGuard 与 OpenVPN 被拦截的地方，可以打开内建的 V2Ray 混淆[^pg]。
 
-### Riseup VPN、CalyxVPN
+### Riseup VPN { #Riseup-VPNCalyxVPN }
 
-[Riseup VPN](https://riseup.net/en/vpn){target="_blank"} 与 CalyxVPN 由非营利组织免费提供给人权与社运社区，不记录用户 IP，适合预算有限的行动者。容量、速度与混淆能力都有限，当日常的基本隐私够用，高敏感的匿名仍要走 Tor。Riseup 的服务定位在认同其使命的行动者社区，使用前先了解。
+[Riseup VPN](https://riseup.net/en/vpn){target="_blank"} 由非营利组织 Riseup 免费提供，安装之后就可以使用，不需要注册账号，也不记录用户的 IP[^riseup]，适合预算有限的行动者。官网提供 Android、Windows、macOS 与 Linux 版，并说明这项服务仍属实验性质、靠用户捐款维持。容量、速度与混淆能力都有限，当日常的基本隐私够用，高敏感的匿名仍要走 Tor。同样由非营利组织经营的 CalyxVPN，2026 年 5 月公告正在重建维护的人力与设备[^calyx]，恢复之前不建议使用。
 
 ### 主流商用服务（ExpressVPN、NordVPN、Surfshark 等）
 
@@ -167,7 +167,7 @@ VPN 在某地能不能用没有全球通用答案，会随地区与时间变。�
 - **出发前就装好并连接测试一次**。审查严的地方，App 商店与 VPN 官网本身可能连不上，落地才下载通常来不及。
 - **备两种以上连接方式**。单一协议常被封，强封锁地（中国、缅甸）要用有混淆的方案，标准 WireGuard、OpenVPN 可能几秒就被挡。
 - **判断是否需要混淆**。一般地区用标准协议即可，强审查地才需要 Stealth、Shadowsocks 这类伪装。
-- **开启 kill switch**，避免切换网络或 VPN 掉线的瞬间短暂暴露真实 IP。
+- **开启 kill switch**，避免切换网络或 VPN 掉线的瞬间短暂暴露真实 IP。Android 上另外要移除不信任的 App，因为恶意 App 可以绕过 kill switch（见[连接泄漏](#VPN-的具体风险)）。
 
 审查国的额外风险：
 
@@ -233,3 +233,7 @@ VPN 在某地能不能用没有全球通用答案，会随地区与时间变。�
 [^torvpn-beta]: [Tor VPN Beta: What we've learned building our own VPN for Android from scratch](https://blog.torproject.org/tor-vpn-beta/){target="_blank"} - Tor Project 官方博客（2026-09-09）
 [^torvpn-orbot]: [What's the difference between TorVPN and Orbot](https://forum.torproject.org/t/whats-the-difference-between-torvpn-and-orbot/21204){target="_blank"} - Tor Project 官方论坛（社区讨论）。Orbot 底层为 C-tor，见 [orbot-android](https://github.com/guardianproject/orbot-android){target="_blank"} - Guardian Project
 [^ios-tor]: iOS 官方推荐 Onion Browser 见 [Tor Project download page](https://www.torproject.org/download/){target="_blank"} - Tor Project。搭配 Orbot 强化防漏的建议见 [Onion Browser Review](https://www.privacyguides.org/articles/2024/09/18/onion-browser-review/){target="_blank"} - Privacy Guides
+[^android-leak]: [Any app on recent Android versions can leak certain traffic](https://mullvad.net/en/blog/any-app-on-recent-android-versions-can-leak-certain-traffic){target="_blank"} - Mullvad，2026-05-12，以及[Another way to leak traffic on Android has been discovered](https://mullvad.net/en/blog/another-way-to-leak-traffic-on-android-has-been-discovered){target="_blank"} - Mullvad，2026-09-10。GrapheneOS 已修补第一个漏洞。
+[^mullvad-cn]: [Connecting to Mullvad VPN from restrictive locations](https://mullvad.net/en/help/connecting-to-mullvad-vpn-from-restrictive-locations){target="_blank"} - Mullvad 帮助页，查证日 2026-12。
+[^riseup]: [Riseup VPN](https://riseup.net/en/vpn){target="_blank"} - Riseup，查证日 2026-12。
+[^calyx]: [CalyxOS progress update](https://calyxos.org/news/2026/05/04/calyxos-progress-update-4/){target="_blank"} - CalyxOS，2026-05-04。
