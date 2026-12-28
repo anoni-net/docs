@@ -66,7 +66,7 @@ hide:
     [Phone numbers and data abroad](./scenarios/travel-connectivity.md)
     [Network shutdowns](./scenarios/shutdown.md)
 
-- **Speaking online**
+- **Regional supplements**
 
     [Mainland Chinese platforms](./scenarios/mainland-speech.md)
     [Singapore and Malaysia](./scenarios/singapore-malaysia-speech.md)

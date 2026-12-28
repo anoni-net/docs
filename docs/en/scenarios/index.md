@@ -13,9 +13,9 @@ Scenarios connect the [conceptual frame](https://anoni.net/en/about/internet-fre
 
 If none of them matches your situation, [what an ordinary person should actually do](./everyday-baseline.md) is the baseline the rest of this section builds on, and it lists what should make you escalate to a specific scenario.
 
-!!! note "Hong Kong and Macau readers: expect a higher risk tier"
+!!! note "Readers outside Taiwan"
 
-    Most of the scenarios below default to Taiwan or general Sinophone Asia-Pacific examples. Read that framing as a floor, not a ceiling, for Hong Kong. Since the 2020 National Security Law and the 2024 Safeguarding National Security Ordinance, national-security offenses carry sentences measured in years rather than fines, national-security police can seize and forensically examine a device under warrant, and the local civil-society organizations that once absorbed this kind of risk have largely dissolved since 2021. Where a scenario below assumes a functioning local NGO safety net, that assumption often no longer holds; the [activists](./activist.md) and [journalists](./journalist.md) pages route Hong Kong readers to international organizations instead. Macau's environment differs again and is comparatively under-documented here.
+    Most pages use Taiwan's laws and support services as the example. In Hong Kong, activism, journalism and advocacy carry far greater legal risk, and most local groups that used to help have dissolved since 2021, so use the Hong Kong sections listed under [regional supplements](#By-where-you-speak). Macau's rules differ again, and only the travel page covers them.
 
 ## :material-check-circle-outline: Available now
 
@@ -47,7 +47,7 @@ Start from the shared baseline, then pick the pages that match your role and sit
 
     ---
 
-    Preparing before, during, and after disclosing wrongdoing inside your own agency or company, and the digital traces a disclosure leaves.
+    How far the law protects you, what records your employer can check, and when not to delete anything.
 
 - :material-bullhorn-outline:{ .lg .middle } **[Activists and protest digital safety](./activist.md)**
 
@@ -65,7 +65,7 @@ Start from the shared baseline, then pick the pages that match your role and sit
 
     ---
 
-    Account layering paced to disclosure, dating-app risk, family-controlled device traces, and regional context.
+    Separate accounts, dating apps and location, threats to out you, and laws and help in each place.
 
 - :material-shield-account-outline:{ .lg .middle } **[Domestic violence and tech-enabled abuse](./domestic-violence.md)**
 
@@ -77,31 +77,13 @@ Start from the shared baseline, then pick the pages that match your role and sit
 
     ---
 
-    A family security plan, media literacy, what parental controls can and cannot do, and school-issued devices.
+    A child's first phone, what parental controls can and cannot do, and where to get help with bullying, scams and intimate images.
 
 - :material-school-outline:{ .lg .middle } **[Privacy for students](./students.md)**
 
     ---
 
-    For students in Taiwan: what school tablets, accounts, networks, and ID cards record, keeping school and personal life apart, and how to raise concerns.
-
-</div>
-
-### By where you speak
-
-<div class="grid cards" markdown>
-
-- :material-broadcast:{ .lg .middle } **[Posting on mainland Chinese platforms](./mainland-speech.md)**
-
-    ---
-
-    Real-name registration and the national Cyberspace ID, where the risk lands, and why reach and safety pull against each other.
-
-- :material-comment-alert-outline:{ .lg .middle } **[Speaking online from Singapore and Malaysia](./singapore-malaysia-speech.md)**
-
-    ---
-
-    POFMA, FICA, CMA Section 233, and sedition law, real-name identity layers, and how to reduce exposure.
+    For students in Taiwan: what school tablets, accounts and networks record, and what to do when a parent checks your phone or a teacher asks you to unlock it.
 
 </div>
 
@@ -128,6 +110,37 @@ Start from the shared baseline, then pick the pages that match your role and sit
     Four levels of outage, what to finish beforehand, and the risks in the moment connectivity returns.
 
 </div>
+
+### Regional supplements { #By-where-you-speak }
+
+These two pages cover local speech laws and platforms. Read them together with the page above that matches your situation.
+
+<div class="grid cards" markdown>
+
+- :material-broadcast:{ .lg .middle } **[Posting on mainland Chinese platforms](./mainland-speech.md)**
+
+    ---
+
+    Real-name registration and the national Cyberspace ID, where the risk lands, and why reach and safety pull against each other.
+
+- :material-comment-alert-outline:{ .lg .middle } **[Speaking online from Singapore and Malaysia](./singapore-malaysia-speech.md)**
+
+    ---
+
+    POFMA, FICA, CMA Section 233, and sedition law, real-name identity layers, and how to reduce exposure.
+
+</div>
+
+Regional sections on other pages:
+
+| Place | Sections |
+|---|---|
+| Hong Kong | [Activists](./activist.md#Hong-Kong-a-sharper-risk-tier), [journalists](./journalist.md#Hong-Kong), [LGBTQ+](./lgbtq.md#Hong-Kong--Macau), [travel and transit](./asia-travel.md#Hong-Kong) |
+| Mainland China | [Journalists](./journalist.md#Mainland-China), [LGBTQ+](./lgbtq.md#Mainland-China), [travel](./asia-travel.md#Mainland-China) |
+| Singapore | [LGBTQ+](./lgbtq.md#Singapore), [travel](./asia-travel.md#Singapore) |
+| Malaysia | [LGBTQ+](./lgbtq.md#Malaysia), [travel](./asia-travel.md#Malaysia) |
+| Macau | [Travel](./asia-travel.md#Macau-and-the-rest-of-the-region) |
+
 ## :material-help-circle-outline: How to suggest a scenario
 
 If you work with a population whose situation isn't well covered by existing English-language privacy sites, especially groups with significant cross-border or Sinophone-region context, let us know via the channels on the [Community](https://anoni.net/en/join/){target="_blank"} page. We are particularly interested in scenarios where the regional framing is load-bearing: the same situation in a different jurisdiction would call for materially different practice.

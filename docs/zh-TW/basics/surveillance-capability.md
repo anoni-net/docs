@@ -153,7 +153,7 @@ iPhone 的封閉模式與 Android 的進階保護模式會關掉一批常被利�
 
 收集的來源涵蓋中國與國際的主要社群平台。產出的檔案包含個人的出生日期與社群帳號，也依經濟壓力、家庭離散這類弱點建立側寫，甚至整理境外合法集會的集合點與路線。
 
-這一層不入侵裝置，也讀不到端對端加密的內容。被寫進檔案不等於會被處置，人在境外被記錄下來，下一步通常是列入名單與持續追蹤。案例的歸因由 Anthropic 自行判定，各案的頁碼與信心等級見 [Anthropic 九月威脅報告寫到台灣的四個段落](https://anoni.net/articles/anthropic-threat-report-taiwan/){target="_blank"}。
+這一層不入侵裝置，也讀不到端對端加密的內容。被寫進檔案不等於會被處置，人在境外被記錄下來，下一步通常是列入名單與持續追蹤。案例的歸因由 Anthropic 自行判定，各案的頁碼與信心等級見 [Anthropic 2026 年 9 月威脅報告裡的台灣與中國案例](https://anoni.net/articles/anthropic-threat-report-taiwan/){target="_blank"}。
 
 ### 一般人做得到的一件事
 
@@ -199,7 +199,7 @@ iPhone 的封閉模式與 Android 的進階保護模式會關掉一批常被利�
 - [Metadata 是什麼，為什麼重要](./metadata.md)：為什麼通聯紀錄常常比內容更有價值
 - [手機的位置追蹤與監控手法](./phone-surveillance.md)：從手機本身看基地台、偽基地台、Wi-Fi 與 App 的追蹤
 - [常被誤認為匿名的網路](mistaken-for-anonymity.md)：換工具不等於減少觀察者
-- [Anthropic 九月威脅報告寫到台灣的四個段落](https://anoni.net/articles/anthropic-threat-report-taiwan/){target="_blank"}：第五層的案例細節與頁碼對照
+- [Anthropic 2026 年 9 月威脅報告裡的台灣與中國案例](https://anoni.net/articles/anthropic-threat-report-taiwan/){target="_blank"}：第五層的案例細節與頁碼對照
 
 [^anthropic2026]: [Detecting and countering misuse of AI: September 2026](https://www.anthropic.com/threat-intelligence-report-september-2026){target="_blank"} - Anthropic，2026 年 9 月 10 日，全文 154 頁，記錄 2025 年 12 月至 2026 年 8 月之間偵測並中止的濫用案例。歸因與信心等級由 Anthropic 自行判定。查證日期 2026-09。
 

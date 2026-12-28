@@ -88,11 +88,11 @@ nav:
           - scenarios/domestic-violence.md
           - scenarios/parents-youth.md
           - scenarios/students.md
-          - scenarios/mainland-speech.md
-          - scenarios/singapore-malaysia-speech.md
           - scenarios/asia-travel.md
           - scenarios/travel-connectivity.md
           - scenarios/shutdown.md
+          - scenarios/mainland-speech.md
+          - scenarios/singapore-malaysia-speech.md
   - !ENV [NAV_UTILS, "Browser tools"]:
       - utils/index.md
       # Fourteen utilities in one flat list need 732px in the mobile drawer. That

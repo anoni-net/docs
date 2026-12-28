@@ -11,9 +11,9 @@ icon: material/account-group-outline
 
 找不到符合自己身分的那一篇，先看 [一般人平常该做到什么](./everyday-baseline.md)，它是其余各篇共用的基线，也列出什么情况该往上走到特定场景。
 
-!!! note "港澳读者与其他地区读者"
+!!! note "其他地区的读者"
 
-    本分类多数文章目前以台湾的法规与求助资源脉络撰写，阅读各篇「台湾的脉络」一节时，请对照自身处境自行评估差异。香港在 2020 年《国安法》、2024 年《维护国家安全条例》后，社运、记者、捐款这类场景的法律风险层级远高于台湾，台湾列出的求助管道也多半不适用，[社运行动者的数字准备](./activist.md)、[记者保护消息来源](./journalist.md) 已补上「香港的脉络」小节。澳门的法规环境与香港不同，需另行评估。更多地区细节见 [出差与研讨会的数字准备](./asia-travel.md)。
+    多数页面以台湾的法规与求助资源为例，其他地区的读者请改看[地区补充](#依你在哪里发言)列出的段落。香港的社运、记者与倡议工作，法律风险远高于台湾，台湾的求助渠道也多半不适用。
 
 ## 目前的场景文章
 
@@ -39,13 +39,13 @@ icon: material/account-group-outline
 
     ---
 
-    从第一次接触到报导刊出之后，消息来源在每个阶段需要的保护，含台湾、香港与中国大陆的脉络。
+    从第一次接触到报道刊出之后，消息来源在每个阶段需要的保护，含台湾、香港与中国大陆的脉络。
 
 - :material-account-voice:{ .lg .middle } **[内部人员揭弊的数字准备](./whistleblower.md)**
 
     ---
 
-    想揭露所属机关或公司的不法时，行动前、行动中与行动后的准备，以及揭弊过程会留下的数字足迹。
+    想揭露所属机关或公司的不法时，法律保护到哪一步、公司可以查到哪些记录，以及哪些时候不要删除资料。
 
 - :material-bullhorn-outline:{ .lg .middle } **[社运行动者的数字准备](./activist.md)**
 
@@ -63,7 +63,7 @@ icon: material/account-group-outline
 
     ---
 
-    依出柜节奏分层的账号、交友 app 的风险、家人控管下的本机痕迹，以及华语地区的在地脉络。
+    账号的分流、交友 App 与位置、被威胁公开时的处理，以及各地的法律与求助渠道。
 
 - :material-shield-account-outline:{ .lg .middle } **[家暴受害者的数字准备](./domestic-violence.md)**
 
@@ -75,31 +75,13 @@ icon: material/account-group-outline
 
     ---
 
-    从家庭的安全计划出发，家长控制在路由器、设备与 App 三层的能与不能，以及学校发的平板。
+    给孩子的第一支手机、家长控制的作用与限制，以及霸凌、诈骗与私密影像的求助渠道。
 
 - :material-school-outline:{ .lg .middle } **[学生的校园隐私](./students.md)**
 
     ---
 
-    写给国高中生与大学生，学校的平板、账号、网络与学生证看得到什么，如何把学校与私人分开，以及提出疑问的管道（以台湾的学校为例）。
-
-</div>
-
-### 依你在哪里发言
-
-<div class="grid cards" markdown>
-
-- :material-broadcast:{ .lg .middle } **[在中国大陆的公开平台传播信息](./mainland-speech.md)**
-
-    ---
-
-    实名与网号网证之后的环境、风险落在哪些层次，以及有效与安全之间的取舍。
-
-- :material-comment-alert-outline:{ .lg .middle } **[在新加坡与马来西亚的网络发言](./singapore-malaysia-speech.md)**
-
-    ---
-
-    两国的网络言论法条、让假名失效的实名身份体系，以及转发与留言同样算数。
+    写给初中、高中与大学的学生，学校的平板、账号与网络会留下哪些记录，以及家长会看手机、老师要求解锁时的处理（以台湾的学校为例）。
 
 </div>
 
@@ -126,6 +108,37 @@ icon: material/account-group-outline
     断网分四级的判断方式、中断前要完成的准备，以及恢复连线那一刻的风险。
 
 </div>
+
+### 地区补充 { #依你在哪里发言 }
+
+以下两页说明当地的言论法规与平台环境，搭配上面符合你处境的那一页一起读。
+
+<div class="grid cards" markdown>
+
+- :material-broadcast:{ .lg .middle } **[在中国大陆的公开平台传播信息](./mainland-speech.md)**
+
+    ---
+
+    实名与网号网证之后的环境、风险落在哪些层次，以及有效与安全之间的取舍。
+
+- :material-comment-alert-outline:{ .lg .middle } **[在新加坡与马来西亚的网络发言](./singapore-malaysia-speech.md)**
+
+    ---
+
+    两国的网络言论法条、让假名失效的实名身份体系，以及转发与留言同样算数。
+
+</div>
+
+其他页面里的地区段落：
+
+| 地区 | 段落 |
+|---|---|
+| 中国大陆 | [记者](./journalist.md#中国大陆的脉络)、[LGBTQ+](./lgbtq.md#中国大陆)、[家暴](./domestic-violence.md#中国大陆)、[设备被检查](../tools/device-checks.md#在中国大陆)、[出差与研讨会](./asia-travel.md#中国大陆) |
+| 香港 | [社运行动者](./activist.md#香港的脉络)、[记者](./journalist.md#香港的脉络)、[LGBTQ+](./lgbtq.md#香港澳门)、[家暴](./domestic-violence.md#港澳)、[出差与转机](./asia-travel.md#香港) |
+| 澳门 | [家暴](./domestic-violence.md#港澳)、[出差与研讨会](./asia-travel.md#澳门) |
+| 新加坡 | [LGBTQ+](./lgbtq.md#新加坡)、[出差与研讨会](./asia-travel.md#新加坡) |
+| 马来西亚 | [LGBTQ+](./lgbtq.md#马来西亚)、[出差与研讨会](./asia-travel.md#马来西亚) |
+
 ## 如何参与
 
 - **想看哪个场景**：到 [Matrix 公开 room](https://anoni.net/zh-cn/services/){target="_blank"} 表达需求，会帮助我们判断哪些主题优先写

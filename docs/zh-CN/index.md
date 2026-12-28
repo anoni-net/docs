@@ -66,7 +66,7 @@ hide:
     [出国的手机号与连接](./scenarios/travel-connectivity.md)
     [网络中断](./scenarios/shutdown.md)
 
-- **在当地发言**
+- **地区补充**
 
     [中国大陆的平台](./scenarios/mainland-speech.md)
     [新加坡与马来西亚](./scenarios/singapore-malaysia-speech.md)

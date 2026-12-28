@@ -73,7 +73,7 @@ region: [tw, hk]
 
 ### 成員的驗證 { #跨國協作群組的成員驗證 }
 
-私人群組的成員清單已經有商業監控廠商當成服務販售，做法是用假帳號混進 WhatsApp 與 Telegram 群組、收割成員清單，再升級到釣魚與入侵裝置。這份服務內容出自 Forbidden Stories 在 2023 年對一家商業情報廠商外流簡介的調查，Anthropic 2026 年 9 月的濫用偵測報告裡也引述了這項調查（第 82 到 85 頁）。Anthropic 在該廠商試辦階段就封禁了帳號，沒有證據顯示後續階段對真實目標使用過，也無法獨立確認下游階段。逐段的頁碼對照見 [Anthropic 九月威脅報告寫到台灣的四個段落](https://anoni.net/articles/anthropic-threat-report-taiwan/){target="_blank"}。
+私人群組的成員清單已經有商業監控廠商當成服務販售，做法是用假帳號混進 WhatsApp 與 Telegram 群組、收割成員清單，再升級到釣魚與入侵裝置。這份服務內容出自 Forbidden Stories 在 2023 年對一家商業情報廠商外流簡介的調查，Anthropic 2026 年 9 月的濫用偵測報告裡也引述了這項調查（第 82 到 85 頁）。Anthropic 在該廠商試辦階段就封禁了帳號，沒有證據顯示後續階段對真實目標使用過，也無法獨立確認下游階段。逐段的頁碼對照見 [Anthropic 2026 年 9 月威脅報告裡的台灣與中國案例](https://anoni.net/articles/anthropic-threat-report-taiwan/){target="_blank"}。
 
 跨組織與跨國的協作靠這類私人群組維持，成員驗證要列入例行工作：
 
@@ -97,7 +97,7 @@ Google Docs 這類服務的業者可以調閱內容，分享連結外流之後�
 
 公開活動要有人來，資訊本來就需要對外公開，不過每一項資訊何時發布、發給誰，都可以調整。
 
-合法公開的活動，也可能在舉辦之前就被人蒐集集合點、路線與終點。溫哥華的一場民主遊行、土耳其的維吾爾文化活動與奧斯陸自由論壇的放映場次都遇過，蒐集者使用的帳號與中國市級公安及國安機關有關。在 Anthropic 2026 年 9 月的濫用偵測報告裡，這類蒐集列為該批案例中最嚴重的一條，逐段整理見 [Anthropic 九月威脅報告寫到台灣的四個段落](https://anoni.net/articles/anthropic-threat-report-taiwan/){target="_blank"}。
+合法公開的活動，也可能在舉辦之前就被人蒐集集合點、路線與終點。溫哥華的一場民主遊行、土耳其的維吾爾文化活動與奧斯陸自由論壇的放映場次都遇過，蒐集者使用的帳號與中國市級公安及國安機關有關。在 Anthropic 2026 年 9 月的濫用偵測報告裡，這類蒐集列為該批案例中最嚴重的一條，逐段整理見 [Anthropic 2026 年 9 月威脅報告裡的台灣與中國案例](https://anoni.net/articles/anthropic-threat-report-taiwan/){target="_blank"}。
 
 把活動資訊分成三層，各自對應一個時間點：
 

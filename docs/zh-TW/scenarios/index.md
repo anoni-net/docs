@@ -11,9 +11,9 @@ icon: material/account-group-outline
 
 找不到符合自己身分的那一篇，先看 [一般人平常該做到什麼](./everyday-baseline.md)，其餘各篇都假設你已經做到那一篇，它也列出什麼情況該往上走到特定場景。
 
-!!! note "香港、澳門與其他正體中文讀者"
+!!! note "其他地區的讀者"
 
-    本分類多數文章目前以台灣的法規與求助資源脈絡撰寫。香港、澳門讀者閱讀各篇「台灣的脈絡」一節時，請對照自身處境自行評估差異。香港在 2020 年《國安法》、2024 年《維護國家安全條例》後，社運、記者、捐款這類場景的法律風險層級遠高於台灣，台灣列出的求助管道也多半不適用。澳門的法規環境與香港不同，需另行評估。部分場景已有港澳專屬內容，見 [出差與研討會的數位準備](./asia-travel.md)。
+    多數頁面以台灣的法規與求助資源為例，香港的社運、記者與倡議工作，法律風險遠高於台灣，台灣的求助管道也多半不適用，請改看[地區補充](#依你在哪裡發言)列出的香港段落。澳門的法規與香港不同，目前只有出差頁有整理。
 
 ## 目前的場景文章
 
@@ -45,7 +45,7 @@ icon: material/account-group-outline
 
     ---
 
-    想揭露所屬機關或公司的不法時，行動前、行動中與行動後的準備，以及揭弊過程會留下的數位足跡。
+    想揭露所屬機關或公司的不法時，法律保護到哪一步、公司可以查到哪些紀錄，以及哪些時候不要刪除資料。
 
 - :material-bullhorn-outline:{ .lg .middle } **[社運行動者的數位準備](./activist.md)**
 
@@ -63,7 +63,7 @@ icon: material/account-group-outline
 
     ---
 
-    依出櫃節奏分層的帳號、交友 app 的風險、家人控管下的本機痕跡，以及跨國旅行的裝置準備。
+    帳號的分流、交友 App 與位置、被威脅公開時的處理，以及前往入罪國家的準備。
 
 - :material-shield-account-outline:{ .lg .middle } **[家暴受害者的數位準備](./domestic-violence.md)**
 
@@ -75,31 +75,13 @@ icon: material/account-group-outline
 
     ---
 
-    從家庭的安全計畫出發，家長監護在路由器、裝置與 App 三層的能與不能，以及學校發的平板。
+    給孩子的第一支手機、家長監護的作用與限制，以及霸凌、詐騙與私密影像的求助管道。
 
 - :material-school-outline:{ .lg .middle } **[學生的校園隱私](./students.md)**
 
     ---
 
-    寫給國高中生與大學生，學校的平板、帳號、網路與學生證看得到什麼，如何把學校與私人分開，以及提出疑問的管道。
-
-</div>
-
-### 依你在哪裡發言
-
-<div class="grid cards" markdown>
-
-- :material-broadcast:{ .lg .middle } **[在中國大陸的公開平台傳播資訊](./mainland-speech.md)**
-
-    ---
-
-    實名與網號網證之後的環境、風險落在哪些層次，以及有效與安全之間的取捨。
-
-- :material-comment-alert-outline:{ .lg .middle } **[在新加坡與馬來西亞的網路發言](./singapore-malaysia-speech.md)**
-
-    ---
-
-    兩國的網路言論法條、讓假名失效的實名身分體系，以及轉發與留言同樣算數。
+    寫給國高中生與大學生，學校的平板、帳號與網路會留下哪些紀錄，以及家長會看手機、老師要求解鎖時的處理。
 
 </div>
 
@@ -126,6 +108,36 @@ icon: material/account-group-outline
     斷網分四級的判斷方式、中斷前要完成的準備，以及恢復連線那一刻的風險。
 
 </div>
+
+### 地區補充 { #依你在哪裡發言 }
+
+以下兩頁說明當地的言論法規與平台環境，搭配上面符合你處境的那一頁一起讀。
+
+<div class="grid cards" markdown>
+
+- :material-broadcast:{ .lg .middle } **[在中國大陸的公開平台傳播資訊](./mainland-speech.md)**
+
+    ---
+
+    實名與網號網證之後的環境、風險落在哪些層次，以及有效與安全之間的取捨。
+
+- :material-comment-alert-outline:{ .lg .middle } **[在新加坡與馬來西亞的網路發言](./singapore-malaysia-speech.md)**
+
+    ---
+
+    兩國的網路言論法條、讓假名失效的實名身分體系，以及轉發與留言同樣算數。
+
+</div>
+
+其他頁面裡的地區段落：
+
+| 地區 | 段落 |
+|---|---|
+| 香港 | [社運行動者](./activist.md#香港的脈絡)、[記者](./journalist.md#香港的脈絡)、[LGBTQ+](./lgbtq.md#香港的脈絡)、[家暴](./domestic-violence.md#香港的落差)、[出差與轉機](./asia-travel.md#香港) |
+| 澳門 | [出差與研討會](./asia-travel.md#澳門) |
+| 中國大陸 | [記者](./journalist.md#中國大陸的脈絡)、[出差與研討會](./asia-travel.md#中國大陸) |
+| 新加坡與馬來西亞 | 出差與研討會的[新加坡](./asia-travel.md#新加坡)與[馬來西亞](./asia-travel.md#馬來西亞) |
+
 ## 如何參與
 
 - **想看哪個場景**：到 [Matrix 公開 room](https://anoni.net/services/){target="_blank"} 表達需求，會幫助我們判斷哪些主題優先寫

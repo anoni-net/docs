@@ -66,7 +66,7 @@ hide:
     [出國的門號與連線](./scenarios/travel-connectivity.md)
     [網路中斷](./scenarios/shutdown.md)
 
-- **在當地發言**
+- **地區補充**
 
     [中國大陸的平台](./scenarios/mainland-speech.md)
     [新加坡與馬來西亞](./scenarios/singapore-malaysia-speech.md)
