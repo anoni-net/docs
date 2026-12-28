@@ -1341,6 +1341,7 @@
 	#Sources-and-review
 	#What-parental-controls-can-and-cannot-do
 	#Where-to-go-from-here
+	#Your-childs-first-phone
 /en/scenarios/shutdown/
 	#Agree-who-does-what-with-the-people-you-live-with
 	#Agreeing-things-with-other-people-in-advance
@@ -1392,6 +1393,7 @@
 	#Searches-and-confiscated-phones
 	#Sources-and-review
 	#What-schools-can-see
+	#When-a-parent-checks-your-phone
 	#Where-to-go-from-here
 /en/scenarios/travel-ai-briefing/ -> /en/scenarios/asia-travel/#ai-briefing
 /en/scenarios/travel-connectivity/
@@ -2699,6 +2701,7 @@
 	#本頁的來源與核對
 	#求助管道
 	#相關閱讀
+	#給孩子的第一支手機
 	#網路素養的共同學習
 	#裝置與作業系統
 	#路由器
@@ -2754,6 +2757,7 @@
 	#學校與私人的分開
 	#學生的校園隱私
 	#學生證與監視器
+	#家長會看手機的時候
 	#常聽到的理由與回應
 	#提出疑問的管道
 	#書包與手機的檢查規定
@@ -4669,6 +4673,7 @@
 	#本页的来源与核对
 	#求助管道
 	#相关阅读
+	#给孩子的第一支手机
 	#网络素养的共同学习
 	#设备与操作系统
 	#路由器
@@ -4725,6 +4730,7 @@
 	#学校账号
 	#学生的校园隐私
 	#学生证与监视器
+	#家长会看手机的时候
 	#常听到的理由与回应
 	#提出疑问的管道
 	#本页的来源与核对

@@ -21,6 +21,7 @@ A photo carries the place and time it was taken. Word files and PDFs often hold 
 
 If the other side disputes a screenshot, it is checked against the original conversation on the phone. Until a case is over, keep the phone and its messages, and ask a lawyer or the police before you replace, repair or reset it.
 
+- **Sexual images of minors**: do not open, screenshot, download, copy or forward them, even to keep evidence, because these acts can be crimes. Do not delete what is already on the phone either, and keep the image out of any screenshot of the conversation. Write down the account, web address and time, and ask the police or [Taiwan's center for sexual images](../scenarios/parents-youth.md#Getting-help-in-Taiwan) how to preserve the evidence
 - **What to capture**: the other person's account name, the date and time, and the messages before and after
 - **What to cover**: leave the other person's name, account and times visible, and cover only uninvolved people. Ask the police, lawyer or social worker whether they need the untouched original
 - **Matching copies to originals**: the [screenshot redaction](../utils/redact.md) tool gives every output the same name and no time. Rename each one in order, such as `01` and `02`, and note which original it came from. For many screenshots, follow [turning conversation screenshots into a submission](../utils/cases.md#evidence)
