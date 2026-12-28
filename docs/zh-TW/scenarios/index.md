@@ -1,142 +1,66 @@
 ---
 title: 場景層
 subtitle: 依身分與處境的實作指引
-description: 不同身分與處境下的數位準備指引，從記者、社運參與者到家暴倖存者。
+description: 依處境查對照表：先做哪幾項共同的準備，以及哪些地方跟一般做法不同，從記者、揭弊、集會到家暴、學生、出差與斷網。
 icon: material/account-group-outline
 ---
 
 # :material-account-group-outline: 場景層
 
-工具沒有絕對的好壞，重點是能不能對應到具體的處境與威脅。這個分類用幾個常見的角色與場景做說明，每篇文章會搭配對應的工具與設定建議，可以反向回頭看 [概念層](../basics/index.md) 與 [工具層](../tools/index.md) 補上背景知識。
+依你的處境找到對應的一列，先做中間那一欄的準備，再點左欄的連結讀那一頁。內容多以台灣的法規為例，人在其他地區時，先看[地區補充](#依你在哪裡發言)。
 
-找不到符合自己身分的那一篇，先看 [一般人平常該做到什麼](./everyday-baseline.md)，其餘各篇都假設你已經做到那一篇，它也列出什麼情況該往上走到特定場景。
+<span class="moved-anchor" id="共同基準"></span>沒有符合的處境時，從[一般人平常該做到什麼](./everyday-baseline.md)開始，其他各頁都假設你已經做到那一頁。帳號被盜、裝置遺失、被跟蹤，或已經發生其他狀況時，先看[緊急求救](../help/index.md)。
 
-!!! note "其他地區的讀者"
+!!! danger "伴侶或家人會查看你的手機，或你害怕對方時"
 
-    多數頁面以台灣的法規與求助資源為例，香港的社運、記者與倡議工作，法律風險遠高於台灣，台灣的求助管道也多半不適用，請改看[地區補充](#依你在哪裡發言)列出的香港段落。澳門的法規與香港不同，目前只有出差頁有整理。
+    手機與帳號先維持原樣，對方察覺更動之後可能更危險。正在用的手機可能被查看時，先關閉本頁，改用對方接觸不到的裝置讀[家暴受害者的數位準備](./domestic-violence.md)。
 
-## 目前的場景文章
+    有立即危險時報警，台灣撥 `110`，香港與澳門撥 `999`。還可以等的話，用學校、公司或信任的人的電話，台灣撥 `113`，香港撥 `2343 2255`。
 
-先做到共同基準，再依身分與處境挑需要的那幾篇。同一個人可能落在好幾組，各篇之間互相引用。
+    家長只是偶爾看手機、你不擔心安全時，看學生頁的[家長會看手機的時候](./students.md#家長會看手機的時候)。
 
-### 共同基準
+## 處境對照表 { #目前的場景文章 }
 
-<div class="grid cards" markdown>
+同一個人可能符合好幾列，伴侶或家人會查看你的手機時，先照家暴受害者那一頁做。已經牽涉案件或可能被調查時，先不要刪除任何紀錄，問過律師再決定。
 
-- :material-account-outline:{ .lg .middle } **[一般人平常該做到什麼](./everyday-baseline.md)**
+### 工作與行動 { #依你的角色 }
 
-    ---
+| 你的處境 | 先做 | 跟一般做法不同的地方 |
+|---|---|---|
+| [記者](./journalist.md) | [檔案交出前的處理](../tools/share-files.md)、[裝置被檢查的準備](../tools/device-checks.md) | 消息來源被認出來時，後果多半由他們承擔，所以來源的真名與紀錄用的代號分開保存 |
+| [揭弊者](./whistleblower.md) | 用自己的手機問律師，不要用公司的裝置與網路，也不要先大量下載，之後再看[檔案交出前的處理](../tools/share-files.md) | 在台灣，向誰提出會影響是否受到保護。已經提出、被約談或可能被調查時，不要刪除紀錄 |
+| [集會與行動](./activist.md) | [裝置被檢查的準備](../tools/device-checks.md)、[聯絡約定](../tools/contact-plan.md) | 一個人的手機被查看，會牽連通訊錄與群組裡的同伴 |
+| [選舉觀察](./activist.md#選舉觀察) | [裝置被檢查的準備](../tools/device-checks.md) | 台灣投票期間，不能帶未關機的手機進投票所 |
+| [有固定會址的教會、協會與 NGO](./activist.md#活動公開資訊的揭露節奏) | [群組的規則](../tools/contact-plan.md#群組的規則)、[成員的驗證](./activist.md#跨國協作群組的成員驗證) | 地址與聚會時間長期公開，先盤點網站上放了哪些資訊 |
+| [匿名捐款，或設計捐款管道](../basics/payments-anonymity.md#捐款時的通道選擇) | 先想清楚不想讓誰知道，再選捐款的方式 | 付款紀錄可能連到本人，跨境捐款目前沒有適合一般人的匿名做法。組織另外看[倡議組織的匿名捐款管道](https://anoni.net/join/payments-research/nonprofit-donation/){target="_blank"} |
 
-    沒有特殊身分的讀者從這篇開始，其餘各篇都假設你已經做到它。內容是三種對手的差別、依實際效果排序的做法，以及什麼時候該把標準拉高。
+### 生活處境 { #依你的處境 }
 
-</div>
+| 你的處境 | 先做 | 跟一般做法不同的地方 |
+|---|---|---|
+| [家暴受害者](./domestic-violence.md) | 直接讀這一頁 | 先不要更動設定或刪除 App，更動的時機要排進安全計畫 |
+| [LGBTQ+ 與性少數](./lgbtq.md) | [共用裝置與帳號](../tools/shared-home.md)、[多個網路身分](../basics/multiple-identities.md) | 通知、頭像，以及交友 App 顯示的所在位置，可能讓別人提早知道你的性傾向或性別認同。出國前先查[目的地是否入罪](./lgbtq.md#跨國旅行去到不友善法域的準備) |
+| [家長](./parents-youth.md) | [替孩子建立專用帳號](./parents-youth.md#給孩子的第一支手機)、[手機隱私設定](../tools/phone-privacy-settings.md) | 開啟監護之前，先告訴孩子你會看到什麼 |
+| [學生](./students.md) | 家長會看手機時先讀[這一節](./students.md#家長會看手機的時候)，再看[社群平台的隱私設定](../tools/social-media-settings.md) | 學校的平板、帳號與網路，都當成會被看到的地方 |
 
-### 依你的角色
+### 出國與斷網 { #依移動與外部事件 }
 
-<div class="grid cards" markdown>
-
-- :material-newspaper-variant-outline:{ .lg .middle } **[記者保護消息來源](./journalist.md)**
-
-    ---
-
-    從第一次接觸到報導刊出之後，消息來源在每個階段需要的保護，含台灣、香港與中國大陸的脈絡。
-
-- :material-account-voice:{ .lg .middle } **[內部人員揭弊的數位準備](./whistleblower.md)**
-
-    ---
-
-    想揭露所屬機關或公司的不法時，法律保護到哪一步、公司可以查到哪些紀錄，以及哪些時候不要刪除資料。
-
-- :material-bullhorn-outline:{ .lg .middle } **[社運行動者的數位準備](./activist.md)**
-
-    ---
-
-    動員前、行動現場、行動之後與跨組織協作的準備，有固定會址的教會、協會與 NGO 同樣適用。選舉觀察的手機規定與紀錄也在這一頁。
-
-</div>
-
-### 依你的處境
-
-<div class="grid cards" markdown>
-
-- :material-heart-multiple-outline:{ .lg .middle } **[LGBTQ+ 與性少數的匿名社交](./lgbtq.md)**
-
-    ---
-
-    帳號的分流、交友 App 與位置、被威脅公開時的處理，以及前往入罪國家的準備。
-
-- :material-shield-account-outline:{ .lg .middle } **[家暴受害者的數位準備](./domestic-violence.md)**
-
-    ---
-
-    科技濫用的管道、不驚動對方的確認方式、證據保全，以及離開前後風險最高的那段期間。
-
-- :material-human-male-child:{ .lg .middle } **[家長與孩子的網路隱私](./parents-youth.md)**
-
-    ---
-
-    給孩子的第一支手機、家長監護的作用與限制，以及霸凌、詐騙與私密影像的求助管道。
-
-- :material-school-outline:{ .lg .middle } **[學生的校園隱私](./students.md)**
-
-    ---
-
-    寫給國高中生與大學生，學校的平板、帳號與網路會留下哪些紀錄，以及家長會看手機、老師要求解鎖時的處理。
-
-</div>
-
-### 依移動與外部事件
-
-<div class="grid cards" markdown>
-
-- :material-bag-suitcase-outline:{ .lg .middle } **[出差與研討會的數位準備](./asia-travel.md)**
-
-    ---
-
-    東亞與東南亞十四地的網路審查、VPN 與 Tor 可達性、SIM 實名與入境查機對照，其他目的地附一組問自己 AI 的提問。
-
-- :material-sim-outline:{ .lg .middle } **[出國的門號與網路連線](./travel-connectivity.md)**
-
-    ---
-
-    原門號漫遊、旅遊 eSIM 與當地 SIM 卡各由誰登記身分、流量從哪裡出去，適用任何目的地。
-
-- :material-lan-disconnect:{ .lg .middle } **[網路中斷時的準備與應對](./shutdown.md)**
-
-    ---
-
-    斷網分四級的判斷方式、中斷前要完成的準備，以及恢復連線那一刻的風險。
-
-</div>
+| 你的處境 | 先做 | 跟一般做法不同的地方 |
+|---|---|---|
+| [出差與研討會（東亞與東南亞）](./asia-travel.md) | [裝置被檢查的準備](../tools/device-checks.md)、[聯絡約定](../tools/contact-plan.md)，VPN 在出發前裝好，去緬甸先看[當地的註記](./asia-travel.md#緬甸) | 去香港（含轉機）、中國大陸與緬甸，或你的工作、身分在當地有風險時，改帶另一支手機，日常的手機留在家裡。其他目的地用[這組提問](./asia-travel.md#ai-briefing)自行整理 |
+| [出國的門號與網路](./travel-connectivity.md) | 出發前選好漫遊、旅遊 eSIM 或當地 SIM 卡 | 當地 SIM 卡多半要用護照登記 |
+| [網路中斷](./shutdown.md) | [聯絡約定](../tools/contact-plan.md)、[離線閱讀](../offline.md) | 有網路時先裝好工具，把重要的電話號碼抄在紙上 |
 
 ### 地區補充 { #依你在哪裡發言 }
 
-以下兩頁說明當地的言論法規與平台環境，搭配上面符合你處境的那一頁一起讀。
+多數頁面以台灣的法規與求助資源為例，人在其他地區，或要跟當地的人合作時，另外看以下的段落。香港的社運、記者與倡議工作，法律風險遠高於台灣，台灣的求助管道也多半不適用。
 
-<div class="grid cards" markdown>
-
-- :material-broadcast:{ .lg .middle } **[在中國大陸的公開平台傳播資訊](./mainland-speech.md)**
-
-    ---
-
-    實名與網號網證之後的環境、風險落在哪些層次，以及有效與安全之間的取捨。
-
-- :material-comment-alert-outline:{ .lg .middle } **[在新加坡與馬來西亞的網路發言](./singapore-malaysia-speech.md)**
-
-    ---
-
-    兩國的網路言論法條、讓假名失效的實名身分體系，以及轉發與留言同樣算數。
-
-</div>
-
-其他頁面裡的地區段落：
-
-| 地區 | 段落 |
-|---|---|
-| 香港 | [社運行動者](./activist.md#香港的脈絡)、[記者](./journalist.md#香港的脈絡)、[LGBTQ+](./lgbtq.md#香港的脈絡)、[家暴](./domestic-violence.md#香港的落差)、[出差與轉機](./asia-travel.md#香港) |
-| 澳門 | [出差與研討會](./asia-travel.md#澳門) |
-| 中國大陸 | [記者](./journalist.md#中國大陸的脈絡)、[出差與研討會](./asia-travel.md#中國大陸) |
-| 新加坡與馬來西亞 | 出差與研討會的[新加坡](./asia-travel.md#新加坡)與[馬來西亞](./asia-travel.md#馬來西亞) |
+| 地區 | 專頁 | 其他頁面裡的段落 |
+|---|---|---|
+| 中國大陸 | [在公開平台傳播資訊](./mainland-speech.md) | [記者](./journalist.md#中國大陸的脈絡)、[裝置在出入境被檢查](../tools/device-checks.md#出入境)、[出差與研討會](./asia-travel.md#中國大陸) |
+| 新加坡與馬來西亞 | [在當地的網路發言](./singapore-malaysia-speech.md) | [出差（新加坡）](./asia-travel.md#新加坡)、[出差（馬來西亞）](./asia-travel.md#馬來西亞) |
+| 香港 | 沒有專頁 | [社運行動者](./activist.md#香港的脈絡)、[記者](./journalist.md#香港的脈絡)、[LGBTQ+](./lgbtq.md#香港的脈絡)、[家暴](./domestic-violence.md#香港的落差)、[裝置在出入境被檢查](../tools/device-checks.md#出入境)、[出差與轉機](./asia-travel.md#香港) |
+| 澳門 | 沒有專頁 | [出差與研討會](./asia-travel.md#澳門)，法規與香港不同，不要套用香港的段落 |
 
 ## 如何參與
 

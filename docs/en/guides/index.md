@@ -23,7 +23,7 @@ Guides collects the docs site's core reading paths, from foundational concepts t
 
 - [:material-account-group-outline: Scenarios](../scenarios/index.md)
 
-    Situations and roles: an everyday baseline, journalists, whistleblowers, activists, election observers, LGBTQ+ people, domestic violence survivors, parents and students, travel and border crossing, network shutdowns, and speaking on Mainland Chinese platforms.
+    Find your situation in a table: what to do first, and what differs from the usual advice.
 
 </div>
 

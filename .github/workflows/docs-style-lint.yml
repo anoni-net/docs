@@ -40,6 +40,8 @@ on:
       # 一篇的症狀是斷網的讀者打不開，線上與 CI 一路正常。
       - "tools/check_core_pages.py"
       - "tools/test_check_core_pages.py"
+      - "tools/check_scenario_entries.py"
+      - "tools/test_check_scenario_entries.py"
       # 標題下方的核對日期跟內文寫的要一致，兩邊都在 Markdown 裡
       - "tools/check_reviewed.py"
       - "tools/test_check_reviewed.py"
@@ -85,6 +87,12 @@ jobs:
       # 沒有決定要不要收，斷網的讀者會發現那一篇打不開，而那時候補存已經來不及。
       - name: 自動存清單沒有漂移
         run: python3 tools/check_core_pages.py
+
+      # 場景頁的完整清單只有對照表一份，新增一頁漏掉對照表、首頁或 nav 時建置照樣是綠的。
+      - name: 場景頁都列進入口
+        run: |
+          python3 tools/test_check_scenario_entries.py
+          python3 tools/check_scenario_entries.py
 
       # 只看寫法，不看有沒有過期。期限由 reviewed-dates.yml 每月檢查，擋 PR 沒有意義。
       - name: 核對日期的寫法
