@@ -109,7 +109,7 @@ Signal 提供端對端加密的備份，開啟時會得到一組恢復金鑰。S
 依交出去的資料處理，步驟整理自德國聯邦資訊安全局（BSI）與聯邦憲法保衛局的指引，以及 FBI 與 CISA 的公告[^bsi][^ic3]：
 
 - **掃描過對方給的 QR code，或點過連結**：到「已連結的裝置」解除所有不認得的裝置，再開啟註冊鎖
-- **交出驗證碼或 PIN 碼，帳號還能使用**：先保存需要的對話，再從 Signal 的設定刪除帳號，因為對方之後仍可能接管。只移除 App 沒有作用。之後重新註冊，設定新的 PIN 碼並開啟註冊鎖
+- **交出驗證碼或 PIN 碼，帳號還能使用**：立刻更換 PIN 碼並開啟註冊鎖。接著保存需要的對話，再從 Signal 的設定刪除帳號，因為對方之後仍可能接管。只移除 App 沒有作用。之後重新註冊，設定新的 PIN 碼並開啟註冊鎖
 - **交出驗證碼或 PIN 碼，帳號已經無法使用**：指引寫明無法取回被接管的帳號，要準備新的門號與新的 PIN 碼重新註冊
 - **交出恢復金鑰**：在備份的設定裡產生新的金鑰，並檢查「已連結的裝置」。只用同一個門號重新建立帳號時，舊的金鑰仍然有效。對方已經下載的備份也無法收回，要把裡面的對話當成已經外流
 
@@ -232,5 +232,5 @@ Signal 常被用在社運、互助與工會的組織工作。大型群組如果�
 [^signal-reglock]: [StoredRegistrationLock.java](https://github.com/signalapp/Signal-Server/blob/main/service/src/main/java/org/whispersystems/textsecuregcm/auth/StoredRegistrationLock.java){target="_blank"} 的 `REGISTRATION_LOCK_EXPIRATION_DAYS` - signalapp/Signal-Server，2026-12 查證。
 [^signal-login-ios]: [Beta feedback for the upcoming iOS 8.42 release](https://community.signalusers.org/t/77406){target="_blank"} - Signal Community Forum，2026-12-17 的公告。
 [^signal-preview]: [SettingsValues.kt](https://github.com/signalapp/Signal-Android/blob/v8.39.5/app/src/main/java/org/thoughtcrime/securesms/keyvalue/SettingsValues.kt){target="_blank"} 與 [LinkPreviewSettingStore.swift](https://github.com/signalapp/Signal-iOS/blob/main/SignalServiceKit/Messages/Interactions/LinkPreview/Manager/LinkPreviewSettingStore.swift){target="_blank"} - Signal-Android 與 Signal-iOS，2026-12 查證，沒有在實機上確認。
-[^signal-ai]: [Signal is Serious About Protecting Your Privacy](https://signal.org/blog/protecting-your-privacy/){target="_blank"} - Signal Blog，2026-12-10。
+[^signal-ai]: [Signal is Serious About Protecting Your Privacy](https://signal.org/blog/protecting-your-privacy/){target="_blank"} - Signal Blog，2026-11-20。
 [^bsi]: [Handlungsleitfaden bei Phishing über den Signal Support](https://www.bsi.bund.de/dok/phishing-signal-support){target="_blank"} - 德國 BSI 與聯邦憲法保衛局（BfV），德文，查證日 2026-12。

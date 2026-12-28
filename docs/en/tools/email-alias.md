@@ -26,7 +26,7 @@ Their list now contains only `amaze-gem-spider@duck.com`. Your real `wang.xiaomi
 
 Six months later, gym advertising and investment scams start arriving at `amaze-gem-spider@duck.com`. That address went to exactly one organization, so you know immediately where the list came from.
 
-You open the forwarding service and switch the alias off. Mail to that address bounces from then on and the inbox goes quiet. Nobody had to be contacted, no unsubscribe link had to be found, no account had to be deleted, and your Gmail address never left your hands.
+You open the forwarding service and switch the alias off. Mail to that address no longer reaches your inbox. Some services discard it silently, and some return it to the sender. Nobody had to be contacted, no unsubscribe link had to be found, no account had to be deleted, and your Gmail address never left your hands.
 
 Replying to that organization takes one extra step, covered under "Where aliases break" below.
 
@@ -193,7 +193,7 @@ Get the order wrong and you lock yourself out:
 3. Set the old alias to disabled at the forwarder rather than deleting it. A disabled alias keeps rejecting mail, whereas deletion frees the string on a shared domain for someone else to register
 4. On your own domain, add a rule at the mail provider sending that address to the trash. Catch-all does not stop accepting mail just because you stopped using an address
 
-The rebuilding-afterwards stage in [digital preparation for domestic violence survivors](../scenarios/domestic-violence.md) uses the same procedure. Disabling an alias generates no notification; what the other party observes is mail bouncing, with no indication of when you did anything.
+The rebuilding-afterwards stage in [digital preparation for domestic violence survivors](../scenarios/domestic-violence.md) uses the same procedure. The service does not notify the other person when you disable an alias. After that, some services discard the mail silently and some bounce it, and a bounce can tell them that you changed your address, so time it with the other changes in your safety plan.
 
 ## Getting started
 

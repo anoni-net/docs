@@ -1225,6 +1225,7 @@
 	#Real-name-SIM-registration
 	#Regional-context
 	#Replace-accounts-in-priority-order
+	#Safety-Check-on-iPhone
 	#Separating-accounts-and-passwords-safely
 	#Shared-devices-and-extended-family-dynamics
 	#Smart-home-and-shared-devices
@@ -1845,6 +1846,8 @@
 	#Signal-settings-and-group-management
 	#Sources-and-review
 	#Where-to-go-from-here
+	#backups
+	#fake-support
 /en/tools/signal-proxy/
 	#After-you-have-a-link
 	#Assessing-the-risk-of-running-one
@@ -2531,6 +2534,7 @@
 	#馬來西亞
 	#高風險香港泰國越南柬埔寨中國大陸
 /scenarios/domestic-violence/
+	#iPhone-的安全檢查
 	#位置追蹤
 	#保全證據而不打草驚蛇
 	#先在旁邊把新身分建起來
@@ -3293,6 +3297,7 @@
 	#自動金鑰驗證
 	#自動銷毀訊息
 	#註冊鎖
+	#資料交給假客服之後
 	#通知與成員辨識
 	#通知顯示的內容
 	#高風險情況的設定
@@ -4508,6 +4513,7 @@
 	#马来西亚
 	#高风险香港泰国越南柬埔寨中国大陆
 /zh-cn/scenarios/domestic-violence/
+	#iPhone-的安全检查
 	#中国大陆
 	#位置追踪
 	#保全证据而不打草惊蛇
@@ -5279,6 +5285,7 @@
 	#相关阅读
 	#群组的创建与管理
 	#自动密钥验证
+	#资料交给假客服之后
 	#通知与成员辨识
 	#通知显示的内容
 	#阅后即焚消息

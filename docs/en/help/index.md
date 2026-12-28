@@ -18,7 +18,7 @@ This is not legal advice and does not replace professional help. If the situatio
 
 ## Helplines in Taiwan, available 24 hours
 
-Free to call, and most offer anonymous consultation.
+Most are free to call. Calling `165` from a mobile phone may be charged, as noted in its entry. By law, social workers at `113` who learn of suspected domestic violence or harm to a minor must report it. If you are worried that someone will notice follow-up contact, say so at the start.
 
 - **`113`**: the national protection line run by the Ministry of Health and Welfare, covering domestic violence, sexual assault, sexual harassment, and the protection of children, older people, and people with disabilities. Interpretation is available in English, Vietnamese, Indonesian, Thai, and Japanese, which matters if Mandarin is not your first language
 - **`110`**: police, for immediate threats to physical safety and crimes in progress
