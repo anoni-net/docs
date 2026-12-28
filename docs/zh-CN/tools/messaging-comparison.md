@@ -39,12 +39,12 @@ icon: material/message-text-outline
 | 工具 | 身份绑定 | E2EE 默认 | Metadata 留在哪 | 多装置 | 群组 | 开源 |
 |------|---------|----------|---------------|--------|------|------|
 | Signal | 手机号码（可加 username） | 是（Signal Protocol） | 中央 server，最小化设计 | 行 | Sender Keys | 是 |
-| SimpleX | 随机 queue ID | 是 | 设计上不知道谁跟谁 | 行（装置间自管） | 行 | 是 |
-| Session | 随机 ID（无手机） | 是（fork Signal） | Onion-routed 网络，去中心化 | 限制较多 | 部分 | 是 |
-| Briar | 装置内密钥对 | 是（Tor、Bluetooth、Wi-Fi mesh） | 不存在中央 server | 不行 | 行 | 是 |
-| Matrix/Element | 邮箱或 username | 房间级（要手动开） | 房间参与的 homeserver 都看得到 | 行 | MLS 推进中 | 是 |
+| SimpleX | 随机 queue ID | 是 | 设计上不知道谁跟谁 | 有限（电脑版要跟手机在同一个网络） | 行 | 是 |
+| Session | 随机 ID（无手机） | 是（目前没有前向保密） | Onion-routed 网络，去中心化 | 限制较多 | 部分 | 是 |
+| Briar | 装置内密钥对 | 是 | 不存在中央 server | 不行 | 行 | 是 |
+| Matrix/Element | 账号（`@名称:服务器`） | 私信与邀请制房间是，公开房间通常不是 | 参与房间的 homeserver 都可以看到 | 行 | Megolm | 是 |
 | (对照) 微信 | 手机号码（实名） | 否（无 E2EE 设计） | 全部，server 端可读 | 行 | 行 | 否 |
-| (对照) Telegram | 手机号码 | 仅 Secret Chat | 全部 | 行 | 不适用 | 部分（client） |
+| (对照) Telegram | 手机号码 | 仅 Secret Chat 与语音、视频通话 | 全部 | 行 | 不适用 | 部分（client） |
 | (对照) WhatsApp | 手机号码 | 是（Signal Protocol） | 广（Meta 集团） | 行 | 行 | 否 |
 
 对照组的「E2EE 默认」一栏写的是消息内容层级，不代表 metadata 也加密。Telegram 的「不适用」是因为一般群组与频道根本不走 E2EE，没办法谈「群组 E2EE 机制」。
@@ -69,9 +69,9 @@ icon: material/message-text-outline
 
 **限制**：
 
-- 注册仍需手机号码，虽然能加 username，初次验证仍有电话这层
+- 注册通常需要手机号码，虽然能加 username，初次验证仍有电话这层。Android 的 beta 版可以付费注册不绑手机号的账号，但需要 Google Play（见 [Signal 的设置与群组管理](./signal-guide.md#不绑手机号的注册)）
 - Sealed Sender 隐藏单则消息的寄件人，不隐藏「账号存在」这件事
-- 多装置靠 device linking，新装置看不到旧消息（除非开启 2025 年推出的加密备份）
+- 多装置靠 device linking，关联时可以选择把过去的消息与最近 45 天的媒体一起传过去[^signal-backup]，所以要定期检查「已关联设备」，别人关联你的账号时也可能取得过去的对话
 - 客户端 UX 偏「美式」，部分功能（已读回条、群组权限）跟亚洲使用者习惯不一致
 - 在中国大陆被「长城防火墙」（Great Firewall, GFW）封锁（约 2021 年起），需透过 Tor Snowflake、WebTunnel 等网桥才能稳定连接
 
@@ -92,12 +92,14 @@ icon: material/message-text-outline
 - 学习曲线高，多数人第一次用会困惑「没有联络人列表怎么维护」
 - 生态小，对方不装就无法用
 - 自架 server 是进阶选项，多数人会用官方 server，虽然 SimpleX 的设计让 server 即使被入侵也看不到谁跟谁，但一致性与 metadata 抗监控能力会跟自架有差距
-- 多装置同步要自己处理装置间的密钥搬迁
+- 同一个身份不能同时在两支手机使用，电脑版要跟手机在同一个网络才能连上[^simplex-faq]
+- 忘记数据库的 passphrase 就无法取回消息[^simplex-faq]
+- 2026 年 11 月公布外部审计的结果，修正了数个高风险问题，官方要求更新到 7.1.4 以上，也请联系人一起更新[^simplex-audit]
 - 在中国大陆部分官方 server 受 IP 或域名层级影响，可达性视使用的 server 而定
 
 ## Session
 
-[Session](https://getsession.org/){target="_blank"} 是从 Signal fork 出来的版本，把手机号码换成随机 ID，消息流量走类 Tor 的网络（Lokinet）降低 metadata。跨装置同步靠一段 13 字 recovery password（mnemonic），这也是你的「账号备份」。
+[Session](https://getsession.org/){target="_blank"} 是从 Signal fork 出来的版本，把手机号码换成随机 ID，消息经由多个节点转送（onion requests，做法类似 Tor）降低 metadata。跨装置同步靠一段 13 字 recovery password（mnemonic），这也是你的「账号备份」。用它恢复时只能取回最近 14 天的消息，所有装置超过 30 天没有上线时，联系人也无法取回[^session-pfs]。
 
 身份模型上，每个 Session ID 是 66 个十六进位字符（装置产生的公钥），没有任何电话或邮箱绑定。对方想找你只能取得这个 ID。理论上连 server 都不知道谁跟谁在通讯。
 
@@ -105,35 +107,37 @@ icon: material/message-text-outline
 
 - 拒绝电话号码绑定、又不想花时间学 SimpleX 的使用者
 - 可接受消息延迟较高（去中心化网络的代价）的长期通道
-- 一次性协作（recovery password 写下来收好，之后在哪台装置都可恢复）
+- 一次性协作（recovery password 写下来收好，换装置时可以恢复账号，消息只能取回最近 14 天的）
 
 **限制**：
 
 - 群组功能比 Signal、SimpleX 都弱，大群组支持限制较多
-- Lokinet 路由的设计过去曾因不同于 Tor 的选择被质疑，社区审计仍在持续
+- 2026 年 4 月因为资金不足暂停开发并裁员，6 月由较小的团队恢复，12 月宣布加入 Interfold 生态系[^session-2026]，采用之前先确认最近仍有更新
 - 消息送达延迟明显比 Signal 高（因为走多跳 onion routing）
-- 早期版本没有完整前向保密，新版本仍在转换中（决定使用前可看 [端对端加密的协议机制](https://anoni.net/zh-cn/articles/e2ee-protocols/){target="_blank"}的协议对照）
-- 在中国大陆 Lokinet 节点被封锁，与 Signal 同样需要网桥
+- 目前的正式版没有前向保密，装置的密钥外流时，被拦截保存的旧消息可能被解开。加入前向保密与后量子保护的新版协议仍在开发[^session-pfs]（协议对照见[端对端加密的协议机制](https://anoni.net/zh-cn/articles/e2ee-protocols/){target="_blank"}）
+- 在中国大陆 Session 的节点被封锁，与 Signal 同样需要网桥
 
 ## Briar
 
-[Briar](https://briarproject.org/){target="_blank"} 是另一条路：完全去中心化、不需要 server。消息走 Tor、Bluetooth、Wi-Fi Direct 三种传输层，网络被切断时可以用 Bluetooth 或 Wi-Fi mesh 直接点对点通讯。
+[Briar](https://briarproject.org/){target="_blank"} 是另一条路：完全去中心化、不需要 server。有网络时消息走 Tor，网络被切断时可以用 Bluetooth 或 Wi-Fi 直接传给附近的人。
 
-身份绑在装置上的密钥对，没有账号可以登录别的装置。每支手机是一个独立 Briar，要备份只能整个 .kdbx 风格的密钥档输出。
+身份绑在装置上的密钥对，没有账号可以登录别的装置。每支手机是一个独立的 Briar。
 
 **适合谁**：
 
-- **行动现场**：警察封网、地区网络被切时，Bluetooth + Wi-Fi mesh 仍可以在实体距离内通讯
+- **行动现场**：警察封网、地区网络被切断时，Bluetooth 与 Wi-Fi 仍可以在实体距离内通讯
 - **无 server 风险场景**：没有 server 就没有 server 被搜索的问题
 - 高敏感的小群组、知道对方装置就在身边
 
 **限制**：
 
-- 一台装置就是一个账号，手机掉了账号就没了，不能跨装置
+- 一台装置就是一个账号，没有备份或导出的功能。卸载、忘记密码或手机遗失，账号与消息都无法取回[^briar-manual]
+- 2026 年 7 月起进入维护模式，只做必要的安全更新与修正[^briar-status]
+- 有 Android 版与电脑版，官方的下载页没有列出 iPhone 版
 - UX 偏粗糙，年代较早、设计目标不是大众化
-- 消息要对方上线才送达（没有中继 server 暂存），离线太久会收不到
+- 双方要同时上线才能送达。上线时间错开时，可以另外在一台一直开着的 Android 装置安装 Briar Mailbox 代收[^briar-manual]
 - 不适合日常通讯，更像「行动现场备援」
-- 在中国大陆 Tor 模式需 Snowflake 网桥，但 Bluetooth 与 Wi-Fi Direct 不受 ISP 层级封锁影响
+- 在中国大陆 Tor 模式需要网桥，但 Bluetooth 与 Wi-Fi 直接连接不受 ISP 层级封锁影响
 
 跟 Briar 同类的工具还有 Bridgefy，但 2020 年 Bridgefy 被研究团队指出加密设计缺陷[^1]，社区推荐从 Bridgefy 迁移到 Briar 或其他验证过的方案。
 
@@ -143,7 +147,7 @@ icon: material/message-text-outline
 
 anoni.net 自行架设一个 Matrix homeserver（`im.anoni.net`），是社区长期协作的主要管道。社区的 Public Space 在 `#community:im.anoni.net`，公开房间可以加入。
 
-E2EE 是房间级别的开关，不是默认全部启用。建立私人房间时可以勾选 E2EE，公开房间通常不开（因为要让新成员看得到历史）。协议目前用 Megolm（类 Sender Keys 的设计），未来转向 MLS。
+E2EE 以房间为单位，私信与邀请制的房间在 Element 默认开启[^matrix-default]，其他客户端可能不同，公开房间通常不开，因为要让新成员读取历史消息。协议目前用 Megolm（类 Sender Keys 的设计）。
 
 **适合谁**：
 
@@ -154,10 +158,10 @@ E2EE 是房间级别的开关，不是默认全部启用。建立私人房间时
 
 **限制**：
 
-- E2EE 是房间级需手动开，公开房间默认不加密
+- 公开房间通常不加密，加入之前先确认房间的加密状态
 - Metadata 在 homeserver 端可见：homeserver 知道谁加入哪个房间、消息时间、消息大小
 - Device verification 流程比 Signal 复杂，新装置加入时的 cross-signing 操作对新手不友善
-- 群组规模成长到上千人时，旧版 Megolm 的同步压力会明显，MLS 过渡完成前是过渡期
+- 群组规模成长到上千人时，Megolm 的同步压力会明显
 - 在中国大陆访问境外 homeserver（含 anoni.net 的 `im.anoni.net`）需可靠的境外网络连接
 
 加入 anoni.net 的 Matrix（含注册方式）见 [社区自架服务](https://anoni.net/zh-cn/services/){target="_blank"}。
@@ -186,24 +190,24 @@ E2EE 是房间级别的开关，不是默认全部启用。建立私人房间时
 
 ### LINE
 
-[LINE](https://line.me/){target="_blank"} 在中国大陆被封锁，是港、台、日、东南亚的主流 IM。即便能连入，E2EE 设计仍受限：Letter Sealing（2015 年推出，2016 年起默认开启，2021 年起无法手动关闭）只覆盖一对一对话与部分群组消息，server 端在司法协助请求下可提供未加密内容。
+[LINE](https://line.me/){target="_blank"} 在中国大陆被封锁，是港、台、日、东南亚的主流 IM。即便能连入，E2EE 设计仍受限：Letter Sealing（2015 年推出，2016 年起默认开启，2021 年起无法手动关闭）保护一对一与 50 人以下群组的消息，LINE 的服务器无法读取。超过 50 人的群组、群组通话、相册、记事本与官方账号只有传输加密，使用 Apple 或 Google 的云端备份时，备份也不是端对端加密[^line-report]。
 
 ### Telegram
 
 [Telegram](https://telegram.org/){target="_blank"} 在中国大陆被封锁（2015 年起），需借助翻墙工具才能连入。即便能用，默认非 E2EE 这一事实仍然成立：
 
-- **Secret Chat**：唯一走 E2EE 的模式，需要手动开启，限一对一，不能跨装置同步
+- **Secret Chat**：唯一走 E2EE 的文字聊天，需要手动开启，限一对一，不能跨装置同步。语音与视频通话是端对端加密，包含 200 人以下的群组通话[^telegram]
 - **一般对话、群组、频道**：走 client-server 加密，Telegram server 看得到所有内容
 - **常见误解**：「Telegram 是加密通讯工具」是错的，它是默认不加密、可选 Secret Chat 的工具
-- **2026 年最新状况**：Telegram 受多国司法压力后加强对特定情境的合规回应，但对一般使用者的隐私模型没有结构性改变
+- **交给执法机关的数据**：隐私政策写明，收到司法机关的有效命令、确认你是涉及违反服务条款的刑案嫌疑人时，可能提供你的 IP 地址与电话号码[^telegram]
 
 ### WhatsApp
 
 [WhatsApp](https://www.whatsapp.com/){target="_blank"} 在中国大陆被封锁（2017 年起）。即便绕过封锁，metadata 仍在 Meta 集团（Facebook、Instagram、Threads、Messenger）：
 
 - **消息内容**：E2EE，server 看不到对话内容
-- **Metadata**：跟 Meta 账号图谱共享：谁跟谁、什么时候、多频繁、地点、装置、商业互动
-- **隐私风险不在「对话内容会泄漏」**：在「跟谁、什么时候、多频繁」的图谱分析能力，这层 Meta 集团掌握得很完整
+- **Metadata**：隐私政策写明会收集互动的时间、频率与长度、装置信息与大略位置，并跟 Meta 的其他公司共享信息[^whatsapp]
+- **隐私风险集中在通联关系**：跟谁、什么时候、多频繁联系，都属于 WhatsApp 可以取得的数据
 - **企业账号与广告整合**：WhatsApp Business API 与 Meta 广告系统的整合会持续扩张，这对隐私敏感使用者是长期警示
 
 ## 后量子加密的进度
@@ -219,7 +223,7 @@ E2EE 是房间级别的开关，不是默认全部启用。建立私人房间时
 | (对照) LINE | 还没有 | 2025 年 12 月版的白皮书写明消息用 Curve25519、通话用 P-256，没有提到后量子[^pq-line] |
 | (对照) WhatsApp | 没有查到官方说明 | |
 | (对照) Telegram | 没有 | Secret Chat 用 2048 位的 Diffie-Hellman，一般对话本来就没有端对端加密[^pq-telegram] |
-| Session | 已宣布 | 2025 年 12 月宣布新版协议改用 ML-KEM，当时协议还没定案[^pq-session] |
+| Session | 还没有，开发中 | 2025 年 12 月宣布的新版协议会使用 ML-KEM，截至 2026 年 10 月还没有在正式版启用[^session-pfs] |
 | Briar | 没有查到相关说明 | |
 
 手上的工具不必因此删除。LINE 的分流原则不变，敏感、要保密多年的对话改用 Signal 或 SimpleX，一般生活留在原本的工具。
@@ -236,7 +240,7 @@ E2EE 是房间级别的开关，不是默认全部启用。建立私人房间时
 | SimpleX | 视 server 而定 | 自架 server 或换 server |
 | Session | 不可 | 网桥 |
 | Briar (Tor) | 不可 | Snowflake 网桥 |
-| Briar (Bluetooth、Wi-Fi mesh) | 可 | 不需要外网，限实体距离 |
+| Briar (Bluetooth、Wi-Fi) | 可 | 不需要外网，限实体距离 |
 | Matrix（境外 homeserver） | 不可 | 网桥 |
 
 网桥选项 Tor Snowflake、WebTunnel 在 2025 年底仍是境内较稳定的进入路径，操作细节见 [Tor Browser 进阶设定](./tor-browser-advanced.md) 的网桥段落，原理见 [Tor Snowflake 网桥](https://anoni.net/zh-cn/join/tor-snowflake/){target="_blank"}。
@@ -251,7 +255,7 @@ E2EE 是房间级别的开关，不是默认全部启用。建立私人房间时
 
 **自架 Matrix 在境内的合规风险**：境内 ICP 备案要求让自架公开 Matrix homeserver 的合规成本高，多数社区最后选择用境外 homeserver（如 anoni.net 的 `im.anoni.net`）。访问境外 homeserver 仍需要可靠的网络连接，这层成本要先评估。
 
-**iOS AirDrop 受限**（2022 年 11 月起）：国行 iPhone 的 AirDrop「所有人」选项被改为 10 分钟自动关闭，对在公共空间用 AirDrop 临时传讯的场景产生明显影响。Briar 的 Bluetooth、Wi-Fi Direct 是一个替代方案。
+**iOS AirDrop 受限**（2022 年 11 月起）：国行 iPhone 的 AirDrop「所有人」选项被改为 10 分钟自动关闭，对在公共空间用 AirDrop 临时传讯的场景产生明显影响。Briar 的 Bluetooth 与 Wi-Fi 直接连接是一个替代方案。
 
 **社区讨论在 Matrix**：anoni.net 的 Matrix homeserver `im.anoni.net` 有 Public Space `#community:im.anoni.net`，账号申请与加入方式见 [社区自架服务](https://anoni.net/zh-cn/services/){target="_blank"}。境内访问需可靠的境外网络连接。
 
@@ -277,11 +281,13 @@ E2EE 是房间级别的开关，不是默认全部启用。建立私人房间时
 
 ??? question "Signal 换手机怎么搬"
 
-    旧手机开启「转移账号到新手机」流程，新手机扫 QR code，消息历史会直接从旧装置同步过去。如果旧手机已经坏了或被抢，没有先设加密消息备份的话消息历史就回不来，但新装置仍可以用同一个号码登录。建议事前打开「设置 → 聊天 → 备份」设置一段强 passphrase，避免换手机时整段历史消失。
+    旧手机开启「转移账号到新手机」流程，新手机扫 QR code，消息历史会直接从旧装置同步过去。这种方式限同一种系统之间。如果旧手机已经损坏或被抢，没有先设加密备份的话，消息历史就无法取回，但新装置仍可以用同一个号码登录。
+
+    需要保留历史消息的人，事前到「设置」>「备份」打开备份。系统会生成一组 64 个字符的恢复密钥，备份可以跨 Android、iPhone 与电脑还原[^signal-backup]。密钥遗失就无法还原，被别人取得时对方可以读取备份并接管账号，保管方式见 [Signal 的设置与群组管理](./signal-guide.md#备份)。
 
 ??? question "Briar 在没网络时真的能用？"
 
-    在实体距离内可以。Briar 支持 Bluetooth 与 Wi-Fi Direct 的点对点通讯（约 10–30 公尺，视环境与障碍物而定），双方直接交换消息不需要任何 server 或 ISP。长距离不行，要等任一方接上 Tor 后消息才会跨距离投递。实际情境：一场活动现场断网时，能用 Briar 跟同场的人联络，但要联络场外的人就回不去了。
+    在实体距离内可以。Briar 支持 Bluetooth 与 Wi-Fi 的点对点通讯（约 10–30 公尺，视环境与障碍物而定），双方直接交换消息不需要任何 server 或 ISP。长距离不行，要等任一方接上 Tor 后消息才会跨距离投递。实际情境：一场活动现场断网时，能用 Briar 跟同场的人联络，但要联络场外的人就回不去了。
 
 ??? question "Matrix 自架值得吗"
 
@@ -291,7 +297,7 @@ E2EE 是房间级别的开关，不是默认全部启用。建立私人房间时
 
 ??? question "P2P 消息工具（Briar、SimpleX）会被防火墙挡吗"
 
-    在中国大陆，Briar 默认走 Tor，会遇到跟 Tor Browser 一样的封锁，需要 Snowflake 网桥（见 [Tor Browser 进阶设定](./tor-browser-advanced.md#连线Connection-Assist-与桥接)）。Briar 的 Bluetooth 与 Wi-Fi Direct 不受 ISP 层级封锁影响，是 Briar 在境内的主要价值，限制是实体距离。SimpleX 的官方 server 是普通 HTTPS 端点，部分 IP 或域名层级受影响，可能需要换 server 或自架。境内 DPI（深度包检测）比一般地区更积极，对 P2P 工具的检测与封锁会持续演化，工具选择要把这层成本算进去。
+    在中国大陆，Briar 默认走 Tor，会遇到跟 Tor Browser 一样的封锁，需要 Snowflake 网桥（见 [Tor Browser 进阶设定](./tor-browser-advanced.md#连线Connection-Assist-与桥接)）。Briar 的 Bluetooth 与 Wi-Fi 直接连接不受 ISP 层级封锁影响，是 Briar 在境内的主要价值，限制是实体距离。SimpleX 的官方 server 是普通 HTTPS 端点，部分 IP 或域名层级受影响，可能需要换 server 或自架。境内 DPI（深度包检测）比一般地区更积极，对 P2P 工具的检测与封锁会持续演化，工具选择要把这层成本算进去。
 
 ## :material-chat-question: 一同了解
 
@@ -313,12 +319,22 @@ E2EE 是房间级别的开关，不是默认全部启用。建立私人房间时
 
 </div>
 
-[^1]: [Bridgefy, the messenger promising secure, private chat for activists, was a bug-ridden mess](https://blog.cryptographyengineering.com/2020/08/24/anatomy-of-a-bad-idea-bridgefys-broken-encryption/){target="_blank"} - Cryptography Engineering blog
+[^1]: [Mesh Messaging in Large-scale Protests: Breaking Bridgefy](https://eprint.iacr.org/2021/214){target="_blank"} - IACR ePrint 2021/214
 [^pq-signal]: [Signal Protocol and Post-Quantum Ratchets](https://signal.org/blog/spqr/){target="_blank"} - Signal
 [^pq-simplex]: [SimpleX Chat v5.6 (beta): adding quantum resistance to Signal double ratchet algorithm](https://simplex.chat/blog/20240314-simplex-chat-v5-6-quantum-resistance-signal-double-ratchet-algorithm.html){target="_blank"} - SimpleX
 [^pq-imessage]: [iMessage with PQ3: The new state of the art in quantum-secure messaging at scale](https://security.apple.com/blog/imessage-pq3/){target="_blank"} - Apple Security Research
 [^pq-matrix]: [Quantum-resistant crypto（matrix-org/matrix-spec#975）](https://github.com/matrix-org/matrix-spec/issues/975){target="_blank"} - Matrix
 [^pq-line]: [LINE Encryption Overview v2.2](https://www.lycorp.co.jp/en/privacy-security/line-encryption-whitepaper-ver2.2.pdf){target="_blank"} - LY Corporation
 [^pq-telegram]: [End-to-End Encryption, Secret Chats](https://core.telegram.org/api/end-to-end){target="_blank"} - Telegram
-[^pq-session]: [Session messenger adds PFS, PQE, and other improvements](https://www.privacyguides.org/news/2025/12/03/session-messenger-adds-pfs-pqe-and-other-improvements/){target="_blank"} - Privacy Guides
 [^hk]: 香港《国安法》后监控与通讯记录作为证据的脉络见 [Internet censorship in Hong Kong](https://hongkongfp.com/2024/10/12/internet-censorship-in-hong-kong/){target="_blank"} - Hong Kong Free Press。
+[^session-pfs]: [FAQ](https://getsession.org/faq){target="_blank"} - Session，以及 [Session Protocol v2 update](https://getsession.org/blog/session-protocol-v2-update){target="_blank"}，2026-10-13。
+[^session-2026]: [Session is Joining the Interfold Ecosystem](https://getsession.org/blog/session-is-joining-the-interfold-ecosystem){target="_blank"} - Session，2026-12-16。
+[^briar-status]: [Briar is in maintenance mode](https://briarproject.org/news/2026-maintenance-mode/){target="_blank"} - Briar，2026-07-09。
+[^briar-manual]: [Manual](https://briarproject.org/manual/){target="_blank"} 与 [How it works](https://briarproject.org/how-it-works/){target="_blank"} - Briar，查证日 2026-12。
+[^matrix-default]: [Cross-signing and End-to-end Encryption by Default is HERE!!!](https://matrix.org/blog/2020/05/06/cross-signing-and-end-to-end-encryption-by-default-is-here/){target="_blank"} - Matrix.org，2020-05-06。
+[^simplex-audit]: [SimpleX Chat security audit](https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html){target="_blank"} - SimpleX，2026 年 11 月。
+[^simplex-faq]: [FAQ](https://simplex.chat/faq/){target="_blank"} - SimpleX，查证日 2026-12。
+[^line-report]: [LINE Encryption Report](https://www.lycorp.co.jp/en/privacy-security/security/transparency/encryption-report/2025/){target="_blank"} - LY Corporation，查证日 2026-12。
+[^telegram]: [FAQ](https://telegram.org/faq){target="_blank"} 与 [Privacy Policy](https://telegram.org/privacy){target="_blank"} 第 8.3 条 - Telegram，查证日 2026-12。
+[^whatsapp]: [Privacy Policy](https://www.whatsapp.com/legal/privacy-policy){target="_blank"} - WhatsApp，欧洲以外适用的版本，查证日 2026-12。
+[^signal-backup]: [Back to Backups: A Year in Review](https://signal.org/blog/backup-improvements/){target="_blank"} 与 [A Synchronized Start for Linked Devices](https://signal.org/blog/a-synchronized-start-for-linked-devices/){target="_blank"} - Signal Blog。

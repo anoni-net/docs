@@ -44,19 +44,19 @@ End-to-end encryption protects message content. Who messaged whom, when, how oft
 
 When a phone, tablet, and computer all need the same conversation, or old messages need to come along to a new phone, keys have to leave the original device. There are three common approaches:
 
-- **Linked devices** (Signal, WhatsApp): each device has its own keys, and a new device joins by scanning a QR code on the primary. This is the strongest on privacy, and a new device usually cannot see messages from before it joined unless the primary sends them over
-- **Encrypted cloud backup** (WhatsApp, iMessage): message history is encrypted under a password or key you set and stored in the cloud. Changing phones is easy, the protection is only as strong as the password, and a breach at the provider exposes everyone's ciphertext in one place
-- **One long-term key shared across all devices** (early iMessage, some enterprise messaging platforms): sync is simplest, and one stolen device exposes every conversation
+- **Linked devices** (Signal, WhatsApp): each device has its own keys, and a new device joins by scanning a QR code on the primary. This is the strongest on privacy. When you link a device in Signal, you can choose to transfer past messages and the last 45 days of media[^signal-link], so if someone tricks you into linking their device, your past conversations can leak too
+- **End-to-end encrypted cloud backup** (Signal, WhatsApp): message history is encrypted under a password or key that only you hold and stored in the cloud. You have to turn it on in both. Until you do, WhatsApp backups on Google or iCloud are not end-to-end encrypted[^whatsapp-backup]. If you lose the key you cannot restore the backup, and anyone who gets the key can open it
+- **One long-term key shared across all devices** (some enterprise messaging platforms): sync is simplest, and one stolen device exposes every conversation
 
-Telegram's secret chats work the opposite way. They stay on the two devices involved with no cloud backup, and do not move to a new phone.
+Telegram's ordinary chats, groups, and channels are stored on Telegram's servers and are not end-to-end encrypted. Only secret chats are. They stay on the two devices involved and do not move to a new phone[^telegram].
 
-Signal introduced encrypted backups (Secure Backups) in September 2025, first in the Android beta; by the time the iOS version shipped in September 2026 they were available on every platform[^1]. The backup is unlocked by a 64-character recovery key generated on your device. Signal's servers never receive it, so Signal cannot recover it for you if it is lost. The free tier covers all text messages and the last 45 days of media, and older media needs the US$1.99 monthly plan.
+Signal introduced encrypted backups (Secure Backups) in September 2025, first in the Android beta; by the time the iOS version shipped in September 2026 they were available on every platform[^1]. The backup is unlocked by a 64-character recovery key generated on your device. Signal's servers never receive it, so Signal cannot recover it for you if it is lost. Anyone who gets the key can read the backup and take over the account[^ic3]. For how to store it, and what to do if it leaks, see [Signal settings and group management](../tools/signal-guide.md#fake-support). The free tier covers all text messages and the last 45 days of media, and older media needs a paid plan. Since September 2026, backups kept on your own device can also be restored across Android, iPhone, and computers[^signal-backup].
 
 ## Advanced Data Protection for iCloud
 
 Much of what is on an iPhone also syncs to iCloud. By default iCloud uses Standard Data Protection: data is encrypted in transit and at rest, but Apple holds the keys for most of it, which is what lets Apple restore your data on a new phone or after a forgotten password, and also what lets it hand data over when legally required. Fifteen categories, including Health data and passwords in iCloud Keychain, are end-to-end encrypted even under Standard Data Protection[^apple-icloud].
 
-Under Standard Data Protection, iCloud Backup is not end-to-end encrypted. Backups include Messages, so even though iMessage itself is end-to-end encrypted, Apple can read conversations stored in an iCloud backup[^ssd-icloud].
+Under Standard Data Protection, iCloud Backup is not end-to-end encrypted. Backups include Messages, so even though iMessage itself is end-to-end encrypted, Apple can read conversations stored in an iCloud backup[^ssd-icloud]. If the other person uses standard iCloud Backup, your conversation is in their backup too, and turning on Advanced Data Protection yourself does not change that.
 
 Turning on Advanced Data Protection raises the end-to-end encrypted categories to 25, including iCloud Backup (device and Messages backups), iCloud Drive, Photos, and Notes, with keys held only on your trusted devices[^apple-icloud]. Still not end-to-end encrypted: iCloud Mail, Contacts, and Calendars, which must work with other systems' standards[^apple-icloud]; iWork collaboration, Shared Albums in Photos, and anything shared with "anyone with the link"[^apple-adp]; and some metadata about backups, iCloud Drive files, photos, and notes, which Apple still keeps[^ssd-icloud].
 
@@ -68,11 +68,14 @@ This section is adapted from EFF Surveillance Self-Defense's [How to: Encrypt Yo
 
 Messaging in this region concentrates in a small number of applications, and which one dominates changes the question.
 
-Taiwan and Japan run on LINE. Letter Sealing, LINE's end-to-end encryption, launched as an option in 2015, extended to groups in 2016, and has been on by default on the main clients since that year, with the option to turn it off removed in 2021[^2]. One-to-one text, media, and voice and video calls are covered. In the following cases there is only transport encryption, and LINE can provide the content in response to a legal request:
+Taiwan and Japan run on LINE. Letter Sealing, LINE's end-to-end encryption, launched as an option in 2015, extended to groups in 2016, and has been on by default on the main clients since that year, with the option to turn it off removed in 2021[^2]. Text and media are covered in one-to-one chats and in groups of up to 50, and so are one-to-one voice and video calls. In the following cases there is only transport encryption, and LINE's servers can read the content[^2]:
 
 - Groups above 50 members
 - Chats an official account or bot has joined, from the moment it joins
 - Group voice calls, group video calls, and LINE Meeting
+- OpenChat, photos and videos in albums, Notes, and LINE AI
+
+Messages in a cloud backup made through Apple or Google are not end-to-end encrypted either[^2]. With URL previews on, links are sent to LINE's servers. You can turn previews off in the settings.
 
 The LINE client is not open source, key management cannot be independently audited, and metadata passes through the servers regardless.
 
@@ -89,7 +92,7 @@ In sensitive settings the two paths diverge further, which [journalists and sour
 
 Signal accounts have long been tied to a phone number. Buying a SIM in Taiwan, Hong Kong, Macau, or mainland China requires real-name registration, so however strong the message encryption, the account still leads back to a named person through the carrier's records. Since 2024 Signal has offered usernames: contacts can exchange usernames instead of numbers, and you can set your number so nobody can see it, while Signal's servers still store the number bound to every account[^3].
 
-In September 2026 Signal's Android beta opened a way to register without a phone number, called Signal Login, for a one-time fee (US$2.99 on the support page), paid for now only through Google Play[^4]. Zero-knowledge credentials separate the payment from the account, so Signal cannot match an account to the purchase that created it, but the payment date stays attached to the account and Google keeps a record of the purchase. Registering with a phone number remains free and remains the main route, and as of September 2026 there was no announced timeline for the stable release or for iOS. How to choose for your threat model is covered in [registering without a phone number](../tools/signal-guide.md#Registering-without-a-phone-number) in the Signal guide.
+In September 2026 Signal's Android beta opened a way to register without a phone number, called Signal Login, for a one-time fee (US$2.99 on the support page), paid for now only through Google Play[^4]. Zero-knowledge credentials separate the payment from the account, so Signal cannot match an account to the purchase that created it, but the payment date stays attached to the account and Google keeps a record of the purchase. Registering with a phone number remains free and remains the main route, and Signal has not said when the stable releases will sell it. On iOS, the December 2026 beta can sign in to an existing account but cannot buy one yet. How to choose for your threat model is covered in [registering without a phone number](../tools/signal-guide.md#Registering-without-a-phone-number) in the Signal guide.
 
 ## Safety number checks
 
@@ -118,8 +121,13 @@ In August 2026 Signal added automatic key verification, in which the app and thi
 [^4]: [Phone Numberless Registration for Android](https://support.signal.org/hc/en-us/articles/11197884108826-Phone-Numberless-Registration-for-Android){target="_blank"}, Signal Support
 [^5]: [What is a safety number and why do I see that it changed?](https://support.signal.org/hc/en-us/articles/360007060632-What-is-a-safety-number-and-why-do-I-see-that-it-changed){target="_blank"}, Signal Support
 [^6]: [Introducing Automatic Key Verification](https://signal.org/blog/automatic-key-verification/){target="_blank"}, Signal
-[^hk]: On surveillance and speech prosecutions after Hong Kong's National Security Law, see [Internet censorship in Hong Kong](https://hongkongfp.com/2024/10/12/internet-censorship-in-hong-kong/){target="_blank"}, Hong Kong Free Press, and [Hong Kong: New Security Law a Full-Scale Assault on Rights](https://www.hrw.org/news/2024/03/19/hong-kong-new-security-law-full-scale-assault-on-rights){target="_blank"}, Human Rights Watch.
+[^hk]: On surveillance and speech prosecutions after Hong Kong's National Security Law, see [Internet censorship in Hong Kong](https://hongkongfp.com/2024/10/12/internet-censorship-in-hong-kong/){target="_blank"}, Hong Kong Free Press, and [Hong Kong: New Security Law a Full-Scale Assault on Rights](https://www.hrw.org/news/2024/03/19/hong-kong-new-security-law-full-scale-assault-rights){target="_blank"}, Human Rights Watch.
 [^apple-icloud]: [iCloud data security overview](https://support.apple.com/en-us/102651){target="_blank"} - Apple Support, 2026-01-05.
 [^apple-adp]: [How to turn on Advanced Data Protection for iCloud](https://support.apple.com/en-us/108756){target="_blank"} - Apple Support, 2026-04-17.
 [^ssd-icloud]: [How to: Encrypt Your iPhone](https://ssd.eff.org/module/how-encrypt-your-iphone){target="_blank"} - EFF Surveillance Self-Defense, last reviewed 2025-02-25.
 [^apple-uk]: [Apple can no longer offer Advanced Data Protection in the United Kingdom to new users](https://support.apple.com/en-gb/122234){target="_blank"} - Apple Support (UK), 2025-09-23.
+[^signal-link]: [A Synchronized Start for Linked Devices](https://signal.org/blog/a-synchronized-start-for-linked-devices/){target="_blank"} - Signal Blog, 2025-01-27.
+[^signal-backup]: [Back to Backups: A Year in Review](https://signal.org/blog/backup-improvements/){target="_blank"} - Signal Blog, 2026-09-28.
+[^ic3]: [Russian Intelligence Services Continue to Target Commercial Messaging Applications](https://www.ic3.gov/PSA/2026/PSA260626){target="_blank"} - FBI and CISA, 2026-06-26.
+[^whatsapp-backup]: [End-to-End Encrypted Backups on WhatsApp](https://about.fb.com/news/2021/10/end-to-end-encrypted-backups-on-whatsapp/){target="_blank"} - Meta, October 2021 announcement, which describes the feature as optional.
+[^telegram]: [FAQ](https://telegram.org/faq){target="_blank"} - Telegram, checked December 2026.

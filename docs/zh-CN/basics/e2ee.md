@@ -44,19 +44,19 @@ Signal 这类工具每传一条消息就换一把密钥，今天的密钥被偷�
 
 手机、平板、电脑要同时看到同一段对话，或换手机时要带走旧消息，密钥就需要离开原本的那台设备。常见的做法有三种：
 
-- **关联设备**（Signal、WhatsApp）：每台设备各自有密钥，新设备扫描主设备上的二维码加入。隐私保护最好，新设备通常看不到加入之前的消息，除非主设备另外传送过去
-- **加密云端备份**（WhatsApp、iMessage）：消息记录用你设定的密码或密钥加密后存到云端。换手机方便，安全程度取决于密码强度，服务商被入侵时，所有人的密文集中在同一处
-- **所有设备共用一把长期密钥**（早期的 iMessage、部分企业通讯软件）：同步最简单，任何一台设备被偷，全部对话都会曝光
+- **关联设备**（Signal、WhatsApp）：每台设备各自有密钥，新设备扫描主设备上的二维码加入。隐私保护最好。Signal 在关联时可以选择把过去的消息与最近 45 天的媒体一起传过去[^signal-link]，别人骗你关联他的设备时，过去的对话也可能一起外流
+- **端对端加密的云端备份**（Signal、WhatsApp）：消息记录用只有你持有的密码或密钥加密后存到云端。两者都要自行开启，WhatsApp 没有开启时，存到 Google 或 iCloud 的备份不是端对端加密[^whatsapp-backup]。密钥遗失就无法还原，被别人取得时备份会被解开
+- **所有设备共用一把长期密钥**（部分企业通讯软件）：同步最简单，任何一台设备被偷，全部对话都会曝光
 
-Telegram 的私密聊天（Secret Chats）走相反的路，只存在参与对话的两台设备上，没有云端备份，换手机就无法带走。
+Telegram 的一般聊天、群组与频道存放在 Telegram 的服务器，不是端对端加密。只有私密聊天（Secret Chats）是端对端加密，只存在参与对话的两台设备上，换手机就无法带走[^telegram]。
 
-Signal 在 2025 年 9 月推出加密备份（Secure Backups），先在 Android 的 beta 版提供，2026 年 9 月 iOS 版上线时各平台都已提供[^1]。解开备份的是一组在你的设备上产生的 64 个字符的恢复密钥，Signal 的服务器不会取得这组密钥，遗失时 Signal 也无法替你找回。免费方案涵盖全部的文字消息与最近 45 天的媒体，更早的媒体需要每月 US$1.99 的付费方案。
+Signal 在 2025 年 9 月推出加密备份（Secure Backups），先在 Android 的 beta 版提供，2026 年 9 月 iOS 版上线时各平台都已提供[^1]。解开备份的是一组在你的设备上产生的 64 个字符的恢复密钥，Signal 的服务器不会取得这组密钥，遗失时 Signal 也无法替你找回。别人取得这组密钥时，可以读取备份并接管账号[^ic3]，保管与外流时的处理见 [Signal 的设置与群组管理](../tools/signal-guide.md#资料交给假客服之后)。免费方案涵盖全部的文字消息与最近 45 天的媒体，更早的媒体需要付费方案。存在自己设备上的备份，2026 年 9 月起也可以在 Android、iPhone 与电脑之间还原[^signal-backup]。
 
 ## iCloud 的高级数据保护
 
 iPhone 上的数据很多也同步到 iCloud。iCloud 默认使用「标准数据保护」，数据在传输与存放时都有加密，但多数数据的密钥存放在 Apple 的数据中心，Apple 可以替你解密，换新手机、从备份恢复、忘记密码时才救得回数据，也代表 Apple 有能力在依法被要求时提供[^apple-icloud]。健康数据、iCloud 钥匙串里的密码等 15 个类别，即使在标准数据保护下也是端对端加密[^apple-icloud]。
 
-标准数据保护下，iCloud 云备份不是端对端加密。备份里包含「信息」的记录，所以 iMessage 本身虽然是端对端加密，开了 iCloud 云备份，Apple 仍然有能力读取备份里的对话[^ssd-icloud]。
+标准数据保护下，iCloud 云备份不是端对端加密。备份里包含「信息」的记录，所以 iMessage 本身虽然是端对端加密，开了 iCloud 云备份，Apple 仍然有能力读取备份里的对话[^ssd-icloud]。对话的另一方使用标准的 iCloud 云备份时，你们的对话也在他的备份里，自己打开高级数据保护无法改变这一点。
 
 打开「高级数据保护」之后，端对端加密的类别增加到 25 个，包括 iCloud 云备份（含设备与「信息」的备份）、iCloud 云盘、照片与备忘录，密钥只在你的受信任设备上[^apple-icloud]。以下几项仍然不是端对端加密：
 
@@ -75,11 +75,14 @@ iPhone 上的数据很多也同步到 iCloud。iCloud 默认使用「标准数�
 
 ## LINE 与 Signal 的在地脉络 { #在地脈絡正體中文社群為何用-Signal-與-Matrix }
 
-台湾与日本最普及的通讯软件是 LINE。LINE 的端对端加密叫 Letter Sealing，2015 年以可选功能推出，2016 年扩及群组，同年起在主要的客户端默认开启，2021 年起无法手动关闭[^2]。一对一的文字、媒体与语音、视频通话都受到保护，以下几种情况只有传输加密，LINE 在司法协助请求下可以提供内容：
+台湾与日本最普及的通讯软件是 LINE。LINE 的端对端加密叫 Letter Sealing，2015 年以可选功能推出，2016 年扩及群组，同年起在主要的客户端默认开启，2021 年起无法手动关闭[^2]。一对一与 50 人以下群组的文字、媒体，以及一对一的语音、视频通话都受到保护，以下几种情况只有传输加密，LINE 的服务器可以读取[^2]：
 
 - 超过 50 人的群组
 - 有官方账号或聊天机器人加入的聊天室，从加入那一刻起的消息
 - 群组语音通话、群组视频通话与 LINE Meeting
+- OpenChat（公开聊天室）、相册里的照片与视频、记事本与 LINE AI
+
+使用 Apple 或 Google 的云端备份功能时，备份里的消息也不是端对端加密[^2]。打开网址预览时，网址会传送到 LINE 的服务器，可以在设置里关闭。
 
 LINE 的客户端不开源，密钥管理无法由第三方独立审计，metadata 也全部经过服务器。
 
@@ -96,7 +99,7 @@ LINE 的客户端不开源，密钥管理无法由第三方独立审计，metada
 
 Signal 的账号长期建立在手机号上。在中国大陆、香港、澳门、台湾办理手机号都要实名登记，消息加密得再严密，账号通过运营商的登记数据仍然对应到本人。Signal 从 2024 年起提供 username，联系人之间可以只交换 username，号码也可以设成不对任何人显示，但 Signal 的服务器上仍然记着每个账号绑定的号码[^3]。
 
-2026 年 9 月，Signal 在 Android 的 beta 版开放不需要手机号的注册方式 Signal Login，改收一笔一次性的费用（说明页写 US$2.99），目前只能通过 Google Play 付款[^4]。付款与账号之间用零知识证明切开，Signal 对不回是哪一笔付款建立了哪个账号，但付款日期仍然跟着账号存下来，Google 也留有购买记录。用手机号注册仍然免费，也仍是主要的注册方式，正式版与 iOS 的时程截至 2026 年 9 月都还没有公布。依威胁模型如何选择，见 [Signal 的设置与群组管理](../tools/signal-guide.md#不绑手机号的注册) 的〈不绑手机号的注册〉。
+2026 年 9 月，Signal 在 Android 的 beta 版开放不需要手机号的注册方式 Signal Login，改收一笔一次性的费用（说明页写 US$2.99），目前只能通过 Google Play 付款[^4]。付款与账号之间用零知识证明切开，Signal 对不回是哪一笔付款建立了哪个账号，但付款日期仍然跟着账号存下来，Google 也留有购买记录。用手机号注册仍然免费，也仍是主要的注册方式，iOS 在 2026 年 12 月的 beta 版可以登录既有的账号，还不能购买，正式版开放购买的时间没有公告。依威胁模型如何选择，见 [Signal 的设置与群组管理](../tools/signal-guide.md#不绑手机号的注册) 的〈不绑手机号的注册〉。
 
 ## 安全码的核对
 
@@ -123,8 +126,13 @@ Signal 在 2026 年 8 月推出自动密钥验证，由 App 与第三方审计�
 [^2]: [LINE Encryption Report](https://www.lycorp.co.jp/en/privacy-security/security/transparency/encryption-report/2025/){target="_blank"} - LY Corporation
 [^3]: [Keep your phone number private with Signal usernames](https://signal.org/blog/phone-number-privacy-usernames/){target="_blank"} - Signal Blog
 [^4]: [Phone Numberless Registration for Android](https://support.signal.org/hc/en-us/articles/11197884108826-Phone-Numberless-Registration-for-Android){target="_blank"} - Signal Support
-[^hk]: 香港《国安法》后的监控与言论起诉脉络见 [Internet censorship in Hong Kong](https://hongkongfp.com/2024/10/12/internet-censorship-in-hong-kong/){target="_blank"} - Hong Kong Free Press、[Hong Kong: New Security Law a Full-Scale Assault on Rights](https://www.hrw.org/news/2024/03/19/hong-kong-new-security-law-full-scale-assault-on-rights){target="_blank"} - Human Rights Watch。
+[^hk]: 香港《国安法》后的监控与言论起诉脉络见 [Internet censorship in Hong Kong](https://hongkongfp.com/2024/10/12/internet-censorship-in-hong-kong/){target="_blank"} - Hong Kong Free Press、[Hong Kong: New Security Law a Full-Scale Assault on Rights](https://www.hrw.org/news/2024/03/19/hong-kong-new-security-law-full-scale-assault-rights){target="_blank"} - Human Rights Watch。
 [^apple-icloud]: [iCloud 数据安全概览](https://support.apple.com/zh-cn/102651){target="_blank"} - Apple 支持，2026-01-08。
 [^apple-adp]: [如何打开 iCloud 高级数据保护](https://support.apple.com/zh-cn/108756){target="_blank"} - Apple 支持，2026-04-24。
 [^ssd-icloud]: [How to: Encrypt Your iPhone](https://ssd.eff.org/module/how-encrypt-your-iphone){target="_blank"} - EFF Surveillance Self-Defense，审阅日 2025-02-25。
 [^apple-uk]: [Apple can no longer offer Advanced Data Protection in the United Kingdom to new users](https://support.apple.com/en-gb/122234){target="_blank"} - Apple 支持（英国），2025-09-23。
+[^signal-link]: [A Synchronized Start for Linked Devices](https://signal.org/blog/a-synchronized-start-for-linked-devices/){target="_blank"} - Signal Blog，2025-01-27。
+[^signal-backup]: [Back to Backups: A Year in Review](https://signal.org/blog/backup-improvements/){target="_blank"} - Signal Blog，2026-09-28。
+[^ic3]: [Russian Intelligence Services Continue to Target Commercial Messaging Applications](https://www.ic3.gov/PSA/2026/PSA260626){target="_blank"} - FBI 与 CISA，2026-06-26。
+[^whatsapp-backup]: [End-to-End Encrypted Backups on WhatsApp](https://about.fb.com/news/2021/10/end-to-end-encrypted-backups-on-whatsapp/){target="_blank"} - Meta，2021 年 10 月的公告，写明属于可选功能。
+[^telegram]: [FAQ](https://telegram.org/faq){target="_blank"} - Telegram，查证日 2026-12。
