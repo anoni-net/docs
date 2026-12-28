@@ -164,7 +164,7 @@ Signal 常被用在社运、互助与工会的组织工作。大型群组如果�
 
 ### 权限与管理员
 
-创建群组时就决定好规则，比事后补救容易[^ssd-groups]：
+创建群组时，在「聊天」标签页点铅笔图标 >「新群组」（Android 显示「新建群组」），选择成员之后输入群组名称，并在同一个画面设置阅后即焚的时间。先决定好以下规则，比事后补救容易[^ssd-groups]：
 
 - **阅后即焚消息的时间**：创建群组时就设置。敏感的群组设成一天或一周，万一有成员的手机被取得，里面留下的消息也比较少
 - **权限**：点群组名称 >「权限」，可以把「添加成员」、「编辑群组信息」、「发送消息」设成「仅限管理员」。全部设成只有管理员，就成了只能看公告的频道，成员仍然可以按表情回应，讨论另外开一个小群组
@@ -203,7 +203,7 @@ Signal 常被用在社运、互助与工会的组织工作。大型群组如果�
 本页合并 EFF [Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"} 的两篇指南改写，两篇都以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans){target="_blank"} 授权：
 
 - 〈[How to: Use Signal](https://ssd.eff.org/module/how-to-use-signal){target="_blank"}〉，审阅日 2026-06-15
-- 〈[Creating and Managing Signal Groups](https://ssd.eff.org/module/creating-and-managing-signal-groups){target="_blank"}〉，审阅日 2026-04-24
+- 〈[Creating and Managing Signal Groups](https://ssd.eff.org/module/creating-and-managing-signal-groups){target="_blank"}〉，审阅日 2026-12-03
 
 改写时把两篇的设置合并成一份清单，把原文以美国社区为例的群组管理情境改成通则，并连到文档站既有的手机号、安全码与 Signal Proxy 说明。菜单名称依 Signal 官方 Android 与 iOS 源代码里的简体中文界面字符串，Android 的「隐身键盘」与两种系统的「设备本地备份」2026 年 12 月另外核对。备份的恢复密钥、链接预览的默认值、设备本地备份的支持范围三处跟原文不同，依 FBI 与 CISA 的公告、Signal 的公告与源代码改写。与原文不同之处由匿名网络社区 anoni.net 负责，不代表 EFF 的立场。
 
@@ -219,7 +219,7 @@ Signal 常被用在社运、互助与工会的组织工作。大型群组如果�
 - [社运行动者的数字准备](../scenarios/activist.md)：群组的分层与规则、成员的验证与现场通信
 
 [^ssd-signal]: [How to: Use Signal](https://ssd.eff.org/module/how-to-use-signal){target="_blank"} - EFF Surveillance Self-Defense，审阅日 2026-06-15。
-[^ssd-groups]: [Creating and Managing Signal Groups](https://ssd.eff.org/module/creating-and-managing-signal-groups){target="_blank"} - EFF Surveillance Self-Defense，审阅日 2026-04-24。
+[^ssd-groups]: [Creating and Managing Signal Groups](https://ssd.eff.org/module/creating-and-managing-signal-groups){target="_blank"} - EFF Surveillance Self-Defense，审阅日 2026-12-03。
 [^signal-login-forum]: [Beta feedback for the upcoming Android 8.28 release](https://community.signalusers.org/t/beta-feedback-for-the-upcoming-android-8-28-release/76457){target="_blank"} - Signal Community Forum，2026-09-16 的公告与讨论串。
 [^signal-login-support]: [Phone Numberless Registration for Android](https://support.signal.org/hc/en-us/articles/11197884108826-Phone-Numberless-Registration-for-Android){target="_blank"} - Signal Support。
 [^signal-login-server]: 付款日期以凭证到期日的形式跟账号一起存进数据库，见 [LoginPurchaseManager.java](https://github.com/signalapp/Signal-Server/blob/main/service/src/main/java/org/whispersystems/textsecuregcm/subscriptions/LoginPurchaseManager.java){target="_blank"} 与 [Accounts.java](https://github.com/signalapp/Signal-Server/blob/main/service/src/main/java/org/whispersystems/textsecuregcm/storage/Accounts.java){target="_blank"} - signalapp/Signal-Server，2026-09 查证。
