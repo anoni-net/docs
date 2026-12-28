@@ -52,7 +52,7 @@ VPN 做不到的事：
 - **所有權不透明**：很多看似獨立的品牌同屬一家母集團。Kape Technologies 同時擁有 ExpressVPN、CyberGhost、Private Internet Access 等 VPN 品牌與多個 VPN 評測網站[^kape]，等於同時當球員與裁判。NordVPN 與 Surfshark 在 2022 年併進同一個母集團 Nord Security[^nord]。所有權集中不代表這些服務一定不安全，但「我比較了好幾家才選」的安全感，可能只是同一家公司的不同招牌。
 - **免費 VPN 的商業模式**：免費 VPN 要從別處賺錢。2016 年一份分析 Google Play 上 283 個 VPN App 的學術研究發現，38% 被多家防毒引擎標記含某種惡意程式、18% 完全不加密流量、84% 會洩漏 IPv6 流量，且 75% 內嵌第三方追蹤函式庫[^free-vpn]。這份研究是 2016 年的資料，但免費 VPN 靠使用者資料或廣告獲利的商業模式，至今沒有改變。要免費又可信，看後面非營利導向的選項。
 - **付款會留下身分軌跡**：用綁定真實姓名的信用卡訂閱 VPN，等於在業者那裡留下這個帳號是誰的對應。真的要把匿名性算進威脅模型，付款方式（現金，或 Monero 這種設計上難以追蹤金流的加密貨幣）跟註冊時要不要 email 一樣重要。註冊用的 email 若跟其他敏感服務共用，帳號之間會被串連，建議用獨立 email 加上 [密碼管理器](./password-manager.md) 隔離。
-- **連線洩漏**：就算開了 VPN，真實 IP 還是可能從幾個縫隙漏出去。常見的是 DNS 查詢（把網址轉成 IP 的查詢）沒走進 VPN 隧道、IPv6（較新的 IP 位址格式）流量沒被隧道接管、瀏覽器的 WebRTC（瀏覽器做即時通訊用的連線技術）直接暴露本機 IP。一個合格的 VPN 客戶端應具備 kill switch（VPN 斷線時立刻切斷所有流量的開關），避免 VPN 中斷的瞬間真實 IP 暴露。裝好後值得用線上 leak test 工具實測一次，怎麼測見最後的常見問題。
+- **連線洩漏**：就算開了 VPN，真實 IP 還是可能從幾個縫隙漏出去。常見的是 DNS 查詢（把網址轉成 IP 的查詢）沒走進 VPN 隧道、IPv6（較新的 IP 位址格式）流量沒被隧道接管、瀏覽器的 WebRTC（瀏覽器做即時通訊用的連線技術）直接暴露本機 IP。一個合格的 VPN 客戶端應具備 kill switch（VPN 斷線時立刻切斷所有流量的開關），避免 VPN 中斷的瞬間真實 IP 暴露。Android 上的 kill switch 擋不住惡意 App。2026 年公開的兩個 Android 漏洞，讓裝置上的惡意 App 可以把流量送到 VPN 以外，開啟系統裡封鎖非 VPN 連線的設定也一樣。所有 VPN App 都受影響，公開時 Google 沒有修補的計畫[^android-leak]，所以只安裝信任的 App。裝好後值得用線上 leak test 工具實測一次，怎麼測見最後的常見問題。
 - **在審查國使用 VPN 本身就是風險**：在強審查地區，VPN 流量會被 DPI（深度封包檢測，逐筆分析連線判斷是否放行的技術）辨識出來、進而封鎖，使用本身甚至可能違法。緬甸 2025 年 1 月通過、7 月生效的 Cybersecurity Law 把未經授權提供 VPN 服務入罪化，最高可判 1 至 6 個月徒刑或併科罰款、並具域外效力。法律主要針對未授權的 VPN 服務提供者，個人使用是否適用仍有疑義[^myanmar]。中國的法規禁止個人自行使用其他通道連上國際網路，有個人被罰款的案例，2025 年底官方也公開示警翻牆會被究責[^china]（見 [網路封鎖的手法與繞過方式](../basics/network-censorship.md#繞過工具本身的風險)）。這些地方需要具備混淆（obfuscation，把 VPN 流量偽裝成一般 HTTPS）功能的方案，各地詳情見後面的地區章節與 [亞洲出差與研討會的數位準備](../scenarios/asia-travel.md)。
 - **把 VPN 當匿名工具是最危險的誤解**：VPN 提供的是隱私（內容加密、遮蔽 IP）。要匿名請用 Tor。把 VPN 當匿名工具用於高風險情境，等於把自身安全完全託付給一家公司的誠信紀錄。
 
@@ -74,14 +74,14 @@ VPN 做不到的事：
 
 | 服務 | 司法管轄 | 經稽核 no-log | 所有權透明 | 匿名註冊/付款 | 混淆能力 | 開源 |
 |------|---------|--------------|-----------|--------------|---------|------|
-| Mullvad | 瑞典 | 是 | 高 | 無需 email，現金、Monero、BTC | 有（Shadowsocks 橋接） | 是 |
+| Mullvad | 瑞典 | 是 | 高 | 無需 email，現金、Monero、BTC | 有（Shadowsocks、QUIC、LWO） | 是 |
 | Proton VPN | 瑞士 | 是 | 高 | BTC、現金 | 有（Stealth 協定） | 是 |
 | IVPN | 直布羅陀 | 是 | 高 | Monero、現金、BTC | 有（V2Ray） | 是 |
-| Riseup VPN、CalyxVPN | 非營利維護 | 不記錄（非營利） | 高 | 免費，限人權社群 | 有限 | 是（LEAP/Bitmask） |
+| Riseup VPN | 非營利維護 | 不記錄（非營利） | 高 | 免費，不需帳號 | 有限 | 是（LEAP/Bitmask） |
 | (對照) ExpressVPN | 英屬維京群島 | 是 | 低（Kape 集團） | BTC | 有（自動混淆） | 僅協定開源（Lightway） |
 | (對照) NordVPN、Surfshark | 巴拿馬、荷蘭 | 是 | 中（同屬 Nord Security） | 加密貨幣 | 有 | 部分 |
 
-主流商用服務多半也做過稽核，速查表把區別放在所有權透明、匿名註冊與付款、開源這幾欄。查證日 `2026-06`。VPN 的所有權、稽核結果、各地法規都可能隨時變動，最新狀態以各家稽核報告與當地現行規定為準，也可參考 [Privacy Guides](https://www.privacyguides.org/zh-TW/vpn/){target="_blank"} 這類非商業索引的更新。
+主流商用服務多半也做過稽核，速查表把區別放在所有權透明、匿名註冊與付款、開源這幾欄。查證日是 `2026-12`，兩列對照是 `2026-06`。VPN 的所有權、稽核結果、各地法規都可能隨時變動，最新狀態以各家稽核報告與當地現行規定為準，也可參考 [Privacy Guides](https://www.privacyguides.org/zh-TW/vpn/){target="_blank"} 這類非商業索引的更新。
 
 ### 混淆能力為什麼越來越重要
 
@@ -91,29 +91,29 @@ VPN 做不到的事：
 
 各家產品頁的行銷名稱各有不同，本質都是混淆技術，以下幾個關鍵詞都指向同一件事：
 
-- Shadowsocks、v2ray 類的橋接（Mullvad 提供 Shadowsocks）
+- Shadowsocks、V2Ray、QUIC 類的混淆（Mullvad 在 App 的 Anti-censorship 設定裡提供 Shadowsocks、QUIC 與 LWO）
 - 把 WireGuard 包進 TLS 的偽裝（Proton VPN 的 Stealth）
 - 各家自有名稱：ExpressVPN 的自動混淆、NordVPN 的 NordWhisper、Surfshark 的 Camouflage Mode、Astrill 的 StealthVPN
 
 兩點提醒。第一，強審查系統會主動探測（active probing，主動連向可疑伺服器、測試它是不是 VPN 或 proxy，中國的防火長城就會這樣做），耐得住探測的混淆才頂得住。第二，混淆沒有一勞永逸，審查方會持續更新偵測，今天能用的協定下個月可能就被封，所以要備兩種以上並在出發前實際測試（詳情見後面的地區章節）。若混淆協定也遭封鎖，可改用 Tor 的 WebTunnel 或 Snowflake 橋接作為備援（設定方式見 [Tor Browser 的橋接設定](./tor-browser-advanced.md#連線Connection-Assist-與橋接)）。
 
-下面五個服務都符合上述準則，照你的威脅模型挑一個就好。沒有特別技術背景、預算有限的話，從 Proton VPN 的免費方案或 Mullvad 開始最簡便。前三家都有 iOS 與 Android 的官方 app，從官方網站或正規的 App 商店下載，不要用來路不明的免費 VPN App。
+下面先列出符合上述準則的四個服務，照你的威脅模型挑一個即可。沒有特別技術背景、預算有限的話，從 Proton VPN 的免費方案或 Mullvad 開始最簡便。前三家都有 iOS 與 Android 的官方 app，從官方網站或正規的 App 商店下載，不要用來路不明的免費 VPN App。
 
 ### Mullvad
 
-[Mullvad](https://mullvad.net/){target="_blank"} 註冊不需要 email，付款接受現金郵寄與 Monero，前面提到的瑞典警方搜索案例就是它 no-log 的實證。適合把匿名性算進威脅模型的人，以及要一個經得起搜索的服務的記者與組織。限制是已經移除 port forwarding，解串流地理限制的能力也不強。
+[Mullvad](https://mullvad.net/){target="_blank"} 註冊不需要 email，付款接受現金郵寄與 Monero，前面提到的瑞典警方搜索案例就是它 no-log 的實證。適合把匿名性算進威脅模型的人，以及要一個經得起搜索的服務的記者與組織。限制是已經移除 port forwarding，解串流地理限制的能力也不強。在中國，Mullvad 位於亞洲的伺服器多數被封鎖，官方建議改連美國的伺服器並開啟混淆[^mullvad-cn]，出發前先把設定改好並測試。
 
 ### Proton VPN
 
-[Proton VPN](https://protonvpn.com/){target="_blank"} 有不限流量的免費方案，加上把 WireGuard 包進 TLS、用來穿越 DPI 封鎖的 Stealth 協定[^stealth]，適合預算有限、或在審查地區需要混淆的人。免費方案的伺服器國家與速度受限，Stealth 到中國這類地方仍要出發前實測，不能當成確定能用。
+[Proton VPN](https://protonvpn.com/){target="_blank"} 有不限流量的免費方案，加上把 WireGuard 包進 TLS、用來穿越 DPI 封鎖的 Stealth 協定[^stealth]，適合預算有限、或在審查地區需要混淆的人。免費方案可選的國家較少，Stealth 到中國這類地方仍要出發前實測，不能當成確定能用。
 
 ### IVPN
 
 [IVPN](https://www.ivpn.net/){target="_blank"} 接受 Monero 與現金、支援多跳，每年由 Cure53 稽核，刻意不做聯盟行銷與限時促銷，適合重視透明與稽核紀錄的進階使用者。沒有免費方案，WireGuard 與 OpenVPN 被擋的地方，可以打開內建的 V2Ray 混淆[^pg]。
 
-### Riseup VPN、CalyxVPN
+### Riseup VPN { #Riseup-VPNCalyxVPN }
 
-[Riseup VPN](https://riseup.net/en/vpn){target="_blank"} 與 CalyxVPN 由非營利組織免費提供給人權與社運社群，不記錄使用者 IP，適合預算有限的行動者。容量、速度與混淆能力都有限，當日常的基本隱私夠用，高敏感的匿名仍要走 Tor。Riseup 的服務定位在認同其使命的行動者社群，使用前先了解。
+[Riseup VPN](https://riseup.net/en/vpn){target="_blank"} 由非營利組織 Riseup 免費提供，安裝之後就可以使用，不需要註冊帳號，也不記錄使用者的 IP[^riseup]，適合預算有限的行動者。官網提供 Android、Windows、macOS 與 Linux 版，並說明這項服務仍屬實驗性質、靠使用者捐款維持。容量、速度與混淆能力都有限，當日常的基本隱私夠用，高敏感的匿名仍要走 Tor。同樣由非營利組織經營的 CalyxVPN，2026 年 5 月公告正在重建維護的人力與設備[^calyx]，恢復之前不建議使用。
 
 ### 主流商用服務（ExpressVPN、NordVPN、Surfshark 等）
 
@@ -167,7 +167,7 @@ VPN 在某地能不能用沒有全球通用答案，會隨地區與時間變。�
 - **出發前就裝好並連線測試一次**。審查嚴的地方，App 商店與 VPN 官網本身可能連不上，落地才下載通常來不及。
 - **備兩種以上連線方式**。單一協定常被封，強封鎖地（中國、緬甸）要用有混淆的方案，標準 WireGuard、OpenVPN 可能幾秒就被擋。
 - **判斷是否需要混淆**。一般地區用標準協定即可，強審查地才需要 Stealth、Shadowsocks 這類偽裝。
-- **開啟 kill switch**，避免切換網路或 VPN 掉線的瞬間短暫暴露真實 IP。
+- **開啟 kill switch**，避免切換網路或 VPN 掉線的瞬間短暫暴露真實 IP。Android 上另外要移除不信任的 App，因為惡意 App 可以繞過 kill switch（見[連線洩漏](#VPN-的具體風險)）。
 
 審查國的額外風險：
 
@@ -190,7 +190,7 @@ VPN 在某地能不能用沒有全球通用答案，會隨地區與時間變。�
 
 港澳與中國的脈絡不同，正體中文使用者在當地工作或往返時要分開評估，不要把台灣這種寬鬆環境的使用習慣直接套用。
 
-- **香港**：VPN 合法、沒有防火長城等級的全面封鎖，但屬於灰色地帶。2020 年《國安法》後，警方依第 43 條要求 ISP 以 DNS 竄改封鎖特定網站，HKChronicles、Hong Kong Watch 等都被封過。2024 年《維護國家安全條例》，加上 2026 年 3 月生效、屬 2020 年《國安法》實施細則修訂的解密義務（調查國安案件時可要求被調查人交出裝置密碼，一般須法院手令，官方另表示緊急情況下可不經手令[^hk-decrypt]，拒絕最高一年徒刑），讓裝置搜查與監控的法律基礎大幅收緊。VPN 合法不等於安全，記者與人權工作者要把國安監控與選擇性封鎖當成實質風險[^hk]。
+- **香港**：VPN 合法、沒有防火長城等級的全面封鎖，但屬於灰色地帶。2020 年《國安法》後，警方依第 43 條要求 ISP 以 DNS 竄改封鎖特定網站，HKChronicles、Hong Kong Watch 等都被封過。2024 年《維護國家安全條例》，加上 2026 年 3 月生效、屬 2020 年《國安法》實施細則修訂的解密義務（調查國安案件時，警方可以要求被調查的人，以及裝置的持有人、使用者與知道密碼的人交出密碼，同事與家人也可能被要求。一般須法院手令，官方另表示緊急情況下可不經手令[^hk-decrypt]。拒絕最高罰款 10 萬港元與監禁一年，提供虛假資料最高罰款 50 萬港元與監禁三年），讓裝置搜查與監控的法律基礎大幅收緊。VPN 合法不等於安全，記者與人權工作者要把國安監控與選擇性封鎖當成實質風險[^hk]。
 - **澳門**：VPN 合法、無系統性封鎖，屬於受規範。《網絡安全法》（第 13/2019 號）要求電信實名登記，另有打擊電腦犯罪法的修法（第 4/2020 號）要求 ISP 留存可把連線追溯到具體用戶的對應紀錄至少一年[^macau]。連線本身會被長期記錄，敏感任務要把這點算進去。
 - **中國**：有防火長城，法規禁止個人自行使用其他通道連上國際網路，有個人被罰款的案例。細節見前面的審查國風險段，逐地狀況見 [亞洲出差與研討會的數位準備](../scenarios/asia-travel.md)。
 
@@ -240,7 +240,11 @@ VPN 在某地能不能用沒有全球通用答案，會隨地區與時間變。�
 [^torvpn-intro]: [Tor VPN Threat Model](https://support.torproject.org/tor-vpn/security/threat-model/){target="_blank"} - Tor Project 官方支援文件（每個 app 獨立 circuit 與信任模型）
 [^torvpn-beta]: [Tor VPN Beta: What we've learned building our own VPN for Android from scratch](https://blog.torproject.org/tor-vpn-beta/){target="_blank"} - Tor Project 官方部落格（2026-09-09）
 [^torvpn-orbot]: [What's the difference between TorVPN and Orbot](https://forum.torproject.org/t/whats-the-difference-between-torvpn-and-orbot/21204){target="_blank"} - Tor Project 官方論壇（社群討論）。Orbot 底層為 C-tor，見 [orbot-android](https://github.com/guardianproject/orbot-android){target="_blank"} - Guardian Project
-[^hk]: 香港封鎖案例與法律依據見 [Websites blocked in Hong Kong](https://hongkongfp.com/2024/10/12/internet-censorship-in-hong-kong/){target="_blank"} - Hong Kong Free Press。2026 年 3 月解密義務見 [Hong Kong introduces new requirement for national security suspects to hand over passwords](https://hongkongfp.com/2026/03/23/hong-kong-introduces-offence-requiring-national-security-suspects-to-hand-over-passwords/){target="_blank"} - HKFP。2024《維護國家安全條例》（基本法 23 條立法）見 [Hong Kong: New Security Law a Full-Scale Assault on Rights](https://www.hrw.org/news/2024/03/19/hong-kong-new-security-law-full-scale-assault-on-rights){target="_blank"} - Human Rights Watch。自由度評級見 [Hong Kong: Freedom in the World 2026](https://freedomhouse.org/country/hong-kong/freedom-world/2026){target="_blank"} - Freedom House（Freedom on the Net 未獨立評估香港，網路自由併入此報告）
+[^hk]: 香港封鎖案例與法律依據見 [Websites blocked in Hong Kong](https://hongkongfp.com/2024/10/12/internet-censorship-in-hong-kong/){target="_blank"} - Hong Kong Free Press。2026 年 3 月解密義務見 [Hong Kong introduces new requirement for national security suspects to hand over passwords](https://hongkongfp.com/2026/03/23/hong-kong-introduces-offence-requiring-national-security-suspects-to-hand-over-passwords/){target="_blank"} - HKFP。2024《維護國家安全條例》（基本法 23 條立法）見 [Hong Kong: New Security Law a Full-Scale Assault on Rights](https://www.hrw.org/news/2024/03/19/hong-kong-new-security-law-full-scale-assault-rights){target="_blank"} - Human Rights Watch。自由度評級見 [Hong Kong: Freedom in the World 2026](https://freedomhouse.org/country/hong-kong/freedom-world/2026){target="_blank"} - Freedom House（Freedom on the Net 未獨立評估香港，網路自由併入此報告）
 [^hk-decrypt]: [‘False, misleading’: Gov’t denies claims police can demand passwords on street under new national security rules](https://hongkongfp.com/2026/03/26/false-misleading-security-chief-denies-claims-police-can-demand-passwords-on-street-under-new-national-security-rules/){target="_blank"} - Hong Kong Free Press，2026 年 3 月 26 日。保安局局長鄧炳強表示，警方要求涉危害國家安全者交出手機密碼，須先取得法院手令並提出國家安全理由。署理律政司司長張國鈞補充，在罪行迫在眉睫且明顯、來不及聲請手令的極端例外情況下可不經手令。查證日 2026-09。
-[^macau]: [Macau Cybersecurity Law](https://www2.deloitte.com/cn/en/pages/risk/articles/macau-cybersecurity-law.html){target="_blank"} - Deloitte China。ISP 留存 NAT 對應紀錄一年見 [Amendments to Macau's law combating cyber crime](https://www.ibanet.org/article/66791638-131e-4bac-8077-4301eb0d6fcf){target="_blank"} - International Bar Association
+[^macau]: [Prepaid card users should complete the Real Name Registration](https://www.gov.mo/en/news/123913/){target="_blank"} - 澳門特別行政區政府。ISP 留存 NAT 對應紀錄一年見 [Amendments to Macau's law combating cyber crime](https://www.ibanet.org/article/66791638-131e-4bac-8077-4301eb0d6fcf){target="_blank"} - International Bar Association
 [^ios-tor]: iOS 官方推薦 Onion Browser 見 [Tor Project download page](https://www.torproject.org/download/){target="_blank"} - Tor Project。搭配 Orbot 強化防漏的建議見 [Onion Browser Review](https://www.privacyguides.org/articles/2024/09/18/onion-browser-review/){target="_blank"} - Privacy Guides
+[^android-leak]: [Any app on recent Android versions can leak certain traffic](https://mullvad.net/en/blog/any-app-on-recent-android-versions-can-leak-certain-traffic){target="_blank"} - Mullvad，2026-05-12，以及[Another way to leak traffic on Android has been discovered](https://mullvad.net/en/blog/another-way-to-leak-traffic-on-android-has-been-discovered){target="_blank"} - Mullvad，2026-09-10。GrapheneOS 已修補第一個漏洞。
+[^mullvad-cn]: [Connecting to Mullvad VPN from restrictive locations](https://mullvad.net/en/help/connecting-to-mullvad-vpn-from-restrictive-locations){target="_blank"} - Mullvad 說明頁，查證日 2026-12。
+[^riseup]: [Riseup VPN](https://riseup.net/en/vpn){target="_blank"} - Riseup，查證日 2026-12。
+[^calyx]: [CalyxOS progress update](https://calyxos.org/news/2026/05/04/calyxos-progress-update-4/){target="_blank"} - CalyxOS，2026-05-04。
