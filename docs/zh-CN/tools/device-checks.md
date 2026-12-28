@@ -176,7 +176,7 @@ reviewed:
 |---|---|
 | [集会与行动现场](../scenarios/activist.md) | 现场常常需要保持联系，不能整天关机，改用快速锁定，并事先约好失联时的处理 |
 | [出差与出入境](../scenarios/asia-travel.md) | 查验的法规逐地不同，规避工具要在出发前装好 |
-| [选举观察](../scenarios/election-observer.md) | 台湾投票期间不能带未关机的手机进投票所 |
+| [选举观察](../scenarios/activist.md#台湾投开票所的手机规定) | 台湾投票期间不能带未关机的手机进投票所 |
 | [记者](../scenarios/journalist.md) | 设备里的数据会牵连消息来源，来源的真名与代号对应表不要带出门 |
 | [LGBTQ+ 与性少数](../scenarios/lgbtq.md) | 部分国家把同性亲密行为入罪，手机里的交友 App 与相关内容可能让你被拘留 |
 | [学生](../scenarios/students.md) | 书包的检查与手机的保管，依当地教育主管机关的规定与校规 |

@@ -51,14 +51,7 @@ icon: material/account-group-outline
 
     ---
 
-    動員前、行動現場、行動之後與跨組織協作的準備，有固定會址的教會、協會與 NGO 同樣適用。
-
-- :material-vote-outline:{ .lg .middle } **[選舉觀察員的自保](./election-observer.md)**
-
-    ---
-
-    本地投開票所志工與跨境國際任務的準備差異、現場記錄的 metadata，以及裝置被扣押時的應對。
-
+    動員前、行動現場、行動之後與跨組織協作的準備，有固定會址的教會、協會與 NGO 同樣適用。選舉觀察的手機規定與紀錄也在這一頁。
 
 </div>
 
@@ -131,7 +124,6 @@ icon: material/account-group-outline
     ---
 
     斷網分四級的判斷方式、中斷前要完成的準備，以及恢復連線那一刻的風險。
-
 
 </div>
 ## 如何參與

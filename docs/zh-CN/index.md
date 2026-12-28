@@ -51,7 +51,7 @@ hide:
     [记者](./scenarios/journalist.md)
     [揭弊者](./scenarios/whistleblower.md)
     [社运行动者](./scenarios/activist.md)
-    [选举观察员](./scenarios/election-observer.md)
+    [选举观察员](./scenarios/activist.md#选举观察)
 
 - **你的生活处境**
 

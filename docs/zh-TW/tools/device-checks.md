@@ -168,7 +168,7 @@ reviewed:
 |---|---|
 | [集會與行動現場](../scenarios/activist.md) | 現場常常需要保持聯絡，不能整天關機，改用快速鎖定，並事先約好失聯時的處理 |
 | [出差與出入境](../scenarios/asia-travel.md) | 查驗的法規逐地不同，規避工具要在出發前裝好 |
-| [選舉觀察](../scenarios/election-observer.md) | 台灣投票期間不能帶未關機的手機進投票所 |
+| [選舉觀察](../scenarios/activist.md#台灣投開票所的手機規定) | 台灣投票期間不能帶未關機的手機進投票所 |
 | [記者](../scenarios/journalist.md) | 裝置裡的資料會牽連消息來源，來源的真名與代號對應表不要帶出門 |
 | [LGBTQ+ 與性少數](../scenarios/lgbtq.md) | 部分國家把同性親密行為入罪，手機裡的交友 App 與相關內容可能讓你被拘留 |
 | [學生](../scenarios/students.md) | 書包的檢查與手機的保管，依教育部的注意事項與校規 |

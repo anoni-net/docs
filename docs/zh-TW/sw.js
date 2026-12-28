@@ -257,7 +257,7 @@ const CORE_PAGES_ZH = [
   // 依這個判準，這次移除了 scenarios 的 journalist、activist、lgbtq。揭弊者本人
   // 的行動準備清單原本放在 taiwan/whistleblower-law，2026-12 法規分析搬到社群首頁
   // 之後，個人段落改寫成 scenarios/whistleblower，同樣依這條判準不收。
-  // domestic-violence、election-observer 等頁本來就不在清單裡，同樣不要加。
+  // domestic-violence 等頁本來就不在清單裡，同樣不要加。
   //
   // 旅行類保留：讀者是「任何出國的人」，不指向特定受威脅身分。
   // tools/device-checks 同理保留：出國、集會、採訪與學生共用同一份，不鎖定身分。
@@ -305,7 +305,7 @@ const CORE_PAGES_ZH = [
 //
 // 身分敏感度的判準與理由見 CORE_PAGES_ZH 上方那段長註解，新增頁面時照那個問，
 // 不要只看它放在哪個資料夾。依那條判準，這裡排除了 scenarios 的 journalist、
-// activist、lgbtq、domestic-violence、election-observer、mainland-speech、
+// activist、lgbtq、domestic-violence、mainland-speech、
 // singapore-malaysia-speech、whistleblower（nonprofit-anonymous-donation 2026-12 搬到社群首頁）。
 const CORE_PAGES_EN = [
   "",
