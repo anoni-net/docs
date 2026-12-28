@@ -23,7 +23,7 @@ icon: material/compass-outline
 
 - [:material-account-group-outline: 场景](../scenarios/index.md)
 
-    特定角色或情境的应用：一般人的日常基线、记者、揭弊者、社运参与者、选举观察员、LGBTQ+ 与性少数、家暴幸存者、家长与学生、出差与跨境、网络中断，以及在中国大陆的公开平台发声。
+    依你的处境查对照表，找到先做的准备，以及跟一般做法不同的地方。
 
 </div>
 

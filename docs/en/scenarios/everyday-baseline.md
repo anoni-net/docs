@@ -193,18 +193,9 @@ The figures cited here are Taiwanese because that is where this site is based. T
 
 ## When to raise your standard
 
-The baseline above assumes no specific adversary. When one of the following becomes true, the threat model has changed and the corresponding page applies.
+This page is not enough if a particular person is watching or tracking you, or if your work, identity or location makes you more likely to be a target. Look for your row in [the table of situations](./index.md#Available-now). It shows what to do first and what differs from the usual advice, for example if someone offers you inside information, or for whistleblowing, protests, coming out, election observation, anonymous donations and travel. If you plan to post where the state polices online speech, see [regional supplements](./index.md#By-where-you-speak).
 
-| Situation | Where to go |
-|---|---|
-| You start working on sensitive material, or someone offers you internal information | [journalists and source protection](./journalist.md) |
-| You join organized action or attend protests | [activists and protest digital safety](./activist.md) |
-| A partner or family member monitors your devices and location | [domestic violence and tech-enabled abuse](./domestic-violence.md) (outline; full text in progress) |
-| You need to control the pace of disclosure, or use the internet under family monitoring | [LGBTQ+ and sexual minorities](./lgbtq.md) |
-| You are observing an election or recording at a polling station | [election observation](./activist.md#Election-observation) |
-| You want to donate anonymously, or design a donation channel for an organization | [choosing a donation channel](../basics/payments-anonymity.md#Choosing-a-channel-when-you-donate); for organizations, [anonymous donation channels](https://anoni.net/en/join/payments-research/nonprofit-donation/){target="_blank"} |
-| You are traveling to a jurisdiction with border device searches | [cross-border travel and device searches in Asia](./asia-travel.md), and its [briefing prompts for any destination](./asia-travel.md#ai-briefing) |
-| You plan to post publicly where the state polices online speech | [posting on mainland Chinese platforms](./mainland-speech.md), [speaking online from Singapore and Malaysia](./singapore-malaysia-speech.md) |
+If a partner or relative is controlling, or checks your devices and location, do not change any settings yet. Read [domestic violence and tech-enabled abuse](./domestic-violence.md) on a device they cannot reach. In immediate danger, call the police first; see [emergency help](../help/index.md).
 
 ## Where to go from here
 
