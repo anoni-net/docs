@@ -81,7 +81,7 @@ The advice on photos and video follows EFF and the Freedom of the Press Foundati
 
 - [Metadata, and why it matters](../basics/metadata.md): what the details around a file or message reveal
 - [Preparing for a device to be searched or taken](./device-checks.md): moving files off your phone before you go out
-- [Election observer self-protection](../scenarios/election-observer.md): when to keep metadata as proof
+- [Election observation](../scenarios/activist.md#Location-and-time-in-your-records): when to keep metadata as proof
 
 [^ssd-protest]: [Attending a Protest](https://ssd.eff.org/module/attending-protest){target="_blank"}, EFF Surveillance Self-Defense, reviewed 26 June 2026.
 [^fpf]: [Everything you wanted to know about media metadata, but were afraid to ask](https://freedom.press/digisec/blog/everything-you-wanted-know-about-media-metadata-were-afraid-ask/){target="_blank"}, Freedom of the Press Foundation.

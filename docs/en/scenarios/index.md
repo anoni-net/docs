@@ -53,14 +53,7 @@ Start from the shared baseline, then pick the pages that match your role and sit
 
     ---
 
-    A regional companion to EFF's protest guide: real-name SIMs, border device searches, coordination metadata, and venue details.
-
-- :material-vote-outline:{ .lg .middle } **[Election observer self-protection](./election-observer.md)**
-
-    ---
-
-    Device prep, secure reporting, seized-device exposure, harassment, and cross-border accreditation.
-
+    A regional companion to EFF's protest guide: real-name SIMs, border device searches, coordination metadata, venue details, and election observation.
 
 </div>
 
@@ -133,7 +126,6 @@ Start from the shared baseline, then pick the pages that match your role and sit
     ---
 
     Four levels of outage, what to finish beforehand, and the risks in the moment connectivity returns.
-
 
 </div>
 ## :material-help-circle-outline: How to suggest a scenario

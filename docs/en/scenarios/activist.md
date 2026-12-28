@@ -1,6 +1,6 @@
 ---
 title: Activists and protest digital safety
-description: Protest and mobilization digital safety is well covered by EFF in several regional languages; this page adds the Asia-Pacific delta and points you to the canonical guide.
+description: Protest and mobilization digital safety is well covered by EFF in several regional languages; this page adds the Asia-Pacific delta and points you to the canonical guide. Also covers election observation.
 icon: material/bullhorn-outline
 ---
 
@@ -10,7 +10,7 @@ Digital preparation for protests and mobilization, what to bring, what to leave 
 
 !!! info "We point outward on this one"
 
-    EFF's [Attending a Protest](https://ssd.eff.org/module/attending-protest){target="_blank"} is the reference we use, available in Thai, Vietnamese, and Burmese among other languages. The [Digital First Aid Kit](https://digitalfirstaid.org/){target="_blank"} and Security in a Box cover the same ground with regional translations. We don't reproduce that work; this page is the regional delta.
+    EFF's [Attending a Protest](https://ssd.eff.org/module/attending-protest){target="_blank"} is the reference we use, available in Thai, Vietnamese, and Burmese among other languages. The [Digital First Aid Kit](https://digitalfirstaid.org/){target="_blank"} and Security in a Box cover the same ground with regional translations. We don't reproduce that work; this page is the regional delta. For watching a count or joining an observation mission, go to [election observation](#Election-observation).
 
 ## The Asia-Pacific delta
 
@@ -30,6 +30,46 @@ Everything in the delta above still applies, but Hong Kong sits in a different r
 
 Local organizations that once absorbed this kind of risk, the Civil Human Rights Front and the Hong Kong Confederation of Trade Unions among them, dissolved under pressure in 2021. Treat "there's a local group that handles this" as no longer reliably true, and route to international organizations instead: [Reporters Without Borders](https://rsf.org/en){target="_blank"}, the [Committee to Protect Journalists](https://cpj.org/){target="_blank"}, the [Access Now Digital Security Helpline](https://www.accessnow.org/help/){target="_blank"} (24/7, multilingual), and [Citizen Lab](https://citizenlab.ca/){target="_blank"} for device forensics.
 
+## Election observation
+
+!!! warning "Do not use this section to observe elections in Hong Kong"
+
+    Since Hong Kong changed its electoral system in 2021, candidates have to pass a vetting committee before they can stand, and the opposition is effectively shut out[^hk-election]. Any independent observation or monitoring there as a member of civil society, alone or in a group, may be treated as foreign interference. That is our reading of how the offences are written, and we have found no public prosecution for it. To follow elections in Hong Kong, read the reports that international organizations have already published instead of observing yourself.
+
+If you watch a count, or serve as an accredited poll watcher, openly and lawfully where you live, you rarely need to hide who you are. That does not hold where observing itself draws hostility. Check the local rules on phones and filming first. If you are observing in another country, also read [observing abroad](#Observing-abroad).
+
+### Phones at polling places in Taiwan
+
+- **While voting is under way**: nobody except officials on duty may bring a phone, or anything else that can film, into a polling station unless it is powered off. The fine is NT$30,000 to NT$300,000[^tw-recall]
+- **During the count**: the public can watch from the viewing area and may take photos and video. Do not use a flash or extra lighting, let yourself or your equipment cross out of the viewing area, block anyone's view, disrupt the count, or point your camera at particular staff[^tw-cec]
+- **Reporting results**: the results sheet is posted at the door after the count[^tw-recall]. A photo of it is more reliable than notes taken by ear
+- **Poll watchers**: a candidate or party nominates them, or in a recall the lead petitioner and the person facing recall, and the election commission appoints them[^tw-recall]. Ask at the briefing whether you may use a phone on duty
+
+### Location and time in your records
+
+Check first that you are allowed to take the picture. In Taiwan, follow the rules above. Elsewhere, look up the law on photographing polling places and voters.
+
+The time and place in a photo can prove when and where a violation happened. They can also help someone find the people in it, so decide by what the photo shows:
+
+| What it shows | What to do |
+|---|---|
+| An empty ballot box, a posted results sheet, a queue where nobody can be recognized | Keep the time and location, and leave the original untouched |
+| Election staff, voters or other observers who could be harmed if identified | Avoid faces and name tags when you shoot. Remove the location and time and cover faces and name tags in any copy you hand over (see [before you hand over files and photos](../tools/share-files.md)). Move the original to an encrypted computer or drive soon after you leave, then delete it from the phone |
+
+In written notes, use a role or code such as "observer, station 4" unless the name itself matters. Record counts and incidents on the mission's own form, not across chat messages. Agree with the mission before you go on how long group messages are kept and which records must be preserved. Once a legal case is likely, ask a lawyer before you delete anything.
+
+### Observing abroad
+
+Accreditation asks for your name, passport and organization, so the host government probably knows who you are already. Your preparation is mainly about protecting the people who give you information:
+
+- **Devices**: follow [preparing for a device to be searched or taken](../tools/device-checks.md), and check [the rules at your destination](./asia-travel.md). What happens if you refuse to unlock a phone depends on your nationality and the place, so ask the mission to explain it before you leave
+- **Reporting**: follow the mission's security plan. Agree on a main and a backup channel, how often to report, and who acts if you go silent (see [a contact plan](../tools/contact-plan.md)). Some governments cut the internet around elections, so also read [preparing for a network shutdown](./shutdown.md)
+- **Names**: the members of a mission's group chat are a list of its observers. Where the risk is high, use smaller groups and leave the full list with whoever is responsible for it
+- **Harassment**: nonpartisan citizen observers face growing harassment and violence[^gndem]. Save any threatening messages and tell the mission, so that the organization can respond publicly
+- **If you are detained**: contact the mission, your embassy or consulate, and a lawyer. Write the numbers on paper before you leave
+
+For conditions in a particular Asian country, ask [ANFREL](https://anfrel.org/){target="_blank"}, which organizes and trains observer missions across the region. For methods, see the OSCE's [election observation handbooks](https://www.osce.org/odihr/elections/handbooks){target="_blank"}.
+
 ## Where to go from here
 
 - [A contact plan with family and colleagues](../tools/contact-plan.md) — check-ins, an outside contact, and rules for group chats
@@ -40,3 +80,8 @@ Local organizations that once absorbed this kind of risk, the Civil Human Rights
 - [Threat modeling](../basics/threat-model.md) — run the five questions for your specific action
 - [Maintaining multiple online identities](../basics/multiple-identities.md) — separating an organizing identity from a day job, and how to retire it afterwards
 - [Access Now Digital Security Helpline](https://www.accessnow.org/help/){target="_blank"} — 24/7 multilingual support if you or someone in your network is detained or a device is seized
+
+[^tw-recall]: [Civil Servants Election and Recall Act](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0020010){target="_blank"} (in Chinese), Articles 57, 65, and 106 — Laws & Regulations Database of the Republic of China (Taiwan). Checked 2026-12-25. The [Presidential and Vice Presidential Election and Recall Act](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0020053){target="_blank"} (in Chinese), Article 61, carries the same ban.
+[^tw-cec]: [Polling station staff handbook for the 2024 presidential and legislative elections](https://2024.cec.gov.tw/data/file/02fd9922f5e24c04bb25acd076ec038d.pdf){target="_blank"} (PDF, in Chinese) — Central Election Commission, August 2023. It records that the older rulings against filming the count stopped applying in October 2015. Check the current handbook before the next election.
+[^gndem]: [Report on the Global State of Nonpartisan Citizen Election Observers' Rights](https://gndem.org/stories/observer-rights-report-released/){target="_blank"} — Global Network of Domestic Election Monitors (GNDEM) with the National Democratic Institute (NDI), 2024. The report documents restrictive legal frameworks, politicized or inefficient accreditation, and escalating violence and harassment as the primary threats facing nonpartisan citizen observers, based on a survey of organizations across dozens of countries.
+[^hk-election]: [2021 Hong Kong electoral changes](https://en.wikipedia.org/wiki/2021_Hong_Kong_electoral_changes){target="_blank"} — Wikipedia, checked July 2026.

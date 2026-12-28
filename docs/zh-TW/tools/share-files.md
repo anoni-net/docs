@@ -100,7 +100,7 @@ LINE、Messenger、一般的 email 附件與雲端硬碟的分享連結，服務
 |---|---|
 | [集會與行動現場](../scenarios/activist.md#現場拍照與錄影) | 離開現場再處理與上傳，拍到臉的原始檔盡快移到加密的電腦或硬碟 |
 | 投稿給媒體 | 公開的版本清除位置並遮住無關的人。媒體要原始檔查證時，先問清楚誰會看到、如何保存，再決定是否提供 |
-| [選舉觀察](../scenarios/election-observer.md#metadata-的取捨要逐項決定) | 不會讓任何人曝險的紀錄保留 metadata，例如空的票匭與開票結果，可能指認出人的才清除 |
+| [選舉觀察](../scenarios/activist.md#觀察紀錄的-metadata) | 不會讓任何人曝險的紀錄保留 metadata，例如空的票匭與開票結果，可能指認出人的才清除 |
 | [家暴](../scenarios/domestic-violence.md#保全證據而不打草驚蛇) | 蒐集與保存都不能讓對方發現，不要用共用的裝置與帳號 |
 | [記者](../scenarios/journalist.md#敏感檔案交換) | 先跟來源核對檔案是否一致，查證完成、要引用或轉交時，才清除副本裡的 metadata |
 | [揭弊者](../scenarios/whistleblower.md) | 全程不用公司的電腦與網路，交出之前先問過律師 |

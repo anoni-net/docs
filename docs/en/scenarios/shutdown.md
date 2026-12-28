@@ -114,7 +114,7 @@ The journalist, protest and election observer pages are not stored automatically
 |---|---|
 | [Journalists](./journalist.md) | You may still need to file stories while protecting your sources. CPJ interviewed reporters in Iran, Gaza and Sudan about how they manage[^cpj] |
 | [Protests and actions](./activist.md) | How to reach each other when the group chat fails, and what to do when someone is missing |
-| [Election observers](./election-observer.md) | Follow the mission's reporting plan |
+| [Election observers](./activist.md#Election-observation) | Follow the mission's reporting plan |
 | [Travel and borders](./asia-travel.md) | Parts of Myanmar are cut off often, so agree on contact methods before you go |
 
 ## Sources and limits { #How-well-evidenced-this-is }

@@ -100,7 +100,7 @@ reviewed:
 |---|---|
 | [集会与行动现场](../scenarios/activist.md#现场拍照与录影) | 离开现场再处理与上传，拍到脸的原始文件尽快移到加密的电脑或硬盘 |
 | 投稿给媒体 | 公开的版本清除位置并遮住无关的人。媒体要原始文件查证时，先问清楚谁会看到、如何保存，再决定是否提供 |
-| [选举观察](../scenarios/election-observer.md#metadata-的取舍要逐项决定) | 不会让任何人暴露的记录保留 metadata，例如空的票箱与开票结果，可能指认出人的才清除 |
+| [选举观察](../scenarios/activist.md#观察记录的-metadata) | 不会让任何人暴露的记录保留 metadata，例如空的票箱与开票结果，可能指认出人的才清除 |
 | [家暴](../scenarios/domestic-violence.md#保全证据而不打草惊蛇) | 收集与保存都不能让对方发现，不要用共用的设备与账号 |
 | [记者](../scenarios/journalist.md#敏感文件交换) | 先跟来源核对文件是否一致，查证完成、要引用或转交时，才清除副本里的 metadata |
 | [揭弊者](../scenarios/whistleblower.md) | 全程不用公司的电脑与网络，交出之前先问过律师 |

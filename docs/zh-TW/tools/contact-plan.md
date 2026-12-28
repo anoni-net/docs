@@ -117,7 +117,7 @@ Signal 的操作步驟見[群組的建立與管理](./signal-guide.md#群組的�
 | [網路中斷](../scenarios/shutdown.md#跟人事先約好的事) | 會合的地點與時段最重要，有約見面的以對方是否出現在會合點為準，沒有約見面的才從恢復連線之後開始計算 |
 | [出差與出入境](../scenarios/asia-travel.md) | 事先查好駐外館處與急難專線，抄在紙上 |
 | [集會與行動現場](../scenarios/activist.md#緊急聯絡人與失聯流程) | 律師或義務律師的電話先向主辦單位詢問，抄在紙上，不在現場的聯絡人也要有一份 |
-| [選舉觀察](../scenarios/election-observer.md) | 依任務團隊的安全計畫回報，不自行決定聯絡順序 |
+| [選舉觀察](../scenarios/activist.md#選舉觀察) | 依任務團隊的安全計畫回報，不自行決定聯絡順序 |
 | [記者](../scenarios/journalist.md#事前約好一個驗證方式) | 跟來源的約定要跟家人的約定分開，紙本不寫來源的名字 |
 | [家暴](../scenarios/domestic-violence.md) | 不留紙本，不在共用的裝置上談，只跟對方接觸不到的人約定 |
 

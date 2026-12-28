@@ -51,7 +51,7 @@ hide:
     [Journalists](./scenarios/journalist.md)
     [Whistleblowers](./scenarios/whistleblower.md)
     [Activists](./scenarios/activist.md)
-    [Election observers](./scenarios/election-observer.md)
+    [Election observers](./scenarios/activist.md#Election-observation)
 
 - **Your life**
 

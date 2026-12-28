@@ -1176,7 +1176,11 @@
 	#Travel-and-external-events
 /en/scenarios/activist/
 	#Activists-and-protest-digital-safety
+	#Election-observation
 	#Hong-Kong-a-sharper-risk-tier
+	#Location-and-time-in-your-records
+	#Observing-abroad
+	#Phones-at-polling-places-in-Taiwan
 	#The-Asia-Pacific-delta
 	#Where-to-go-from-here
 /en/scenarios/asia-travel/
@@ -1230,22 +1234,7 @@
 	#Smart-home-and-shared-devices
 	#Stalkerware-and-spyware-on-the-device
 	#Where-to-go-from-here
-/en/scenarios/election-observer/
-	#Before-the-mission-prepare-the-device
-	#Doxxing-harassment-and-intimidation
-	#Election-observer-self-protection
-	#On-site-recording-observations-safely
-	#Practical-recording-hygiene
-	#Secure-communication-with-the-mission-and-co-observers
-	#Separate-work-from-personal
-	#Set-up-reporting-channels-in-advance
-	#Strip-the-device-of-what-it-doesnt-need
-	#The-cross-border-observer
-	#The-metadata-trade-off-decided-deliberately
-	#When-observation-itself-draws-hostile-attention
-	#When-the-device-is-searched-or-seized
-	#Where-to-go-from-here
-	#Why-an-individual-observer-is-a-target
+/en/scenarios/election-observer/ -> /en/scenarios/activist/#Election-observation
 /en/scenarios/everyday-baseline/
 	#A-password-manager-with-a-different-password-per-site
 	#A-yearly-review
@@ -2458,6 +2447,7 @@
 	#刪除證據前的合規考量
 	#動員前準備
 	#取得法律支援的管道
+	#台灣投開票所的手機規定
 	#台灣的脈絡
 	#在地實務
 	#媒體曝光時的身分管理
@@ -2475,10 +2465,13 @@
 	#群組命名與訊息政策
 	#行動之後
 	#行動現場
+	#觀察紀錄的-metadata
 	#資訊最小化原則
 	#跨國協作群組的成員驗證
+	#跨境的觀察任務
 	#跨組織協作
 	#通訊群組的設計與隔離
+	#選舉觀察
 	#門號的登記名義
 	#雲端文件先撤到-Cryptpad
 	#香港的脈絡
@@ -2551,24 +2544,7 @@
 	#門號實名制
 	#離開是風險最高的時刻
 	#香港的落差
-/scenarios/election-observer/
-	#metadata-的取捨要逐項決定
-	#事先安排好回報通道
-	#任務前把裝置準備好
-	#台灣投開票所的手機規定
-	#在地脈絡
-	#把工作與個人分開
-	#把裝置上不需要的東西清掉
-	#為什麼個別觀察員會成為目標
-	#現場安全地記錄
-	#現場記錄的實務
-	#當觀察行為本身引來敵意
-	#相關閱讀
-	#與任務團隊同行觀察員的通訊
-	#裝置被搜查或扣押時
-	#起底騷擾與恐嚇
-	#跨境觀察任務
-	#選舉觀察員的自保
+/scenarios/election-observer/ -> /scenarios/activist/#選舉觀察
 /scenarios/everyday-baseline/
 	#一年一次的檢查
 	#一般人平常該做到什麼
@@ -4438,6 +4414,7 @@
 	#删除证据前的合规考量
 	#动员前准备
 	#取得法律支持的管道
+	#台湾投开票所的手机规定
 	#台湾的脉络
 	#号码的登记名义
 	#在地实务
@@ -4455,8 +4432,11 @@
 	#群组命名与消息政策
 	#行动之后
 	#行动现场
+	#观察记录的-metadata
 	#跨国协作群组的成员验证
+	#跨境的观察任务
 	#跨组织协作
+	#选举观察
 	#通讯群组的设计与隔离
 	#香港的脉络
 /zh-cn/scenarios/asia-travel/
@@ -4529,28 +4509,7 @@
 	#账号与密码怎么安全地分开
 	#账号访问与共用方案
 	#跨境与海外华人
-/zh-cn/scenarios/election-observer/
-	#metadata-的取舍要逐项决定
-	#与任务团队同行观察员的通讯
-	#中国大陆
-	#为什么个别观察员会成为目标
-	#事先安排好回报通道
-	#任务前把装置准备好
-	#台湾
-	#在地脉络
-	#当观察行为本身引来敌意
-	#把工作与个人分开
-	#把装置上不需要的东西清掉
-	#新马
-	#港澳
-	#现场安全地记录
-	#现场记录的实务
-	#相关阅读
-	#装置被搜查或扣押时
-	#起底骚扰与恐吓
-	#跨境观察任务
-	#跨境观察任务_1
-	#选举观察员的自保
+/zh-cn/scenarios/election-observer/ -> /zh-cn/scenarios/activist/#选举观察
 /zh-cn/scenarios/everyday-baseline/
 	#一年一次的检查
 	#一般人平常该做到什么
