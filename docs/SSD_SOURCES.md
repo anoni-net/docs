@@ -32,7 +32,7 @@ SSD 每篇指南的頁首都有 `Last Reviewed`，跟下表「改寫依據」那
 | `tools/malware` | [How Do I Protect Myself Against Malware?](https://ssd.eff.org/module/how-do-i-protect-myself-against-malware) | 2024-06-21 | 2026-11 |
 | `basics/e2ee` 的「iCloud 的進階資料保護」 | [How to: Encrypt Your iPhone](https://ssd.eff.org/module/how-encrypt-your-iphone) | 2025-02-25 | 2026-11 |
 | `tools/signal-guide` | [How to: Use Signal](https://ssd.eff.org/module/how-to-use-signal) | 2026-06-15 | 2026-11 |
-| `tools/signal-guide` | [Creating and Managing Signal Groups](https://ssd.eff.org/module/creating-and-managing-signal-groups) | 2026-04-24 | 2026-11 |
+| `tools/signal-guide` | [Creating and Managing Signal Groups](https://ssd.eff.org/module/creating-and-managing-signal-groups) | 2026-12-03 | 2026-12 |
 | `basics/phone-surveillance` | [Mobile Phones: Location Tracking](https://ssd.eff.org/module/mobile-phones-location-tracking) | 2024-11-05 | 2026-11 |
 | `basics/phone-surveillance` | [Mobile Phones: Spying on Mobile Communications](https://ssd.eff.org/module/mobile-phones-spying-mobile-communications) | 2024-11-05 | 2026-11 |
 | `basics/phone-surveillance` | [Mobile Phones: Phone Components and Sensors](https://ssd.eff.org/module/mobile-phones-phone-components-and-sensors) | 2024-11-05 | 2026-11 |
@@ -82,7 +82,7 @@ SSD 每篇指南的頁首都有 `Last Reviewed`，跟下表「改寫依據」那
 | SSD 指南 | SSD 審閱日 | 簡中 | 文件站 |
 |---|---|---|---|
 | Privacy Considerations with AI Tools | 2026-08-05 | 無 | 有，`tools/ai-privacy` |
-| Creating and Managing Signal Groups | 2026-04-24 | 無 | 有，`tools/signal-guide`（改寫） |
+| Creating and Managing Signal Groups | 2026-12-03 | 無 | 有，`tools/signal-guide`（改寫） |
 | Choosing a Password Manager | 2025-03-06 | 有 | 有，`tools/password-manager` |
 | How Do I Protect Myself Against Malware? | 2024-06-21 | 有 | 有，`tools/malware`（改寫） |
 | Key Verification | 2025-01-01 | 有 | 一節，`basics/e2ee` |
