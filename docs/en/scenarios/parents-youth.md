@@ -1,67 +1,113 @@
 ---
 title: Online privacy for parents and youth
-description: Parental controls cannot catch everything, and young people are good at getting around them. This page starts from a family security plan and covers readiness, media literacy, what controls at the router, device, and app levels can do, quick privacy settings, and school-issued devices.
+description: Deciding with your child which apps and devices to use, setting up a first phone, what parental controls can and cannot do at the router, device and app levels, what to tell your child before you turn them on, and where to get help in Taiwan.
 icon: material/human-male-child
 region: [tw]
 ---
 
 # :material-human-male-child: Online privacy for parents and youth
 
-Every family answers questions about games, video, and social media differently, and the answers change as children grow. Trying to protect against everything is impractical and exhausting. It works better to decide what matters most to your family and plan from there, using the same thinking as a personal security plan ([threat modeling](../basics/threat-model.md))[^ssd].
+You cannot block everything your child will meet online, and children find ways around controls. Agree on what matters most to your family first, then choose settings. Your child will also be more willing to come to you when something goes wrong[^ssd].
 
-This page is adapted from EFF Surveillance Self-Defense's [Online Privacy for Parents and Youth](https://ssd.eff.org/module/online-privacy-for-parents-and-youth){target="_blank"} (last reviewed October 2026), which includes setup links for many devices, apps, and streaming services. This page summarizes the approach and adds context from Taiwan. It does not try to settle screen-time limits or which games are appropriate[^ssd].
+This page is for parents who want to protect a child's privacy and safety. It does not cover parenting questions such as screen-time limits or the right age for a phone.
 
-!!! note "From the young person's side"
+!!! note "If you are the child"
 
-    The same controls can become a tool for coercion in other households. How Family Link and family sharing look from the monitored side is covered in [LGBTQ+ anonymous social life across the Sinophone region](./lgbtq.md) and [domestic violence and tech-enabled abuse](./domestic-violence.md).
+    For what your school can see, read [privacy for students](./students.md). If you worry about a parent seeing what you look up, start with [when a parent checks your phone](./students.md#When-a-parent-checks-your-phone). If a parent hurts or threatens you and it is urgent, call `110` in Taiwan from whatever phone is at hand. If you can wait, call `113` from a phone your family cannot reach. The social workers may have to report the case and contact your family, so ask first how they will handle it.
 
-!!! tip "Short on time? Start here"
+!!! tip "If you are short of time"
 
-    - List the devices and apps in your home and pick one or two concerns, instead of trying to block everything
-    - Learning how your child's games and apps work beats any monitoring tool
-    - Treat parental controls as conversation starters, not set-and-forget safety
-    - Treat a school-issued tablet as monitored, and keep personal accounts off it
+    - For a new phone, start with [your child's first phone](#Your-childs-first-phone), and do not sign in with your own account
+    - List the devices and apps your child uses, and deal with the biggest worry first
+    - Ask your child to show you a game or app they use often. See whether strangers can message them and whether they can spend money in it
+    - Before you turn on controls, tell your child what you will see and when that will change
+    - Keep personal accounts off a school tablet
 
-## A family security plan
+## Deciding together { #A-family-security-plan }
 
-Ask: what do I want to protect, from whom, how bad would it be, how likely is it, how much effort am I willing to spend, and who are my allies (a partner, grandparents, your child's friends and their parents)? Be specific, for example "my child's privacy and wellbeing while chatting with their best friend in Roblox", not just "my child". Revisit the answers as they grow, since a five-year-old and a seventeen-year-old need very different things, and the ongoing conversation builds the trust that makes them come to you when something odd happens[^ssd].
+Work out what you want to protect and from whom. Being specific makes the choice easier, for example "my child can chat with a close friend in Roblox without getting messages from strangers or overspending". The people or things to guard against may be ad tracking, a classmate who bullies, or strangers online. To think it through in full, use the questions in [threat modeling](../basics/threat-model.md). A five-year-old and a seventeen-year-old need different things, so talk again every year.
 
-Before a new app or device, consider whether your child understands what private information is, can tell people from AI chatbots, can say when they are uncomfortable, knows people online may not be who they claim, and is ready to talk to strangers or should stick to family[^ssd].
+Before a new app or device, check that your child[^ssd]:
 
-## Media literacy, together
+- knows what not to tell strangers, such as their name, school and address
+- knows that people online may not be who they say, and can tell a person from an AI chatbot
+- can say when something feels wrong, and knows whom to tell
 
-No tool replaces learning how the internet works and teaching it. Spend time in the games and apps your child uses (Minecraft is as much a social space as a game), and try to "find your way to a yes" together. Conversations can start indirectly, by watching them play or sharing a scam message you got, or directly: what do you like most about being online, how can you tell someone isn't who they say they are, and who would you talk to if something went wrong[^ssd]?
+You should also be ready to spend time learning how the app's safety and privacy settings work.
+
+### Starting the conversation { #Media-literacy-together }
+
+Doing something together works better than a lecture. Ask your child to show you a game, play a round, or show them a scam message you received and explain why you did not reply. You can also ask directly:
+
+- How can you tell when someone online is not who they say they are?
+- If you made a mistake online, whom would you tell?
+- How do you know whether something online is true?
+
+If your child admits a mistake or tells you about someone strange, do not take the phone away on the spot, or they may not tell you next time.
+
+## Your child's first phone
+
+Do these before you hand it over. Other controls can wait:
+
+1. Give your child their own account: a [child account with Family Sharing](https://support.apple.com/en-us/105121){target="_blank"} on iPhone, or [Family Link](https://support.google.com/families/answer/7101025?hl=en){target="_blank"} on Android. Do not sign in with yours, because your messages, photos and saved passwords may sync to the phone
+2. Turn on purchase approval, and check that no card is linked that can be charged without you
+3. Turn off location, camera and contacts access that apps do not need
+4. Tell your child never to give a login code to anyone, including people offering free skins or credits
+5. Sit down together and write down your number and `113`, and agree that they can come to you any time someone acts strangely
 
 ## What parental controls can and cannot do
 
-Young people trade tricks for getting around controls and go online at school and friends' homes. Monitoring every site and conversation becomes a problem as they age, and young people who feel supported rather than watched are more likely to speak up[^ssd].
+Controls can limit downloads, spending and screen time. Router filters stop working outside the home, though, and your child may use someone else's device. Children need some space that is not watched, and they are more likely to ask for help when they feel supported[^ssd]. Controls can also become a way to control someone, so before you turn them on, tell your child what you will see, why, and at what age or point that will change.
 
-- **Router level**: content filters cover only devices on your home network, and randomized MAC addresses make per-device schedules unreliable. Broad categories often block support resources, identity information, and LGBTQ+ topics, and some parents use filters to control rather than support. DNS-level filtering is covered in [how to choose encrypted DNS](../tools/encrypted-dns.md)[^ssd]
-- **Device level**: screen time, purchase limits, contact limits (which may need setting on the phone and in each app), content limits, and location tracking, which is worth explaining to your child along with when it will end. See Apple's [Use parental controls on your child's iPhone or iPad](https://support.apple.com/en-us/105121){target="_blank"} and Google's [Family Link](https://support.google.com/families/answer/7101025?hl=en){target="_blank"}. Third-party monitoring apps often collect more data than expected with weak security, the same category of software used for stalkerware[^ssd]
-- **App and game level**: Roblox, Fortnite, Minecraft, TikTok, Instagram, WhatsApp, and Discord have their own controls for chat, content, and time. Streaming services offer kids' profiles with a PIN on adult profiles. Children also watch others play on YouTube and Twitch, so literacy matters more than locking down any one device[^ssd]
+With Family Link, for example, parents can see the device's location and which apps are used and for how long. Its controls do not show the child's messages, email, Chrome history or past searches[^familylink-see]. A parent can also change the password and sign in, which may reveal mail and files in the account, and the child is notified of the change.
 
-## Quick wins and bigger projects
+| Where you set it | What it can do | What it cannot do |
+|---|---|---|
+| Home router | Block categories such as adult, gambling or malicious sites (see [choosing encrypted DNS](../tools/encrypted-dns.md)) | Cover mobile data, or keep reliable schedules for each device. Some routers also log the domains each device visits |
+| Phone, tablet or console | Limit time, downloads, purchases and built-in calling, and show location | Control what happens inside an app. Strangers in a messaging app or game have to be blocked there |
+| Games, social and video apps | Roblox, Minecraft, YouTube, Discord and others have parental settings for chat, content and spending | Apply to other apps. Each one has to be set up separately |
 
-Many steps protect you as well as your child: install EFF's Privacy Badger, disable the advertising ID (accounts under 13 do not have one, but 13 to 17 do), review app permissions, check AI features, turn off autoplay, set bedtime notification modes, and use filter lists to trim YouTube. Parents comfortable with technology can set up a family password manager, a home media server with Jellyfin or Plex, or a Pi-hole to block ads and trackers across the home network[^ssd].
+Filters are crude and may block support services and information on gender and LGBTQ+ topics. Allow those sites, and do not press your child to explain what they were looking for.
+
+Do not install third-party apps that promise to show you all of your child's messages. They often collect more than you expect and protect it badly, so your child's conversations and location may leak, and they can become a tool for abuse[^ssd].
+
+## Settings to do together { #Quick-wins-and-bigger-projects }
+
+These suit adults as well:
+
+- **Permissions and ad tracking**: turn off location, camera and contacts access that is not needed, and turn off the advertising ID, the number advertisers use to follow a phone (see [phone privacy settings](../tools/phone-privacy-settings.md))
+- **Social accounts**: make them private, and check who can message and tag your child (see [social media privacy settings](../tools/social-media-settings.md))
+- **Passwords**: use a different one for each account. A family plan for a [password manager](../tools/password-manager.md) gives everyone their own vault, but the organizer may be able to recover a member's password and see what is inside, so tell your child
+- **AI chatbots**: read [using AI without leaking data](../tools/ai-privacy.md), then talk about what not to type in
+- **Autoplay and notifications**: turn off autoplay, and silence notifications at bedtime
+
+If you are comfortable with technology, software such as Pi-hole can block ads and trackers on the home network. It may record the domains each device looks up, so tell your family.
+
+For what everyone can see on a shared tablet or account, read [privacy on shared devices and accounts](../tools/shared-home.md).
 
 ## School devices and software
 
-Treat school-issued devices as monitoring tools and keep personal accounts off them. Ask the school what software it uses, and work with other parents to push for better settings or opting out[^ssd]. In Taiwan, tablets issued under the Ministry of Education's "a tablet for every student" program report usage to a mobile device management (MDM) system[^udn]. What school tablets, accounts, and networks record is covered from the student's side in [privacy for students](./students.md).
+Treat a school tablet as a device that is monitored. Teach your child not to sign in to personal accounts or do anything private on it. [Privacy for students](./students.md#What-schools-can-see) lists what schools can see. If the monitoring seems excessive, ask the school which systems it uses and what they record, and object if you disagree (see [raising concerns](./students.md#Raising-concerns)).
 
 ## Getting help in Taiwan
 
-Harmful content online can be reported to [iWIN](https://i.win.org.tw/iWIN/){target="_blank"}, Taiwan's internet content protection institution, advice line `02-2577-5118` (weekday office hours, per its website as of November 2026). For bullying, threats, or sexual exploitation, call the `113` protection hotline or the police.
+- **In danger**: if your child is hurt, threatened or sexually exploited, call the `113` protection line, or `110` in an emergency
+- **Intimate images**: if someone threatens to share an intimate image of your child, or already has, do not blame your child, pay, or agree to meet. Do not delete the conversation or anything already received. Do not open, screenshot, download, copy or forward the image, because downloading, storing or sharing a sexual image of a minor can be a crime. Write down the account, web address and time, and keep the image out of any screenshot of the conversation. Ask the [Sexual Images Processing Center](https://siarc.mohw.gov.tw/){target="_blank"}, `02-6605-7373`, daily 9:00 to 22:00, how to preserve evidence and request removal[^siarc], and go with your child to report it
+- **Bullying at school**: contact the class teacher or the student affairs office first. The Ministry of Education's anti-bullying line, `1953`, is open 24 hours[^bully]
+- **Money or login codes taken by a scam**: call the `165` anti-fraud line, and follow [emergency help](../help/index.md) for accounts and payments
+- **Harmful content**: report it to [iWIN](https://i.win.org.tw/iWIN/){target="_blank"}, `02-2577-5118`, Monday to Friday, 9:00 to 12:00 and 13:00 to 18:00, checked December 2026
 
 ## Sources and review
 
-Adapted from [Online Privacy for Parents and Youth](https://ssd.eff.org/module/online-privacy-for-parents-and-youth){target="_blank"} in EFF's [Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"}, last reviewed on 2026-10-21 and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){target="_blank"}. We added Taiwan's school tablet program and support resources, and left out the US resources and per-platform setup links, which the original lists in full. anoni.net is responsible for any differences from the original, and this page does not represent EFF's views.
+Adapted from [Online Privacy for Parents and Youth](https://ssd.eff.org/module/online-privacy-for-parents-and-youth){target="_blank"} in EFF's [Surveillance Self-Defense](https://ssd.eff.org/){target="_blank"}, last reviewed on 2026-10-21 and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){target="_blank"}. We kept its advice on deciding together, the limits of parental controls and basic settings, added Taiwan's support resources, and linked to our own settings pages. We left out the US resources and most per-platform setup links (see the original for the full list). anoni.net is responsible for any differences from the original, and this page does not represent EFF's views.
 
 ## Where to go from here
 
-- [Threat modeling](../basics/threat-model.md): the full version of the six questions
-- [Phone privacy settings, step by step](../tools/phone-privacy-settings.md): permissions, ad tracking, and location sharing
-- [Privacy on shared devices and accounts](../tools/shared-home.md): what a family sees through shared accounts, and how to separate them
-- [LGBTQ+ anonymous social life across the Sinophone region](./lgbtq.md): accounts and local traces under family control, from the young person's side
+- [Privacy for students](./students.md): what schools can see, and the rules on searching bags and phones
+- [Privacy on shared devices and accounts](../tools/shared-home.md): what a family can see through shared accounts
+- [A contact plan with family and colleagues](../tools/contact-plan.md): checking that a distress call really is from your child
 
 [^ssd]: [Online Privacy for Parents and Youth](https://ssd.eff.org/module/online-privacy-for-parents-and-youth){target="_blank"} - EFF Surveillance Self-Defense, last reviewed 2026-10-21.
-[^udn]: [為拉高生生用平板使用率...老師淪「開機員」？北市教育局曝原因](https://udn.com/news/story/7323/8368120){target="_blank"} - United Daily News (Chinese), 2024-11-18.
+[^familylink-see]: [Add & manage supervision on a current Google Account](https://support.google.com/families/answer/9055704?hl=en){target="_blank"} - Google For Families Help, checked December 2026.
+[^siarc]: [Ministry of Health and Welfare press release](https://mohw.gov.tw/cp-16-85359-1.html){target="_blank"} (in Chinese) - on not viewing or forwarding sexual images of minors, with the center's hours, checked December 2026.
+[^bully]: [Ministry of Education plan on preventing school bullying, 2025 to 2026](https://www.lssh.tp.edu.tw/wp-content/uploads/doc/ls301/教育部校園霸凌防制整體計畫%28114年至115年%29.pdf){target="_blank"} (in Chinese), checked December 2026.
