@@ -12,7 +12,7 @@ This page is a short, opinionated walkthrough of those choices. It does not repr
 
 ## The security-level slider
 
-Tor Browser groups its risk trade-offs into one control, reached from the shield icon next to the address bar. Three levels[^1]:
+Tor Browser groups its risk trade-offs into one control, reached from the shield icon next to the address bar: click it, choose **Settings…**, then **Change**. A new level takes effect only after you click **Save and restart**, which closes every window and tab, so change it before you open a suspicious link. Three levels[^1]:
 
 | Level | What runs | What it disables | The cost |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Tor hides which network path your traffic takes. It does nothing about a website
 Tor Browser's answer is to make its users hard to tell apart. Rather than making everyone literally identical (impractical), it reduces the number of distinguishable "buckets" for each measurable trait, and standardizes the obvious giveaways like the User-Agent string so a large set of users reports the same thing[^2]. The protection only holds if you don't break out of the crowd. The mistakes that do:
 
 - **Don't install extensions**: Add-ons beyond what ships built in make your browser a near-unique combination almost immediately. The fingerprinting risk outweighs nearly any feature an extension adds.
-- **Don't maximize or manually resize the window**: Window dimensions are a strong fingerprint. Tor Browser uses **letterboxing**, adding gray margins so the content area rounds to a multiple of 200×100 pixels and you share a size bucket with other users[^2]. It activates automatically when you resize, but the safest move is to leave the default window alone rather than rely on it.
+- **Don't maximize or manually resize the window**: Window dimensions are a strong fingerprint. Tor Browser uses **letterboxing**, adding gray margins when you resize or maximize so that you share a size bucket with other users[^2]. A maximized window may still land in a bucket fewer people use, so the safest move is to leave the default window alone.
 - **Don't change fonts or zoom level**: Both are readable by sites and both make you more distinguishable. The defaults are part of the shared profile.
 
 The rule of thumb: the more you personalize Tor Browser, the more personally identifiable it becomes. Leave it boring.
@@ -40,23 +40,32 @@ The rule of thumb: the more you personalize Tor Browser, the more personally ide
 
 This is the part that matters most across our region. In places with an open network (Taiwan is the usual reference point) you connect to Tor directly and never need any of this. The moment you cross into a censored network (mainland China, Iran, Myanmar, and others move in and out of this category), an ISP or firewall may block the public entry points outright. **Bridges** are unlisted entry nodes, and **pluggable transports** disguise the traffic so the block has nothing obvious to match on.
 
-Tor Browser's **Connection Assist** detects that you're being blocked and tries bridges or Snowflake automatically, so the first thing to try is simply letting it run[^3]. If you need to choose a transport yourself, these are the current options[^4], at a pointer level:
+Tor Browser's **Connection Assist** detects that you're being blocked and tries bridges or Snowflake automatically, so the first thing to try is simply letting it run[^3]. It tries a direct connection first. If you do not want your internet provider to notice that you use Tor, set up a bridge before you connect. That lowers the chance of being noticed but does not guarantee it[^hide-tor]. If you need to choose a transport yourself, these are the current options[^4], at a pointer level:
 
-- **obfs4** — scrambles the traffic so it looks random, with bridge addresses that resist discovery by scanning. The long-standing default for most censored networks.
-- **Snowflake** — routes you through short-lived volunteer proxies over WebRTC (the peer connection browsers use for video calls), so the entry point keeps moving. Useful where fixed bridge addresses get burned. [Running a Snowflake proxy](https://snowflake.torproject.org/){target="_blank"} is also the lowest-effort way for people on open networks to help.
-- **WebTunnel** — the newest transport, stable since 2024. It wraps your connection to look like ordinary HTTPS web traffic and can even share an address with a real website, so to a censor it resembles a normal site visit. Effective against networks that allow-list known protocols and deny everything else[^5].
-- **meek** — disguises traffic as a request to a large cloud provider. Slow and bandwidth-limited, so a last resort.
+- **obfs4** — scrambles the traffic so it looks random, with bridge addresses that resist discovery by scanning. Built in, but it may not work in heavily censored regions.
+- **Snowflake** — routes you through short-lived volunteer proxies over WebRTC (the peer connection browsers use for video calls), so the entry point keeps moving. Built in, and useful where fixed bridge addresses get burned. [Running a Snowflake proxy](https://snowflake.torproject.org/){target="_blank"} is also the lowest-effort way for people on open networks to help.
+- **WebTunnel** — the newest transport, stable since 2024. It wraps your connection to look like ordinary HTTPS web traffic and can even share an address with a real website, so to a censor it resembles a normal site visit. Effective against networks that allow-list known protocols and deny everything else[^5]. It is not in the built-in menu: you have to request an address and paste it in.
+- **meek** — disguises traffic as a request to a large cloud provider. Built in, but slow and bandwidth-limited, so a last resort.
 
-Don't over-think the choice. Try Connection Assist, then obfs4, then WebTunnel or Snowflake if obfs4 is blocked. When you need to fetch fresh bridge addresses by hand, the manual lists the channels (the web request form, email, and a Telegram bot); see [Bridges](https://tb-manual.torproject.org/bridges/){target="_blank"} and [Circumvention](https://tb-manual.torproject.org/circumvention/){target="_blank"}.
+For mainland China, the Tor Project recommends Connection Assist first, then WebTunnel, then Snowflake or meek. obfs4 is not on that list[^3]. Get a WebTunnel address and save it before you travel, because the sites that hand out bridges may be blocked once you arrive.
+
+There are four ways to get a bridge[^getting-bridges]. Paste the address into **Settings** → **Connection** → **Bridges**.
+
+- **Tor Browser**: click **Request bridges** in that same section
+- **Telegram**: message `@GetBridgesBot` and send `/webtunnel` for a WebTunnel bridge
+- **Website**: go to [bridges.torproject.org](https://bridges.torproject.org/){target="_blank"} and choose WebTunnel under Advanced options
+- **Email**: write to `bridges@torproject.org`, which only answers Gmail and Riseup addresses
+
+If nothing connects no matter which bridge you use, check that your computer's clock is set correctly[^troubleshooting].
 
 ## New Identity and New Circuit
 
 Two controls reset your connection, and they are not interchangeable[^6]:
 
 - **New Identity** (hamburger menu) closes every tab and window, clears cookies and history, and builds new circuits for everything. It is a clean break, for when nothing you do next should be linkable to what you just did.
-- **New Tor Circuit for this Site** (the shield in the address bar) rebuilds only the current tab's path through the network, keeping your tabs and logins intact. Reach for it when an exit relay is failing to load a site or a CAPTCHA loop won't clear, and you want a different route.
+- **New Tor Circuit for this Site** (the circuit icon at the left of the address bar, or the hamburger menu) gives the current site a new path through the network and keeps your tabs and logins. It does not unlink what you do next from what you did before. Reach for it when an exit relay is failing to load a site or a CAPTCHA loop won't clear, and you want a different route.
 
-If you're switching between two separate personas, **New Identity** is the one you want. New Circuit alone leaves cookies and browser state in place, and that residue is enough to tie the personas together. Everything outside the browser that also has to stay separated is in [maintaining multiple online identities](../basics/multiple-identities.md).
+If you're switching between two separate personas, **New Identity** is the one you want. New Circuit alone leaves cookies and browser state in place, and that residue is enough to tie the personas together. Separate tabs do not help either: Tor Browser isolates by website, so two tabs on the same site share one circuit and one login state. Everything outside the browser that also has to stay separated is in [maintaining multiple online identities](../basics/multiple-identities.md).
 
 ## The mistakes that actually deanonymize you
 
@@ -86,3 +95,6 @@ The official Android build, Onion Browser on iOS, how far each falls short of th
 [^4]: [What is lyrebird?](https://support.torproject.org/tbb/lyrebird/){target="_blank"} — Tor Project Support. Lyrebird is the program in Tor Browser that implements obfs4, meek, Snowflake, and WebTunnel.
 [^5]: [Hiding in plain sight: Introducing WebTunnel](https://blog.torproject.org/introducing-webtunnel-evading-censorship-by-hiding-in-plain-sight/){target="_blank"} — The Tor Project Blog.
 [^6]: [Managing identities](https://support.torproject.org/managing-identities/){target="_blank"} — Tor Project Support.
+[^hide-tor]: [Using Tor Browser safely](https://support.torproject.org/tor-browser/security/using-tb-safely/){target="_blank"} — Tor Project Support.
+[^getting-bridges]: [Getting bridges](https://support.torproject.org/tor-browser/circumvention/getting-bridges/){target="_blank"} — Tor Project Support, checked December 2026.
+[^troubleshooting]: [Troubleshooting](https://support.torproject.org/tor-browser/encountering-issues/troubleshooting/){target="_blank"} — Tor Project Support.
