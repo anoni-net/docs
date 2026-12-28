@@ -87,11 +87,11 @@ nav:
           - scenarios/domestic-violence.md
           - scenarios/parents-youth.md
           - scenarios/students.md
-          - scenarios/mainland-speech.md
-          - scenarios/singapore-malaysia-speech.md
           - scenarios/asia-travel.md
           - scenarios/travel-connectivity.md
           - scenarios/shutdown.md
+          - scenarios/mainland-speech.md
+          - scenarios/singapore-malaysia-speech.md
   - !ENV [NAV_UTILS, "浏览器工具"]:
       - utils/index.md
       # 十四支工具排成一列，手机的左侧抽屉要 732px 才装得下，390x844 刚好塞满、

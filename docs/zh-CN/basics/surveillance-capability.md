@@ -154,7 +154,7 @@ iPhone 的锁定模式与 Android 的进阶保护模式会关掉一批常被利�
 
 收集的来源涵盖中国与国际的主要社交平台。产出的档案包含个人的出生日期与社交账号，也依经济压力、家庭离散这类弱点建立侧写，甚至整理境外合法集会的集合点与路线。
 
-这一层不入侵设备，也读不到端对端加密的内容。被写进档案不等于会被处置，人在境外被记录下来，下一步通常是列入名单与持续追踪。案例的归因由 Anthropic 自行判定，各案的页码与信心等级见 [Anthropic 九月威胁报告写到台湾的四个段落](https://anoni.net/zh-cn/articles/anthropic-threat-report-taiwan/){target="_blank"}。
+这一层不入侵设备，也读不到端对端加密的内容。被写进档案不等于会被处置，人在境外被记录下来，下一步通常是列入名单与持续追踪。案例的归因由 Anthropic 自行判定，各案的页码与信心等级见 [Anthropic 2026 年 9 月威胁报告里的台湾与中国案例](https://anoni.net/zh-cn/articles/anthropic-threat-report-taiwan/){target="_blank"}。
 
 ### 一般人做得到的一件事
 
@@ -200,7 +200,7 @@ iPhone 的锁定模式与 Android 的进阶保护模式会关掉一批常被利�
 - [Metadata 是什么，为什么重要](./metadata.md)：为什么通联记录常常比内容更有价值
 - [手机的位置追踪与监控手法](./phone-surveillance.md)：从手机本身看基站、伪基站、Wi-Fi 与 App 的追踪
 - [常被误认为匿名的网络](mistaken-for-anonymity.md)：换工具不等于减少观察者
-- [Anthropic 九月威胁报告写到台湾的四个段落](https://anoni.net/zh-cn/articles/anthropic-threat-report-taiwan/){target="_blank"}：第五层的案例细节与页码对照
+- [Anthropic 2026 年 9 月威胁报告里的台湾与中国案例](https://anoni.net/zh-cn/articles/anthropic-threat-report-taiwan/){target="_blank"}：第五层的案例细节与页码对照
 
 [^anthropic2026]: [Detecting and countering misuse of AI: September 2026](https://www.anthropic.com/threat-intelligence-report-september-2026){target="_blank"} - Anthropic，2026 年 9 月 10 日，全文 154 页，记录 2025 年 12 月至 2026 年 8 月之间检测并中止的滥用案例。归因与信心等级由 Anthropic 自行判定。查证日期 2026-09。
 

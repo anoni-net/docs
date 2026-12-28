@@ -201,7 +201,7 @@ Both capability and law keep moving, and the facial-recognition legislative trac
 - [How phones are tracked and monitored](./phone-surveillance.md) — cell towers, fake base stations, Wi-Fi, and apps, seen from the phone itself
 - [Networks mistaken for anonymity](mistaken-for-anonymity.md) — changing tools does not by itself reduce the number of observers
 - [VPN risks and how to choose one](../tools/vpn-guide.md) — what the VPN row in the table above does and does not buy you
-- [Four cases in Anthropic's September 2026 threat report involve Taiwan](https://anoni.net/en/articles/anthropic-threat-report-taiwan/){target="_blank"} — case details and page references for the fifth layer
+- [Taiwan and China Cases in Anthropic's September 2026 Threat Report](https://anoni.net/en/articles/anthropic-threat-report-taiwan/){target="_blank"} — case details and page references for the fifth layer
 
 [^anthropic2026]: [Detecting and countering misuse of AI: September 2026](https://www.anthropic.com/threat-intelligence-report-september-2026){target="_blank"} — Anthropic, 10 September 2026. 154 pages, covering abuse cases detected and disrupted between December 2025 and August 2026. Attribution and confidence levels are Anthropic's own. Verified 2026-09.
 
