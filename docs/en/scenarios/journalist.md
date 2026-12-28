@@ -1,115 +1,179 @@
 ---
 title: Journalists and source protection
-description: A concise, regional take on protecting sources across the source-protection lifecycle, with metadata and cross-border risk in Asia-Pacific, routing depth to FPF and EFF guides.
+description: Safe first contact, levels of attribution and consent, handling files, keeping sources apart, and which records you can delete after publication and when to ask a lawyer first. Includes Taiwan, Hong Kong and mainland China, with links to FPF and EFF guides.
 icon: material/newspaper-variant-outline
+region: [tw, hk, cn]
 ---
 
 # :material-newspaper-variant-outline: Journalists and source protection
 
-In investigative reporting the heaviest risk usually lands on the source, not the reporter. A reporter who gets noticed still has an editor, a media lawyer, and peers behind them. A source often does not: a mid-level employee, a civil servant handling a file, a monitored activist. When a source is identified, the consequences are theirs to carry.
+When a source is identified, the source usually bears the consequences, often without an editor or lawyer behind them. This page follows the order of a story and shows how to leave fewer records that lead back to them.
 
-This page is deliberately short. The canonical English-language playbooks are strong, and we route depth to them in [Where to go from here](#Where-to-go-from-here). What we add is a regional read: working with sources inside the less open jurisdictions of Asia-Pacific, where exposure can mean detention, where SIM and account registration is tied to a legal identity, and where cross-border data requests between governments are a real part of the threat model.
+For tool-by-tool instructions, use the [Freedom of the Press Foundation's guides](https://freedom.press/digisec/guides/){target="_blank"} and EFF's [Journalist on the Move](https://ssd.eff.org/playlist/journalist-move){target="_blank"}. This page adds what changes in Taiwan, Hong Kong and mainland China.
 
-!!! info "Where the depth lives"
+!!! tip "If you are short of time"
 
-    The [Freedom of the Press Foundation's source-protection guides](https://freedom.press/digisec/guides/){target="_blank"} and [EFF Surveillance Self-Defense's *Journalist on the Move*](https://ssd.eff.org/playlist/journalist-move){target="_blank"} are the references we point to for tool-by-tool, step-by-step instructions. This page assumes you'll go there for specifics. It exists because FPF's guides are English and Spanish only, so a regional English page still helps reporters in this part of the world line the advice up with local conditions.
+    - Publish a safe way to reach you. If a source writes from work email or a messenger such as LINE, ask them in your first reply to switch
+    - Agree on the level of attribution before you discuss content, and confirm it passage by passage
+    - Store real names and code names separately, and never put two sources in one group or file
+    - Set a deletion schedule in advance, and stop deleting once there is a lawsuit or investigation
 
-## The metadata problem comes first
+## Records that lead back to a source { #The-metadata-problem-comes-first }
 
-Before any tool choice, the core risk to understand is metadata. Encrypting the *content* of a conversation does not hide *who contacted whom, when, and how often*. That pattern alone can burn a source: if a company's logs or a telco's records show that an employee messaged a known reporter the week before a story ran, the content of those messages is almost beside the point.
+Encrypting a conversation does not hide who contacted whom and when. If company logs show that an employee messaged a known reporter the week before a story ran, the content hardly matters. At each step, ask whether someone holding access logs, call records, a cloud backup or your phone could find the source in them. For the background, see [why metadata matters](../basics/metadata.md).
 
-So source protection is mostly about not creating the linkable trace in the first place, not about encrypting it after the fact. For the underlying concepts, see [why metadata matters](../basics/metadata.md) and [anonymity, privacy, pseudonymity, and confidentiality](../basics/anonymity-vs-privacy.md), which is the distinction reporters most often get wrong: a confidential channel is not an anonymous one.
-
-## The source-protection lifecycle
-
-A useful way to think about it is as a lifecycle, from first contact to post-publication cleanup. Each stage asks the same question: *if an adversary later obtained communication logs, cloud backups, or a seized device, could they trace it back to the source?*
+## From first contact to publication { #The-source-protection-lifecycle }
 
 ### First contact
 
-Publish a way to be reached safely, rather than waiting for sources to improvise an insecure one. At a pointer level:
+Publish contact details on your page or at the end of stories, and choose by what a source can use:
 
-- **Signal** is the most common individual reporter inbox. It is end-to-end encrypted and the server can't read message content. Note that registration requires a phone number; the source's number can be hidden from you with a Signal username, but the number still anchors the account, which matters in jurisdictions with mandatory identity-linked SIM registration.
-- **SecureDrop** is the institutional option: an open-source submission system maintained by the Freedom of the Press Foundation, where sources reach a newsroom over a Tor onion service so neither side sees the other's location or IP. It needs real infrastructure and maintenance, so it's typically run by larger outlets. Individual reporters do not need to feel they're failing for using Signal instead.
-- **Onion services** more generally let a source connect without revealing where they are. A self-hosted onion inbox is a lighter-weight version of the same idea.
-- **An email alias** is the lowest-barrier option: publish a forwarding alias rather than your main address and a source can write from any mailbox without learning a new tool. It is also the weakest, because the forwarder sees the sender's originating address and source IP, and every alias points at the same mailbox of yours. Move sources to one of the options above as soon as sensitivity rises; the trade-offs are in [email aliases, and who you hand your trust to](../tools/email-alias.md).
+| Channel | Suits | Keep in mind |
+|---|---|---|
+| [Signal](../tools/signal-guide.md) | Most individual reporters | Publish a username, not a phone number. The conversation stays on the source's phone |
+| [OnionShare](../tools/onionshare.md) in receive mode | Receiving files | Your computer must stay on, and the source needs Tor Browser. If you publish the address, turn off the private key requirement |
+| [SecureDrop](https://securedrop.org/){target="_blank"} | Newsrooms with technical staff | Needs dedicated equipment and long-term upkeep |
+| [An email alias](../tools/email-alias.md) | The easiest way in | The forwarder and both mail providers can see that you are in contact. Switch before you discuss anything sensitive |
 
-If a source reaches you first through an insecure channel (work email, a mainstream messenger), don't discuss anything substantive there. Move the conversation to a secure channel with a contentless first message, and don't forward their original message around the newsroom.
+If a source reaches you through work email or a messenger such as LINE or Facebook Messenger, do not discuss details there. Your reply also stays in the company's system, so reach them another way if you can. Otherwise reply only "Received. Please contact me this way instead." Do not forward or screenshot their message for colleagues, and ask them not to use work devices or networks to reach you.
+
+You do not have to answer at once. Check whether the message fits the job they claim and which details can be verified. Ask yourself what an impostor would want, such as finding your other sources or getting you to publish something false. If you ask a senior colleague, describe the content and not the person.
 
 ### Verifying identity without creating evidence
 
-Confirming who a source is and protecting who they are are two sides of the same task. Cross-check the claim against public information (a stated role against a company site or past interviews; whether leaked documents match the organization's formats and terminology). What you should *not* do is ask for ID cards, badges, or pay slips as "proof": those become the very evidence that exposes the source if a device is later searched. A second set of eyes from an editor catches a lot of social-engineering attempts.
+- Look for public confirmation of the person's role, on a company site or in past interviews. Search while signed out, and do not open their profile on a professional network, because it may show them who looked
+- Check whether documents match the organization's format, wording and naming
+- Ask them to explain how the work is done, or a recent internal event, and compare it with what you have
+
+Do not ask for an ID card, badge or pay slip, and do not write down a home address or relatives' names that the story does not need. If someone obtains those records, they point straight at the source. If you must see proof, look at it in person and do not photograph it.
 
 ### Consent, and what the source actually agreed to
 
-Technique does not protect a source who is identifiable from the story itself, so settle how the material will be used at first contact rather than at publication. Agree on the level per topic, not per conversation: on the record, quoted anonymously by role, background only, or not used at all. The anonymous-quote level is where sources get burned, because the role description can identify them on its own — if only three people fit "an engineer on that project," the attribution names all three. Widen the description or drop to background.
+Agree on the level before you discuss content, and confirm it passage by passage. Afterwards, neither of you will remember which sentence belonged where:
 
-Two things are worth separating explicitly. A source decides how their words are used; the newsroom decides whether the story runs. When a source asks you to spike the piece, what usually helps is addressing the specific fear (will they be identifiable, when does it publish, who else is talking) rather than debating the story. Do not promise what you cannot deliver: "no one will know it was you" is rarely true, and promising it costs you the source's trust at the worst moment. Promise the things you control instead. If a source withdraws before publication, re-source or drop the material; if they withdraw after, be honest that published material is not retractable, which is a reason to have said so at the start. A source whose anxiety far exceeds your read of their situation often knows something you don't — ask.
+| Level | Meaning | What appears in the story |
+|---|---|---|
+| On the record | You may use name and title | Name, title and quotes |
+| Anonymous quote | You may quote under a description | "An engineer who worked on the project said" |
+| Background | Only to understand and to guide checking | Nothing is quoted or mentioned |
+| Not for use | Stays out of the story | Nothing |
 
-<figure markdown="span">
-    <img class="diagram-tall" src="https://assets.anoni.net/diagrams/source-attribution-levels-v4.en.svg"
-        alt="Four stacked bands running from dark to light, representing the four attribution levels a reporter and a source can agree on, with the source's exposure shrinking as you move down. The first level is on the record, meaning the name and job title can be printed, so the story carries the name, the title and the direct quote. The second level is anonymous quotation, meaning the content can be quoted under a role description, so the story carries a line such as an engineer who worked on the project said. The third level is background, used only to understand the situation and direct verification, with the source neither named nor quoted. The fourth level is not for use, where nothing enters the story at all. The red box below warns that anonymous quotation is the level that goes wrong most often, because the role description can identify the person on its own: if only three people at a company match the description, the description names all three.">
-    <figcaption>Confirm section by section, not once at the end. Different pieces of one conversation can sit at different levels. Confirm each section as you go, since by the end a source rarely remembers which sentence sat where.</figcaption>
-</figure>
+Anonymous quotes go wrong most often, because the description itself may identify someone. If only three people fit "an engineer on that project", use a broader description or move to background.
+
+The source decides how their words are used, and the newsroom decides whether to publish, so say this at the start. If a source asks you not to publish, ask what worries them. It is usually being recognized. Go through the passages about them together and adjust the description.
+
+Do not promise that nobody will know, or that you will never hand over records. Taiwan's Code of Criminal Procedure lists the professions that may refuse to testify, and journalists are not among them[^tw-testify]. Your phone and computer can also be searched. Promise what you can do, such as using only code names in your notes, encrypting the list of real names separately, not mentioning them outside the newsroom, and calling a lawyer if records are demanded.
+
+If a source withdraws before publication, confirm the point elsewhere or drop it. If they withdraw after publication, stop quoting them in later stories. What is already public cannot usually be taken back, so say so at the start. If they suddenly change their mind or do not sound like themselves, first check that they are safe and that it is really them (see [confirming it is really them](../tools/contact-plan.md#Confirming-it-is-really-them)).
+
+If a source is more anxious than you expected, ask what has happened. An investigation may already have begun. If they are not worried at all, tell them what records they may leave (see [preparation for insider whistleblowers](./whistleblower.md)). A source may give you only what suits them, so protect who they are and still check what they say.
 
 ### Sources who don't use these tools
 
-Most digital-security guidance assumes a source who can install Signal, strip metadata, and run Tor Browser. Older sources, sources with hearing or vision loss, and sources without smartphone habits are common in exactly the stories that matter, and pushing them onto unfamiliar tools usually produces a misconfigured install or a lost contact. Move the technical burden to your side instead.
+Do not push new tools on sources who are older, have poor sight or hearing, or do not use a smartphone. Handle the technical side yourself.
 
-In practice that means meeting in person where you can, at a place that costs the source little to reach; avoiding phone and video with a source whose hearing is poor, in a room quiet enough for a hearing aid to work; keeping sessions short; and leaving no notes, tool instructions, or business cards behind in their home. Where a channel is unavoidable, a landline or SMS the source can actually operate may be the right trade-off against an encrypted tool they cannot, since an unusable tool means they fall back to the least safe channel available. Treat that trade-off as provisional: a case can escalate to an adversary who can obtain call records, and those records typically outlive the story. Strip metadata from their files yourself rather than teaching them, remind them to delete originals from their own phone, and be careful about handling their device, since your actions leave traces that a later search will find. Consent also needs more care here: a source may not distinguish "online" from "in the paper," so state plainly that the story will be public, searchable, and visible to family.
+- Ask what they normally use, who set up the phone, and who knows the passcode. If a relative looks after the phone, avoid discussing content on it
+- Meet in person where you can, somewhere quiet and familiar that is easy for them to reach. Write down names, dates and figures for them to check, and take the paper with you. Leave no business card or instructions behind
+- Landline calls and texts leave records. If you only need to avoid an internal company inquiry, use the source's home landline or personal phone, never a company phone. If the case could reach the courts, meet in person from the start, because earlier call records can still be obtained
+- Remove metadata yourself. Before a source deletes originals from their phone, ask a lawyer whether a case may need them. Then follow the order in [a few days before](../tools/device-checks.md#A-few-days-before), and check the phone, the cloud, backups and Recently Deleted separately, because deleting only on the phone after pausing sync leaves the cloud copy in place. Let them handle their own phone while you explain
+- Explain that the story will be public, may be republished, and can be seen by family and neighbors. Ask them to tell you in their own words what they understood
 
 ### Exchanging files
 
-Treat every file as carrying metadata until proven otherwise. Office documents, PDFs, photos, and video routinely embed author names, GPS coordinates, device models, timestamps, and edit history. Keep an untouched original for verification, and strip a copy before you quote or forward it. The steps for each file type are in [before you hand over files and photos](../tools/share-files.md). Store sensitive material in an encrypted container rather than on a desktop or in personal cloud sync, and when you pass files onward to an editor or lawyer, use an end-to-end encrypted transfer rather than a mainstream attachment or a cloud-drive share link, each of which leaves a record on the platform's side.
+1. Keep an untouched original, and have the source confirm it with [file hash comparison](../utils/hash.md) or by page count and date, without sending the file back. Copy it by USB stick to a computer that is offline and holds nothing important, and open it there
+2. Look for the author, location, revisions and marks that could trace it. Do not remove anything yet, or you cannot check it later
+3. Remove metadata only from a copy, when you quote or pass it on (see [before you hand over files and photos](../tools/share-files.md)). For many files, [mat2](https://0xacab.org/jvoisin/mat2){target="_blank"} works in batches
+4. Do not publish the original document, because each copy may have different wording, spacing or watermarks. Describe it in your own words. Retyping removes only invisible characters, and a difference in wording can still point to the source
+
+Keep originals and copies encrypted, for example with [local file encryption](../utils/age.md), VeraCrypt or [Tails](../tools/what-is-tails.md) Persistent Storage, and turn on [full-disk encryption](../tools/device-encryption.md). Do not store them in a folder that syncs. To pass files to an editor or lawyer, see [choosing how to send it](../tools/share-files.md#Choosing-how-to-send-it). Do not use ordinary email attachments, cloud share links or messengers such as LINE.
 
 ### Interview records
 
-Keep only what you need to write the story. Use code names instead of real names, keep the code-name-to-identity mapping stored separately and encrypted, and avoid recording third parties (family, colleagues) who aren't part of the story. For high-risk recordings, a standalone, offline audio recorder keeps the file off a phone that is otherwise tied to your SIM, accounts, location history, and automatic cloud backup. Upload to an encrypted container promptly, then delete from the original device.
+Record audio only if the source clearly agrees and you need direct quotes. Type or write notes in most cases. If the risk is high, or the source does not want notes taken, write it down from memory afterwards.
+
+Use a recorder with no network connection, not a phone, which may back up to the cloud and keeps the recording next to your accounts and location. Move the file to encrypted storage and delete it from the card. An ordinary deletion may be recoverable, so destroy the card when the risk is high.
+
+Keep notes on an encrypted computer or in [CryptPad](../tools/what-is-cryptpad.md), not in Google Docs or Notion. AI transcription or summaries hand the content to a provider, so read [using AI without leaking data](../tools/ai-privacy.md) first. Use code names, and leave out the full company name and any relatives or colleagues who do not matter to the story. Encrypt the list of real names separately, for those who need it only.
 
 ### Keeping multiple sources apart
 
-Once a story has more than one source, you carry a second duty: keeping them from learning about each other. If one is identified, the subject organization works outward through their circle to find the next; sources who know others are talking change their accounts; and a source who genuinely does not know who else spoke has nothing to give up under questioning.
+If sources do not know about each other, one who is questioned cannot name the rest.
 
-Use a different channel per source, keep separate code-name schemes with the mappings in separate files rather than one master table, and split interview notes by source. The riskiest step is verifying one source's detail with another: put a specific claim to a second source and they now know someone talked, and can usually guess who. Abstract the detail, approach it through public or procedural framing, and treat it as independent corroboration only when the second source volunteers it. The same problem returns at the writing stage — a fact only a handful of people could know is an attribution in disguise, so count how many people could plausibly know each detail before it goes in the copy.
+- Use a different group, file and code list for each source, with no master list
+- Decide who in the team handles which source. Others do not need to know
+- If someone asks whether there are other sources, always answer that you do not discuss them
+- If you take A's detail to B, B may guess who told you. Start from public information or procedure, such as "How does this normally work?", and do not repeat A's wording. It counts as confirmation only if B brings up the same detail unprompted
+- Before you file, ask how many people in the organization could know each detail. If it is only a few, change the description, widen the time, or confirm it from public records
 
 ### Post-publication cleanup
 
-Publication is often when source risk *rises*, because the subject organization starts an internal investigation and reviews who had access. Before the story runs, remind the source about likely access-log reviews and office monitoring, and agree on a quiet period with no contact. On your side, weigh keeping records (a defense against litigation) against destroying the link to the source, set disappearing messages on the relevant threads, and consider reimaging a reporting laptop after a high-sensitivity story. The public, citable evidence behind the story should be preserved; the private back-and-forth with the source should be cleared on a schedule set in advance.
+Tell the source before publication:
+
+- The company may check mailboxes and access logs. Do not bring up the story, and do not keep opening the page
+- Agree on a period without contact, and on who will get in touch afterwards and how
+- If called in for questioning, they can speak to a lawyer first. They should not lie
+- If they have reported to an authority, been called in for questioning, received notice of an investigation or court case, or know that one is likely, they should not delete the conversation. They should turn off disappearing messages and ask a lawyer. Other sources should not clear everything at once after publication either
+
+Set your own schedule before the reporting begins, with the newsroom's lawyer, because you need proof of checking if you are sued:
+
+| Record | What to do |
+|---|---|
+| Checks against public sources, documents you quoted | Keep, for as long as the lawyer decides |
+| Signal conversations with the source | First ask whether they have reported to an authority, been questioned, or may be under investigation. Turn on disappearing messages only if none applies |
+| The list of real names | Destroy once you no longer need it for contact or checking |
+| Recordings and original files | The lawyer decides, by the risk of a lawsuit |
 
 !!! danger "If you or the source are already sued, investigated or summoned"
 
-    Stop all deletion, including disappearing messages, and ask a lawyer first. Deleting records at that point can be treated as destroying evidence. Tell the source the same.
+    Stop all deletion. Turn off disappearing messages, ask the source to do the same, and then ask a lawyer. Deleting records at that point can be treated as destroying evidence.
 
 ### When you are the target
 
-Everything above protects the source. This subsection is about the reporter as the target.
+Someone may copy your account to reach your sources. Anthropic's September 2026 abuse report describes one case, in which a real activist's Telegram account was cloned to hold live conversations with their contacts[^anthropic].
 
-Anthropic's September 2026 abuse report documents two patterns that land directly on journalists. One is profiling and counter-dossiers: an operation linked to the UAE researched and profiled 18 Members of the European Parliament and prominent journalists, and compiled a counter-dossier on a UN special rapporteur who had criticized the UAE's role in Sudan (report p. 78). The other is account cloning: an operation tied to the Iranian opposition had a shared AI agent impersonate a real activist's Telegram account and hold live conversations in Persian with that person's contacts, who as far as the report's authors could tell did not know they were talking to an AI-assisted account (p. 70). Page-by-page notes are in [our summary of the report](https://anoni.net/en/articles/anthropic-threat-report-taiwan/){target="_blank"}.
+- Agree on a question only the two of you can answer, a different one for each source (see [confirming it is really them](../tools/contact-plan.md#Confirming-it-is-really-them))
+- Tell sources to check first if a message suddenly asks for new files, a move to another platform, or an immediate reply
+- Every few months, search for your name, handle and outlet. If you find a fake account, take a screenshot, warn sources and colleagues, then report it to the platform
+- In private groups for cross-border work, know who vouched for each member, and keep code lists and full contact lists out
 
-What protects you against the second pattern is how the people around you verify. That has to be arranged in advance: agree on a verification method with regular sources, editors, and colleagues, whether a shared phrase or a callback on a different channel (see [confirming it is really them](../tools/contact-plan.md#Confirming-it-is-really-them)), and use a different one for each source; announce a change of channel on the old channel rather than simply appearing on the new one; and stop to verify when someone's tone, requests, or urgency shifts, particularly a request for new files, a push to move platforms, or pressure to answer immediately. Search your own name, handle, and outlet once a quarter, including account search on each platform. If you find a clone, tell your regular contacts before you report it to the platform, and screenshot it first.
+## Taiwan, Hong Kong and mainland China { #The-regional-angle-that-changes-the-advice }
 
-Cross-border investigations often run on private group chats, and the first step of the commercial surveillance service described in the same report is a fake account joining one and harvesting the member list (pp. 82-85). Membership verification belongs in the routine: know who vouched for each member, announce who invited a new one, review the list each quarter, and keep code-name mappings and full contact lists out of the group.
+### Taiwan
 
-## The regional angle that changes the advice
+- **Call records**: investigators normally need a court order for call and traffic records. For offences with a minimum sentence of ten years, and listed ones that include fraud, computer crime, the National Security Act and the Anti-Infiltration Act, a prosecutor can obtain them directly. Subscriber details need no court order for any offence[^tw-ccsa]. For certain offences, calls and texts can also be intercepted
+- **Whistleblowers**: staff and contractors of the public sector and of state-owned or government-controlled enterprises are protected when they report by name to a receiving body. If they come by name to a registered media company, they are protected only if it passes the case to a receiving body within 10 days and the report is found true. An independent reporter may not qualify. Different conditions apply if they reported to a receiving body first, so talk to a lawyer and the source as soon as you receive anything
+- **Help**: your newsroom's lawyer, the [Taiwan Association for Human Rights](https://www.tahr.org.tw/){target="_blank"} or the [Judicial Reform Foundation](https://www.jrf.org.tw/){target="_blank"}
 
-The general lifecycle above holds everywhere. What shifts in this region is the *consequence* of exposure and the *reach* of the adversary.
+### Hong Kong
 
-- **Working with sources inside less open jurisdictions**: When a source is physically inside a jurisdiction where exposure can mean detention or worse, the source's local conditions dominate the threat model, not the reporter's. Network censorship can block the very tools you'd want to use, so confirm what actually works on the source's side before relying on it, and assume the source's device and home network are higher-risk than your own.
-- **Identity-linked SIM and account registration**: Across much of Asia-Pacific, SIM cards and major platform accounts are bound to a legal identity by law. A phone number is often not a pseudonym but the legal person. This is exactly why phone-number-anchored tools, useful as they are, are not anonymity tools, and why the metadata trail matters more here than the guides written for other contexts assume.
-- **Cross-border data requests are real**: Governments in the region do make formal and informal requests to each other and to platforms for user data. A channel that is safe against one government is not automatically safe once a second one can ask the first. For a source crossing a border, or a reporter traveling to meet one, treat the trip itself as a stage in the lifecycle.
-- **Reporting in or on mainland China puts the weight on people who stay**: The exposure that matters is not mostly the visiting reporter's. A mainland interviewee can face charges without anything resembling a classic leak: the Counter-Espionage Law as revised in 2023 widened what counts as espionage, the state-secrets law revised in 2024 brought "work secrets" under the same protection regime, and elastic public-order offenses cover the rest, so speaking to foreign media can itself be the exposure. Assume domestic communications are obtainable — WeChat is not end-to-end encrypted, Signal, WhatsApp, and Telegram are blocked, and the VPN a source would need to reach you is itself legally grey. The same applies, and is more often overlooked, to fixers, translators, drivers, and the friend who made the introduction: they carry comparable risk, are rarely treated as "sources," and are still living there after you leave. The risk peak arrives after publication and after your departure, so agree on a no-contact period beforehand, don't thank anyone publicly, and route any decision about someone leaving the country to an organization with local experience. Since July 2024, state-security officers have explicit authority to inspect personal electronic devices, with reported customs spot-checks of phones and laptops in Shenzhen and Shanghai. Verified 2026-08: [FOTN 2025 China](https://freedomhouse.org/country/china/freedom-net/2025){target="_blank"}.
-- **Hong Kong's state-secrets offense reaches the source directly**: The 2024 Safeguarding National Security Ordinance ([the Article 23 legislation](https://hongkongfp.com/article23-security-law/){target="_blank"}) criminalizes unauthorized disclosure of information classified as a state secret, so a source's leak can itself be a crime, not just a firing offense, and a reporter who solicits or knowingly receives the material risks being treated as party to the same offense. The Hong Kong Journalists Association still operates and still publishes, but has absorbed years of doxxing campaigns and official pressure, so don't assume it's the safety net a press-freedom body would be in Taiwan or Japan. Route instead to [Reporters Without Borders](https://rsf.org/en){target="_blank"}, the [Committee to Protect Journalists](https://cpj.org/){target="_blank"}, and the [Access Now Digital Security Helpline](https://www.accessnow.org/help/){target="_blank"} (24/7, multilingual).
+The 2024 Safeguarding National Security Ordinance has offences covering state secrets and external interference[^hk-snso]. If a document is a state secret, both the source who provides it and the reporter who receives it may break the law. Under the implementation rules for Article 43 of the National Security Law, amended in March 2026, police investigating a national security case can require the person under investigation, anyone who owns or uses a device, or anyone who knows its password to provide that password, usually with a court warrant. Refusing is a crime[^hk-decrypt]. Do not keep a source's identity on your devices.
 
-For the travel side of this, the [AI briefing prompts](./asia-travel.md#ai-briefing) in the border-crossings guide walk through briefing yourself on a destination's censorship, legal, and SIM picture before you go. For the empirical regional backdrop, see [OONI Coverage](https://anoni.net/en/projects/asn-coverage/){target="_blank"} on the community site. The companion [activists' digital preparation](./activist.md) scenario covers overlapping ground for sources who are themselves organizers.
+The Hong Kong Journalists Association still operates, but has been under pressure for years, so contact an international organization first.
+
+### Mainland China
+
+The law gives wide grounds to pursue people who speak to foreign media. The 2023 revision of the Counter-Espionage Law broadened the definition of espionage, and the 2024 revision of the state secrets law brought in "work secrets". Assume that WeChat content can be obtained, that phone numbers and accounts lead to a real person, and that Signal, WhatsApp and Telegram are blocked, with some risk for anyone using a VPN. A source's phone may also be checked at security points, at the border or at work.
+
+- Translators, drivers and people who made introductions face similar risks and still live there after you leave. Explain the risk, let them decide, and use code names for them too. Consider what record a payment leaves
+- State security officers can inspect phones and computers, and since 15 September 2026, entry and exit checks can require electronic data (see [the travel page](./asia-travel.md#Mainland-China)). Take [a separate phone](./asia-travel.md#The-clean-device-strategy). Do not bring a source's identity or files with you, or connect to them from there. Your press card or visa can be cancelled, so plan for that with your newsroom
+- The risk to people on the ground begins once you have left and the story is out. Agree on a date to stop contact, do not write first, and do not thank anyone publicly. If they contact you, first confirm that it is really them. Leave any decision about someone leaving the country to an experienced organization
+
+## International help
+
+- [Access Now Digital Security Helpline](https://www.accessnow.org/help/){target="_blank"}: attacked accounts or suspicious devices, 24 hours a day
+- [Reporters Without Borders](https://rsf.org/en){target="_blank"} and the [Committee to Protect Journalists](https://cpj.org/){target="_blank"}: threats, detention or prosecution
+- [Citizen Lab](https://citizenlab.ca/){target="_blank"}: suspected spyware
 
 ## Where to go from here
 
-- [What an ordinary person should actually do](./everyday-baseline.md) — the shared baseline underneath every scenario, which this page assumes you already have
-- [Digital preparation for insider whistleblowers](./whistleblower.md) — the source's own side when the source is an insider, before, during, and after the disclosure
-- [Freedom of the Press Foundation — digital security guides](https://freedom.press/digisec/guides/){target="_blank"} — the source-protection, secure-communication, and reporting-in-the-field collections; the canonical reporter playbook (English and Spanish).
-- [EFF Surveillance Self-Defense — Journalist on the Move](https://ssd.eff.org/playlist/journalist-move){target="_blank"} — threat modeling, secure communication, and circumventing censorship, available in 14 languages including Thai, Vietnamese, and Burmese, which makes it directly usable for sources across the region.
-- [Why metadata matters](../basics/metadata.md) — the concept that drives most source-protection practice.
-- [Anonymity, privacy, pseudonymity, and confidentiality](../basics/anonymity-vs-privacy.md) — so you don't mistake a confidential channel for an anonymous one.
-- [Threat modeling](../basics/threat-model.md) — a short per-story pass on who the adversary is and what they can reach.
-- [Maintaining multiple online identities](../basics/multiple-identities.md) — keeping a source-contact identity apart from the bylined one, and sustaining that separation between stories.
-- [Access Now Digital Security Helpline](https://www.accessnow.org/help/){target="_blank"} — 24/7 multilingual support if a source or reporter is detained or a device is seized; the first call for Hong Kong readers under the exposure described above.
-- [Four cases in Anthropic's September 2026 threat report involve Taiwan](https://anoni.net/en/articles/anthropic-threat-report-taiwan/){target="_blank"} — the surveillance chapter lists Taiwanese politicians and media as monitoring categories, and a separate case targets exiled Uyghur journalists, with page numbers throughout.
+- [Preparation for insider whistleblowers](./whistleblower.md): ask a source to read it before they give you documents
+- [Before you hand over files and photos](../tools/share-files.md): authors, locations and marks inside files
+- [Preparing for a device to be searched or taken](../tools/device-checks.md): when your phone may be checked on the job
+- [Maintaining multiple online identities](../basics/multiple-identities.md): separating the account for sources from your byline
+- [Preparing for a network shutdown](./shutdown.md): when you still have to file
+
+[^tw-testify]: [Code of Criminal Procedure, Article 182](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0010001&flno=182){target="_blank"} (in Chinese) — Laws & Regulations Database, checked December 2026.
+[^tw-ccsa]: [Communication Security and Surveillance Act, Article 11-1](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0060044&flno=11-1){target="_blank"} (in Chinese) — Laws & Regulations Database, checked December 2026.
+[^anthropic]: Page 70 of the report. For page notes, see [our summary](https://anoni.net/en/articles/anthropic-threat-report-taiwan/){target="_blank"}.
+[^hk-snso]: [Article 23: Hong Kong's 2024 security law](https://hongkongfp.com/article23-security-law/){target="_blank"} — Hong Kong Free Press, checked December 2026.
+[^hk-decrypt]: [Department of Justice paper to the Legislative Council](https://www.doj.gov.hk/tc/legco/pdf/ajls20260324c1.pdf){target="_blank"} (in Chinese) — Hong Kong, March 2026.

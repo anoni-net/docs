@@ -1263,11 +1263,15 @@
 	#Consent-and-what-the-source-actually-agreed-to
 	#Exchanging-files
 	#First-contact
+	#Hong-Kong
+	#International-help
 	#Interview-records
 	#Journalists-and-source-protection
 	#Keeping-multiple-sources-apart
+	#Mainland-China
 	#Post-publication-cleanup
 	#Sources-who-dont-use-these-tools
+	#Taiwan
 	#The-metadata-problem-comes-first
 	#The-regional-angle-that-changes-the-advice
 	#The-source-protection-lifecycle

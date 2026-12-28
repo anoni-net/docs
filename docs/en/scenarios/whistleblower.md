@@ -1,77 +1,94 @@
 ---
 title: Digital preparation for insider whistleblowers
-description: What to do before, during, and after disclosing wrongdoing inside your own agency or company, the digital traces a disclosure leaves, and where anonymous channels stop protecting you.
+description: Before you disclose wrongdoing inside your own agency or company, check how far the law protects you, then decide whom to tell. Covers the records your employer can check, preparing material and making contact, and when not to delete anything afterwards.
 icon: material/account-voice
 region: [tw]
 ---
 
 # :material-account-voice: Digital preparation for insider whistleblowers
 
-For someone who finds wrongdoing inside their own agency or company and wants to disclose it, the risk often arrives before any legal process begins. Downloading evidence on the office network, sending it from a work email account, photographing a screen in the office on a personal phone: each leaves a record that can let the organization identify the source internally first. The law protects a whistleblower's position after being identified. Not being identified during the act depends on preparation the whistleblower does beforehand.
+If you have found wrongdoing at work and want to disclose it, talk to a lawyer before you download documents or contact a journalist. Whom you tell, and in what order, affects whether you are protected, and your employer may identify you from access logs first.
 
-This page covers the whistleblower's own side. The journalist's side, receiving and protecting a source, is in [Journalists and source protection](./journalist.md), and the two pages are meant to be read together. This is not legal advice. For a specific case, talk to a lawyer.
+The legal parts of this page are about Taiwan and are not legal advice. For how reporters handle what they receive, see [journalists and source protection](./journalist.md).
 
-## Where the law stands
+!!! tip "If you are short of time"
 
-Taiwan's Public Interest Whistleblower Protection Act came into force in July 2025. It covers employees of the public sector, state-owned enterprises and government-controlled entities, along with contractors providing paid services to them and the contractors' employees. Only named disclosures enter the protection process. To be sure of protection, report first to a designated receiving body (your own agency, prosecutors, the Control Yuan, an ethics unit, and others). If it does not confirm acceptance within 20 days or report the investigation result within six months, and a follow-up gets no response within 10 days, you can then go to legislators, the media, or public-interest groups.
+    - Contact a lawyer from your own phone and email. Do not look anything up on work devices, networks or accounts
+    - Do not download in bulk to collect evidence, and do not log in to systems you have no permission to use
+    - Read about protection below before you decide whom to tell, because reporting to a receiving body and going straight to the media are treated differently
+    - Once you have reported, been questioned, or may be under investigation, do not delete records, and turn off disappearing messages
 
-If you go to them first, protection depends on the case being passed to a receiving body and the disclosure being found true. Where the material involves classified national secrets, only disclosure to the bodies the Act designates is protected. Employees of purely private companies are outside the Act and should speak to a lawyer familiar with labour and trade secrets law before acting. Fully anonymous disclosure is not protected either, which leaves the technical preparation below as the only safeguard.
+## What the law protects { #Where-the-law-stands }
 
-The conditions for protection, the tiers of disclosure channels, and the gaps in the regime are set out on the community site's [Taiwan's Whistleblower Protection Act, from a Technical Angle](https://anoni.net/en/join/privacy-guide/whistleblower/){target="_blank"}.
+Taiwan's Public Interest Whistleblower Protection Act came into force on 22 July 2025. This summary follows the text of the Act, checked in December 2026[^piwpa]. It covers only the kinds of wrongdoing listed in Article 3, and the list is narrower for staff of state-owned and government-controlled enterprises, so ask a lawyer whether your case is included.
 
-## The digital traces a disclosure leaves
+| Your situation | Protection |
+|---|---|
+| Civil servants, and employees or contractors (and contractors' employees) of government agencies, public schools and hospitals, state-owned enterprises, government-funded foundations, and government-controlled businesses or organizations | Protected when you report by name to a receiving body |
+| Employees of private companies | Mostly not covered. You may be if your company works for a government body or government-controlled enterprise and the wrongdoing is there. Ask a lawyer who knows labor and trade secrets law |
+| Anonymous reports | Not covered. Your only protection is not being identified |
+| Material that involves classified national secrets | Protected only if you report to the bodies designated by law. Giving it to the media is not protected and may be a crime |
 
-From the decision to disclose through to sending the material, traces accumulate at several layers:
+**Receiving bodies** are the head of your agency or enterprise or someone they designate, prosecutors, the judicial police, the regulator for that sector, the Control Yuan, and government ethics units.
 
-- **Corporate network**: data loss prevention (DLP) alerts on outbound files, proxy logs, firewall packet records, employee browsing history
-- **Endpoints**: USB insertion records, printer logs, cloud clipboards, screenshot tool history
-- **Messaging metadata**: send times, recipients, attachment names, and IP addresses across Slack, Teams, and email
-- **Company-issued devices**: location history on phones and laptops, SIM binding, and everything mobile device management (MDM) monitors
-- **Account and identity logs**: login times, source IP, device fingerprints, and the cross-service linkage single sign-on (SSO) produces
-- **Cloud services**: download, sharing, and external access records in Google Workspace and Microsoft 365
-- **Money**: transfer records for subsidies or disclosure rewards (see [Why anonymous payments matter](../basics/payments-anonymity.md))
-- **Cross-institutional correlation**: everything done outside work on the same phone, the same credit card, or the same account can be linked back
+**Legislators, registered media companies and registered public-interest groups** can also receive a report made by name, in one of these situations:
 
-The list is there so you know which records will exist before you act, not to talk anyone out of disclosing.
+- **You reported to a receiving body first**, and it did not confirm an investigation within 20 days or give you the result within six months. In both cases you must then press it for a reply, and wait another 10 days. Only if there is still no answer may you go to them
+- **You went to them directly**: they must pass the case to a receiving body within 10 days, and the report must be found true. You cannot know the outcome when you disclose, so ask a lawyer first
+- **A receiving body closed the case for lack of evidence**: you are protected only if the case later leads to an indictment, disciplinary action, a fine or similar
 
-## Anonymous channels and their limits
+If you are covered, you may not be dismissed, demoted, paid less, given a poor evaluation or moved to worse conditions for reporting. You are also not liable for disclosing trade secrets or other confidential matters when you report to a receiving body, or consult a lawyer in order to report. That exemption does not mention legislators, the media or public-interest groups, so always ask a lawyer before you give documents to a journalist[^piwpa]. Employees of private companies usually do not have it, so ask the lawyer what you may share before you hand over any company material.
 
-Where a disclosure falls outside legal protection, or you choose to stay anonymous, the common options are:
+For the details and gaps, see [Taiwan's Whistleblower Protection Act, from a technical angle](https://anoni.net/en/join/privacy-guide/whistleblower/){target="_blank"} on the community site.
 
-- **SecureDrop**: the anonymous intake system news organizations deploy, running as a Tor onion service, reachable only over Tor and with the server's location hidden
-- **Signal and Wire**: the baseline for encrypted messaging, keeping in mind that Signal still leaves metadata about who contacted whom and when
-- **Onion intake boxes**: `.onion` channels run by an organization or by individual journalists
-- **Encrypted email (PGP)**: high autonomy, high difficulty, with key management the hardest part
-- **A disposable device with [Tails](../tools/what-is-tails.md)**: a common approach in sensitive situations, where the whole working environment runs from a USB stick and leaves nothing after shutdown
+## What your employer can check { #The-digital-traces-a-disclosure-leaves }
 
-Each has a boundary (see [Threat modeling](../basics/threat-model.md)). SecureDrop addresses the network in between and leaks inside the news organization, and does nothing about the records left when you downloaded the material on the corporate network. Signal addresses the content being read, while the fact that you contacted a journalist remains observable. Tor addresses identification at the IP layer, and does nothing about the writing style, word choices, and metadata in the documents themselves.
+| What you did | Records it may leave |
+|---|---|
+| Opened, downloaded or printed a file | Account, time, file name, printer logs, and alerts for files sent outside |
+| Plugged in a USB stick or took a screenshot | When a device was connected and its serial number. Monitoring software on a work device may also record the screen |
+| Used the office network | Sites visited and when, including searches for journalists or lawyers |
+| Used work email, Teams or Slack | Recipients, times, attachments and content |
+| Used a phone issued by your employer | Location, installed apps and call records |
 
-## Before
+Photographing a work screen with your own phone leaves no download record, but the picture may show your account, a watermark, or a version only you received. If few people have seen a document, your employer may guess who provided it from the content alone. A photo is also a copy, so ask a lawyer before you take one.
 
-- **Establish which protections apply to you**: public sector employees, government contractors and their employees in Taiwan follow the Public Interest Whistleblower Protection Act. Employees of purely private companies need a lawyer familiar with labour law and trade secrets law
-- **Separate work and personal devices**: do no related research on the corporate network, corporate equipment, or corporate accounts, including looking up the law, searching for a journalist's contact details, or downloading anonymity tools
-- **Build an external channel**: a personal device, ideally a newly purchased disposable phone, on a home network or an assessed public Wi-Fi, with Tor and Tails
-- **Leave no trail of deliberation**: do not discuss it on corporate messaging, do not tell colleagues, do not post in groups connected to the disclosure
-- **Line up support early**: lawyers and advisory NGOs (in Taiwan, the Humanistic Education Foundation, the Taiwan Association for Human Rights, and Citizen Congress Watch, among others) have limited capacity, so make contact before acting
+## Before you report { #Before }
 
-## During
+- **Lawyer**: from your own phone and email, ask whether you are protected, whom to report to, and which documents you may keep. If you cannot afford one, Taiwan's Legal Aid Foundation is at `412-8518`, adding `02` first from a mobile
+- **Documents**: write down only what you come across in your normal work, with the date, place, people present and document name. Ask a lawyer whether you may copy anything, because trade secrets or a duty of confidentiality may apply
+- **Devices and networks**: use your own device to look things up. For an anonymous system such as SecureDrop, use neither your work device and network nor your home network[^securedrop]. Go somewhere you do not normally visit, use public Wi-Fi, pay in cash, sign in to no personal accounts, and connect with [Tor Browser](../tools/what-is-tor.md). For stronger protection, use [Tails](../tools/what-is-tails.md)
+- **A second phone**: this does not make you anonymous. SIM cards are registered to a real name and the phone has its own identifier (see [buying phones and SIMs](./asia-travel.md#Buying-a-burner-abroad-and-taking-it-home)). Do not use a number registered to someone else
+- **People**: do not tell colleagues, and do not test the water in a work chat
 
-- **Prepare the files**: Remove author, revision and location details and rename the files, following [before you hand over files and photos](../tools/share-files.md). An organization may give each recipient a differently marked copy, which metadata removal does not fix, so ask a lawyer or the journalist how to provide it
-- **Avoid filenames that point to you**: personal habits like `Doc1.docx` or `Final2.pdf`
-- **Choose the channel**: for first contact, prefer SecureDrop or a journalist's published PGP key over a work email account or a personal messaging app
-- **Mind the time and place**: do not access the material on work devices during work hours, and do not upload from the corporate network
-- **Keep the money separate**: avoid receiving subsidies or rewards into an account in your own name. The options in [Why anonymous payments matter](../basics/payments-anonymity.md) apply
+## Making contact { #During }
 
-## After
+<span class="moved-anchor" id="Anonymous-channels-and-their-limits"></span>If you report by name, follow the receiving body's procedure, keep the receipt and date, and ask for a code name to be used in the written record[^piwpa]. The Act does not protect anonymous reports, and conditions apply to the media (see [what the law protects](#Where-the-law-stands)). Before you decide, look at what each method still leaves behind:
 
-- **Clean up locally**: once the material is out, clear browsing history, clipboard, temporary files, and recent-documents lists
-- **Keep a record of the process**: if the Act's procedure is triggered, contact a lawyer in parallel and note when and how the receiving agency responded, which you will need for a possible move to second-tier external disclosure
-- **Prepare for the length of it**: from report to investigation to closure runs months to years, with workplace pressure, litigation, and media exposure along the way, so arrange a support system beforehand
+| Method | What remains |
+|---|---|
+| An anonymous system such as [SecureDrop](https://securedrop.org/directory/){target="_blank"} | The record of how you obtained the file at work, and any marks in it |
+| [Signal](../tools/signal-guide.md) | The conversation on both phones. Set a username, and set "Who can find me by my number" to "Nobody". Use disappearing messages only if you have not reported, have not been questioned, and know of no investigation |
+| Post, or handing it over in person | Postmarks, cameras and travel tickets. Do not post it near your office or leave any clue to the sender |
+| Ordinary email, and messengers such as LINE | Accounts and times can be obtained, and content may be read from the provider, a backup or a phone. Do not use them |
 
-## Next steps
+- **Files**: if a file is still in your employer's system, ask a lawyer whether you may obtain it. Once the lawyer confirms that you may hold and provide it, make a separate copy on your own device. Remove the author, revisions and location from the copy, rename anything that reflects your habits, and leave the original untouched (see [before you hand over files and photos](../tools/share-files.md)). Your employer may give each recipient a version with different wording or spacing. Removing metadata or retyping may not get rid of that, so ask the lawyer whether a summary would do, then agree with the journalist how to quote it
+- **What you say**: avoid details that only you know, and ask the journalist how the story will describe its source. Agree on the level of attribution first (see [what the source agreed to](./journalist.md#Consent-and-what-the-source-actually-agreed-to))
+- **Rewards**: people covered by the Act who report by name can receive a reward if wrongdoing is found, except officials who learned of it by exercising public authority. Ask a lawyer about their relatives. Do not have money paid into someone else's account, because that can involve money laundering or fraud
 
-- [Journalists and source protection](./journalist.md): the receiving end, including secure channel deployment, file handling, and cleanup on both sides after publication
-- [Threat modeling](../basics/threat-model.md): who the adversary is and which records they can reach
-- [Metadata, and why it matters](../basics/metadata.md): the record of who contacted whom and when, beyond encrypted content
-- [What Is Tails?](../tools/what-is-tails.md): a portable operating system that leaves no trace
-- [Taiwan's Whistleblower Protection Act, from a Technical Angle](https://anoni.net/en/join/privacy-guide/whistleblower/){target="_blank"}: who is covered, the tiers of disclosure, and the gaps in the regime
+## After you report { #After }
+
+- **Do not delete records**: once you have reported, been called in for questioning, or know that an investigation is likely, do not clear conversations, files or browsing history, and do not reset your phone. Turn off disappearing messages, then ask a lawyer. A sudden deletion may be treated as destroying evidence, and it also takes away what could prove your case
+- **Keep a timeline**: note when you reported, what answer you got, and how you were treated afterwards, such as a transfer, an evaluation or a meeting. If you are treated badly, this shows what came first[^piwpa]
+- **If your employer calls you in**: ask what the meeting is about. Do not lie, do not sign anything on the spot or hand over your personal phone, and contact a lawyer as soon as you can
+- **Support**: an investigation can take months or years. Talk to family you trust, and plan for living costs and counseling
+
+## Related reading { #Next-steps }
+
+- [Journalists and source protection](./journalist.md): how reporters receive material, agree on attribution and protect you
+- [Before you hand over files and photos](../tools/share-files.md): authors, locations and marks inside files
+- [Preparing for a device to be searched or taken](../tools/device-checks.md): what you can do if you are asked for your phone
+- [Taiwan's Whistleblower Protection Act, from a technical angle](https://anoni.net/en/join/privacy-guide/whistleblower/){target="_blank"}: who is covered, the order of reporting, and the gaps
+
+[^piwpa]: [Public Interest Whistleblower Protection Act](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0070012){target="_blank"} (in Chinese) — Laws & Regulations Database, Articles 3, 4, 5, 6, 8, 12, 16 and 18, checked December 2026.
+[^securedrop]: [Before You Submit](https://docs.securedrop.org/en/stable/source/before_you_submit.html){target="_blank"} — SecureDrop documentation, checked December 2026.
