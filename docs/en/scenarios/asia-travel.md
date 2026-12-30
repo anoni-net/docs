@@ -77,6 +77,8 @@ An ordinary crossing is unlikely to lead to a demand. If one comes, refusing is 
 
 Google, WhatsApp, Signal, Telegram, X and Wikipedia are blocked. Using a VPN is a legal grey area for individuals, and the state security ministry warned publicly in late 2025 that it would hold people to account. Install at least two VPNs with obfuscation before you go, and assume every connection is monitored. For Tor, try WebTunnel bridges first. Roaming on a foreign number usually sends traffic out through its home country, which often avoids local blocking.
 
+This site probably won't load on networks there, so save the pages you need before you go (see [offline reading](../offline.md)). If your phone is inspected, saved pages can be seen too. The site stores its core chapters automatically. To carry only a few pages, press "Clear all offline content" on the offline reading page first, then tick the ones you want.
+
 Since July 2024, state security officers can inspect phones and computers. Officials say this does not target ordinary people, and public accounts so far concern phones[^8]. Since 15 September 2026, entry and exit checks can also require travelers to hand over electronic data, and we found no public case of a traveler being asked under this rule. Taiwan has confirmed three cases in 2026 of its technology professionals being barred from leaving mainland China, and advises people in that field to take a clean phone or meet by video[^11]. [Full mainland China notes](https://anoni.net/en/join/privacy-guide/asia-travel-notes/#Mainland-China){target="_blank"}
 
 ### Singapore
