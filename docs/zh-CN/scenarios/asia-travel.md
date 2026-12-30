@@ -87,6 +87,8 @@ Google、WhatsApp、Signal、Telegram、X 与 Wikipedia 都被封锁，LINE 在�
 
 用境外的手机号漫游时，流量通常从号码所属的地方出去，多半不受当地封锁影响，LINE 也可以使用，可以当成 VPN 失效时的备用（见[原号码漫游](./travel-connectivity.md#原号码漫游)）。要在境内平台发文，先读[在中国大陆的公开平台传播信息](./mainland-speech.md)。
 
+本站在当地的网络很可能打不开，需要带着看的页面要在出发前存好（做法见[离线阅读](../offline.md)）。手机被查验时，存下来的页面也可能被看到。网站会自动存下核心章节，只想带几页的话，先在离线阅读页按「清除所有离线内容」，再自行勾选。
+
 最新测量：[OONI Explorer](https://explorer.ooni.org/zh-CN/country/CN){target="_blank"}，依据与细节：[中国大陆的完整注记](https://anoni.net/zh-cn/join/privacy-guide/asia-travel-notes/#中国大陆){target="_blank"}
 
 ### 香港

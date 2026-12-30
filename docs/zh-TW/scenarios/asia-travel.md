@@ -87,6 +87,8 @@ Google、WhatsApp、Signal、Telegram、X 與 Wikipedia 都被封鎖，LINE 在�
 
 用台灣的門號漫遊時，流量通常從台灣出去，多半不受當地封鎖影響，LINE 也可以使用，可以當成 VPN 失效時的備用（見[原門號漫遊](./travel-connectivity.md#原門號漫遊)）。要在境內平台發文，先讀[在中國大陸的公開平台傳播資訊](./mainland-speech.md)。
 
+本站在當地的網路很可能打不開，需要帶著看的頁面要在出發前存好（做法見[離線閱讀](../offline.md)）。手機被查驗時，存下來的頁面也可能被看到。網站會自動存下核心章節，只想帶幾頁的話，先在離線閱讀頁按「清除所有離線內容」，再自行勾選。
+
 最新量測：[OONI Explorer](https://explorer.ooni.org/zh-Hant/country/CN){target="_blank"}，依據與細節：[中國大陸的完整註記](https://anoni.net/join/privacy-guide/asia-travel-notes/#中國大陸){target="_blank"}
 
 ### 香港
