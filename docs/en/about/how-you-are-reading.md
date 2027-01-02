@@ -43,6 +43,8 @@ Content is addressed by fingerprint (CID), so any node can serve the same copy a
 
 Note that reading over IPFS does not make the connection anonymous. You are using an ordinary browser to reach a gateway, that gateway sees your IP address and every address you request, and on the network you look like an ordinary HTTPS client. To get takedown resistance and connection anonymity together, open the onion edition in Tor Browser.
 
+`ipfs.anoni.net` shares the `anoni.net` domain with the main site, so a place that blocks one may block both. In tests from networks in mainland China in January 2027, neither address could be reached. Readers there should use the onion edition; Tor is blocked there too, so set up a [bridge](../tools/tor-browser-advanced.md#Bridges-for-where-Tor-is-blocked) first.
+
 The full exposure picture is in [networks mistaken for anonymity](../basics/mistaken-for-anonymity.md), and the publisher-side trade-offs are in [decentralized website publishing](https://anoni.net/en/articles/dweb-ipfs-onion/){target="_blank"}.
 
 ## Which one to use
@@ -51,7 +53,9 @@ For everyday reading, the standard site is fine.
 
 When it matters that the connection stays unseen, or you are on a network that is monitored, use the onion edition.
 
-When the standard site is unreachable and Tor Browser is not at hand, the IPFS mirror gets you the content. Do not treat it as an anonymity measure.
+When the standard site is down or has been taken down and Tor Browser is not at hand, read the IPFS mirror instead. Do not treat it as an anonymity measure.
+
+In mainland China the IPFS mirror is unreachable as well. Use the onion edition, or prepare [offline reading](../offline.md) while you can still connect.
 
 ## :fontawesome-solid-diagram-project: Related reading
 

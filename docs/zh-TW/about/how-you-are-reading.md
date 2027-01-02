@@ -43,6 +43,8 @@ icon: material/routes
 
 要注意的是走 IPFS 讀不會讓連線變匿名。你用的是一般瀏覽器連到一台閘道，那台閘道看得到你的 IP 與你要求的每一個位址，在網路上你看起來就是一個普通的 HTTPS 客戶端。想同時要抗下架與連線匿名，用 Tor Browser 開 Onion 版。
 
+`ipfs.anoni.net` 跟主站同屬 `anoni.net` 網域，封鎖主站的地方可能連鏡像一起擋。2027 年 1 月從中國大陸的網路測試，兩個網址都連不上，當地讀者請改用 Onion 版，Tor 在當地也被封鎖，要先設定[橋接](../tools/tor-browser-advanced.md#連線Connection-Assist-與橋接)。
+
 完整的暴露面說明見 [常被誤認為匿名的網路](../basics/mistaken-for-anonymity.md)，發布端的設計取捨見 [去中心化網站發布](https://anoni.net/articles/dweb-ipfs-onion/){target="_blank"}。
 
 ## 怎麼選
@@ -51,7 +53,9 @@ icon: material/routes
 
 在意連線被看到，或者人在會被監看的網路環境，用 Onion 版。
 
-標準網站連不上而手邊沒有 Tor Browser 的時候，IPFS 鏡像是讀得到內容的備援。別把它當成匿名手段。
+標準網站故障或被下架，而手邊沒有 Tor Browser 的時候，可以改讀 IPFS 鏡像。別把它當成匿名手段。
+
+人在中國大陸時，IPFS 鏡像同樣連不上，請用 Onion 版，或趁連得上時先做好[離線閱讀](../offline.md)的準備。
 
 ## :fontawesome-solid-diagram-project: 相關閱讀
 
