@@ -207,7 +207,7 @@ icon: material/lifebuoy
 2. 這幾天：[檢查有沒有被冒名申辦](#identity-check)，再到[聯徵中心加上註記](#identity-jcic)
 3. 前面都做完，再考慮[要不要換身分證或字號](#identity-new-number)
 
-!!! info "2026 年 12 月 MyData 戶籍資料外流（2027-01-01 查證）"
+!!! info "2026 年 12 月 MyData 戶籍資料外流（2027-01-02 查證）"
 
     - 自行在瀏覽器輸入 `check.moda.gov.tw` 查詢，不必等通知
     - 數位發展部（數發部）12 月 31 日宣布會寄紙本通知信給當事人，寄送時間還沒有公布。數發部不會以簡訊、email 或通訊軟體通知，收到這類訊息時不要點連結
@@ -215,6 +215,7 @@ icon: material/lifebuoy
     - 送出前逐項核對輸入的資料，媒體實測時任何一項填錯都會顯示查不到外流紀錄
     - 查詢結果列出「戶政國民身分證資料」外流的人，可以帶身分證到任一戶政事務所免費換領，字號不變
     - 查到自己的資料外流，也可以帶身分證與戶口名簿，到戶籍地的戶政事務所申請變更字號，免收規費。兩種做法的差別見[下方的比較](#identity-new-number)，看完再決定
+    - 金管會 12 月 31 日表示，會請聯徵中心研議新增「本人因受個資外洩事件影響，請金融機構加強身分確認」的註記選項，還沒有公布啟用時間。想先加註記的人，可以用[現有的選項](#identity-jcic)
     - 事件經過見[新聞導讀](https://anoni.net/news/2026/12/mydata-household-records/){target="_blank"}
 
 #### 和家人約好接到可疑電話的做法 { #identity-calls }
@@ -262,7 +263,7 @@ icon: material/lifebuoy
 - **次數**：內政部 2018 年的函釋寫明，因特殊情事變更以一次為限，也不能再申請改回原本的字號。MyData 這次的變更是否也受此限制，截至 2026 年 12 月 31 日沒有查到官方說明，辦理前先問戶政事務所或撥 `1996`
 - **證明**：其他外洩事件要變更字號，依內政部 2026 年 1 月的函釋，需提出因外洩受到損害的具體事證，例如報案證明或政府機關的外洩通知，由戶政事務所審核
 - **資格**：通緝中、羈押中、受特定有期徒刑判決確定，或受禁止出國處分的人，不得變更
-- **貸款**：正在申請貸款或信用卡的人，先問銀行換字號會不會影響審核
+- **貸款**：金融監督管理委員會（金管會）表示，聯徵中心會銜接新舊字號的資料，不影響個人的授信狀況。銀行裡的資料要自行向每一家往來的銀行辦理變更，正在申請貸款或信用卡的人，先告訴承辦的銀行
 - **自然人憑證**：字號變更後，原本的憑證會被廢止，要重新申辦。需要用它在線上申請信用報告或註記，就先辦完再換字號
 - **同住的家人**：辦理時要帶戶口名簿，也會換發新的一本，同住的家人可能因此得知。不方便讓家人知道時，先打電話問戶政事務所，寄送文件的地址也一起確認
 
@@ -287,7 +288,7 @@ icon: material/lifebuoy
 
 ??? note "查證來源（2026-12）"
 
-    [數位發展部公告MyData平臺資安事件之受影響當事人可至戶所申請變更國民身分證字號](https://www.ris.gov.tw/app/portal/2121?sn=26364299){target="_blank"} - 內政部戶政司、[因應AI新型態資安風險 數發部籲強化API驗證及系統安全管理](https://moda.gov.tw/ACS/press/news/press/21938){target="_blank"} - 資通安全署、[MyData事件波及45.8萬戶 數發部：寄紙本通知當事人](https://www.cna.com.tw/news/aipl/202612310160.aspx){target="_blank"} - 中央社、[假檢警以「清查鈔票流水號」手法誘騙被害人自證清白](https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1887&serno=819e2d4c-1a9c-4f37-8065-af82fcb23196){target="_blank"} - 刑事警察局、[當事人註記申請書](https://www.jcic.org.tw/main_ch/fileRename/fileRename.aspx?fid=29&kid=1){target="_blank"}、[信用資料註記](https://www.jcic.org.tw/main_ch/report_2_7_2.aspx?uid=1674&pid=1674){target="_blank"}、[信用報告的被查詢紀錄](https://member.jcic.org.tw/report/report_S1.html){target="_blank"} - 聯徵中心、[存款帳戶及其疑似不法或顯屬異常交易管理辦法第 13 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380199&flno=13){target="_blank"}、[電信事業使用指定資料庫核對用戶身分查詢辦法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0060165){target="_blank"}、[國民身分證及戶口名簿格式內容製發相片影像檔建置管理辦法](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCODE=D0030030){target="_blank"}、[道路交通安全規則第 75 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040013&flno=75){target="_blank"} - 全國法規資料庫、內政部 2018 年 9 月與 10 月的[統一編號函釋](https://civilinfo.taichung.gov.tw/1486242/1486254/1486255?PageSize=30&type=16){target="_blank"}、2026 年 1 月的[個資外洩變更字號函釋](https://civilinfo.taichung.gov.tw/1486242/1486254/1486255?PageSize=30&type=17){target="_blank"} - 臺中市政府民政局轉載、[戶籍登記記事登載注意事項](https://glrs.moi.gov.tw/LawContent.aspx?id=GL000954){target="_blank"}、[自然人憑證核發及管理作業要點](https://glrs.moi.gov.tw/LawContent.aspx?id=FL026702){target="_blank"}、[戶政跨機關通報服務](https://www.moi.gov.tw/News_Content.aspx?n=4&s=326034){target="_blank"} - 內政部、[戶政事務所通報身分資料變更或遺失換補發健保卡作業](https://www.nhi.gov.tw/ch/dl-58901-fdf5e2b2a8f04c73839c56b03eb5007e-1.pdf){target="_blank"} - 健保署、[被保險人資料變更](https://www.bli.gov.tw/0005470.html){target="_blank"} - 勞保局、[什麼情況要換發護照](https://www.boca.gov.tw/cp-35-504-68202-1.html){target="_blank"} - 外交部領事事務局、[報案與諮詢的做法](https://md-fraud.police.gov.taipei/cp.aspx?n=CD9002B9355919D1){target="_blank"} - 臺北市政府警察局。
+    [數位發展部公告MyData平臺資安事件之受影響當事人可至戶所申請變更國民身分證字號](https://www.ris.gov.tw/app/portal/2121?sn=26364299){target="_blank"} - 內政部戶政司、[因應AI新型態資安風險 數發部籲強化API驗證及系統安全管理](https://moda.gov.tw/ACS/press/news/press/21938){target="_blank"} - 資通安全署、[MyData事件波及45.8萬戶 數發部：寄紙本通知當事人](https://www.cna.com.tw/news/aipl/202612310160.aspx){target="_blank"} - 中央社、[個資外洩頻傳 金管會：聯徵擬增註記民眾可要求金融機構加強查核](https://www.cna.com.tw/news/afe/202612310278.aspx){target="_blank"} - 中央社、[假檢警以「清查鈔票流水號」手法誘騙被害人自證清白](https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1887&serno=819e2d4c-1a9c-4f37-8065-af82fcb23196){target="_blank"} - 刑事警察局、[當事人註記申請書](https://www.jcic.org.tw/main_ch/fileRename/fileRename.aspx?fid=29&kid=1){target="_blank"}、[信用資料註記](https://www.jcic.org.tw/main_ch/report_2_7_2.aspx?uid=1674&pid=1674){target="_blank"}、[信用報告的被查詢紀錄](https://member.jcic.org.tw/report/report_S1.html){target="_blank"} - 聯徵中心、[存款帳戶及其疑似不法或顯屬異常交易管理辦法第 13 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380199&flno=13){target="_blank"}、[電信事業使用指定資料庫核對用戶身分查詢辦法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0060165){target="_blank"}、[國民身分證及戶口名簿格式內容製發相片影像檔建置管理辦法](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCODE=D0030030){target="_blank"}、[道路交通安全規則第 75 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040013&flno=75){target="_blank"} - 全國法規資料庫、內政部 2018 年 9 月與 10 月的[統一編號函釋](https://civilinfo.taichung.gov.tw/1486242/1486254/1486255?PageSize=30&type=16){target="_blank"}、2026 年 1 月的[個資外洩變更字號函釋](https://civilinfo.taichung.gov.tw/1486242/1486254/1486255?PageSize=30&type=17){target="_blank"} - 臺中市政府民政局轉載、[戶籍登記記事登載注意事項](https://glrs.moi.gov.tw/LawContent.aspx?id=GL000954){target="_blank"}、[自然人憑證核發及管理作業要點](https://glrs.moi.gov.tw/LawContent.aspx?id=FL026702){target="_blank"}、[戶政跨機關通報服務](https://www.moi.gov.tw/News_Content.aspx?n=4&s=326034){target="_blank"} - 內政部、[戶政事務所通報身分資料變更或遺失換補發健保卡作業](https://www.nhi.gov.tw/ch/dl-58901-fdf5e2b2a8f04c73839c56b03eb5007e-1.pdf){target="_blank"} - 健保署、[被保險人資料變更](https://www.bli.gov.tw/0005470.html){target="_blank"} - 勞保局、[什麼情況要換發護照](https://www.boca.gov.tw/cp-35-504-68202-1.html){target="_blank"} - 外交部領事事務局、[報案與諮詢的做法](https://md-fraud.police.gov.taipei/cp.aspx?n=CD9002B9355919D1){target="_blank"} - 臺北市政府警察局。
 
 ## 有人來接觸、懷疑被建檔，或家人被找上
 
