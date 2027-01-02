@@ -211,7 +211,7 @@ icon: material/lifebuoy
 2. 这几天：[检查有没有被冒名申办](#identity-check)，再到[联征中心加上注记](#identity-jcic)
 3. 前面都做完，再考虑[要不要换身份证或字号](#identity-new-number)
 
-!!! info "2026 年 12 月 MyData 户籍资料外流（2027-01-01 查证）"
+!!! info "2026 年 12 月 MyData 户籍资料外流（2027-01-02 查证）"
 
     - 自行在浏览器输入 `check.moda.gov.tw` 查询，不必等通知
     - 数位发展部（数发部）12 月 31 日宣布会寄纸质通知信给当事人，寄送时间还没有公布。数发部不会以短信、email 或通讯软件通知，收到这类消息时不要点链接
@@ -219,6 +219,7 @@ icon: material/lifebuoy
     - 送出前逐项核对输入的资料，媒体实测时任何一项填错都会显示查不到外流记录
     - 查询结果列出「户政国民身份证资料」外流的人，可以带身份证到任一户政事务所免费换领，字号不变
     - 查到自己的资料外流，也可以带身份证与户口名簿，到户籍地的户政事务所申请变更字号，免收规费。两种做法的差别见[下方的比较](#identity-new-number)，看完再决定
+    - 台湾的金管会 12 月 31 日表示，会请联征中心研议新增「本人因受个资外泄事件影响，请金融机构加强身份确认」的注记选项，还没有公布启用时间。想先加注记的人，可以用[现有的选项](#identity-jcic)
     - 事件经过见[新闻导读](https://anoni.net/news/zh-cn/2026/12/mydata-household-records/){target="_blank"}
 
 #### 和家人约好接到可疑电话的做法 { #identity-calls }
@@ -266,7 +267,7 @@ icon: material/lifebuoy
 - **次数**：内政部 2018 年的函释写明，因特殊情事变更以一次为限，也不能再申请改回原本的字号。MyData 这次的变更是否也受此限制，截至 2026 年 12 月 31 日没有查到官方说明，办理前先问户政事务所或拨 `1996`
 - **证明**：其他外泄事件要变更字号，依内政部 2026 年 1 月的函释，需提出因外泄受到损害的具体事证，例如报案证明或政府机关的外泄通知，由户政事务所审核
 - **资格**：通缉中、羁押中、受特定有期徒刑判决确定，或受禁止出国处分的人，不得变更
-- **贷款**：正在申请贷款或信用卡的人，先问银行换字号会不会影响审核
+- **贷款**：台湾的金融监督管理委员会（金管会）表示，联征中心会衔接新旧字号的资料，不影响个人的授信状况。银行里的资料要自行向每一家往来的银行办理变更，正在申请贷款或信用卡的人，先告诉承办的银行
 - **自然人凭证**：字号变更后，原本的凭证会被废止，要重新申办。需要用它线上上申请信用报告或注记，就先办完再换字号
 - **同住的家人**：办理时要带户口名簿，也会换发新的一本，同住的家人可能因此得知。不方便让家人知道时，先打电话问户政事务所，寄送文件的地址也一起确认
 
@@ -291,7 +292,7 @@ icon: material/lifebuoy
 
 ??? note "查证来源（2026-12）"
 
-    [数位发展部公告MyData平台资安事件之受影响当事人可至户所申请变更国民身份证字号](https://www.ris.gov.tw/app/portal/2121?sn=26364299){target="_blank"} - 内政部户政司、[因应AI新型态资安风险 数发部吁强化API验证及系统安全管理](https://moda.gov.tw/ACS/press/news/press/21938){target="_blank"} - 资通安全署、[MyData事件波及45.8万户 数发部：寄纸本通知当事人](https://www.cna.com.tw/news/aipl/202612310160.aspx){target="_blank"} - 中央社、[假检警以「清查钞票流水号」手法诱骗被害人自证清白](https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1887&serno=819e2d4c-1a9c-4f37-8065-af82fcb23196){target="_blank"} - 刑事警察局、[当事人注记申请书](https://www.jcic.org.tw/main_ch/fileRename/fileRename.aspx?fid=29&kid=1){target="_blank"}、[信用资料注记](https://www.jcic.org.tw/main_ch/report_2_7_2.aspx?uid=1674&pid=1674){target="_blank"}、[信用报告的被查询记录](https://member.jcic.org.tw/report/report_S1.html){target="_blank"} - 联征中心、[存款账户及其疑似不法或显属异常交易管理办法第 13 条](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380199&flno=13){target="_blank"}、[电信事业使用指定数据库核对用户身份查询办法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0060165){target="_blank"}、[国民身份证及户口名簿格式内容制发相片影像档建置管理办法](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCODE=D0030030){target="_blank"}、[道路交通安全规则第 75 条](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040013&flno=75){target="_blank"} - 全国法规数据库、内政部 2018 年 9 月与 10 月的[统一编号函释](https://civilinfo.taichung.gov.tw/1486242/1486254/1486255?PageSize=30&type=16){target="_blank"}、2026 年 1 月的[个资外泄变更字号函释](https://civilinfo.taichung.gov.tw/1486242/1486254/1486255?PageSize=30&type=17){target="_blank"} - 台中市政府民政局转载、[户籍登记记事登载注意事项](https://glrs.moi.gov.tw/LawContent.aspx?id=GL000954){target="_blank"}、[自然人凭证核发及管理作业要点](https://glrs.moi.gov.tw/LawContent.aspx?id=FL026702){target="_blank"}、[户政跨机关通报服务](https://www.moi.gov.tw/News_Content.aspx?n=4&s=326034){target="_blank"} - 内政部、[户政事务所通报身份资料变更或遗失换补发健保卡作业](https://www.nhi.gov.tw/ch/dl-58901-fdf5e2b2a8f04c73839c56b03eb5007e-1.pdf){target="_blank"} - 健保署、[被保险人资料变更](https://www.bli.gov.tw/0005470.html){target="_blank"} - 劳保局、[什么情况要换发护照](https://www.boca.gov.tw/cp-35-504-68202-1.html){target="_blank"} - 外交部领事事务局、[报案与咨询的做法](https://md-fraud.police.gov.taipei/cp.aspx?n=CD9002B9355919D1){target="_blank"} - 台北市政府警察局。
+    [数位发展部公告MyData平台资安事件之受影响当事人可至户所申请变更国民身份证字号](https://www.ris.gov.tw/app/portal/2121?sn=26364299){target="_blank"} - 内政部户政司、[因应AI新型态资安风险 数发部吁强化API验证及系统安全管理](https://moda.gov.tw/ACS/press/news/press/21938){target="_blank"} - 资通安全署、[MyData事件波及45.8万户 数发部：寄纸本通知当事人](https://www.cna.com.tw/news/aipl/202612310160.aspx){target="_blank"} - 中央社、[个资外泄频传 金管会：联征拟增注记民众可要求金融机构加强查核](https://www.cna.com.tw/news/afe/202612310278.aspx){target="_blank"} - 中央社、[假检警以「清查钞票流水号」手法诱骗被害人自证清白](https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1887&serno=819e2d4c-1a9c-4f37-8065-af82fcb23196){target="_blank"} - 刑事警察局、[当事人注记申请书](https://www.jcic.org.tw/main_ch/fileRename/fileRename.aspx?fid=29&kid=1){target="_blank"}、[信用资料注记](https://www.jcic.org.tw/main_ch/report_2_7_2.aspx?uid=1674&pid=1674){target="_blank"}、[信用报告的被查询记录](https://member.jcic.org.tw/report/report_S1.html){target="_blank"} - 联征中心、[存款账户及其疑似不法或显属异常交易管理办法第 13 条](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380199&flno=13){target="_blank"}、[电信事业使用指定数据库核对用户身份查询办法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0060165){target="_blank"}、[国民身份证及户口名簿格式内容制发相片影像档建置管理办法](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCODE=D0030030){target="_blank"}、[道路交通安全规则第 75 条](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040013&flno=75){target="_blank"} - 全国法规数据库、内政部 2018 年 9 月与 10 月的[统一编号函释](https://civilinfo.taichung.gov.tw/1486242/1486254/1486255?PageSize=30&type=16){target="_blank"}、2026 年 1 月的[个资外泄变更字号函释](https://civilinfo.taichung.gov.tw/1486242/1486254/1486255?PageSize=30&type=17){target="_blank"} - 台中市政府民政局转载、[户籍登记记事登载注意事项](https://glrs.moi.gov.tw/LawContent.aspx?id=GL000954){target="_blank"}、[自然人凭证核发及管理作业要点](https://glrs.moi.gov.tw/LawContent.aspx?id=FL026702){target="_blank"}、[户政跨机关通报服务](https://www.moi.gov.tw/News_Content.aspx?n=4&s=326034){target="_blank"} - 内政部、[户政事务所通报身份资料变更或遗失换补发健保卡作业](https://www.nhi.gov.tw/ch/dl-58901-fdf5e2b2a8f04c73839c56b03eb5007e-1.pdf){target="_blank"} - 健保署、[被保险人资料变更](https://www.bli.gov.tw/0005470.html){target="_blank"} - 劳保局、[什么情况要换发护照](https://www.boca.gov.tw/cp-35-504-68202-1.html){target="_blank"} - 外交部领事事务局、[报案与咨询的做法](https://md-fraud.police.gov.taipei/cp.aspx?n=CD9002B9355919D1){target="_blank"} - 台北市政府警察局。
 
 ## 有人来接触、怀疑被建档，或家人被找上
 
