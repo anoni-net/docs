@@ -6,7 +6,7 @@ site_description:
 site_author: anoni.net Volunteer
 repo_url: https://github.com/anoni-net/docs
 repo_name: 匿名网络社区文件
-copyright: "CC-BY 4.0 2023-2026 anoni.net Docs Project"
+copyright: "CC-BY 4.0 2023-2027 anoni.net Docs Project"
 nav:
   - index.md
   # 依身分的起步路径。开发者那张卡 2026-12 改连社区首页的 /join/，公民团体、新闻媒体、

@@ -3561,6 +3561,8 @@ function fillEnergy() {
   }).join('');
   // 備轉容量率的走勢。一天一根細條，低於 10% 的換色，看得出吃緊集中在哪幾段。
   const rv = ENERGY.reserve;
+  // 資料的日期是 YYYYMMDD。來源每年換成新的年度，期間照資料寫，文字不會過時
+  const ymd = (s) => `${s.slice(0, 4)}/${s.slice(4, 6)}/${s.slice(6, 8)}`;
   const spark = rv && rv.days.length
     ? `<div class="rv-spark" role="img" aria-label="${S('rvAria', { n: rv.days.length })}">`
       + rv.days.map(([, p]) =>
@@ -3576,6 +3578,7 @@ function fillEnergy() {
       siteCap: Math.round((ENERGY.siteTotal || {}).cap || 0).toLocaleString(),
       min: rv ? rv.min : '–', median: rv ? rv.median : '–', tight: rv ? rv.tight : 0,
       days: rv ? rv.days.length : 0,
+      from: rv ? ymd(rv.from) : '–', to: rv ? ymd(rv.to) : '–',
     });
   }
 }

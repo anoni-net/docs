@@ -107,7 +107,7 @@ Taiwan is the only region on this globe drawn down to county scale, and approach
 - **Cable landing points** — 14 of them, a dataset we built ourselves. Landing point coordinates are part of TeleGeography's commercial product and OpenStreetMap does not carry them, so we took the Ministry of Digital Affairs' public cable list as the spine and cross-checked each coordinate, recording a precision grade and its own sources for every entry. This v1 is incomplete and the gaps are listed in the header of the source file.
 - **Substations** — Taipower's installed and reliable capacity for secondary substation main transformers, 280 sites, 201 of which can be placed on the map. The gauge on the card turns N-1 into visible geometry: the hatched band between the reliable-capacity tick and installed capacity is exactly the largest main transformer, the part that disappears when it fails. Nationwide, 64 sites have a peak load above their reliable capacity, which means losing one transformer at peak would leave the rest short. That is a separate question from whether the site is overloaded today.
 - **Power plants and the 345 kV backbone** — 105 plants and 242 transmission segments. Only 17 plants can be located, but those 17 already account for 71% of installed capacity; the ones that cannot are mostly offshore wind and small hydro. Nothing below 161 kV is drawn at all, so this is not a complete grid.
-- **Demand and renewables** — 93 Taipower-owned renewable sites, 124 months of county-level electricity demand, and 212 days of this year's daily peak operating reserve margin.
+- **Demand and renewables** — 93 Taipower-owned renewable sites, 124 months of county-level electricity demand, and daily peak operating reserve margin for the 212 days from 1 January to 31 July 2026.
 
 Plants, substations, renewable sites, landing points and transmission lines can all be clicked for detail.
 
@@ -117,7 +117,7 @@ Plants, substations, renewable sites, landing points and transmission lines can 
 
 By total consumption the six special municipalities lead. Switch to industrial share and Hsinchu County jumps to the top, which is what the science parks look like in this dataset. The park straddles East District in Hsinchu City and Baoshan Township in Hsinchu County, two separate administrative rows, so a total splits it in half while a share does not.
 
-The thin bars underneath are this year's daily peak operating reserve margin, with anything below `10%` turned orange, Taipower's own threshold for a tight supply day.
+The thin bars underneath are the daily peak operating reserve margin from January to July 2026, with anything below `10%` turned orange, Taipower's own threshold for a tight supply day.
 
 ## What moves on the globe
 

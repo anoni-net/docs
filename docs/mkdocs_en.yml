@@ -6,7 +6,7 @@ site_description:
 site_author: anoni.net Volunteer
 repo_url: https://github.com/anoni-net/docs
 repo_name: anoni-net/docs
-copyright: "CC-BY 4.0 2023-2026 anoni.net Docs Project"
+copyright: "CC-BY 4.0 2023-2027 anoni.net Docs Project"
 nav:
   - index.md
   # Role-based starting paths. The developer card has linked to the community site's
