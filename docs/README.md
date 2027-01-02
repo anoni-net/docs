@@ -112,7 +112,7 @@ rm -rf .cache/plugin/privacy
 ## 授權
 
 - 文件內容：CC-BY 4.0  
-- Copyright 2023-2026 anoni.net Docs Project
+- Copyright 2023-2027 anoni.net Docs Project
 
 ---
 
@@ -223,4 +223,4 @@ rm -rf .cache/plugin/privacy
 ## License
 
 - Documentation content: CC-BY 4.0  
-- Copyright 2023-2026 anoni.net Docs Project
+- Copyright 2023-2027 anoni.net Docs Project

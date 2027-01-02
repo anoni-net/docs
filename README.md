@@ -167,7 +167,7 @@ workflow 執行完，clearnet 與 onion 兩份產物就上線。IPFS 的產物�
 
 ---
 
-**Copyright © 2023-2026 anoni.net Docs Project**
+**Copyright © 2023-2027 anoni.net Docs Project**
 
 ---
 
@@ -338,4 +338,4 @@ This repository contains multiple licenses. Use the table below and each subdire
 
 ---
 
-**Copyright © 2023-2026 anoni.net Docs Project**
+**Copyright © 2023-2027 anoni.net Docs Project**
